@@ -16,7 +16,16 @@ class Createaccountview extends GetView<Createaccountcontroller> {
   Createaccountview({super.key});
   @override
   Widget build(BuildContext context) {
-    Size screensize = MediaQuery.of(context).size;
+    final Size screensize = MediaQuery.of(context).size;
+    final bool isTablet = screensize.width >= 600;
+    final double contentMaxWidth = isTablet ? 720.0 : double.infinity;
+    final double titleFontSize = isTablet ? 36.0 : 30.sp;
+    final double subtitleFontSize = isTablet ? 18.0 : 16.sp;
+    final double labelFontSize = isTablet ? 16.0 : 14.sp;
+    final double fieldFontSize = isTablet ? 16.0 : 14.sp;
+    final double errorFontSize = isTablet ? 14.0 : 14.sp;
+    final double checkboxFontSize = isTablet ? 16.0 : 14.sp;
+    final double buttonFontSize = isTablet ? 18.0 : 16.sp;
     return AnnotatedRegion<SystemUiOverlayStyle>(
         value: const SystemUiOverlayStyle(
           statusBarColor: Colors.transparent,
@@ -55,7 +64,7 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                     splashColor: Colors.transparent,
                     highlightColor: Colors.transparent,
                     hoverColor: Colors.transparent,
-                     focusColor: Colors.transparent,
+                    focusColor: Colors.transparent,
                     borderRadius: BorderRadius.circular(100),
                     onTap: () {
                       HapticFeedback.lightImpact();
@@ -175,37 +184,20 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                         color: Colorstheam.black
                                     ),
                                     decoration: InputDecoration(
-                                        errorText: controller.firstNameError.value.isEmpty
-                                            ? null
-                                            : controller.firstNameError.value,
-                                        suffixIcon: controller.firstNameController.text.isEmpty
-                                            ? null
-                                            : Icon(
-                                          controller.isFirstNameValid.value
-                                              ? Icons.check_circle_outline
-                                              : Icons.error_outline,
-                                          color: controller.isFirstNameValid.value
-                                              ? Colorstheam.green
-                                              : Colorstheam.Racingred,
+                                        errorText: controller.firstNameError.value.isEmpty ? null : controller.firstNameError.value,
+                                        suffixIcon: controller.firstNameController.text.isEmpty ? null : Icon(
+                                          controller.isFirstNameValid.value ? Icons.check_circle_outline : Icons.error_outline,
+                                          color: controller.isFirstNameValid.value ? Colorstheam.green : Colorstheam.Racingred,
                                         ),
-                                        prefixIconConstraints: BoxConstraints(
-                                          minWidth: 0,
-                                          minHeight: 0,
-                                        ),
+                                        prefixIconConstraints: BoxConstraints(minWidth: 0, minHeight: 0),
                                         enabledBorder: OutlineInputBorder(
                                           borderSide: BorderSide(
-                                            color: controller.firstNameController.text.isEmpty
-                                                ? Colorstheam.clusterwhite
-                                                : controller.isFirstNameValid.value
-                                                ? Colorstheam.green
-                                                : Colorstheam.Racingred,
+                                            color: controller.firstNameController.text.isEmpty ? Colorstheam.clusterwhite : controller.isFirstNameValid.value ? Colorstheam.green : Colorstheam.Racingred,
                                           ),
                                         ),
                                         focusedBorder: OutlineInputBorder(
                                           borderSide: BorderSide(
-                                            color: controller.isFirstNameValid.value
-                                                ? Colorstheam.green
-                                                : Colorstheam.black,
+                                            color: controller.isFirstNameValid.value ? Colorstheam.green : Colorstheam.black,
                                           ),
                                         ),
                                         errorStyle: TextStyle(
@@ -232,7 +224,7 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                 padding: EdgeInsets.only(left: screensize.width * 0.04),
                                 child: Align(
                                   alignment: Alignment.topLeft,
-                                  child:  Text.rich(
+                                  child:Text.rich(
                                     TextSpan(
                                       children: [
                                         TextSpan(
@@ -282,37 +274,26 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                         color: Colorstheam.black
                                     ),
                                     decoration: InputDecoration(
-                                        errorText: controller.lastNameError.value.isEmpty
-                                            ? null
-                                            : controller.lastNameError.value,
-                                        suffixIcon: controller.lastNameController.text.isEmpty
-                                            ? null
-                                            : Icon(
-                                          controller.isLastNameValid.value
-                                              ? Icons.check_circle_outline
-                                              : Icons.error_outline,
-                                          color: controller.isLastNameValid.value
-                                              ? Colorstheam.green
-                                              : Colorstheam.Racingred,
+                                      errorText: controller.lastNameError.value.isEmpty ? null : controller.lastNameError.value,
+                                      suffixIcon: controller.lastNameController.text.isEmpty ? null : Padding(
+                                        padding: const EdgeInsets.all(14),
+                                        child: SvgPicture.asset(
+                                          controller.isLastNameValid.value ? "asset/svg/checkcircle.svg" : "asset/svg/erroroutline.svg",
+                                          width: 20,
+                                          height: 20,
+                                          color: controller.isLastNameValid.value ? Colorstheam.green : Colorstheam.Racingred,
+                                          fit: BoxFit.contain,
                                         ),
-                                        prefixIconConstraints: BoxConstraints(
-                                          minWidth: 0,
-                                          minHeight: 0,
                                         ),
+                                        prefixIconConstraints: BoxConstraints(minWidth: 0, minHeight: 0,),
                                         enabledBorder: OutlineInputBorder(
                                           borderSide: BorderSide(
-                                            color: controller.lastNameController.text.isEmpty
-                                                ? Colorstheam.clusterwhite
-                                                : controller.isLastNameValid.value
-                                                ? Colorstheam.green
-                                                : Colorstheam.Racingred,
+                                            color: controller.lastNameController.text.isEmpty ? Colorstheam.clusterwhite : controller.isLastNameValid.value ? Colorstheam.green : Colorstheam.Racingred,
                                           ),
                                         ),
                                         focusedBorder: OutlineInputBorder(
                                           borderSide: BorderSide(
-                                            color: controller.isLastNameValid.value
-                                                ? Colorstheam.green
-                                                : Colorstheam.black,
+                                            color: controller.isLastNameValid.value ? Colorstheam.green : Colorstheam.black,
                                           ),
                                         ),
                                         errorStyle: TextStyle(
@@ -395,39 +376,22 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                             fontFamily: "DMSans",
                                             fontWeight: FontWeight.w500,
                                             color: Colorstheam.lightgrey
-
                                         ),
-                                        errorText: controller.emailError.value.isEmpty
-                                            ? null
-                                            : controller.emailError.value,
-                                        suffixIcon: controller.emailController.text.isEmpty
-                                            ? null
-                                            : Icon(
-                                          controller.isEmailValid.value
-                                              ? Icons.check_circle_outline
-                                              : Icons.error_outline,
-                                          color: controller.isEmailValid.value
-                                              ? Colorstheam.green
-                                              : Colorstheam.Racingred,
+                                        errorText: controller.emailError.value.isEmpty ? null : controller.emailError.value,
+                                        suffixIcon: controller.emailController.text.isEmpty ? null : Icon(
+                                          controller.isEmailValid.value ? Icons.check_circle_outline : Icons.error_outline,
+                                          color: controller.isEmailValid.value ? Colorstheam.green : Colorstheam.Racingred,
                                         ),
-                                        prefixIconConstraints: BoxConstraints(
-                                          minWidth: 0,
-                                          minHeight: 0,
+                                        prefixIconConstraints: BoxConstraints(minWidth: 0, minHeight: 0,
                                         ),
                                         enabledBorder: OutlineInputBorder(
                                           borderSide: BorderSide(
-                                            color: controller.emailController.text.isEmpty
-                                                ? Colorstheam.clusterwhite
-                                                : controller.isEmailValid.value
-                                                ? Colorstheam.green
-                                                : Colorstheam.Racingred,
+                                            color: controller.emailController.text.isEmpty ? Colorstheam.clusterwhite : controller.isEmailValid.value ? Colorstheam.green : Colorstheam.Racingred,
                                           ),
                                         ),
                                         focusedBorder: OutlineInputBorder(
                                           borderSide: BorderSide(
-                                            color: controller.isEmailValid.value
-                                                ? Colorstheam.green
-                                                : Colorstheam.black,
+                                            color: controller.isEmailValid.value ? Colorstheam.green : Colorstheam.black,
                                           ),
                                         ),
                                         errorStyle: TextStyle(
@@ -492,16 +456,12 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                   ),
                                   child: TextFormField(
                                     controller: controller.phoneController,
-                                    onChanged: (value) {
-                                      controller.validatephoneLive(value);
-                                    },
+                                    onChanged: (value) {controller.validatephoneLive(value);},
                                     validator: controller.validatephoneField,
                                     cursorColor: Colorstheam.black,
                                     selectionControls: Textselect(),
                                     keyboardType: TextInputType.phone,
-                                    inputFormatters: [
-                                      USPhoneNumberFormatter(),
-                                    ],
+                                    inputFormatters: [USPhoneNumberFormatter()],
                                     style: TextStyle(
                                       fontSize: 14.sp,
                                       fontWeight: FontWeight.w500,
@@ -516,33 +476,19 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                         fontWeight: FontWeight.w500,
                                         color: Colorstheam.lightgrey,
                                       ),
-                                      errorText: controller.phoneError.value.isEmpty
-                                          ? null
-                                          : controller.phoneError.value,
-                                      suffixIcon: controller.phoneController.text.isEmpty
-                                          ? null
-                                          : Icon(
-                                        controller.isPhoneValid.value
-                                            ? Icons.check_circle_outline
-                                            : Icons.error_outline,
-                                        color: controller.isPhoneValid.value
-                                            ? Colorstheam.green
-                                            : Colorstheam.Racingred,
+                                      errorText: controller.phoneError.value.isEmpty ? null : controller.phoneError.value,
+                                      suffixIcon: controller.phoneController.text.isEmpty ? null : Icon(
+                                        controller.isPhoneValid.value ? Icons.check_circle_outline : Icons.error_outline,
+                                        color: controller.isPhoneValid.value ? Colorstheam.green : Colorstheam.Racingred,
                                       ),
                                       enabledBorder: OutlineInputBorder(
                                         borderSide: BorderSide(
-                                          color: controller.phoneController.text.isEmpty
-                                              ? Colorstheam.clusterwhite
-                                              : controller.isPhoneValid.value
-                                              ? Colorstheam.green
-                                              : Colorstheam.Racingred,
+                                          color: controller.phoneController.text.isEmpty ? Colorstheam.clusterwhite : controller.isPhoneValid.value ? Colorstheam.green : Colorstheam.Racingred,
                                         ),
                                       ),
                                       focusedBorder: OutlineInputBorder(
                                         borderSide: BorderSide(
-                                          color: controller.isPhoneValid.value
-                                              ? Colorstheam.green
-                                              : Colorstheam.black,
+                                          color: controller.isPhoneValid.value ? Colorstheam.green : Colorstheam.black,
                                         ),
                                       ),
                                       errorStyle: TextStyle(
@@ -570,11 +516,7 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                             ),
                             SizedBox(height: screensize.height * 0.025),
                             Padding(
-                              padding: EdgeInsets.only(
-                                left: screensize.width * 0.04,
-                                top: screensize.height * 0.01,
-                                right: screensize.width * 0.04,
-                              ),
+                              padding: EdgeInsets.only(left: screensize.width * 0.04, top: screensize.height * 0.01, right: screensize.width * 0.04,),
                               child: Obx(() {
                                 return GestureDetector(
                                   onTap: () {
@@ -588,22 +530,18 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                         width: 22.w,
                                         height: 22.w,
                                         decoration: BoxDecoration(
-                                          color: controller.isAccepted.value
-                                              ? Colorstheam.nobelblack
-                                              : Colorstheam.clusterwhite,
+                                          color: controller.isAccepted.value ? Colorstheam.nobelblack : Colorstheam.clusterwhite,
                                           borderRadius: BorderRadius.circular(4),
                                           border: Border.all(
                                             color: controller.isAccepted.value ? Colorstheam.nobelblack : Colorstheam.clusterwhite,
                                             width: 1.5,
                                           ),
                                         ),
-                                        child: controller.isAccepted.value
-                                            ? Icon(
+                                        child: controller.isAccepted.value ? Icon(
                                           Icons.check,
                                           size: 16.sp,
                                           color: Colorstheam.clusterwhite,
-                                        )
-                                            : null,
+                                        ) : null,
                                       ),
                                       SizedBox(width: 10.w),
                                       Expanded(
@@ -637,22 +575,18 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                         width: 22.w,
                                         height: 22.w,
                                         decoration: BoxDecoration(
-                                          color: controller.isAccepted1.value
-                                              ? Colorstheam.nobelblack
-                                              : Colorstheam.clusterwhite,
+                                          color: controller.isAccepted1.value ? Colorstheam.nobelblack : Colorstheam.clusterwhite,
                                           borderRadius: BorderRadius.circular(4),
                                           border: Border.all(
                                             color: controller.isAccepted1.value ? Colorstheam.nobelblack : Colorstheam.clusterwhite,
                                             width: 1.5,
                                           ),
                                         ),
-                                        child: controller.isAccepted1.value
-                                            ? Icon(
+                                        child: controller.isAccepted1.value ? Icon(
                                           Icons.check,
                                           size: 16.sp,
                                           color: Colorstheam.clusterwhite,
-                                        )
-                                            : null,
+                                        ) : null,
                                       ),
                                       SizedBox(width: 10.w),
                                       Expanded(
@@ -689,8 +623,7 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                       child: Center(
                                         child: AnimatedSwitcher(
                                           duration: const Duration(milliseconds: 250),
-                                          child: controller.isLoading.value
-                                              ? Row(
+                                          child: controller.isLoading.value ? Row(
                                             key: const ValueKey("loading"),
                                             mainAxisSize: MainAxisSize.min,
                                             children: [
@@ -715,8 +648,7 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                                 ),
                                               ),
                                             ],
-                                          )
-                                              : Text(
+                                          ) : Text(
                                             "Create Account",
                                             key: const ValueKey("signup"),
                                             style: TextStyle(

@@ -1,4 +1,4 @@
-// ignore_for_file: prefer_const_constructors_in_immutables
+
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -14,7 +14,15 @@ class Onboardingview extends GetView<Onboardingcontroller> {
 
   @override
   Widget build(BuildContext context) {
-    Size screensize = MediaQuery.of(context).size;
+    final screenSize = MediaQuery.of(context).size;
+    final isTablet = screenSize.width >= 600;
+
+    final contentWidth = isTablet
+        ? 520.0
+        : screenSize.width;
+
+    final horizontalPadding = isTablet ? 32.0 : 16.0;
+
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
@@ -22,155 +30,174 @@ class Onboardingview extends GetView<Onboardingcontroller> {
         statusBarBrightness: Brightness.light,
       ),
       child: Scaffold(
-          backgroundColor: Colorstheam.white,
-          appBar: AppBar(
-            automaticallyImplyLeading: false,
-            backgroundColor: Colorstheam.white,
-          ),
-          body: Column(
-            children: <Widget>[
-              Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04),
-                child: Align(
-                  alignment: Alignment.topLeft,
-                  child: Text(
-                    Apptext.MainText,
-                    style: TextStyle(
-                      fontSize: 30.sp,
-                      fontWeight: FontWeight.bold,
-                      fontFamily: "Urbanist",
-                      color: Colorstheam.nobelblack
-                    ),
-                  ),
+        backgroundColor: Colorstheam.white,
+        body: SafeArea(
+          child: Center(
+            child: SizedBox(
+              width: contentWidth,
+              height: screenSize.height,
+              child: Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: horizontalPadding,
                 ),
-              ),
-              Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
-                child: Align(
-                  alignment: Alignment.topLeft,
-                  child: Text(
-                    Apptext.onboardingsubtitle,
-                    style: TextStyle(
-                        fontSize: 16.sp,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(height: isTablet ? 36 : 8),
+
+                    // Main Heading
+                    Text(
+                      Apptext.MainText,
+                      style: TextStyle(
+                        fontSize: isTablet ? 36 : 30.sp,
+                        fontWeight: FontWeight.bold,
+                        fontFamily: 'Urbanist',
+                        color: Colorstheam.nobelblack,
+                      ),
+                    ),
+
+                    const SizedBox(height: 8),
+
+                    // Subtitle
+                    Text(
+                      Apptext.onboardingsubtitle,
+                      style: TextStyle(
+                        fontSize: isTablet ? 18 : 16.sp,
                         fontWeight: FontWeight.w400,
-                        fontFamily: "DMSans",
-                        color: Colorstheam.nobelblack
-                    ),
-                  ),
-                ),
-              ),
-              Spacer(),
-              Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
-                child: Obx(
-                      () => AnimatedButton(
-                    onTap: () async{
-                      HapticFeedback.lightImpact();
-                      controller.selectButton(0);
-                      await Future.delayed(const Duration(milliseconds: 200));
-                      Get.offAllNamed(Routes.LOGIN);
-                    },
-                    child: Container(
-                      height: 44.h,
-                      width: 362.w,
-                      decoration: BoxDecoration(
-                        color: controller.selectedButton.value == 0
-                            ? Colorstheam.nobelblack
-                            : Colorstheam.white,
-                        border: Border.all(
-                          color: Colorstheam.nobelblack,
-                          width: 1,
-                        ),
+                        fontFamily: 'DMSans',
+                        color: Colorstheam.nobelblack,
                       ),
-                      child: Center(
-                        child: Text(
-                          Apptext.login,
-                          style: TextStyle(
-                            fontSize: 16.sp,
-                            fontFamily: "Urbanist",
-                            fontWeight: FontWeight.bold,
+                    ),
+
+                    const Spacer(),
+
+                    // Login Button
+                    Obx(
+                          () => AnimatedButton(
+                        onTap: () async {
+                          HapticFeedback.lightImpact();
+                          controller.selectButton(0);
+
+                          await Future.delayed(
+                            const Duration(milliseconds: 200),
+                          );
+
+                          Get.offAllNamed(Routes.LOGIN);
+                        },
+                        child: Container(
+                          height: isTablet ? 54 : 44.h,
+                          width: double.infinity,
+                          decoration: BoxDecoration(
                             color: controller.selectedButton.value == 0
-                                ? Colorstheam.white
-                                : Colorstheam.nobelblack,
+                                ? Colorstheam.nobelblack
+                                : Colorstheam.white,
+                            border: Border.all(
+                              color: Colorstheam.nobelblack,
+                              width: 1,
+                            ),
+                          ),
+                          child: Center(
+                            child: Text(
+                              Apptext.login,
+                              style: TextStyle(
+                                fontSize: isTablet ? 17 : 16.sp,
+                                fontFamily: 'Urbanist',
+                                fontWeight: FontWeight.bold,
+                                color: controller.selectedButton.value == 0
+                                    ? Colorstheam.white
+                                    : Colorstheam.nobelblack,
+                              ),
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                )
-              ),
-              SizedBox(height: screensize.height * 0.01,),
-              Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
-                child: Obx(
-                      () => AnimatedButton(
-                    onTap: () async{
-                      HapticFeedback.lightImpact();
-                      controller.selectButton(1);
-                      await Future.delayed(const Duration(milliseconds: 200));
-                      Get.offAllNamed(Routes.ACCOUNTOPTION);
-                    },
-                    child: Container(
-                      height: 44.h,
-                      width: 362.w,
-                      decoration: BoxDecoration(
-                        color: controller.selectedButton.value == 1
-                            ? Colorstheam.nobelblack
-                            : Colorstheam.white,
-                        border: Border.all(
-                          color: Colorstheam.nobelblack,
-                          width: 1,
-                        ),
-                      ),
-                      child: Center(
-                        child: Text(
-                          Apptext.signup,
-                          style: TextStyle(
-                            fontSize: 16.sp,
-                            fontFamily: "Urbanist",
-                            fontWeight: FontWeight.bold,
+
+                    SizedBox(height: isTablet ? 12 : 8.h),
+
+                    // Signup Button
+                    Obx(
+                          () => AnimatedButton(
+                        onTap: () async {
+                          HapticFeedback.lightImpact();
+                          controller.selectButton(1);
+
+                          await Future.delayed(
+                            const Duration(milliseconds: 200),
+                          );
+
+                          Get.offAllNamed(Routes.ACCOUNTOPTION);
+                        },
+                        child: Container(
+                          height: isTablet ? 54 : 44.h,
+                          width: double.infinity,
+                          decoration: BoxDecoration(
                             color: controller.selectedButton.value == 1
-                                ? Colorstheam.white
-                                : Colorstheam.nobelblack,
+                                ? Colorstheam.nobelblack
+                                : Colorstheam.white,
+                            border: Border.all(
+                              color: Colorstheam.nobelblack,
+                              width: 1,
+                            ),
+                          ),
+                          child: Center(
+                            child: Text(
+                              Apptext.signup,
+                              style: TextStyle(
+                                fontSize: isTablet ? 17 : 16.sp,
+                                fontFamily: 'Urbanist',
+                                fontWeight: FontWeight.bold,
+                                color: controller.selectedButton.value == 1
+                                    ? Colorstheam.white
+                                    : Colorstheam.nobelblack,
+                              ),
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                ),
-              ),
-              SizedBox(height: screensize.height * 0.03,),
-              GestureDetector(
-                onTap: (){
-                  HapticFeedback.lightImpact();
-                  Get.offAllNamed(Routes.BOTTOMNAV);
-                },
-                child: RichText(
-                  text: TextSpan(
-                    text: 'Continue as ',
-                    style: TextStyle(
-                      fontFamily: 'DMSans',
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w400,
-                      color: Colorstheam.black,
-                    ),
-                    children: [
-                      TextSpan(
-                        text: 'Guest User',
-                        style: TextStyle(
-                          fontFamily: 'DMSans',
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.bold,
-                          color: Colorstheam.black,
+
+                    SizedBox(height: isTablet ? 28 : 20.h),
+
+                    // Continue as Guest
+                    Center(
+                      child: GestureDetector(
+                        onTap: () {
+                          HapticFeedback.lightImpact();
+                          Get.offAllNamed(Routes.BOTTOMNAV);
+                        },
+                        child: RichText(
+                          text: TextSpan(
+                            text: 'Continue as ',
+                            style: TextStyle(
+                              fontFamily: 'DMSans',
+                              fontSize: isTablet ? 17 : 16.sp,
+                              fontWeight: FontWeight.w400,
+                              color: Colorstheam.black,
+                            ),
+                            children: [
+                              TextSpan(
+                                text: 'Guest User',
+                                style: TextStyle(
+                                  fontFamily: 'DMSans',
+                                  fontSize: isTablet ? 17 : 16.sp,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colorstheam.black,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+
+                    SizedBox(height: isTablet ? 32 : 24.h),
+                  ],
                 ),
               ),
-              SizedBox(height: screensize.height * 0.03),
-            ],
-          )
+            ),
+          ),
+        ),
       ),
     );
   }

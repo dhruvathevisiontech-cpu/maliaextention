@@ -1,4 +1,3 @@
-// ignore_for_file: prefer_const_constructors_in_immutables
 import 'package:get/get.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -13,7 +12,6 @@ import 'package:maliaextention/apps/routes/app_pages.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maliaextention/animation/animated_button.dart';
 import 'package:maliaextention/apps/module/Authentication/prostylistreg/controller/prostyleregcontroller.dart';
-
 class Prostyleregview extends GetView<Prostyleregcontroller> {
   Prostyleregview({super.key});
   @override
@@ -59,26 +57,17 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                     hoverColor: Colors.transparent,
                     focusColor: Colors.transparent,
                     borderRadius: BorderRadius.circular(100),
-                    onTap: () {
-                      Get.offAllNamed(Routes.ACCOUNTOPTION);
-                    },
+                    onTap: () {HapticFeedback.lightImpact();Get.offAllNamed(Routes.ACCOUNTOPTION);},
                     child: Container(
-                      width: 40,
-                      height: 40,
+                      width: 40.h,
+                      height: 40.h,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: Colorstheam.black,
-                        border: Border.all(
-                          color: Colorstheam.black,
-                          width: 1.5,
-                        ),
+                        border: Border.all(color: Colorstheam.black, width: 1.5),
                       ),
                       child: Center(
-                        child: SvgPicture.asset(
-                          "asset/svg/arrowleft.svg",
-                          width: 10,
-                          height: 10,
-                        ),
+                        child: SvgPicture.asset("asset/svg/arrowleft.svg", width: 10.w, height: 10.h,),
                       ),
                     ),
                   ),
@@ -176,37 +165,20 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                         color: Colorstheam.black
                                     ),
                                     decoration: InputDecoration(
-                                        errorText: controller.firstnameerror.value.isEmpty
-                                            ? null
-                                            : controller.firstnameerror.value,
-                                        suffixIcon: controller.firstnamecontroller.text.isEmpty
-                                            ? null
-                                            : Icon(
-                                          controller.isFirstnamevalid.value
-                                              ? Icons.check_circle_outline
-                                              : Icons.error_outline,
-                                          color: controller.isFirstnamevalid.value
-                                              ? Colorstheam.green
-                                              : Colorstheam.Racingred,
+                                        errorText: controller.firstnameerror.value.isEmpty ? null : controller.firstnameerror.value,
+                                        suffixIcon: controller.firstnamecontroller.text.isEmpty ? null : Icon(
+                                          controller.isFirstnamevalid.value ? Icons.check_circle_outline : Icons.error_outline,
+                                          color: controller.isFirstnamevalid.value ? Colorstheam.green : Colorstheam.Racingred,
                                         ),
-                                        prefixIconConstraints: BoxConstraints(
-                                          minWidth: 0,
-                                          minHeight: 0,
-                                        ),
+                                        prefixIconConstraints: BoxConstraints(minWidth: 0, minHeight: 0),
                                         enabledBorder: OutlineInputBorder(
                                           borderSide: BorderSide(
-                                            color: controller.firstnamecontroller.text.isEmpty
-                                                ? Colorstheam.clusterwhite
-                                                : controller.isFirstnamevalid.value
-                                                ? Colorstheam.green
-                                                : Colorstheam.Racingred,
+                                            color: controller.firstnamecontroller.text.isEmpty ? Colorstheam.clusterwhite : controller.isFirstnamevalid.value ? Colorstheam.green : Colorstheam.Racingred,
                                           ),
                                         ),
                                         focusedBorder: OutlineInputBorder(
                                           borderSide: BorderSide(
-                                            color: controller.isFirstnamevalid.value
-                                                ? Colorstheam.green
-                                                : Colorstheam.black,
+                                            color: controller.isFirstnamevalid.value ? Colorstheam.green : Colorstheam.black,
                                           ),
                                         ),
                                         errorStyle: TextStyle(
@@ -283,37 +255,20 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                           color: Colorstheam.black
                                       ),
                                       decoration: InputDecoration(
-                                          errorText: controller.lastnameerror.value.isEmpty
-                                              ? null
-                                              : controller.lastnameerror.value,
-                                          suffixIcon: controller.lastnamecontroller.text.isEmpty
-                                              ? null
-                                              : Icon(
-                                            controller.isLastnamevalid.value
-                                                ? Icons.check_circle_outline
-                                                : Icons.error_outline,
-                                            color: controller.isLastnamevalid.value
-                                                ? Colorstheam.green
-                                                : Colorstheam.Racingred,
+                                          errorText: controller.lastnameerror.value.isEmpty ? null : controller.lastnameerror.value,
+                                          suffixIcon: controller.lastnamecontroller.text.isEmpty ? null : Icon(
+                                            controller.isLastnamevalid.value ? Icons.check_circle_outline : Icons.error_outline,
+                                            color: controller.isLastnamevalid.value ? Colorstheam.green : Colorstheam.Racingred,
                                           ),
-                                          prefixIconConstraints: BoxConstraints(
-                                            minWidth: 0,
-                                            minHeight: 0,
-                                          ),
+                                          prefixIconConstraints: BoxConstraints(minWidth: 0, minHeight: 0,),
                                           enabledBorder: OutlineInputBorder(
                                             borderSide: BorderSide(
-                                              color: controller.lastnamecontroller.text.isEmpty
-                                                  ? Colorstheam.clusterwhite
-                                                  : controller.isLastnamevalid.value
-                                                  ? Colorstheam.green
-                                                  : Colorstheam.Racingred,
+                                              color: controller.lastnamecontroller.text.isEmpty ? Colorstheam.clusterwhite : controller.isLastnamevalid.value ? Colorstheam.green : Colorstheam.Racingred,
                                             ),
                                           ),
                                           focusedBorder: OutlineInputBorder(
                                             borderSide: BorderSide(
-                                              color: controller.isLastnamevalid.value
-                                                  ? Colorstheam.green
-                                                  : Colorstheam.black,
+                                              color: controller.isLastnamevalid.value ? Colorstheam.green : Colorstheam.black,
                                             ),
                                           ),
                                           errorStyle: TextStyle(
@@ -396,39 +351,20 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                             fontFamily: "DMSans",
                                             fontWeight: FontWeight.w500,
                                             color: Colorstheam.lightgrey
-
                                           ),
-                                          errorText: controller.emailerror.value.isEmpty
-                                              ? null
-                                              : controller.emailerror.value,
-                                          suffixIcon: controller.emailcontroller.text.isEmpty
-                                              ? null
-                                              : Icon(
-                                            controller.isemailvalid.value
-                                                ? Icons.check_circle_outline
-                                                : Icons.error_outline,
-                                            color: controller.isemailvalid.value
-                                                ? Colorstheam.green
-                                                : Colorstheam.Racingred,
+                                          errorText: controller.emailerror.value.isEmpty ? null : controller.emailerror.value,
+                                          suffixIcon: controller.emailcontroller.text.isEmpty ? null : Icon(controller.isemailvalid.value ? Icons.check_circle_outline : Icons.error_outline,
+                                            color: controller.isemailvalid.value ? Colorstheam.green : Colorstheam.Racingred,
                                           ),
-                                          prefixIconConstraints: BoxConstraints(
-                                            minWidth: 0,
-                                            minHeight: 0,
-                                          ),
+                                          prefixIconConstraints: BoxConstraints(minWidth: 0, minHeight: 0),
                                           enabledBorder: OutlineInputBorder(
                                             borderSide: BorderSide(
-                                              color: controller.emailcontroller.text.isEmpty
-                                                  ? Colorstheam.clusterwhite
-                                                  : controller.isemailvalid.value
-                                                  ? Colorstheam.green
-                                                  : Colorstheam.Racingred,
+                                              color: controller.emailcontroller.text.isEmpty ? Colorstheam.clusterwhite : controller.isemailvalid.value ? Colorstheam.green : Colorstheam.Racingred,
                                             ),
                                           ),
                                           focusedBorder: OutlineInputBorder(
                                             borderSide: BorderSide(
-                                              color: controller.isemailvalid.value
-                                                  ? Colorstheam.green
-                                                  : Colorstheam.black,
+                                              color: controller.isemailvalid.value ? Colorstheam.green : Colorstheam.black,
                                             ),
                                           ),
                                           errorStyle: TextStyle(
@@ -503,9 +439,7 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                     cursorColor: Colorstheam.black,
                                     selectionControls: Textselect(),
                                     keyboardType: TextInputType.phone,
-                                    inputFormatters: [
-                                      USPhoneNumberFormatter(),
-                                    ],
+                                    inputFormatters: [USPhoneNumberFormatter()],
                                     style: TextStyle(
                                       fontSize: 14.sp,
                                       fontWeight: FontWeight.w500,
@@ -514,66 +448,43 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                     ),
                                     decoration: InputDecoration(
                                       hintText: "(123) 456-7890",
-
                                       hintStyle: TextStyle(
                                         fontSize: 14.sp,
                                         fontFamily: "DMSans",
                                         fontWeight: FontWeight.w500,
                                         color: Colorstheam.lightgrey,
                                       ),
-
-                                      errorText: controller.phoneerror.value.isEmpty
-                                          ? null
-                                          : controller.phoneerror.value,
-
-                                      suffixIcon: controller.phonecontroller.text.isEmpty
-                                          ? null
-                                          : Icon(
-                                        controller.isphonevalid.value
-                                            ? Icons.check_circle_outline
-                                            : Icons.error_outline,
-                                        color: controller.isphonevalid.value
-                                            ? Colorstheam.green
-                                            : Colorstheam.Racingred,
+                                      errorText: controller.phoneerror.value.isEmpty ? null : controller.phoneerror.value,
+                                      suffixIcon: controller.phonecontroller.text.isEmpty ? null : Icon(
+                                        controller.isphonevalid.value ? Icons.check_circle_outline : Icons.error_outline,
+                                        color: controller.isphonevalid.value ? Colorstheam.green : Colorstheam.Racingred,
                                       ),
-
                                       enabledBorder: OutlineInputBorder(
                                         borderSide: BorderSide(
-                                          color: controller.phonecontroller.text.isEmpty
-                                              ? Colorstheam.clusterwhite
-                                              : controller.isphonevalid.value
-                                              ? Colorstheam.green
-                                              : Colorstheam.Racingred,
+                                          color: controller.phonecontroller.text.isEmpty ? Colorstheam.clusterwhite : controller.isphonevalid.value ? Colorstheam.green : Colorstheam.Racingred,
                                         ),
                                       ),
-
                                       focusedBorder: OutlineInputBorder(
                                         borderSide: BorderSide(
-                                          color: controller.isphonevalid.value
-                                              ? Colorstheam.green
-                                              : Colorstheam.black,
+                                          color: controller.isphonevalid.value ? Colorstheam.green : Colorstheam.black,
                                         ),
                                       ),
-
                                       errorStyle: TextStyle(
                                         fontSize: 14.sp,
                                         fontWeight: FontWeight.w500,
                                         fontFamily: "DMSans",
                                         color: Colorstheam.Racingred,
                                       ),
-
                                       errorBorder: OutlineInputBorder(
                                         borderSide: BorderSide(
                                           color: Colorstheam.Racingred,
                                         ),
                                       ),
-
                                       focusedErrorBorder: OutlineInputBorder(
                                         borderSide: BorderSide(
                                           color: Colorstheam.Racingred,
                                         ),
                                       ),
-
                                       filled: true,
                                       fillColor: Colorstheam.white,
                                     ),
@@ -613,11 +524,7 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                 )
                             ),
                             Padding(
-                              padding: EdgeInsets.only(
-                                left: screensize.width * 0.04,
-                                top: screensize.height * 0.01,
-                                right: screensize.width * 0.04,
-                              ),
+                              padding: EdgeInsets.only(left: screensize.width * 0.04,top: screensize.height * 0.01, right: screensize.width * 0.04),
                               child: Obx(() {
                                 return Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -645,18 +552,10 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                           fontWeight: FontWeight.w500,
                                           color: Colorstheam.lightgrey,
                                         ),
-                                        errorText: controller.addresserror.value.isEmpty
-                                            ? null
-                                            : controller.addresserror.value,
-                                        suffixIcon: controller.addresscontroller.text.isEmpty
-                                            ? null
-                                            : Icon(
-                                          controller.isaddressvalid.value
-                                              ? Icons.check_circle_outline
-                                              : Icons.error_outline,
-                                          color: controller.isaddressvalid.value
-                                              ? Colorstheam.green
-                                              : Colorstheam.Racingred,
+                                        errorText: controller.addresserror.value.isEmpty ? null : controller.addresserror.value,
+                                        suffixIcon: controller.addresscontroller.text.isEmpty ? null : Icon(
+                                          controller.isaddressvalid.value ? Icons.check_circle_outline: Icons.error_outline,
+                                          color: controller.isaddressvalid.value ? Colorstheam.green : Colorstheam.Racingred,
                                         ),
                                         errorStyle: TextStyle(
                                           fontSize: 14.sp,
@@ -667,19 +566,14 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                         enabledBorder: OutlineInputBorder(
                                           borderRadius: BorderRadius.circular(7),
                                           borderSide: BorderSide(
-                                            color: controller.addresscontroller.text.isEmpty
-                                                ? Colorstheam.clusterwhite
-                                                : controller.isaddressvalid.value
-                                                ? Colorstheam.green
-                                                : Colorstheam.Racingred,
+                                            color: controller.addresscontroller.text.isEmpty ? Colorstheam.clusterwhite
+                                                : controller.isaddressvalid.value ? Colorstheam.green : Colorstheam.Racingred,
                                           ),
                                         ),
                                         focusedBorder: OutlineInputBorder(
                                           borderRadius: BorderRadius.circular(7),
                                           borderSide: BorderSide(
-                                            color: controller.isaddressvalid.value
-                                                ? Colorstheam.green
-                                                : Colorstheam.black,
+                                            color: controller.isaddressvalid.value ? Colorstheam.green : Colorstheam.black,
                                           ),
                                         ),
                                         errorBorder: OutlineInputBorder(
@@ -688,7 +582,6 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                             color: Colorstheam.Racingred,
                                           ),
                                         ),
-
                                         focusedErrorBorder: OutlineInputBorder(
                                           borderRadius: BorderRadius.circular(7),
                                           borderSide: BorderSide(
@@ -725,10 +618,7 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                                 controller.selectAddress(suggestion);
                                               },
                                               child: Padding(
-                                                padding: EdgeInsets.symmetric(
-                                                  horizontal: 14.w,
-                                                  vertical: 12.h,
-                                                ),
+                                                padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
                                                 child: Row(
                                                   children: <Widget>[
                                                     Icon(
@@ -750,13 +640,9 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                                               color: Colorstheam.black,
                                                             ),
                                                           ),
-
                                                           SizedBox(height: 3.h),
-
                                                           Text(
-                                                            "${suggestion.city}, "
-                                                                "${suggestion.state} "
-                                                                "${suggestion.zipCode}",
+                                                            "${suggestion.city}, ""${suggestion.state} ""${suggestion.zipCode}",
                                                             style: TextStyle(
                                                               fontSize: 12.sp,
                                                               fontFamily: "Urbanist",
@@ -810,11 +696,7 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                 )
                             ),
                             Padding(
-                              padding: EdgeInsets.only(
-                                left: screensize.width * 0.04,
-                                top: screensize.height * 0.01,
-                                right: screensize.width * 0.04,
-                              ),
+                              padding: EdgeInsets.only(left: screensize.width * 0.04, top: screensize.height * 0.01, right: screensize.width * 0.04,),
                               child: Theme(
                                 data: Theme.of(context).copyWith(
                                   textSelectionTheme: TextSelectionThemeData(
@@ -855,19 +737,15 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                     enabledBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(7),
                                       borderSide: BorderSide(
-                                        color: controller.citycontroller.text.isEmpty
-                                            ? Colorstheam.clusterwhite
-                                            : Colorstheam.green,
+                                        color: controller.citycontroller.text.isEmpty ? Colorstheam.clusterwhite : Colorstheam.green,
                                       ),
                                     ),
-
                                     focusedBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(7),
                                       borderSide: BorderSide(
                                         color: Colorstheam.green,
                                       ),
                                     ),
-
                                     filled: true,
                                     fillColor: Colorstheam.white,
                                   ),
@@ -906,11 +784,7 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                 )
                             ),
                             Padding(
-                              padding: EdgeInsets.only(
-                                left: screensize.width * 0.04,
-                                top: screensize.height * 0.01,
-                                right: screensize.width * 0.04,
-                              ),
+                              padding: EdgeInsets.only(left: screensize.width * 0.04, top: screensize.height * 0.01, right: screensize.width * 0.04),
                               child: Obx(() {
                                 if (controller.isStateDropdown.value) {
                                   return Column(
@@ -924,45 +798,31 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                         child: Container(
                                           height: 55.h,
                                           width: double.infinity,
-                                          padding: EdgeInsets.symmetric(
-                                            horizontal: 14.w,
-                                          ),
+                                          padding: EdgeInsets.symmetric(horizontal: 14.w),
                                           decoration: BoxDecoration(
                                             color: Colorstheam.white,
                                             borderRadius: BorderRadius.circular(7),
                                             border: Border.all(
-                                              color: controller.selectedState.value.isEmpty
-                                                  ? Colorstheam.clusterwhite
-                                                  : Colorstheam.green,
+                                              color: controller.selectedState.value.isEmpty ? Colorstheam.clusterwhite : Colorstheam.green,
                                             ),
                                           ),
                                           child: Row(
                                             children: <Widget>[
-
                                               Expanded(
                                                 child: Text(
-                                                  controller.selectedState.value.isEmpty
-                                                      ? "Select ${controller.stateFieldTitle.value}"
-                                                      : controller.selectedState.value,
+                                                  controller.selectedState.value.isEmpty ? "Select ${controller.stateFieldTitle.value}" : controller.selectedState.value,
                                                   overflow: TextOverflow.ellipsis,
                                                   style: TextStyle(
                                                     fontSize: 14.sp,
                                                     fontWeight: FontWeight.w600,
                                                     fontFamily: "DMSans",
-                                                    color: controller.selectedState.value.isEmpty
-                                                        ? Colorstheam.lightgrey
-                                                        : Colorstheam.black,
+                                                    color: controller.selectedState.value.isEmpty ? Colorstheam.lightgrey : Colorstheam.black,
                                                   ),
                                                 ),
                                               ),
-
                                               AnimatedRotation(
-                                                turns: controller.isStateMenuOpen.value
-                                                    ? 0.5
-                                                    : 0,
-                                                duration: const Duration(
-                                                  milliseconds: 200,
-                                                ),
+                                                turns: controller.isStateMenuOpen.value ? 0.5 : 0,
+                                                duration: const Duration(milliseconds: 200,),
                                                 child: Icon(
                                                   Icons.keyboard_arrow_down_rounded,
                                                   color: Colorstheam.black,
@@ -976,12 +836,8 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                       if (controller.isStateMenuOpen.value)
                                         Container(
                                           width: double.infinity,
-                                          constraints: BoxConstraints(
-                                            maxHeight: 300.h,
-                                          ),
-                                          margin: EdgeInsets.only(
-                                            top: 4.h,
-                                          ),
+                                          constraints: BoxConstraints(maxHeight: 300.h,),
+                                          margin: EdgeInsets.only(top: 4.h),
                                           decoration: BoxDecoration(
                                             color: Colorstheam.white,
                                             borderRadius: BorderRadius.circular(7),
@@ -1012,14 +868,9 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                                 },
                                                 child: Container(
                                                   width: double.infinity,
-                                                  padding: EdgeInsets.symmetric(
-                                                    horizontal: 14.w,
-                                                    vertical: 14.h,
-                                                  ),
+                                                  padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h,),
                                                   decoration: BoxDecoration(
-                                                    color: isSelected
-                                                        ? Colorstheam.clusterwhite
-                                                        : Colorstheam.white,
+                                                    color: isSelected ? Colorstheam.clusterwhite : Colorstheam.white,
                                                   ),
                                                   child: Text(
                                                     state,
@@ -1063,9 +914,7 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                     enabledBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(7),
                                       borderSide: BorderSide(
-                                        color: controller.statecontroller.text.isEmpty
-                                            ? Colorstheam.clusterwhite
-                                            : Colorstheam.green,
+                                        color: controller.statecontroller.text.isEmpty ? Colorstheam.clusterwhite : Colorstheam.green,
                                       ),
                                     ),
                                     focusedBorder: OutlineInputBorder(
@@ -1116,11 +965,7 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                 )
                             ),
                             Padding(
-                              padding: EdgeInsets.only(
-                                left: screensize.width * 0.04,
-                                top: screensize.height * 0.01,
-                                right: screensize.width * 0.04,
-                              ),
+                              padding: EdgeInsets.only(left: screensize.width * 0.04, top: screensize.height * 0.01, right: screensize.width * 0.04),
                               child: Theme(
                                 data: Theme.of(context).copyWith(
                                   textSelectionTheme: TextSelectionThemeData(
@@ -1131,83 +976,61 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                 ),
                                 child: TextFormField(
                                   controller: controller.zipcodecontroller,
-
                                   keyboardType: TextInputType.number,
-
-                                  inputFormatters: [
-                                    FilteringTextInputFormatter.digitsOnly,
-                                    LengthLimitingTextInputFormatter(5),
-                                  ],
-
+                                  inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(5),],
                                   cursorColor: Colorstheam.black,
-
                                   selectionControls: Textselect(),
-
                                   style: TextStyle(
                                     fontSize: 14.sp,
                                     fontWeight: FontWeight.w500,
                                     fontFamily: "DMSans",
                                     color: Colorstheam.black,
                                   ),
-
                                   decoration: InputDecoration(
                                     hintText: "ZIP Code",
-
                                     hintStyle: TextStyle(
                                       fontSize: 14.sp,
                                       fontFamily: "DMSans",
                                       fontWeight: FontWeight.w500,
                                       color: Colorstheam.lightgrey,
                                     ),
-
-                                    suffixIcon: controller.zipcodecontroller.text.isEmpty
-                                        ? null
-                                        : Icon(
+                                    suffixIcon: controller.zipcodecontroller.text.isEmpty ? null : Icon(
                                       Icons.check_circle_outline,
                                       color: Colorstheam.green,
                                     ),
-
                                     enabledBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(7),
                                       borderSide: BorderSide(
-                                        color: controller.zipcodecontroller.text.isEmpty
-                                            ? Colorstheam.clusterwhite
-                                            : Colorstheam.green,
+                                        color: controller.zipcodecontroller.text.isEmpty ? Colorstheam.clusterwhite : Colorstheam.green,
                                       ),
                                     ),
-
                                     focusedBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(7),
                                       borderSide: BorderSide(
                                         color: Colorstheam.black,
                                       ),
                                     ),
-
                                     errorBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(7),
                                       borderSide: BorderSide(
                                         color: Colorstheam.Racingred,
                                       ),
                                     ),
-
                                     focusedErrorBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(7),
                                       borderSide: BorderSide(
                                         color: Colorstheam.Racingred,
                                       ),
                                     ),
-
                                     errorStyle: TextStyle(
                                       fontSize: 14.sp,
                                       fontWeight: FontWeight.w500,
                                       fontFamily: "DMSans",
                                       color: Colorstheam.Racingred,
                                     ),
-
                                     filled: true,
                                     fillColor: Colorstheam.white,
                                   ),
-
                                   validator: controller.validateZipcodeField,
                                 ),
                               )
@@ -1244,11 +1067,7 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                 )
                             ),
                             Padding(
-                              padding: EdgeInsets.only(
-                                left: screensize.width * 0.04,
-                                top: screensize.height * 0.01,
-                                right: screensize.width * 0.04,
-                              ),
+                              padding: EdgeInsets.only(left: screensize.width * 0.04, top: screensize.height * 0.01, right: screensize.width * 0.04),
                               child: Obx(() {
                                 return Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -1261,40 +1080,30 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                       child: Container(
                                         height: 55.h,
                                         width: double.infinity,
-                                        padding: EdgeInsets.symmetric(
-                                          horizontal: 14.w,
-                                        ),
+                                        padding: EdgeInsets.symmetric(horizontal: 14.w,),
                                         decoration: BoxDecoration(
                                           color: Colorstheam.white,
                                           borderRadius: BorderRadius.circular(7),
                                           border: Border.all(
-                                            color: controller.selectedCountry.value.isEmpty
-                                                ? Colorstheam.clusterwhite
-                                                : Colorstheam.green,
+                                            color: controller.selectedCountry.value.isEmpty ? Colorstheam.clusterwhite : Colorstheam.green,
                                           ),
                                         ),
                                         child: Row(
                                           children: <Widget>[
                                             Expanded(
                                               child: Text(
-                                                controller.selectedCountry.value.isEmpty
-                                                    ? "Select Country"
-                                                    : controller.selectedCountry.value,
+                                                controller.selectedCountry.value.isEmpty ? "Select Country" : controller.selectedCountry.value,
                                                 overflow: TextOverflow.ellipsis,
                                                 style: TextStyle(
                                                   fontSize: 14.sp,
                                                   fontWeight: FontWeight.w500,
                                                   fontFamily: "DMSans",
-                                                  color: controller.selectedCountry.value.isEmpty
-                                                      ? Colorstheam.lightgrey
-                                                      : Colorstheam.black,
+                                                  color: controller.selectedCountry.value.isEmpty ? Colorstheam.lightgrey : Colorstheam.black,
                                                 ),
                                               ),
                                             ),
                                             AnimatedRotation(
-                                              turns: controller.isCountryMenuOpen.value
-                                                  ? 0.5
-                                                  : 0,
+                                              turns: controller.isCountryMenuOpen.value ? 0.5 : 0,
                                               duration: const Duration(
                                                 milliseconds: 200,
                                               ),
@@ -1311,12 +1120,8 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                     if (controller.isCountryMenuOpen.value)
                                       Container(
                                         width: double.infinity,
-                                        constraints: BoxConstraints(
-                                          maxHeight: 300.h,
-                                        ),
-                                        margin: EdgeInsets.only(
-                                          top: 4.h,
-                                        ),
+                                        constraints: BoxConstraints(maxHeight: 300.h),
+                                        margin: EdgeInsets.only(top: 4.h),
                                         decoration: BoxDecoration(
                                           color: Colorstheam.white,
                                           borderRadius: BorderRadius.circular(7),
@@ -1352,9 +1157,7 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                                   vertical: 14.h,
                                                 ),
                                                 decoration: BoxDecoration(
-                                                  color: isSelected
-                                                      ? Colorstheam.clusterwhite
-                                                      : Colorstheam.white,
+                                                  color: isSelected ? Colorstheam.clusterwhite : Colorstheam.white,
                                                 ),
                                                 child: Text(
                                                   country,
@@ -1430,37 +1233,20 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                           color: Colorstheam.black
                                       ),
                                       decoration: InputDecoration(
-                                          errorText: controller.cosmetologyerror.value.isEmpty
-                                              ? null
-                                              : controller.cosmetologyerror.value,
-                                          suffixIcon: controller.cosmetologylicensenumbercontroller.text.isEmpty
-                                              ? null
-                                              : Icon(
-                                            controller.iscosmetologyvalid.value
-                                                ? Icons.check_circle_outline
-                                                : Icons.error_outline,
-                                            color: controller.iscosmetologyvalid.value
-                                                ? Colorstheam.green
-                                                : Colorstheam.Racingred,
+                                          errorText: controller.cosmetologyerror.value.isEmpty ? null : controller.cosmetologyerror.value,
+                                          suffixIcon: controller.cosmetologylicensenumbercontroller.text.isEmpty ? null : Icon(
+                                            controller.iscosmetologyvalid.value ? Icons.check_circle_outline : Icons.error_outline,
+                                            color: controller.iscosmetologyvalid.value ? Colorstheam.green : Colorstheam.Racingred,
                                           ),
-                                          prefixIconConstraints: BoxConstraints(
-                                            minWidth: 0,
-                                            minHeight: 0,
-                                          ),
+                                          prefixIconConstraints: BoxConstraints(minWidth: 0, minHeight: 0),
                                           enabledBorder: OutlineInputBorder(
                                             borderSide: BorderSide(
-                                              color: controller.cosmetologylicensenumbercontroller.text.isEmpty
-                                                  ? Colorstheam.clusterwhite
-                                                  : controller.iscosmetologyvalid.value
-                                                  ? Colorstheam.green
-                                                  : Colorstheam.Racingred,
+                                              color: controller.cosmetologylicensenumbercontroller.text.isEmpty ? Colorstheam.clusterwhite : controller.iscosmetologyvalid.value ? Colorstheam.green : Colorstheam.Racingred,
                                             ),
                                           ),
                                           focusedBorder: OutlineInputBorder(
                                             borderSide: BorderSide(
-                                              color: controller.iscosmetologyvalid.value
-                                                  ? Colorstheam.green
-                                                  : Colorstheam.black,
+                                              color: controller.iscosmetologyvalid.value ? Colorstheam.green : Colorstheam.black,
                                             ),
                                           ),
                                           errorStyle: TextStyle(
@@ -1514,11 +1300,7 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                 )
                             ),
                             Padding(
-                              padding: EdgeInsets.only(
-                                left: screensize.width * 0.04,
-                                top: screensize.height * 0.01,
-                                right: screensize.width * 0.04,
-                              ),
+                              padding: EdgeInsets.only(left: screensize.width * 0.04, top: screensize.height * 0.01, right: screensize.width * 0.04,),
                               child: Obx(() {
                                 if (controller.isStateDropdown.value) {
                                   return Column(
@@ -1532,45 +1314,31 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                         child: Container(
                                           height: 55.h,
                                           width: double.infinity,
-                                          padding: EdgeInsets.symmetric(
-                                            horizontal: 14.w,
-                                          ),
+                                          padding: EdgeInsets.symmetric(horizontal: 14.w,),
                                           decoration: BoxDecoration(
                                             color: Colorstheam.white,
                                             borderRadius: BorderRadius.circular(7),
                                             border: Border.all(
-                                              color: controller.selectedState.value.isEmpty
-                                                  ? Colorstheam.clusterwhite
-                                                  : Colorstheam.green,
+                                              color: controller.selectedState.value.isEmpty ? Colorstheam.clusterwhite : Colorstheam.green,
                                             ),
                                           ),
                                           child: Row(
                                             children: <Widget>[
-
                                               Expanded(
                                                 child: Text(
-                                                  controller.selectedState.value.isEmpty
-                                                      ? "Select ${controller.stateFieldTitle.value}"
-                                                      : controller.selectedState.value,
+                                                  controller.selectedState.value.isEmpty ? "Select ${controller.stateFieldTitle.value}" : controller.selectedState.value,
                                                   overflow: TextOverflow.ellipsis,
                                                   style: TextStyle(
                                                     fontSize: 14.sp,
                                                     fontWeight: FontWeight.w500,
                                                     fontFamily: "DMSans",
-                                                    color: controller.selectedState.value.isEmpty
-                                                        ? Colorstheam.lightgrey
-                                                        : Colorstheam.black,
+                                                    color: controller.selectedState.value.isEmpty ? Colorstheam.lightgrey : Colorstheam.black,
                                                   ),
                                                 ),
                                               ),
-
                                               AnimatedRotation(
-                                                turns: controller.isStateMenuOpen.value
-                                                    ? 0.5
-                                                    : 0,
-                                                duration: const Duration(
-                                                  milliseconds: 200,
-                                                ),
+                                                turns: controller.isStateMenuOpen.value ? 0.5 : 0,
+                                                duration: const Duration(milliseconds: 200,),
                                                 child: Icon(
                                                   Icons.keyboard_arrow_down_rounded,
                                                   color: Colorstheam.black,
@@ -1584,12 +1352,8 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                       if (controller.isStateMenuOpen.value)
                                         Container(
                                           width: double.infinity,
-                                          constraints: BoxConstraints(
-                                            maxHeight: 300.h,
-                                          ),
-                                          margin: EdgeInsets.only(
-                                            top: 4.h,
-                                          ),
+                                          constraints: BoxConstraints(maxHeight: 300.h),
+                                          margin: EdgeInsets.only(top: 4.h,),
                                           decoration: BoxDecoration(
                                             color: Colorstheam.white,
                                             borderRadius: BorderRadius.circular(7),
@@ -1598,9 +1362,7 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                             ),
                                             boxShadow: [
                                               BoxShadow(
-                                                color: Colors.black.withValues(
-                                                  alpha: 0.08,
-                                                ),
+                                                color: Colors.black.withValues(alpha: 0.08,),
                                                 blurRadius: 8,
                                                 offset: const Offset(0, 3),
                                               ),
@@ -1620,14 +1382,9 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                                 },
                                                 child: Container(
                                                   width: double.infinity,
-                                                  padding: EdgeInsets.symmetric(
-                                                    horizontal: 14.w,
-                                                    vertical: 14.h,
-                                                  ),
+                                                  padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h,),
                                                   decoration: BoxDecoration(
-                                                    color: isSelected
-                                                        ? Colorstheam.clusterwhite
-                                                        : Colorstheam.white,
+                                                    color: isSelected ? Colorstheam.clusterwhite : Colorstheam.white,
                                                   ),
                                                   child: Text(
                                                     state,
@@ -1648,10 +1405,7 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                 }
                                 return TextFormField(
                                   controller: controller.statecontroller,
-
-                                  onChanged: (value) {
-                                    controller.selectedState.value = value;
-                                  },
+                                  onChanged: (value) {controller.selectedState.value = value;},
                                   selectionControls: Textselect(),
                                   style: TextStyle(
                                     fontSize: 14.sp,
@@ -1659,30 +1413,22 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                     fontFamily: "Roboto",
                                     color: Colorstheam.black,
                                   ),
-
                                   decoration: InputDecoration(
-                                    hintText:
-                                    "Enter ${controller.stateFieldTitle.value}",
-
+                                    hintText: "Enter ${controller.stateFieldTitle.value}",
                                     hintStyle: TextStyle(
                                       fontSize: 14.sp,
                                       fontWeight: FontWeight.w500,
                                       fontFamily: "DMSans",
                                       color: Colorstheam.lightgrey,
                                     ),
-
                                     filled: true,
                                     fillColor: Colorstheam.white,
-
                                     enabledBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(7),
                                       borderSide: BorderSide(
-                                        color: controller.statecontroller.text.isEmpty
-                                            ? Colorstheam.clusterwhite
-                                            : Colorstheam.green,
+                                        color: controller.statecontroller.text.isEmpty ? Colorstheam.clusterwhite : Colorstheam.green,
                                       ),
                                     ),
-
                                     focusedBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(7),
                                       borderSide: BorderSide(
@@ -1690,12 +1436,10 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                       ),
                                     ),
                                   ),
-
                                   validator: (value) {
                                     if (value == null || value.trim().isEmpty) {
                                       return "${controller.stateFieldTitle.value} is required";
                                     }
-
                                     return null;
                                   },
                                 );
@@ -1733,14 +1477,9 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                 )
                             ),
                             Padding(
-                              padding: EdgeInsets.only(
-                                left: screensize.width * 0.04,
-                                top: screensize.height * 0.01,
-                                right: screensize.width * 0.04,
-                              ),
+                              padding: EdgeInsets.only(left: screensize.width * 0.04, top: screensize.height * 0.01, right: screensize.width * 0.04,),
                               child: Obx(() {
                                 final file = controller.cosmetologyLicenseFile.value;
-
                                 return Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: <Widget>[
@@ -1748,18 +1487,13 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                       onTap: controller.pickCosmetologyLicense,
                                       child: DottedBorder(
                                         options: RectDottedBorderOptions(
-                                          color: controller.cosmetologyLicenseError.value.isEmpty
-                                              ? Colorstheam.nobelblack
-                                              : Colorstheam.Racingred,
+                                          color: controller.cosmetologyLicenseError.value.isEmpty ? Colorstheam.nobelblack : Colorstheam.Racingred,
                                           strokeWidth: 1.5,
                                           dashPattern: const [6, 4],
                                         ),
                                         child: Container(
                                           width: double.infinity,
-                                          padding: EdgeInsets.symmetric(
-                                            horizontal: 20.w,
-                                            vertical: 28.h,
-                                          ),
+                                          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 28.h,),
                                           decoration: BoxDecoration(
                                             color: Colorstheam.white,
                                             borderRadius: BorderRadius.circular(8),
@@ -1773,9 +1507,7 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                               ),
                                               SizedBox(height: 12.h),
                                               Text(
-                                                file == null
-                                                    ? "Drag and drop your license image here,\nor click to browse"
-                                                    : file.path!.split('/').last,
+                                                file == null ? "Drag and drop your license image here,\nor click to browse" : file.path!.split('/').last,
                                                 textAlign: TextAlign.center,
                                                 style: TextStyle(
                                                   fontSize: 14.sp,
@@ -1784,9 +1516,7 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                                   color: Colorstheam.black,
                                                 ),
                                               ),
-
                                               SizedBox(height: 8.h),
-
                                               Text(
                                                 "JPG, PNG or PDF — Max 10 MB",
                                                 textAlign: TextAlign.center,
@@ -1797,22 +1527,15 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                                   color: Colorstheam.lightgrey,
                                                 ),
                                               ),
-
                                               SizedBox(height: 16.h),
-
                                               Container(
-                                                padding: EdgeInsets.symmetric(
-                                                  horizontal: 20.w,
-                                                  vertical: 10.h,
-                                                ),
+                                                padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
                                                 decoration: BoxDecoration(
                                                   color: Colorstheam.black,
                                                   borderRadius: BorderRadius.circular(6),
                                                 ),
                                                 child: Text(
-                                                  file == null
-                                                      ? "Browse Files"
-                                                      : "Change File",
+                                                  file == null ? "Browse Files" : "Change File",
                                                   style: TextStyle(
                                                     fontSize: 14.sp,
                                                     fontWeight: FontWeight.w600,
@@ -1826,13 +1549,9 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                         ),
                                       ),
                                     ),
-
                                     if (controller.cosmetologyLicenseError.value.isNotEmpty)
                                       Padding(
-                                        padding: EdgeInsets.only(
-                                          top: 6.h,
-                                          left: 4.w,
-                                        ),
+                                        padding: EdgeInsets.only(top: 6.h, left: 4.w,),
                                         child: Text(
                                           controller.cosmetologyLicenseError.value,
                                           style: TextStyle(
@@ -1849,22 +1568,11 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                             ),
                             SizedBox(height: screensize.height * 0.025),
                             Padding(
-                              padding: EdgeInsets.only(
-                                left: screensize.width * 0.04,
-                                top: screensize.height * 0.01,
-                                right: screensize.width * 0.04,
-                              ),
+                              padding: EdgeInsets.only(left: screensize.width * 0.04, top: screensize.height * 0.01, right: screensize.width * 0.04,),
                               child: Container(
-                                decoration: BoxDecoration(
-                                  color: Colorstheam.clusterwhite,
-                                ),
+                                decoration: BoxDecoration(color: Colorstheam.clusterwhite,),
                                 child: Padding(
-                                  padding: EdgeInsets.only(
-                                    left: screensize.width * 0.04,
-                                    top: screensize.height * 0.01,
-                                    right: screensize.width * 0.04,
-                                    bottom: screensize.height * 0.01
-                                  ),
+                                  padding: EdgeInsets.only(left: screensize.width * 0.04, top: screensize.height * 0.01, right: screensize.width * 0.04, bottom: screensize.height * 0.01),
                                   child: Row(
                                     crossAxisAlignment: CrossAxisAlignment.center,
                                     children: <Widget>[
@@ -1892,11 +1600,7 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                             ),
                             SizedBox(height: screensize.height * 0.025),
                             Padding(
-                              padding: EdgeInsets.only(
-                                left: screensize.width * 0.04,
-                                top: screensize.height * 0.01,
-                                right: screensize.width * 0.04,
-                              ),
+                              padding: EdgeInsets.only(left: screensize.width * 0.04, top: screensize.height * 0.01, right: screensize.width * 0.04,),
                               child: Obx(() {
                                 return GestureDetector(
                                   onTap: () {
@@ -1910,22 +1614,18 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                         width: 22.w,
                                         height: 22.w,
                                         decoration: BoxDecoration(
-                                          color: controller.isAccepted.value
-                                              ? Colorstheam.nobelblack
-                                              : Colorstheam.clusterwhite,
+                                          color: controller.isAccepted.value ? Colorstheam.nobelblack : Colorstheam.clusterwhite,
                                           borderRadius: BorderRadius.circular(4),
                                           border: Border.all(
                                             color: controller.isAccepted.value ? Colorstheam.nobelblack : Colorstheam.clusterwhite,
                                             width: 1.5,
                                           ),
                                         ),
-                                        child: controller.isAccepted.value
-                                            ? Icon(
+                                        child: controller.isAccepted.value ? Icon(
                                           Icons.check,
                                           size: 16.sp,
                                           color: Colorstheam.clusterwhite,
-                                        )
-                                            : null,
+                                        ) : null,
                                       ),
                                       SizedBox(width: 10.w),
                                       Expanded(
@@ -1946,11 +1646,7 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                             ),
                             SizedBox(height: screensize.height * 0.001),
                             Padding(
-                              padding: EdgeInsets.only(
-                                left: screensize.width * 0.04,
-                                top: screensize.height * 0.01,
-                                right: screensize.width * 0.04,
-                              ),
+                              padding: EdgeInsets.only(left: screensize.width * 0.04, top: screensize.height * 0.01, right: screensize.width * 0.04),
                               child: Obx(() {
                                 return GestureDetector(
                                   onTap: () {
@@ -1964,22 +1660,18 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                         width: 22.w,
                                         height: 22.w,
                                         decoration: BoxDecoration(
-                                          color: controller.isAccepted1.value
-                                              ? Colorstheam.nobelblack
-                                              : Colorstheam.clusterwhite,
+                                          color: controller.isAccepted1.value ? Colorstheam.nobelblack : Colorstheam.clusterwhite,
                                           borderRadius: BorderRadius.circular(4),
                                           border: Border.all(
                                             color: controller.isAccepted1.value ? Colorstheam.nobelblack : Colorstheam.clusterwhite,
                                             width: 1.5,
                                           ),
                                         ),
-                                        child: controller.isAccepted1.value
-                                            ? Icon(
+                                        child: controller.isAccepted1.value ? Icon(
                                           Icons.check,
                                           size: 16.sp,
                                           color: Colorstheam.clusterwhite,
-                                        )
-                                            : null,
+                                        ) : null,
                                       ),
                                       SizedBox(width: 10.w),
                                       Expanded(
@@ -2009,14 +1701,11 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                     },
                                     child: Container(
                                       height: 44.h,
-                                      decoration: BoxDecoration(
-                                        color: Colorstheam.black,
-                                      ),
+                                      decoration: BoxDecoration(color: Colorstheam.black,),
                                       child: Center(
                                         child: AnimatedSwitcher(
                                           duration: const Duration(milliseconds: 250),
-                                          child: controller.isLoading.value
-                                              ? Row(
+                                          child: controller.isLoading.value ? Row(
                                             key: const ValueKey("loading"),
                                             mainAxisSize: MainAxisSize.min,
                                             children: <Widget>[
@@ -2025,9 +1714,7 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                                 height: 18,
                                                 child: CircularProgressIndicator(
                                                   strokeWidth: 2.5,
-                                                  valueColor: AlwaysStoppedAnimation<Color>(
-                                                    Colors.white,
-                                                  ),
+                                                  valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
                                                 ),
                                               ),
                                               const SizedBox(width: 12),
@@ -2041,8 +1728,7 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                                 ),
                                               ),
                                             ],
-                                          )
-                                              : Text(
+                                          ) : Text(
                                             Apptext.submit,
                                             key: const ValueKey("submit"),
                                             style: TextStyle(

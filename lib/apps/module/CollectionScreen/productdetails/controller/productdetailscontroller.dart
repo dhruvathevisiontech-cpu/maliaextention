@@ -1,6 +1,6 @@
 import 'dart:convert';
-import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:maliaextention/apps/module/cartcontroller.dart';
 import 'package:maliaextention/typo/appsnackbar.dart';
@@ -20,6 +20,9 @@ class Productdetailscontroller extends GetxController {
   final RxDouble productRating = 0.0.obs;
   final RxInt productReviewCount = 0.obs;
   final RxBool isLoadingRating = false.obs;
+  final RxString productReviewsHtml = ''.obs;
+  final RxBool isLoadingReviews = false.obs;
+  final RxString reviewsError = ''.obs;
   bool _isAddingToCart = false;
   static const String _judgeMeShopDomain = '7b4ae8-00.myshopify.com';
   static const String _judgeMePublicToken = '3L9Yqs1PNygPqhFA3P-d_Sf2TyU';
@@ -57,38 +60,27 @@ class Productdetailscontroller extends GetxController {
     }
     return '';
   }
-
-
   Future<void> addCurrentProductToCart() async {
-    // Prevent duplicate Add to Cart calls.
     if (_isAddingToCart) {
       return;
     }
-
     _isAddingToCart = true;
-
     try {
       final variant = selectedVariant.value;
-
       if (variant == null) {
         AppSnackbar.error('Please select a product variant.');
         return;
       }
-
       if (variant['availableForSale'] != true) {
         AppSnackbar.error('This variant is currently unavailable.');
         return;
       }
-
       final variantId = variant['id']?.toString() ?? '';
-
       if (variantId.isEmpty) {
         AppSnackbar.error('Shopify variant ID is missing.');
         return;
       }
-
       final priceData = variant['price'] as Map? ?? {};
-
       final shade = _getSelectedOption('Shade');
       final length = _getSelectedOption('Length');
       final texture = _getSelectedOption('Texture');
@@ -110,7 +102,6 @@ class Productdetailscontroller extends GetxController {
       _isAddingToCart = false;
     }
   }
-
   Future<void> fetchShippingInfo() async {
     try {
       isLoadingShipping.value = true;
@@ -170,44 +161,136 @@ class Productdetailscontroller extends GetxController {
     }
     return null;
   }
+  String _extractJudgeMeHtml(dynamic data) {
+    if (data is String) {
+      return data.contains('<') ? data : '';
+    }
+
+    if (data is Map) {
+      for (final value in data.values) {
+        final html = _extractJudgeMeHtml(value);
+        if (html.isNotEmpty) return html;
+      }
+    }
+
+    if (data is List) {
+      for (final value in data) {
+        final html = _extractJudgeMeHtml(value);
+        if (html.isNotEmpty) return html;
+      }
+    }
+
+    return '';
+  }
+
   Future<void> fetchProductRating() async {
     final handle = productDetails['handle']?.toString() ?? '';
-    final shopifyId = currentProductId.split('/').last;
+
     if (handle.isEmpty) return;
+
     isLoadingRating.value = true;
+    isLoadingReviews.value = true;
+
+    productRating.value = 0.0;
+    productReviewCount.value = 0;
+    productReviewsHtml.value = '';
+    reviewsError.value = '';
+
     try {
-      final uri = Uri.https(
+      final headers = {
+        'X-Api-Token': _judgeMePublicToken,
+        'Accept': 'application/json',
+      };
+
+      // Fetch rating badge
+      final ratingUri = Uri.https(
         'api.judge.me',
         '/api/v1/widgets/preview_badge',
         {
           'shop_domain': _judgeMeShopDomain,
-          'api_token': _judgeMePublicToken,
           'handle': handle,
-          'external_id': shopifyId,
         },
       );
-      final response = await http.get(
-        uri,
-        headers: {
-          'Accept': 'application/json',
+
+      // Fetch individual reviews
+      final reviewsUri = Uri.https(
+        'api.judge.me',
+        '/api/v1/widgets/product_review',
+        {
+          'shop_domain': _judgeMeShopDomain,
+          'handle': handle,
+          'page': '1',
+          'per_page': '5',
         },
       );
-      if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
-        final badgeHtml = data['badge']?.toString() ?? '';
-        final ratingMatch = RegExp(r"""data-average-rating=['"]([^'"]+)['"]""",).firstMatch(badgeHtml);
-        final countMatch = RegExp(r"""data-number-of-reviews=['"]([^'"]+)['"]""",).firstMatch(badgeHtml);
-        productRating.value = double.tryParse(ratingMatch?.group(1) ?? '') ?? 0.0;
-        productReviewCount.value = int.tryParse(countMatch?.group(1) ?? '') ?? 0;
+
+      final responses = await Future.wait([
+        http.get(ratingUri, headers: headers),
+        http.get(reviewsUri, headers: headers),
+      ]);
+
+      // Prevent an old product's response from updating a new product.
+      if (productDetails['handle']?.toString() != handle) return;
+
+      // ---------------- RATING ----------------
+
+      final ratingResponse = responses[0];
+
+      if (ratingResponse.statusCode == 200) {
+        final dynamic ratingData = jsonDecode(ratingResponse.body);
+
+        final badgeHtml = _extractJudgeMeHtml(ratingData);
+
+        final ratingMatch = RegExp(
+          r'''data-average-rating=["']([^"']+)["']''',
+        ).firstMatch(badgeHtml);
+
+        final countMatch = RegExp(
+          r'''data-number-of-reviews=["']([^"']+)["']''',
+        ).firstMatch(badgeHtml);
+
+        productRating.value = double.tryParse(
+          ratingMatch?.group(1) ?? '',
+        ) ??
+            0.0;
+
+        productReviewCount.value = int.tryParse(
+          countMatch?.group(1) ?? '',
+        ) ??
+            0;
       } else {
-        productRating.value = 0.0;
-        productReviewCount.value = 0;
+        debugPrint(
+          'Judge.me rating status: ${ratingResponse.statusCode}',
+        );
+      }
+
+      // ---------------- REVIEWS ----------------
+
+      final reviewsResponse = responses[1];
+
+      if (reviewsResponse.statusCode == 200) {
+        final dynamic reviewsData = jsonDecode(reviewsResponse.body);
+
+        productReviewsHtml.value = _extractJudgeMeHtml(reviewsData);
+
+        if (productReviewsHtml.value.isEmpty) {
+          reviewsError.value = 'No review content available.';
+        }
+      } else {
+        reviewsError.value = 'Unable to load customer reviews.';
+
+        debugPrint(
+          'Judge.me reviews status: ${reviewsResponse.statusCode}',
+        );
       }
     } catch (e, stackTrace) {
-      productRating.value = 0.0;
-      productReviewCount.value = 0;
+      reviewsError.value = 'Unable to load customer reviews.';
+
+      debugPrint('Judge.me error: $e');
+      debugPrintStack(stackTrace: stackTrace);
     } finally {
       isLoadingRating.value = false;
+      isLoadingReviews.value = false;
     }
   }
   static const String _productDetailsQuery = r'''
