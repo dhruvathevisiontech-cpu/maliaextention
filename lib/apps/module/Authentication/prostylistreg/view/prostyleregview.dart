@@ -121,19 +121,19 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                         TextSpan(
                                           text: 'First Name',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                         TextSpan(
                                           text: '*',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                       ],
@@ -160,9 +160,9 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                     selectionControls: Textselect(),
                                     style: TextStyle(
                                         fontSize: 14.sp,
-                                        fontWeight: FontWeight.w600,
                                         fontFamily: "DMSans",
-                                        color: Colorstheam.black
+                                        color: Colorstheam.black,
+                                        fontWeight: FontWeight.w600,
                                     ),
                                     decoration: InputDecoration(
                                         errorText: controller.firstnameerror.value.isEmpty ? null : controller.firstnameerror.value,
@@ -183,8 +183,8 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                         ),
                                         errorStyle: TextStyle(
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
                                             fontFamily: "DMSans",
+                                            fontWeight: FontWeight.w600,
                                             color: Colorstheam.Racingred
                                         ),
                                         errorBorder: OutlineInputBorder(
@@ -211,8 +211,8 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                         TextSpan(
                                           text: 'Last Name',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
+                                            fontFamily: 'DMSans',
                                             fontWeight: FontWeight.w600,
                                             color: Colorstheam.nobelblack,
                                           ),
@@ -220,8 +220,8 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                         TextSpan(
                                           text: '*',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
+                                            fontFamily: 'DMSans',
                                             fontWeight: FontWeight.w600,
                                             color: Colorstheam.nobelblack,
                                           ),
@@ -250,9 +250,9 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                       selectionControls: Textselect(),
                                       style: TextStyle(
                                           fontSize: 14.sp,
-                                          fontWeight: FontWeight.w600,
                                           fontFamily: "DMSans",
-                                          color: Colorstheam.black
+                                          color: Colorstheam.black,
+                                          fontWeight: FontWeight.w600,
                                       ),
                                       decoration: InputDecoration(
                                           errorText: controller.lastnameerror.value.isEmpty ? null : controller.lastnameerror.value,
@@ -273,8 +273,8 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                           ),
                                           errorStyle: TextStyle(
                                               fontSize: 14.sp,
-                                              fontWeight: FontWeight.w600,
                                               fontFamily: "DMSans",
+                                              fontWeight: FontWeight.w600,
                                               color: Colorstheam.Racingred
                                           ),
                                           errorBorder: OutlineInputBorder(
@@ -301,19 +301,19 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                         TextSpan(
                                           text: 'Email',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                         TextSpan(
                                           text: '*',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                       ],
@@ -340,9 +340,9 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                       selectionControls: Textselect(),
                                       style: TextStyle(
                                           fontSize: 14.sp,
-                                          fontWeight: FontWeight.w600,
                                           fontFamily: "DMSans",
-                                          color: Colorstheam.black
+                                          color: Colorstheam.black,
+                                          fontWeight: FontWeight.w600,
                                       ),
                                       decoration: InputDecoration(
                                           hintText: "Enter your email",
@@ -369,8 +369,8 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                           ),
                                           errorStyle: TextStyle(
                                               fontSize: 14.sp,
-                                              fontWeight: FontWeight.w500,
                                               fontFamily: "DMSans",
+                                              fontWeight: FontWeight.w500,
                                               color: Colorstheam.Racingred
                                           ),
                                           errorBorder: OutlineInputBorder(
@@ -397,19 +397,19 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                         TextSpan(
                                           text: 'Phone Number',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                         TextSpan(
                                           text: '*',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                       ],
@@ -442,9 +442,9 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                     inputFormatters: [USPhoneNumberFormatter()],
                                     style: TextStyle(
                                       fontSize: 14.sp,
-                                      fontWeight: FontWeight.w500,
                                       fontFamily: "DMSans",
                                       color: Colorstheam.black,
+                                      fontWeight: FontWeight.w500,
                                     ),
                                     decoration: InputDecoration(
                                       hintText: "(123) 456-7890",
@@ -471,8 +471,8 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                       ),
                                       errorStyle: TextStyle(
                                         fontSize: 14.sp,
-                                        fontWeight: FontWeight.w500,
                                         fontFamily: "DMSans",
+                                        fontWeight: FontWeight.w500,
                                         color: Colorstheam.Racingred,
                                       ),
                                       errorBorder: OutlineInputBorder(
@@ -503,19 +503,19 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                         TextSpan(
                                           text: 'Address',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                         TextSpan(
                                           text: '*',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                       ],
@@ -540,9 +540,9 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                       selectionControls: Textselect(),
                                       style: TextStyle(
                                         fontSize: 14.sp,
-                                        fontWeight: FontWeight.w500,
                                         fontFamily: "DMSans",
                                         color: Colorstheam.black,
+                                        fontWeight: FontWeight.w500,
                                       ),
                                       decoration: InputDecoration(
                                         hintText: "Enter your address",
@@ -559,8 +559,8 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                         ),
                                         errorStyle: TextStyle(
                                           fontSize: 14.sp,
-                                          fontWeight: FontWeight.w500,
                                           fontFamily: "DMSans",
+                                          fontWeight: FontWeight.w500,
                                           color: Colorstheam.Racingred,
                                         ),
                                         enabledBorder: OutlineInputBorder(
@@ -636,8 +636,8 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                                             style: TextStyle(
                                                               fontSize: 14.sp,
                                                               fontFamily: "Urbanist",
-                                                              fontWeight: FontWeight.w600,
                                                               color: Colorstheam.black,
+                                                              fontWeight: FontWeight.w600,
                                                             ),
                                                           ),
                                                           SizedBox(height: 3.h),
@@ -675,19 +675,19 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                         TextSpan(
                                           text: 'City',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                         TextSpan(
                                           text: '*',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                       ],
@@ -712,9 +712,9 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                   selectionControls: Textselect(),
                                   style: TextStyle(
                                     fontSize: 14.sp,
-                                    fontWeight: FontWeight.w500,
                                     fontFamily: "DMSans",
                                     color: Colorstheam.black,
+                                    fontWeight: FontWeight.w500,
                                   ),
                                   decoration: InputDecoration(
                                     hintText: "City",
@@ -730,8 +730,8 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                     ),
                                     errorStyle: TextStyle(
                                       fontSize: 14.sp,
-                                      fontWeight: FontWeight.w500,
                                       fontFamily: "DMSans",
+                                      fontWeight: FontWeight.w500,
                                       color: Colorstheam.Racingred,
                                     ),
                                     enabledBorder: OutlineInputBorder(
@@ -763,19 +763,19 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                         TextSpan(
                                           text: 'State',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                         TextSpan(
                                           text: '*',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                       ],
@@ -814,8 +814,8 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                                   overflow: TextOverflow.ellipsis,
                                                   style: TextStyle(
                                                     fontSize: 14.sp,
-                                                    fontWeight: FontWeight.w600,
                                                     fontFamily: "DMSans",
+                                                    fontWeight: FontWeight.w600,
                                                     color: controller.selectedState.value.isEmpty ? Colorstheam.lightgrey : Colorstheam.black,
                                                   ),
                                                 ),
@@ -876,9 +876,9 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                                     state,
                                                     style: TextStyle(
                                                       fontSize: 14.sp,
-                                                      fontWeight: FontWeight.w600,
                                                       fontFamily: "DMSans",
                                                       color: Colorstheam.black,
+                                                      fontWeight: FontWeight.w600,
                                                     ),
                                                   ),
                                                 ),
@@ -891,22 +891,20 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                 }
                                 return TextFormField(
                                   controller: controller.statecontroller,
-                                  onChanged: (value) {
-                                    controller.selectedState.value = value;
-                                  },
+                                  onChanged: (value) {controller.selectedState.value = value;},
                                   selectionControls: Textselect(),
                                   style: TextStyle(
                                     fontSize: 14.sp,
-                                    fontWeight: FontWeight.w500,
                                     fontFamily: "DMSans",
                                     color: Colorstheam.black,
+                                    fontWeight: FontWeight.w500,
                                   ),
                                   decoration: InputDecoration(
                                     hintText: "Enter ${controller.stateFieldTitle.value}",
                                     hintStyle: TextStyle(
                                       fontSize: 14.sp,
-                                      fontWeight: FontWeight.w500,
                                       fontFamily: "DMSans",
+                                      fontWeight: FontWeight.w500,
                                       color: Colorstheam.lightgrey,
                                     ),
                                     filled: true,
@@ -944,19 +942,19 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                         TextSpan(
                                           text: 'Zip Code',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                         TextSpan(
                                           text: '*',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                       ],
@@ -982,9 +980,9 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                   selectionControls: Textselect(),
                                   style: TextStyle(
                                     fontSize: 14.sp,
-                                    fontWeight: FontWeight.w500,
                                     fontFamily: "DMSans",
                                     color: Colorstheam.black,
+                                    fontWeight: FontWeight.w500,
                                   ),
                                   decoration: InputDecoration(
                                     hintText: "ZIP Code",
@@ -1024,9 +1022,9 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                     ),
                                     errorStyle: TextStyle(
                                       fontSize: 14.sp,
-                                      fontWeight: FontWeight.w500,
                                       fontFamily: "DMSans",
                                       color: Colorstheam.Racingred,
+                                      fontWeight: FontWeight.w500,
                                     ),
                                     filled: true,
                                     fillColor: Colorstheam.white,
@@ -1046,19 +1044,19 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                         TextSpan(
                                           text: 'Country',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                         TextSpan(
                                           text: '*',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                       ],
@@ -1096,8 +1094,8 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                                 overflow: TextOverflow.ellipsis,
                                                 style: TextStyle(
                                                   fontSize: 14.sp,
-                                                  fontWeight: FontWeight.w500,
                                                   fontFamily: "DMSans",
+                                                  fontWeight: FontWeight.w500,
                                                   color: controller.selectedCountry.value.isEmpty ? Colorstheam.lightgrey : Colorstheam.black,
                                                 ),
                                               ),
@@ -1164,9 +1162,9 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                                   overflow: TextOverflow.ellipsis,
                                                   style: TextStyle(
                                                     fontSize: 14.sp,
-                                                    fontWeight: FontWeight.w500,
                                                     fontFamily: "DMSans",
                                                     color: Colorstheam.black,
+                                                    fontWeight: FontWeight.w500,
                                                   ),
                                                 ),
                                               ),
@@ -1189,19 +1187,19 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                         TextSpan(
                                           text: 'Cosmetology License Number',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                         TextSpan(
                                           text: '*',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                       ],
@@ -1228,9 +1226,9 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                       selectionControls: Textselect(),
                                       style: TextStyle(
                                           fontSize: 14.sp,
-                                          fontWeight: FontWeight.w600,
                                           fontFamily: "DMSans",
-                                          color: Colorstheam.black
+                                          color: Colorstheam.black,
+                                          fontWeight: FontWeight.w600,
                                       ),
                                       decoration: InputDecoration(
                                           errorText: controller.cosmetologyerror.value.isEmpty ? null : controller.cosmetologyerror.value,
@@ -1251,8 +1249,8 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                           ),
                                           errorStyle: TextStyle(
                                               fontSize: 14.sp,
-                                              fontWeight: FontWeight.w600,
                                               fontFamily: "DMSans",
+                                              fontWeight: FontWeight.w600,
                                               color: Colorstheam.Racingred
                                           ),
                                           errorBorder: OutlineInputBorder(
@@ -1279,19 +1277,19 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                         TextSpan(
                                           text: 'State',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w500,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w500,
                                           ),
                                         ),
                                         TextSpan(
                                           text: '*',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w500,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w500,
                                           ),
                                         ),
                                       ],
@@ -1330,8 +1328,8 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                                   overflow: TextOverflow.ellipsis,
                                                   style: TextStyle(
                                                     fontSize: 14.sp,
-                                                    fontWeight: FontWeight.w500,
                                                     fontFamily: "DMSans",
+                                                    fontWeight: FontWeight.w500,
                                                     color: controller.selectedState.value.isEmpty ? Colorstheam.lightgrey : Colorstheam.black,
                                                   ),
                                                 ),
@@ -1390,9 +1388,9 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                                     state,
                                                     style: TextStyle(
                                                       fontSize: 14.sp,
-                                                      fontWeight: FontWeight.w500,
                                                       fontFamily: "DMSans",
                                                       color: Colorstheam.black,
+                                                      fontWeight: FontWeight.w500,
                                                     ),
                                                   ),
                                                 ),
@@ -1417,9 +1415,9 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                     hintText: "Enter ${controller.stateFieldTitle.value}",
                                     hintStyle: TextStyle(
                                       fontSize: 14.sp,
-                                      fontWeight: FontWeight.w500,
                                       fontFamily: "DMSans",
                                       color: Colorstheam.lightgrey,
+                                      fontWeight: FontWeight.w500,
                                     ),
                                     filled: true,
                                     fillColor: Colorstheam.white,
@@ -1456,19 +1454,19 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                         TextSpan(
                                           text: 'Upload Cosmetology License',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                         TextSpan(
                                           text: '*',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                       ],
@@ -1511,9 +1509,9 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                                 textAlign: TextAlign.center,
                                                 style: TextStyle(
                                                   fontSize: 14.sp,
-                                                  fontWeight: FontWeight.w600,
                                                   fontFamily: "DMSans",
                                                   color: Colorstheam.black,
+                                                  fontWeight: FontWeight.w600,
                                                 ),
                                               ),
                                               SizedBox(height: 8.h),
@@ -1522,8 +1520,8 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                                 textAlign: TextAlign.center,
                                                 style: TextStyle(
                                                   fontSize: 12.sp,
-                                                  fontWeight: FontWeight.w400,
                                                   fontFamily: "DMSans",
+                                                  fontWeight: FontWeight.w400,
                                                   color: Colorstheam.lightgrey,
                                                 ),
                                               ),
@@ -1538,9 +1536,9 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                                   file == null ? "Browse Files" : "Change File",
                                                   style: TextStyle(
                                                     fontSize: 14.sp,
-                                                    fontWeight: FontWeight.w600,
                                                     fontFamily: "DMSans",
                                                     color: Colorstheam.white,
+                                                    fontWeight: FontWeight.w600,
                                                   ),
                                                 ),
                                               ),
@@ -1556,8 +1554,8 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                           controller.cosmetologyLicenseError.value,
                                           style: TextStyle(
                                             fontSize: 12.sp,
-                                            fontWeight: FontWeight.w500,
                                             fontFamily: "DMSans",
+                                            fontWeight: FontWeight.w500,
                                             color: Colorstheam.Racingred,
                                           ),
                                         ),
@@ -1634,8 +1632,8 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                           style: TextStyle(
                                             fontSize: 14.sp,
                                             fontFamily: "DMSans",
-                                            fontWeight: FontWeight.w400,
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w400,
                                           ),
                                         ),
                                       ),
@@ -1680,8 +1678,8 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                           style: TextStyle(
                                             fontSize: 14.sp,
                                             fontFamily: "DMSans",
-                                            fontWeight: FontWeight.w400,
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w400,
                                           ),
                                         ),
                                       ),
@@ -1723,8 +1721,8 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                                 style: TextStyle(
                                                     fontSize: 16.sp,
                                                     fontFamily: "DMSans",
+                                                    color: Colorstheam.white,
                                                     fontWeight: FontWeight.bold,
-                                                    color: Colorstheam.white
                                                 ),
                                               ),
                                             ],
@@ -1734,8 +1732,8 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                             style: TextStyle(
                                                 fontSize: 16.sp,
                                                 fontFamily: "DMSans",
+                                                color: Colorstheam.white,
                                                 fontWeight: FontWeight.bold,
-                                                color: Colorstheam.white
                                             ),
                                           ),
                                         ),
@@ -1754,18 +1752,18 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                     text: "Have an account?",
                                     style: TextStyle(
                                         fontSize: 16.sp,
-                                        fontWeight: FontWeight.w400,
                                         fontFamily: "DMSans",
-                                        color: Colorstheam.black
+                                        color: Colorstheam.black,
+                                        fontWeight: FontWeight.w400,
                                     ),
                                     children: [
                                       TextSpan(
                                         text: " Sign in",
                                         style: TextStyle(
                                             fontSize: 16.sp,
+                                            fontFamily: "DMSans",
                                             color: Colorstheam.black,
                                             fontWeight: FontWeight.bold,
-                                            fontFamily: "DMSans"
                                         ),
                                         recognizer: TapGestureRecognizer()
                                           ..onTap = () {

@@ -98,14 +98,9 @@ class Filterview extends GetView<Filtercontroller> {
                                 controller.selectedCategoryIndex.value = index;
                               },
                               child: AnimatedContainer(
-                                duration: const Duration(
-                                  milliseconds: 220,
-                                ),
+                                duration: const Duration(milliseconds: 220),
                                 curve: Curves.easeOutCubic,
-                                padding: EdgeInsets.symmetric(
-                                  vertical: 14.h,
-                                  horizontal: 16.w,
-                                ),
+                                padding: EdgeInsets.symmetric(vertical: 14.h, horizontal: 16.w),
                                 decoration: BoxDecoration(
                                   color: isSelected ? Colorstheam.nobelblack.withValues(alpha: 0.04) : Colors.transparent,
                                   border: Border(
@@ -116,20 +111,13 @@ class Filterview extends GetView<Filtercontroller> {
                                   ),
                                 ),
                                 child: AnimatedDefaultTextStyle(
-                                  duration: const Duration(
-                                    milliseconds: 180,
-                                  ),
+                                  duration: const Duration(milliseconds: 180),
                                   curve: Curves.easeOutCubic,
                                   style: TextStyle(
                                     fontSize: 14.sp,
                                     fontFamily: "DMSans",
-                                    fontWeight: isSelected
-                                        ? FontWeight.w600
-                                        : FontWeight.w500,
-                                    color: isSelected
-                                        ? Colorstheam.nobelblack
-                                        : Colorstheam.nobelblack
-                                        .withValues(alpha: 0.5),
+                                    fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                                    color: isSelected ? Colorstheam.nobelblack : Colorstheam.nobelblack.withValues(alpha: 0.5),
                                   ),
                                   child: Text(
                                     category.title,
@@ -183,8 +171,7 @@ class Filterview extends GetView<Filtercontroller> {
                                             color: Colorstheam.nobelblack,
                                             width: 1.5,
                                           ),
-                                          boxShadow: isChecked
-                                              ? [
+                                          boxShadow: isChecked ? [
                                             BoxShadow(
                                               color: Colorstheam.nobelblack.withValues(alpha: 0.15),
                                               blurRadius: 8,
@@ -198,11 +185,7 @@ class Filterview extends GetView<Filtercontroller> {
                                           reverseDuration: const Duration(milliseconds: 120),
                                           switchInCurve: Curves.easeOutBack,
                                           switchOutCurve: Curves.easeIn,
-                                          transitionBuilder: (
-                                              Widget child,
-                                              Animation<double>
-                                              animation,
-                                              ) {
+                                          transitionBuilder: (Widget child, Animation<double>animation,) {
                                             return ScaleTransition(
                                               scale: animation,
                                               child: FadeTransition(
@@ -211,29 +194,21 @@ class Filterview extends GetView<Filtercontroller> {
                                               ),
                                             );
                                           },
-                                          child: isChecked
-                                              ? Center(
-                                            key: const ValueKey(
-                                              'checked',
-                                            ),
+                                          child: isChecked ? Center(
+                                            key: const ValueKey('checked'),
                                             child:
                                             SvgPicture.asset(
                                               "asset/svg/checkright.svg",
                                               height: 7.5.h,
                                               width: 10.w,
                                             ),
-                                          )
-                                              : const SizedBox(
-                                            key: ValueKey(
-                                              'unchecked',
-                                            ),
+                                          ) : const SizedBox(
+                                            key: ValueKey('unchecked'),
                                           ),
                                         ),
                                       ),
                                     ),
-                                    SizedBox(
-                                      width: 12.w,
-                                    ),
+                                    SizedBox(width: 12.w),
                                     Expanded(
                                       child: AnimatedDefaultTextStyle(
                                         duration: const Duration(milliseconds: 180,),
@@ -241,12 +216,10 @@ class Filterview extends GetView<Filtercontroller> {
                                         style: TextStyle(
                                           fontSize: 14.sp,
                                           fontFamily: "DMSans",
-                                          fontWeight: isChecked ? FontWeight.w600 : FontWeight.w500,
                                           color: Colorstheam.nobelblack,
+                                          fontWeight: isChecked ? FontWeight.w600 : FontWeight.w500,
                                         ),
-                                        child: Text(
-                                          option.label,
-                                        ),
+                                        child: Text(option.label),
                                       ),
                                     ),
                                     if (option.count != null)
@@ -256,12 +229,10 @@ class Filterview extends GetView<Filtercontroller> {
                                         style: TextStyle(
                                           fontSize: 14.sp,
                                           fontFamily: "DMSans",
-                                          fontWeight: isChecked ? FontWeight.w600 : FontWeight.w500,
                                           color: Colorstheam.nobelblack,
+                                          fontWeight: isChecked ? FontWeight.w600 : FontWeight.w500,
                                         ),
-                                        child: Text(
-                                          '${option.count}',
-                                        ),
+                                        child: Text('${option.count}'),
                                       ),
                                   ],
                                 ),
@@ -281,8 +252,7 @@ class Filterview extends GetView<Filtercontroller> {
             ),
             Padding(
               padding: EdgeInsets.all(16.w),
-              child: Obx(
-                    () => Row(
+              child: Obx(() => Row(
                   children: <Widget>[
                     Expanded(
                       child: GestureDetector(
@@ -292,47 +262,37 @@ class Filterview extends GetView<Filtercontroller> {
                           controller.resetFilters();
                         },
                         child: AnimatedScale(
-                          scale: controller.selectedButton.value == 0
-                              ? 1.02
-                              : 1.0,
-                          duration: const Duration(
-                            milliseconds: 180,
-                          ),
+                          scale: controller.selectedButton.value == 0 ? 1.02 : 1.0,
+                          duration: const Duration(milliseconds: 180,),
                           curve: Curves.easeOutCubic,
                           child: AnimatedContainer(
-                            duration: const Duration(
-                              milliseconds: 220,
-                            ),
+                            duration: const Duration(milliseconds: 220,),
                             curve: Curves.easeOutCubic,
                             height: 40.h,
                             decoration: BoxDecoration(
-                              color: controller.selectedButton.value == 0
-                                  ? Colorstheam.nobelblack
-                                  : Colors.white,
+                              color: controller.selectedButton.value == 0 ? Colorstheam.nobelblack : Colors.white,
                               border: Border.all(
                                 color: Colorstheam.nobelblack,
                                 width: 1.w,
                               ),
-                              boxShadow: controller.selectedButton.value == 0
-                                  ? [
+                              boxShadow: controller.selectedButton.value == 0 ? [
                                 BoxShadow(
                                   color: Colors.black.withValues(alpha: 0.12,),
                                   blurRadius: 12,
                                   spreadRadius: 0,
                                   offset: const Offset(0, 5,),
                                 ),
-                              ]
-                                  : [],
+                              ] : [],
                             ),
                             child: Center(
                               child: AnimatedDefaultTextStyle(
                                 duration: const Duration(milliseconds: 180),
                                 curve: Curves.easeOutCubic,
                                 style: TextStyle(
-                                  color: controller.selectedButton.value == 0 ? Colors.white : Colorstheam.nobelblack,
                                   fontSize: 14.sp,
                                   fontFamily: "Urbanist",
                                   fontWeight: FontWeight.bold,
+                                  color: controller.selectedButton.value == 0 ? Colors.white : Colorstheam.nobelblack,
                                 ),
                                 child: Text('Reset'),
                               ),
@@ -341,9 +301,7 @@ class Filterview extends GetView<Filtercontroller> {
                         ),
                       ),
                     ),
-                    SizedBox(
-                      width: 12.w,
-                    ),
+                    SizedBox(width: 12.w,),
                     Expanded(
                       child: GestureDetector(
                         onTap: () {
@@ -352,29 +310,20 @@ class Filterview extends GetView<Filtercontroller> {
                           controller.applyFilters();
                         },
                         child: AnimatedScale(
-                          scale: controller.selectedButton.value == 1
-                              ? 1.02
-                              : 1.0,
-                          duration: const Duration(
-                            milliseconds: 180,
-                          ),
+                          scale: controller.selectedButton.value == 1 ? 1.02 : 1.0,
+                          duration: const Duration(milliseconds: 180,),
                           curve: Curves.easeOutCubic,
                           child: AnimatedContainer(
-                            duration: const Duration(
-                              milliseconds: 220,
-                            ),
+                            duration: const Duration(milliseconds: 220,),
                             curve: Curves.easeOutCubic,
                             height: 40.h,
                             decoration: BoxDecoration(
-                              color: controller.selectedButton.value == 1
-                                  ? Colorstheam.nobelblack
-                                  : Colors.white,
+                              color: controller.selectedButton.value == 1 ? Colorstheam.nobelblack : Colors.white,
                               border: Border.all(
                                 color: Colorstheam.nobelblack,
                                 width: 1.w,
                               ),
-                              boxShadow: controller.selectedButton.value == 1
-                                  ? [
+                              boxShadow: controller.selectedButton.value == 1 ? [
                                 BoxShadow(
                                   color: Colors.black.withValues(alpha: 0.12,),
                                   blurRadius: 12,
@@ -388,10 +337,10 @@ class Filterview extends GetView<Filtercontroller> {
                                 duration: const Duration(milliseconds: 180,),
                                 curve: Curves.easeOutCubic,
                                 style: TextStyle(
-                                  color: controller.selectedButton.value == 1 ? Colors.white : Colorstheam.nobelblack,
                                   fontSize: 14.sp,
                                   fontFamily: "Urbanist",
                                   fontWeight: FontWeight.bold,
+                                  color: controller.selectedButton.value == 1 ? Colors.white : Colorstheam.nobelblack,
                                 ),
                                 child: const Text('Apply'),
                               ),

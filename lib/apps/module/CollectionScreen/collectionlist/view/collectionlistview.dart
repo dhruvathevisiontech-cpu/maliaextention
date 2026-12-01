@@ -1,19 +1,15 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-
 import 'package:maliaextention/apps/module/CollectionScreen/collectionlist/controller/collectionlistcontroller.dart';
 import 'package:maliaextention/apps/module/bottomnavigation/controller/bottomnavigationcontroller.dart';
 import 'package:maliaextention/apps/module/cartcontroller.dart';
 import 'package:maliaextention/color/colorstheam.dart';
 import 'package:maliaextention/utils/malia_product_loader.dart';
-
 class Collectionlistview extends GetView<Collectionlistcontroller> {
   const Collectionlistview({super.key});
-
   @override
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
@@ -47,8 +43,7 @@ class Collectionlistview extends GetView<Collectionlistcontroller> {
                 _backButton(),
                 SizedBox(width: screenSize.width * 0.02),
                 Expanded(
-                  child: Obx(
-                        () => Text(
+                  child: Obx(() => Text(
                       bottomNav.selectedCollectionName.value,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -84,13 +79,10 @@ class Collectionlistview extends GetView<Collectionlistcontroller> {
             ),
             SizedBox(width: 20.w),
             Padding(
-              padding: EdgeInsets.only(
-                right: screenSize.width * 0.04,
-              ),
+              padding: EdgeInsets.only(right: screenSize.width * 0.04),
               child: GestureDetector(
                 onTap: () {
                   HapticFeedback.lightImpact();
-
                   final bottomNav = Get.find<Bottomnavigationcontroller>();
                   bottomNav.selectedIndex.value = 0;
                   bottomNav.currentPage.value = PageType.viewcart;
@@ -103,7 +95,7 @@ class Collectionlistview extends GetView<Collectionlistcontroller> {
                   final quantity = cartController.totalQuantity;
                   return Stack(
                     clipBehavior: Clip.none,
-                    children: [
+                    children: <Widget>[
                       SvgPicture.asset(
                         "asset/svg/cart.svg",
                         height: 22.h,
@@ -130,10 +122,10 @@ class Collectionlistview extends GetView<Collectionlistcontroller> {
                             child: Text(
                               quantity > 99 ? '99+' : quantity.toString(),
                               style: TextStyle(
-                                fontFamily: "Urbanist",
                                 fontSize: 11.sp,
-                                fontWeight: FontWeight.w700,
+                                fontFamily: "Urbanist",
                                 color: Colorstheam.white,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
                           ),
@@ -143,7 +135,6 @@ class Collectionlistview extends GetView<Collectionlistcontroller> {
                 }),
               ),
             ),
-
           ],
         ),
         body: SafeArea(
@@ -153,20 +144,14 @@ class Collectionlistview extends GetView<Collectionlistcontroller> {
               return const MaliaProductLoader();
             }
             if (controller.metaobjectCollections.isEmpty) {
-              return _emptyState(
-                controller.errorMessage.value.isNotEmpty
-                    ? controller.errorMessage.value
-                    : 'No collections available.',
-              );
+              return _emptyState(controller.errorMessage.value.isNotEmpty ? controller.errorMessage.value : 'No collections available.',);
             }
             final collectionName = bottomNav.selectedCollectionName.value;
             final matchingParent = controller.metaobjectCollections.firstWhereOrNull((item) =>
               item['title'].toString().toLowerCase() == collectionName.toLowerCase(),
             );
             if (matchingParent == null) {
-              return _emptyState(
-                'No Shopify collection matches "$collectionName".',
-              );
+              return _emptyState('No Shopify collection matches "$collectionName".',);
             }
             controller.loadSubCollectionsForParent(collectionName);
             return Column(
@@ -188,23 +173,20 @@ class Collectionlistview extends GetView<Collectionlistcontroller> {
       if (controller.isLoadingProducts.value) {
         return const MaliaProductLoader();
       }
-
       final products = controller.products;
-
       if (products.isEmpty) {
         return _emptyState("No products found in this collection.");
       }
-
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+        children: <Widget>[
           Padding(
             padding: EdgeInsets.fromLTRB(18.w, 8.h, 18.w, 20.h),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
+              children: <Widget>[
                 Row(
-                  children: [
+                  children: <Widget>[
                     Container(
                       width: 24.w,
                       height: 1.h,
@@ -214,34 +196,31 @@ class Collectionlistview extends GetView<Collectionlistcontroller> {
                     Text(
                       'CURATED FOR YOU',
                       style: TextStyle(
-                        fontFamily: 'DMSans',
                         fontSize: 9.sp,
                         letterSpacing: 2,
-                        fontWeight: FontWeight.w600,
+                        fontFamily: 'DMSans',
                         color: Colorstheam.dimgrey,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                   ],
                 ),
-
                 SizedBox(height: 10.h),
-
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
+                  children: <Widget>[
                     Expanded(
                       child: Text(
                         'Find Your Perfect Match',
                         style: TextStyle(
-                          fontFamily: 'Urbanist',
+                          height: 1.15,
                           fontSize: 24.sp,
+                          fontFamily: 'Urbanist',
                           fontWeight: FontWeight.w700,
                           color: Colorstheam.nobelblack,
-                          height: 1.15,
                         ),
                       ),
                     ),
-
                     Container(
                       padding: EdgeInsets.symmetric(
                         horizontal: 10.w,
@@ -257,9 +236,9 @@ class Collectionlistview extends GetView<Collectionlistcontroller> {
                       child: Text(
                         '${products.length.toString().padLeft(2, '0')} ITEMS',
                         style: TextStyle(
-                          fontFamily: 'DMSans',
                           fontSize: 9.sp,
                           letterSpacing: 0.8,
+                          fontFamily: 'DMSans',
                           fontWeight: FontWeight.w700,
                           color: Colorstheam.nobelblack,
                         ),
@@ -267,22 +246,19 @@ class Collectionlistview extends GetView<Collectionlistcontroller> {
                     ),
                   ],
                 ),
-
                 SizedBox(height: 7.h),
-
                 Text(
                   'Explore our collection and discover your signature look.',
                   style: TextStyle(
-                    fontFamily: 'DMSans',
-                    fontSize: 11.sp,
                     height: 1.5,
+                    fontSize: 11.sp,
+                    fontFamily: 'DMSans',
                     color: Colorstheam.dimgrey,
                   ),
                 ),
               ],
             ),
           ),
-
           Expanded(
             child: GridView.builder(
               padding: EdgeInsets.fromLTRB(15.w, 0, 15.w, 25.h),
@@ -315,7 +291,7 @@ class Collectionlistview extends GetView<Collectionlistcontroller> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Stack(
-            children: [
+            children: <Widget>[
               Container(
                 height: 190.h,
                 width: double.infinity,
@@ -333,18 +309,13 @@ class Collectionlistview extends GetView<Collectionlistcontroller> {
                     if (progress == null) return child;
                     return _imagePlaceholder();
                   },
-                )
-                    : _imagePlaceholder(),
+                ) : _imagePlaceholder(),
               ),
-
-              // WISHLIST BUTTON
               Positioned(
                 top: 10.h,
                 right: 10.w,
                 child: Obx(() {
-                  final isWishlisted =
-                  controller.isWishlisted(product);
-
+                  final isWishlisted = controller.isWishlisted(product);
                   return Material(
                     color: Colorstheam.white,
                     shape: const CircleBorder(),
@@ -360,9 +331,7 @@ class Collectionlistview extends GetView<Collectionlistcontroller> {
                         height: 35.w,
                         child: Center(
                           child: SvgPicture.asset(
-                            isWishlisted
-                                ? 'asset/svg/heart_filled.svg'
-                                : 'asset/svg/heart.svg',
+                            isWishlisted ? 'asset/svg/heart_filled.svg' : 'asset/svg/heart.svg',
                             width: 17.w,
                             height: 17.w,
                             color: Colorstheam.nobelblack,
@@ -375,28 +344,22 @@ class Collectionlistview extends GetView<Collectionlistcontroller> {
               ),
             ],
           ),
-
           SizedBox(height: 11.h),
-
-          // PRODUCT NAME
           Text(
             product['name'] ?? '',
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              fontFamily: 'Urbanist',
-              fontSize: 14.sp,
-              fontWeight: FontWeight.w700,
               height: 1.25,
+              fontSize: 14.sp,
+              fontFamily: 'Urbanist',
+              fontWeight: FontWeight.w700,
               color: Colorstheam.nobelblack,
             ),
           ),
-
           SizedBox(height: 7.h),
-
-          // PRODUCT LABEL
           Row(
-            children: [
+            children: <Widget>[
               SvgPicture.asset(
                 'asset/svg/star.svg',
                 height: 12.w,
@@ -405,22 +368,17 @@ class Collectionlistview extends GetView<Collectionlistcontroller> {
               ),
               SizedBox(width: 5.w),
               Text(
-                (product['rating'] ?? '').isNotEmpty
-                    ? product['rating']!
-                    : 'New Arrival',
+                (product['rating'] ?? '').isNotEmpty ? product['rating']! : 'New Arrival',
                 style: TextStyle(
-                  fontFamily: 'DMSans',
                   fontSize: 10.sp,
-                  fontWeight: FontWeight.w500,
+                  fontFamily: 'DMSans',
                   color: Colorstheam.dimgrey,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
             ],
           ),
-
           const Spacer(),
-
-          // BOTTOM ACTION
           Container(
             width: double.infinity,
             padding: EdgeInsets.only(top: 10.h),
@@ -433,22 +391,21 @@ class Collectionlistview extends GetView<Collectionlistcontroller> {
               ),
             ),
             child: Row(
-              children: [
+              children: <Widget>[
                 Expanded(
                   child: Text(
                     'LOGIN TO SEE PRICE',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontFamily: 'DMSans',
                       fontSize: 9.sp,
                       letterSpacing: 0.7,
+                      fontFamily: 'DMSans',
                       fontWeight: FontWeight.w700,
                       color: Colorstheam.nobelblack,
                     ),
                   ),
                 ),
-
                 Icon(
                   Icons.arrow_forward_rounded,
                   size: 16.sp,
@@ -461,7 +418,6 @@ class Collectionlistview extends GetView<Collectionlistcontroller> {
       ),
     );
   }
-
   Widget _imagePlaceholder() {
     return Container(
       width: double.infinity,
@@ -470,7 +426,7 @@ class Collectionlistview extends GetView<Collectionlistcontroller> {
       child: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
-          children: [
+          children: <Widget>[
             Icon(
               Icons.image_outlined,
               size: 28.sp,
@@ -480,11 +436,11 @@ class Collectionlistview extends GetView<Collectionlistcontroller> {
             Text(
               'IMAGE UNAVAILABLE',
               style: TextStyle(
-                fontFamily: 'DMSans',
                 fontSize: 8.sp,
                 letterSpacing: 1,
-                fontWeight: FontWeight.w500,
+                fontFamily: 'DMSans',
                 color: Colorstheam.dimgrey,
+                fontWeight: FontWeight.w500,
               ),
             ),
           ],
@@ -492,7 +448,6 @@ class Collectionlistview extends GetView<Collectionlistcontroller> {
       ),
     );
   }
-
   Widget _emptyState(String message) {
     return Center(
       child: Padding(
@@ -501,8 +456,8 @@ class Collectionlistview extends GetView<Collectionlistcontroller> {
           message,
           textAlign: TextAlign.center,
           style: TextStyle(
-            fontFamily: 'DMSans',
             fontSize: 14.sp,
+            fontFamily: 'DMSans',
             color: Colorstheam.grey,
           ),
         ),

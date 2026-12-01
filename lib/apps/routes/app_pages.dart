@@ -1,5 +1,8 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:maliaextention/apps/module/Nointernet/bindings/nointernetbinding.dart';
+import 'package:maliaextention/apps/module/Nointernet/controller/nointernetcontroller.dart';
+import 'package:maliaextention/apps/module/Nointernet/view/nointernetview.dart';
 import 'package:maliaextention/apps/module/ProfileScreen/blog/view/blogview.dart';
 import 'package:maliaextention/apps/module/Authentication/login/view/loginview.dart';
 import 'package:maliaextention/apps/module/ProfileScreen/deleteaccount/bindings/deleteaccountbinding.dart';
@@ -411,5 +414,12 @@ class AppPages {
         transition: Transition.noTransition,
         curve: Curves.elasticIn
     ),
+    GetPage(
+      name: _Paths.NOINTERNET,
+      page: () => Nointernetview(),
+      binding: Nointernetbinding(),
+      transition: Transition.noTransition,
+      curve: Curves.elasticIn
+    )
   ];
 }

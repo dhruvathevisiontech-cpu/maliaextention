@@ -91,8 +91,8 @@ class Loginotpview extends GetView<Loginotpcontroller> {
                         style: TextStyle(
                             fontSize: 30.sp,
                             fontFamily: "Urbanist",
+                            color: Colorstheam.black,
                             fontWeight: FontWeight.bold,
-                            color: Colorstheam.black
                         ),
                       ),
                     ),
@@ -103,9 +103,9 @@ class Loginotpview extends GetView<Loginotpcontroller> {
                           text: "Enter 6 digit code that you receive on your email",
                           style: TextStyle(
                               fontSize: 16.sp,
-                              fontWeight: FontWeight.w400,
                               fontFamily: "DMSans",
-                              color: Colorstheam.black
+                              color: Colorstheam.black,
+                              fontWeight: FontWeight.w400,
                           ),
                           children: [
                             TextSpan(
@@ -133,8 +133,8 @@ class Loginotpview extends GetView<Loginotpcontroller> {
                           height: 44.h,
                           textStyle: TextStyle(
                             fontSize: 16.sp,
-                            fontWeight: FontWeight.bold,
                             fontFamily: "DMSans",
+                            fontWeight: FontWeight.bold,
                             color: Colorstheam.nobelblack,
                           ),
                           decoration: BoxDecoration(
@@ -149,8 +149,8 @@ class Loginotpview extends GetView<Loginotpcontroller> {
                           height: 44.h,
                           textStyle: TextStyle(
                             fontSize: 16.sp,
-                            fontWeight: FontWeight.bold,
                             fontFamily: "DMSans",
+                            fontWeight: FontWeight.bold,
                             color: Colorstheam.nobelblack,
                           ),
                           decoration: BoxDecoration(
@@ -166,8 +166,8 @@ class Loginotpview extends GetView<Loginotpcontroller> {
                           height: 44.h,
                           textStyle: TextStyle(
                             fontSize: 16.sp,
-                            fontWeight: FontWeight.bold,
                             fontFamily: "DMSans",
+                            fontWeight: FontWeight.bold,
                             color: Colorstheam.nobelblack,
                           ),
                           decoration: BoxDecoration(
@@ -198,8 +198,8 @@ class Loginotpview extends GetView<Loginotpcontroller> {
                                   style: TextStyle(
                                     fontSize: 16.sp,
                                     fontFamily: "DMSans",
-                                    fontWeight: FontWeight.w400,
                                     color: Colorstheam.black,
+                                    fontWeight: FontWeight.w400,
                                   ),
                                 ),
                                 WidgetSpan(
@@ -216,8 +216,8 @@ class Loginotpview extends GetView<Loginotpcontroller> {
                                           style: TextStyle(
                                             fontSize: 16.sp,
                                             fontFamily: "DMSans",
-                                            fontWeight: FontWeight.w600,
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                         Container(
@@ -242,8 +242,8 @@ class Loginotpview extends GetView<Loginotpcontroller> {
                                 style: TextStyle(
                                   fontSize: 16.sp,
                                   fontFamily: "DMSans",
-                                  fontWeight: FontWeight.w400,
                                   color: Colorstheam.black,
+                                  fontWeight: FontWeight.w400,
                                 ),
                               )
                           )
@@ -286,8 +286,8 @@ class Loginotpview extends GetView<Loginotpcontroller> {
                                     style: TextStyle(
                                       fontSize: 16.sp,
                                       fontFamily: "DMSans",
+                                      color: Colorstheam.white,
                                       fontWeight: FontWeight.bold,
-                                      color: Colorstheam.white
                                     ),
                                   ),
                                 ],
@@ -297,8 +297,8 @@ class Loginotpview extends GetView<Loginotpcontroller> {
                                 style: TextStyle(
                                     fontSize: 16.sp,
                                     fontFamily: "DMSans",
+                                    color: Colorstheam.white,
                                     fontWeight: FontWeight.bold,
-                                    color: Colorstheam.white
                                 ),
                               ),
                             ),

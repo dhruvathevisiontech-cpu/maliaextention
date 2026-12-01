@@ -12,7 +12,6 @@ import 'package:maliaextention/color/colorstheam.dart';
 
 class Homeview extends GetView<Homecontroller> {
   Homeview({super.key});
-
   @override
   Widget build(BuildContext context) {
     Size screensize = MediaQuery.of(context).size;
@@ -119,10 +118,10 @@ class Homeview extends GetView<Homecontroller> {
                               child: Text(
                                 quantity > 99 ? '99+' : quantity.toString(),
                                 style: TextStyle(
-                                  fontFamily: "Urbanist",
                                   fontSize: 11.sp,
-                                  fontWeight: FontWeight.w700,
+                                  fontFamily: "Urbanist",
                                   color: Colorstheam.white,
+                                  fontWeight: FontWeight.w700,
                                 ),
                               ),
                             ),
@@ -190,30 +189,30 @@ class Homeview extends GetView<Homecontroller> {
                                 Text(
                                   heroEyebrow,
                                   style: TextStyle(
-                                    fontFamily: "DMSans",
                                     fontSize: 14.sp,
-                                    fontWeight: FontWeight.bold,
+                                    fontFamily: "DMSans",
                                     color: Colorstheam.white,
+                                    fontWeight: FontWeight.bold,
                                   ),
                                 ),
                                 SizedBox(height: 2.h),
                                 Text(
                                   heroTitle,
                                   style: TextStyle(
-                                    fontFamily: "Urbanist",
                                     fontSize: 24.sp,
-                                    fontWeight: FontWeight.bold,
+                                    fontFamily: "Urbanist",
                                     color: Colorstheam.white,
+                                    fontWeight: FontWeight.bold,
                                   ),
                                 ),
                                 SizedBox(height: 2.h),
                                 Text(
                                   heroDescription,
                                   style: TextStyle(
-                                    fontFamily: "DMSans",
                                     fontSize: 14.sp,
-                                    fontWeight: FontWeight.w400,
+                                    fontFamily: "DMSans",
                                     color: Colorstheam.white,
+                                    fontWeight: FontWeight.w400,
                                   ),
                                 ),
                                 Padding(
@@ -240,10 +239,9 @@ class Homeview extends GetView<Homecontroller> {
                                           heroButtonLabel,
                                           style: TextStyle(
                                             fontSize: 16.sp,
-                                            fontWeight: FontWeight.bold,
                                             fontFamily: "DMSans",
-                                            color:
-                                            Colorstheam.nobelblack,
+                                            fontWeight: FontWeight.bold,
+                                            color: Colorstheam.nobelblack,
                                           ),
                                         ),
                                       ),
@@ -260,23 +258,11 @@ class Homeview extends GetView<Homecontroller> {
                 ),
                 SizedBox(height: screensize.height * 0.02),
                 Padding(
-                  padding: EdgeInsets.only(
-                    left: screensize.width * 0.04,
-                    right: screensize.width * 0.04,
-                  ),
+                  padding: EdgeInsets.only(left: screensize.width * 0.04, right: screensize.width * 0.04,),
                   child: Align(
                     alignment: Alignment.topLeft,
-                    child: Obx(
-                          () => Text(
-                        controller.homeContent['shop_by_category_title']
-                            ?.toString()
-                            .trim()
-                            .isNotEmpty ==
-                            true
-                            ? controller.homeContent['shop_by_category_title']
-                            .toString()
-                            .trim()
-                            : "Shop By Category",
+                    child: Obx(() => Text(
+                        controller.homeContent['shop_by_category_title']?.toString().trim().isNotEmpty == true ? controller.homeContent['shop_by_category_title'].toString().trim() : "Shop By Category",
                         style: TextStyle(
                           fontSize: 20.sp,
                           fontFamily: "Urbanist",
@@ -317,30 +303,22 @@ class Homeview extends GetView<Homecontroller> {
                             child: Column(
                               children: <Widget>[
                                 ClipRRect(
-                                  child: categoryImage.isNotEmpty
-                                      ? Image.network(
+                                  child: categoryImage.isNotEmpty ? Image.network(
                                     categoryImage,
                                     height: 140.h,
                                     width: 130.w,
                                     fit: BoxFit.cover,
-                                    errorBuilder: (
-                                        context,
-                                        error,
-                                        stackTrace,
-                                        ) {
+                                    errorBuilder: (context, error, stackTrace) {
                                       return Container(
                                         height: 140.h,
                                         width: 130.w,
-                                        color:
-                                        Colorstheam.lightgrey,
+                                        color: Colorstheam.lightgrey,
                                       );
                                     },
-                                  )
-                                      : Container(
+                                  ) : Container(
                                     height: 140.h,
                                     width: 130.w,
-                                    color:
-                                    Colorstheam.lightgrey,
+                                    color: Colorstheam.lightgrey,
                                   ),
                                 ),
                                 SizedBox(height: 6.h),
@@ -350,8 +328,8 @@ class Homeview extends GetView<Homecontroller> {
                                   overflow: TextOverflow.ellipsis,
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
-                                    fontFamily: "DMSans",
                                     fontSize: 14.sp,
+                                    fontFamily: "DMSans",
                                     fontWeight: FontWeight.w500,
                                     color: Colorstheam.nobelblack,
                                   ),
@@ -365,12 +343,8 @@ class Homeview extends GetView<Homecontroller> {
                   );
                 }),
                 SizedBox(height: screensize.height * 0.02),
-                Obx(
-                      () => Padding(
-                        padding: EdgeInsets.only(
-                          left: screensize.width * 0.04,
-                          right: screensize.width * 0.04,
-                        ),
+                Obx(() => Padding(
+                        padding: EdgeInsets.only(left: screensize.width * 0.04, right: screensize.width * 0.04),
                         child: Align(
                           alignment: Alignment.topLeft,
                           child: Text(controller.homeContent['best_seller_title']?.toString().trim().isNotEmpty == true
@@ -498,23 +472,19 @@ class Homeview extends GetView<Homecontroller> {
                                 ),
                               ],
                             ),
-
                             SizedBox(height: 8.h),
-
                             Text(
                               productName,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontFamily: "DMSans",
                                 fontSize: 14.sp,
+                                fontFamily: "DMSans",
                                 fontWeight: FontWeight.w600,
                                 color: Colorstheam.nobelblack,
                               ),
                             ),
-
                             SizedBox(height: 4.h),
-
                             Row(
                               children: <Widget>[
                                 SvgPicture.asset(
@@ -522,23 +492,19 @@ class Homeview extends GetView<Homecontroller> {
                                   height: 11.h,
                                   width: 12.w,
                                 ),
-                                SizedBox(
-                                  width: screensize.width * 0.01,
-                                ),
+                                SizedBox(width: screensize.width * 0.01),
                                 Text(
                                   productRating,
                                   style: TextStyle(
-                                    fontFamily: "DMSans",
                                     fontSize: 14.sp,
-                                    fontWeight: FontWeight.w500,
+                                    fontFamily: "DMSans",
                                     color: Colorstheam.grey,
+                                    fontWeight: FontWeight.w500,
                                   ),
                                 ),
                               ],
                             ),
-
                             SizedBox(height: 4.h),
-
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: <Widget>[
@@ -567,23 +533,11 @@ class Homeview extends GetView<Homecontroller> {
                 }),
                 SizedBox(height: screensize.height * 0.02),
                 Padding(
-                  padding: EdgeInsets.only(
-                    left: screensize.width * 0.04,
-                    right: screensize.width * 0.04,
-                  ),
+                  padding: EdgeInsets.only(left: screensize.width * 0.04, right: screensize.width * 0.04,),
                   child: Align(
                     alignment: Alignment.topLeft,
-                    child: Obx(
-                          () => Text(
-                        controller.homeContent['shop_by_length_title']
-                            ?.toString()
-                            .trim()
-                            .isNotEmpty ==
-                            true
-                            ? controller.homeContent['shop_by_length_title']
-                            .toString()
-                            .trim()
-                            : "Shop By Length",
+                    child: Obx(() => Text(
+                        controller.homeContent['shop_by_length_title']?.toString().trim().isNotEmpty == true ? controller.homeContent['shop_by_length_title'].toString().trim() : "Shop By Length",
                         style: TextStyle(
                           fontSize: 20.sp,
                           fontFamily: "Urbanist",
@@ -594,25 +548,15 @@ class Homeview extends GetView<Homecontroller> {
                     ),
                   ),
                 ),
-
                 SizedBox(height: screensize.height * 0.02),
-
                 Obx(() {
                   final lengths = controller.lengthOptions;
-
                   return Padding(
-                    padding: EdgeInsets.only(
-                      left: screensize.width * 0.04,
-                      right: screensize.width * 0.04,
-                    ),
+                    padding: EdgeInsets.only(left: screensize.width * 0.04, right: screensize.width * 0.04),
                     child: Row(
-                      mainAxisAlignment:
-                      MainAxisAlignment.spaceBetween,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: lengths.map((length) {
-                        final bool isSelected =
-                            controller.selectedLength.value ==
-                                length;
-
+                        final bool isSelected = controller.selectedLength.value == length;
                         return GestureDetector(
                           onTap: () {
                             HapticFeedback.lightImpact();
@@ -626,13 +570,9 @@ class Homeview extends GetView<Homecontroller> {
                             width: 52.w,
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              color: isSelected
-                                  ? Colorstheam.nobelblack
-                                  : Colorstheam.white,
+                              color: isSelected ? Colorstheam.nobelblack : Colorstheam.white,
                               border: Border.all(
-                                color: isSelected
-                                    ? Colorstheam.nobelblack
-                                    : Colorstheam.clusterwhite,
+                                color: isSelected ? Colorstheam.nobelblack : Colorstheam.clusterwhite,
                                 width: 1,
                               ),
                             ),
@@ -640,12 +580,10 @@ class Homeview extends GetView<Homecontroller> {
                               child: Text(
                                 '$length"',
                                 style: TextStyle(
-                                  fontFamily: "DMSans",
                                   fontSize: 18.sp,
+                                  fontFamily: "DMSans",
                                   fontWeight: FontWeight.bold,
-                                  color: isSelected
-                                      ? Colorstheam.clusterwhite
-                                      : Colorstheam.nobelblack,
+                                  color: isSelected ? Colorstheam.clusterwhite : Colorstheam.nobelblack,
                                 ),
                               ),
                             ),
@@ -657,39 +595,13 @@ class Homeview extends GetView<Homecontroller> {
                 }),
                 SizedBox(height: screensize.height * 0.02),
                 Padding(
-                  padding: EdgeInsets.only(
-                    left: screensize.width * 0.04,
-                    right: screensize.width * 0.04,
-                  ),
+                  padding: EdgeInsets.only(left: screensize.width * 0.04, right: screensize.width * 0.04),
                   child: Obx(() {
-                    final educationImage =
-                        controller.homeContent['education_image']
-                            ?.toString() ??
-                            '';
-
-                    final educationTitle =
-                        controller.homeContent['education_title']
-                            ?.toString() ??
-                            'CERTIFICATION PERKS!';
-
-                    final educationDescription =
-                        controller.homeContent[
-                        'education_description']
-                            ?.toString() ??
-                            "While you don't need a certification to purchase our hair, a Malia Butterfly Method certification does give you access to some pretty amazing perks!";
-
-                    final inPersonButtonLabel =
-                        controller.homeContent[
-                        'in_person_button_label']
-                            ?.toString() ??
-                            'In-Person Education';
-
-                    final onlineButtonLabel =
-                        controller.homeContent[
-                        'online_button_label']
-                            ?.toString() ??
-                            'Online Education';
-
+                    final educationImage = controller.homeContent['education_image']?.toString() ?? '';
+                    final educationTitle = controller.homeContent['education_title']?.toString() ?? 'CERTIFICATION PERKS!';
+                    final educationDescription = controller.homeContent['education_description']?.toString() ?? "While you don't need a certification to purchase our hair, a Malia Butterfly Method certification does give you access to some pretty amazing perks!";
+                    final inPersonButtonLabel = controller.homeContent['in_person_button_label']?.toString() ?? 'In-Person Education';
+                    final onlineButtonLabel = controller.homeContent['online_button_label']?.toString() ??'Online Education';
                     return SizedBox(
                       height: 410.h,
                       width: 362.w,
@@ -730,20 +642,20 @@ class Homeview extends GetView<Homecontroller> {
                                 Text(
                                   educationTitle,
                                   style: TextStyle(
-                                    fontFamily: "Urbanist",
                                     fontSize: 24.sp,
-                                    fontWeight: FontWeight.bold,
+                                    fontFamily: "Urbanist",
                                     color: Colorstheam.white,
+                                    fontWeight: FontWeight.bold,
                                   ),
                                 ),
                                 SizedBox(height: 2.h),
                                 Text(
                                   educationDescription,
                                   style: TextStyle(
-                                    fontFamily: "DMSans",
                                     fontSize: 14.sp,
-                                    fontWeight: FontWeight.w400,
+                                    fontFamily: "DMSans",
                                     color: Colorstheam.white,
+                                    fontWeight: FontWeight.w400,
                                   ),
                                 ),
                                 Obx(() {
@@ -782,45 +694,28 @@ class Homeview extends GetView<Homecontroller> {
                                                 inPersonButtonLabel,
                                                 style: TextStyle(
                                                   fontSize: 16.sp,
-                                                  fontWeight:
-                                                  FontWeight.bold,
                                                   fontFamily: "DMSans",
-                                                  color: controller
-                                                      .selectedEducation
-                                                      .value ==
-                                                      0
-                                                      ? Colorstheam.white
-                                                      : Colorstheam
-                                                      .nobelblack,
+                                                  fontWeight: FontWeight.bold,
+                                                  color: controller.selectedEducation.value == 0 ? Colorstheam.white : Colorstheam.nobelblack,
                                                 ),
                                               ),
                                             ),
                                           ),
                                         ),
                                       ),
-
                                       SizedBox(height: 12.h),
-
                                       GestureDetector(
                                         onTap: () {
                                           HapticFeedback.lightImpact();
-                                          controller
-                                              .selectEducation(1);
+                                          controller.selectEducation(1);
                                         },
                                         child: Container(
                                           height: 44.h,
                                           width: 320.w,
                                           decoration: BoxDecoration(
-                                            color: controller
-                                                .selectedEducation
-                                                .value ==
-                                                1
-                                                ? Colors.transparent
-                                                : Colorstheam
-                                                .clusterwhite,
+                                            color: controller.selectedEducation.value == 1 ? Colors.transparent : Colorstheam.clusterwhite,
                                             border: BoxBorder.all(
-                                              color: Colorstheam
-                                                  .clusterwhite,
+                                              color: Colorstheam.clusterwhite,
                                               width: 2,
                                             ),
                                           ),
@@ -829,16 +724,9 @@ class Homeview extends GetView<Homecontroller> {
                                               onlineButtonLabel,
                                               style: TextStyle(
                                                 fontSize: 16.sp,
-                                                fontWeight:
-                                                FontWeight.bold,
                                                 fontFamily: "DMSans",
-                                                color: controller
-                                                    .selectedEducation
-                                                    .value ==
-                                                    1
-                                                    ? Colorstheam.white
-                                                    : Colorstheam
-                                                    .nobelblack,
+                                                fontWeight: FontWeight.bold,
+                                                color: controller.selectedEducation.value == 1 ? Colorstheam.white : Colorstheam.nobelblack,
                                               ),
                                             ),
                                           ),
@@ -855,7 +743,6 @@ class Homeview extends GetView<Homecontroller> {
                     );
                   }),
                 ),
-
                 SizedBox(height: screensize.height * 0.02),
               ],
             ),

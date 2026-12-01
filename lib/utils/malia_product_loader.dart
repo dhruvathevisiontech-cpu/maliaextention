@@ -10,12 +10,13 @@
   }
   class _MaliaProductLoaderState extends State<MaliaProductLoader> {
     static const List<String> _icons = [
-      'asset/svg/loader/loader_scissors.svg',
-      'asset/svg/loader/loader_hair.svg',
-      'asset/svg/loader/loader_droplet.svg',
-      'asset/svg/loader/loader_sparkles.svg',
-      'asset/svg/loader/loader_ruler.svg',
-      'asset/svg/loader/loader_gem.svg',
+      'asset/svg/loader/icon1.svg',
+      'asset/svg/loader/icon2.svg',
+      'asset/svg/loader/icon3.svg',
+      'asset/svg/loader/icon4.svg',
+      'asset/svg/loader/icon5.svg',
+      'asset/svg/loader/icon6.svg',
+      'asset/svg/loader/icon7.svg',
     ];
     static const int _initialPage = 10000;
     late final PageController _pageController;
@@ -59,7 +60,7 @@
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   SizedBox(
-                    height: 40.h,
+                    height: 65.h,
                     child: PageView.builder(
                       controller: _pageController,
                       physics: const NeverScrollableScrollPhysics(),
@@ -79,20 +80,17 @@
                                 child: Transform.scale(
                                   scale: scale,
                                   child: Container(
-                                    width: 44.w,
-                                    height: 44.w,
+                                    width: 54.w,
+                                    height: 54.w,
                                     alignment: Alignment.center,
                                     decoration: BoxDecoration(
-                                      color: isCenter
-                                          ? Colorstheam.nobelblack
-                                          .withOpacity(0.07)
-                                          : Colors.transparent,
+                                      color: isCenter ? Colorstheam.nobelblack.withOpacity(0.07) : Colors.transparent,
                                       shape: BoxShape.circle,
                                     ),
                                     child: SvgPicture.asset(
                                       iconPath,
-                                      width: 25.w,
-                                      height: 25.w,
+                                      width: 30.w,
+                                      height: 30.w,
                                       colorFilter: ColorFilter.mode(
                                         isCenter
                                             ? Colorstheam.nobelblack

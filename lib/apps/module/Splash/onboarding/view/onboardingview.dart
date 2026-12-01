@@ -1,4 +1,3 @@
-
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -11,18 +10,12 @@ import 'package:maliaextention/apps/module/Splash/onboarding/controller/onboardi
 
 class Onboardingview extends GetView<Onboardingcontroller> {
   Onboardingview({super.key});
-
   @override
   Widget build(BuildContext context) {
     final screenSize = MediaQuery.of(context).size;
     final isTablet = screenSize.width >= 600;
-
-    final contentWidth = isTablet
-        ? 520.0
-        : screenSize.width;
-
+    final contentWidth = isTablet ? 520.0 : screenSize.width;
     final horizontalPadding = isTablet ? 32.0 : 16.0;
-
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
@@ -42,10 +35,8 @@ class Onboardingview extends GetView<Onboardingcontroller> {
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SizedBox(height: isTablet ? 36 : 8),
-
-                    // Main Heading
+                  children: <Widget>[
+                    SizedBox(height: isTablet ? 36 : 25.h),
                     Text(
                       Apptext.MainText,
                       style: TextStyle(
@@ -55,10 +46,7 @@ class Onboardingview extends GetView<Onboardingcontroller> {
                         color: Colorstheam.nobelblack,
                       ),
                     ),
-
                     const SizedBox(height: 8),
-
-                    // Subtitle
                     Text(
                       Apptext.onboardingsubtitle,
                       style: TextStyle(
@@ -68,29 +56,19 @@ class Onboardingview extends GetView<Onboardingcontroller> {
                         color: Colorstheam.nobelblack,
                       ),
                     ),
-
                     const Spacer(),
-
-                    // Login Button
-                    Obx(
-                          () => AnimatedButton(
+                    Obx(() => AnimatedButton(
                         onTap: () async {
                           HapticFeedback.lightImpact();
                           controller.selectButton(0);
-
-                          await Future.delayed(
-                            const Duration(milliseconds: 200),
-                          );
-
+                          await Future.delayed(const Duration(milliseconds: 200));
                           Get.offAllNamed(Routes.LOGIN);
                         },
                         child: Container(
                           height: isTablet ? 54 : 44.h,
                           width: double.infinity,
                           decoration: BoxDecoration(
-                            color: controller.selectedButton.value == 0
-                                ? Colorstheam.nobelblack
-                                : Colorstheam.white,
+                            color: controller.selectedButton.value == 0 ? Colorstheam.nobelblack : Colorstheam.white,
                             border: Border.all(
                               color: Colorstheam.nobelblack,
                               width: 1,
@@ -103,38 +81,26 @@ class Onboardingview extends GetView<Onboardingcontroller> {
                                 fontSize: isTablet ? 17 : 16.sp,
                                 fontFamily: 'Urbanist',
                                 fontWeight: FontWeight.bold,
-                                color: controller.selectedButton.value == 0
-                                    ? Colorstheam.white
-                                    : Colorstheam.nobelblack,
+                                color: controller.selectedButton.value == 0 ? Colorstheam.white : Colorstheam.nobelblack,
                               ),
                             ),
                           ),
                         ),
                       ),
                     ),
-
                     SizedBox(height: isTablet ? 12 : 8.h),
-
-                    // Signup Button
-                    Obx(
-                          () => AnimatedButton(
+                    Obx(() => AnimatedButton(
                         onTap: () async {
                           HapticFeedback.lightImpact();
                           controller.selectButton(1);
-
-                          await Future.delayed(
-                            const Duration(milliseconds: 200),
-                          );
-
+                          await Future.delayed(const Duration(milliseconds: 200));
                           Get.offAllNamed(Routes.ACCOUNTOPTION);
                         },
                         child: Container(
                           height: isTablet ? 54 : 44.h,
                           width: double.infinity,
                           decoration: BoxDecoration(
-                            color: controller.selectedButton.value == 1
-                                ? Colorstheam.nobelblack
-                                : Colorstheam.white,
+                            color: controller.selectedButton.value == 1 ? Colorstheam.nobelblack : Colorstheam.white,
                             border: Border.all(
                               color: Colorstheam.nobelblack,
                               width: 1,
@@ -147,19 +113,14 @@ class Onboardingview extends GetView<Onboardingcontroller> {
                                 fontSize: isTablet ? 17 : 16.sp,
                                 fontFamily: 'Urbanist',
                                 fontWeight: FontWeight.bold,
-                                color: controller.selectedButton.value == 1
-                                    ? Colorstheam.white
-                                    : Colorstheam.nobelblack,
+                                color: controller.selectedButton.value == 1 ? Colorstheam.white : Colorstheam.nobelblack,
                               ),
                             ),
                           ),
                         ),
                       ),
                     ),
-
                     SizedBox(height: isTablet ? 28 : 20.h),
-
-                    // Continue as Guest
                     Center(
                       child: GestureDetector(
                         onTap: () {
@@ -190,8 +151,7 @@ class Onboardingview extends GetView<Onboardingcontroller> {
                         ),
                       ),
                     ),
-
-                    SizedBox(height: isTablet ? 32 : 24.h),
+                    SizedBox(height: isTablet ? 32 : 20.h),
                   ],
                 ),
               ),

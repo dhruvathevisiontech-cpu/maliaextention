@@ -46,7 +46,7 @@ class Collectionview extends GetView<Collectioncontroller> {
                 _backButton(),
                 SizedBox(width: screensize.width * 0.02),
                 Text(
-                    "Collections",
+                  "Collections",
                   style: TextStyle(
                     fontSize: 20.sp,
                     fontFamily: "Urbanist",
@@ -68,11 +68,8 @@ class Collectionview extends GetView<Collectioncontroller> {
               },
             ),
             SizedBox(width: 20.w),
-
             Padding(
-              padding: EdgeInsets.only(
-                right: screensize.width * 0.04,
-              ),
+              padding: EdgeInsets.only(right: screensize.width * 0.04,),
               child: GestureDetector(
                 onTap: () {
                   HapticFeedback.lightImpact();
@@ -94,7 +91,6 @@ class Collectionview extends GetView<Collectioncontroller> {
                         height: 22.h,
                         width: 22.w,
                       ),
-
                       if (quantity > 0)
                         Positioned(
                           right: -9.w,
@@ -116,10 +112,10 @@ class Collectionview extends GetView<Collectioncontroller> {
                             child: Text(
                               quantity > 99 ? '99+' : quantity.toString(),
                               style: TextStyle(
-                                fontFamily: "Urbanist",
                                 fontSize: 11.sp,
+                                fontFamily: "Urbanist",
                                 fontWeight: FontWeight.w700,
-                                color: Colorstheam.white,
+                                color: Colorstheam.clusterwhite,
                               ),
                             ),
                           ),
@@ -129,7 +125,6 @@ class Collectionview extends GetView<Collectioncontroller> {
                 }),
               ),
             ),
-
           ],
         ),
         body: SafeArea(
@@ -146,90 +141,75 @@ class Collectionview extends GetView<Collectioncontroller> {
                     Text(
                       "THE MALIA EXPERIENCE",
                       style: TextStyle(
-                        fontFamily: "DMSans",
                         fontSize: 10.sp,
-                        fontWeight: FontWeight.w700,
                         letterSpacing: 2,
+                        fontFamily: "DMSans",
                         color: Colorstheam.dimgrey,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
-
                     SizedBox(height: 7.h),
-
                     Text(
                       "Explore Collections",
                       style: TextStyle(
-                        fontFamily: "Urbanist",
                         fontSize: 27.sp,
-                        fontWeight: FontWeight.w800,
                         letterSpacing: -0.7,
+                        fontFamily: "Urbanist",
+                        fontWeight: FontWeight.w800,
                         color: Colorstheam.nobelblack,
                       ),
                     ),
-
                     SizedBox(height: 6.h),
-
                     Text(
                       "Discover the perfect pieces to elevate your hair.",
                       style: TextStyle(
-                        fontFamily: "DMSans",
                         fontSize: 12.sp,
-                        fontWeight: FontWeight.w400,
+                        fontFamily: "DMSans",
                         color: Colorstheam.dimgrey,
+                        fontWeight: FontWeight.w400,
                       ),
                     ),
                   ],
                 ),
               ),
-
               SizedBox(height: 24.h),
-
               Expanded(
                 child: Obx(() {
                   if (controller.isLoading.value) {
                     return const MaliaProductLoader();
                   }
-
                   if (controller.errorMessage.value.isNotEmpty) {
                     return Center(
                       child: Padding(
                         padding: EdgeInsets.all(24.w),
                         child: Text(
-                          'Unable to load collections.\n'
-                              '${controller.errorMessage.value}',
+                          'Unable to load collections.\n''${controller.errorMessage.value}',
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            fontFamily: 'Urbanist',
                             fontSize: 14.sp,
+                            fontFamily: 'Urbanist',
                             color: Colorstheam.nobelblack,
                           ),
                         ),
                       ),
                     );
                   }
-
                   final categories = controller.collections;
-
                   if (categories.isEmpty) {
                     return Center(
                       child: Text(
                         'No collections available.',
                         style: TextStyle(
-                          fontFamily: 'Urbanist',
                           fontSize: 15.sp,
+                          fontFamily: 'Urbanist',
                           color: Colorstheam.nobelblack,
                         ),
                       ),
                     );
                   }
-
                   return GridView.builder(
                     physics: const BouncingScrollPhysics(),
-                    padding: EdgeInsets.only(
-                      left: 16.w,
-                      right: 16.w,
-                      bottom: 35.h,
-                    ),
+                    padding: EdgeInsets.only(left: 16.w, right: 16.w, bottom: 35.h,),
                     itemCount: categories.length,
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 2,
@@ -252,25 +232,17 @@ class Collectionview extends GetView<Collectioncontroller> {
       ),
     );
   }
-
-  Widget _gridCategory({
-    required Map<String, dynamic> category,
-    required int index,
-  }) {
+  Widget _gridCategory({required Map<String, dynamic> category, required int index,}) {
     final String title = category['title']?.toString() ?? '';
     final String imageUrl = category['imageUrl']?.toString() ?? '';
-
     final List<String> fallbackImages = [
       'asset/image/collectionone.png',
       'asset/image/collection2.png',
       'asset/image/collection3.png',
       'asset/image/collection4.png',
     ];
-
     return Obx(() {
-      final bool selected =
-          controller.selectedCollection.value == index;
-
+      final bool selected = controller.selectedCollection.value == index;
       return TweenAnimationBuilder<double>(
         tween: Tween(begin: 0, end: 1),
         duration: Duration(milliseconds: 400 + index * 100),
@@ -288,18 +260,12 @@ class Collectionview extends GetView<Collectioncontroller> {
           behavior: HitTestBehavior.opaque,
           onTap: () {
             HapticFeedback.lightImpact();
-
-            final collectionTitle =
-                category['title']?.toString().trim() ?? '';
-
+            final collectionTitle = category['title']?.toString().trim() ?? '';
             if (collectionTitle.isEmpty) {
               AppSnackbar.error('This collection has no title.');
               return;
             }
-
-            final bottomNav =
-            Get.find<Bottomnavigationcontroller>();
-
+            final bottomNav = Get.find<Bottomnavigationcontroller>();
             controller.selectedCollection.value = index;
             bottomNav.selectedCollectionName.value = collectionTitle;
             bottomNav.selectedIndex.value = 1;
@@ -310,9 +276,7 @@ class Collectionview extends GetView<Collectioncontroller> {
             curve: Curves.easeInOut,
             decoration: BoxDecoration(
               border: Border.all(
-                color: selected
-                    ? Colorstheam.nobelblack
-                    : Colorstheam.clusterwhite,
+                color: selected ? Colorstheam.nobelblack : Colorstheam.clusterwhite,
                 width: selected ? 1.5 : 1,
               ),
             ),
@@ -335,8 +299,6 @@ class Collectionview extends GetView<Collectioncontroller> {
                     fallbackImages[index % fallbackImages.length],
                     fit: BoxFit.cover,
                   ),
-
-                // Dark overlay at the bottom
                 Positioned.fill(
                   child: DecoratedBox(
                     decoration: BoxDecoration(
@@ -352,8 +314,6 @@ class Collectionview extends GetView<Collectioncontroller> {
                     ),
                   ),
                 ),
-
-                // Collection information
                 Positioned(
                   left: 12.w,
                   right: 12.w,
@@ -366,19 +326,17 @@ class Collectionview extends GetView<Collectioncontroller> {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontFamily: "Urbanist",
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.w800,
                           height: 1.15,
+                          fontSize: 16.sp,
                           letterSpacing: 0.3,
+                          fontFamily: "Urbanist",
                           color: Colorstheam.white,
+                          fontWeight: FontWeight.w800,
                         ),
                       ),
                     ],
                   ),
                 ),
-
-                // Selected indicator
                 if (selected)
                   Positioned(
                     top: 10.h,
@@ -392,10 +350,10 @@ class Collectionview extends GetView<Collectioncontroller> {
                       child: Text(
                         "SELECTED",
                         style: TextStyle(
-                          fontFamily: "DMSans",
                           fontSize: 8.sp,
-                          fontWeight: FontWeight.w700,
                           letterSpacing: 0.8,
+                          fontFamily: "DMSans",
+                          fontWeight: FontWeight.w700,
                           color: Colorstheam.nobelblack,
                         ),
                       ),

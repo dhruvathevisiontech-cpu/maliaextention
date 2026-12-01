@@ -71,11 +71,10 @@ class Collectioncontroller extends GetxController {
       errorMessage.value = e.toString();
     } finally {
       stopwatch.stop();
-      const minimumShimmerDuration = Duration(milliseconds: 1200);
-      final remainingTime = minimumShimmerDuration - stopwatch.elapsed;
-      if (remainingTime > Duration.zero) {
-        await Future.delayed(remainingTime);
-      }
+      debugPrint(
+        '[COLLECTION] Total API + parsing time: '
+            '${stopwatch.elapsedMilliseconds}ms',
+      );
       isLoading.value = false;
     }
   }

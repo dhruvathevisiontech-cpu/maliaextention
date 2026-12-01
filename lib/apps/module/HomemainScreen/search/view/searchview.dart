@@ -105,8 +105,8 @@ class Searchview extends GetView<Searchdatacontroller> {
                     onChanged: controller.onSearchChanged,
                     onSubmitted: controller.submitSearch,
                     style: TextStyle(
-                      fontFamily: "DMSans",
                       fontSize: 15.sp,
+                      fontFamily: "DMSans",
                       fontWeight: FontWeight.w500,
                       color: Colorstheam.nobelblack,
                     ),
@@ -114,8 +114,8 @@ class Searchview extends GetView<Searchdatacontroller> {
                     decoration: InputDecoration(
                       hintText: "Search hair extensions...",
                       hintStyle: TextStyle(
-                        fontFamily: "DMSans",
                         fontSize: 14.sp,
+                        fontFamily: "DMSans",
                         fontWeight: FontWeight.w500,
                         color: Colorstheam.lightgrey,
                       ),
@@ -174,10 +174,10 @@ class Searchview extends GetView<Searchdatacontroller> {
                   Text(
                     'Your recent searches will appear here.',
                     style: TextStyle(
-                      fontFamily: 'DMSans',
                       fontSize: 14.sp,
-                      fontWeight: FontWeight.w500,
+                      fontFamily: 'DMSans',
                       color: Colorstheam.grey,
+                      fontWeight: FontWeight.w500,
                     ),
                   )
                 else
@@ -189,8 +189,8 @@ class Searchview extends GetView<Searchdatacontroller> {
                         label: Text(
                           term,
                           style: TextStyle(
-                            fontFamily: 'DMSans',
                             fontSize: 14.sp,
+                            fontFamily: 'DMSans',
                             fontWeight: FontWeight.w600,
                             color: Colorstheam.nobelblack,
                           ),
@@ -217,10 +217,10 @@ class Searchview extends GetView<Searchdatacontroller> {
                   controller.errorMessage.value,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontFamily: 'DMSans',
                     fontSize: 14.sp,
-                    fontWeight: FontWeight.w500,
+                    fontFamily: 'DMSans',
                     color: Colorstheam.grey,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
               ),
@@ -262,10 +262,10 @@ class Searchview extends GetView<Searchdatacontroller> {
                       'No results found for "${controller.searchText.value}".',
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        fontFamily: 'DMSans',
                         fontSize: 14.sp,
-                        fontWeight: FontWeight.w500,
+                        fontFamily: 'DMSans',
                         color: Colorstheam.grey,
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
                   ),
@@ -280,10 +280,10 @@ class Searchview extends GetView<Searchdatacontroller> {
     return Text(
       title,
       style: TextStyle(
-        fontFamily: 'DMSans',
         fontSize: 14.sp,
-        fontWeight: FontWeight.w600,
         letterSpacing: 0.8,
+        fontFamily: 'DMSans',
+        fontWeight: FontWeight.w600,
         color: Colorstheam.arabiangrey,
       ),
     );
@@ -331,8 +331,8 @@ class Searchview extends GetView<Searchdatacontroller> {
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontFamily: 'DMSans',
                         fontSize: 14.sp,
+                        fontFamily: 'DMSans',
                         fontWeight: FontWeight.w600,
                         color: Colorstheam.nobelblack,
                       ),
@@ -341,18 +341,18 @@ class Searchview extends GetView<Searchdatacontroller> {
                     Text(
                       '15 Minutes Per Row',
                       style: TextStyle(
-                        fontFamily: 'DMSans',
                         fontSize: 12.sp,
-                        fontWeight: FontWeight.w500,
+                        fontFamily: 'DMSans',
                         color: Colorstheam.grey,
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
                     SizedBox(height: 8.h),
                     Text(
                       product['priceLabel'] ?? 'Login to See Price',
                       style: TextStyle(
-                        fontFamily: 'DMSans',
                         fontSize: 12.sp,
+                        fontFamily: 'DMSans',
                         fontWeight: FontWeight.w600,
                         color: Colorstheam.nobelblack,
                       ),
@@ -384,8 +384,8 @@ class Searchview extends GetView<Searchdatacontroller> {
               child: Text(
                 term,
                 style: TextStyle(
-                  fontFamily: 'DMSans',
                   fontSize: 14.sp,
+                  fontFamily: 'DMSans',
                   fontWeight: FontWeight.w500,
                   color: Colorstheam.nobelblack,
                 ),
@@ -401,7 +401,6 @@ class Searchview extends GetView<Searchdatacontroller> {
       ),
     );
   }
-
   Widget _buildSearchCollection(Map<String, String> collection) {
     final imageUrl = collection['image'] ?? '';
     return InkWell(
@@ -417,16 +416,14 @@ class Searchview extends GetView<Searchdatacontroller> {
               child: SizedBox(
                 width: 54.w,
                 height: 54.h,
-                child: imageUrl.isNotEmpty
-                    ? Image.network(
+                child: imageUrl.isNotEmpty ? Image.network(
                   imageUrl,
                   fit: BoxFit.cover,
                   errorBuilder: (_, _, _) => Icon(
                     Icons.collections_outlined,
                     color: Colorstheam.grey,
                   ),
-                )
-                    : Icon(
+                ) : Icon(
                   Icons.collections_outlined,
                   color: Colorstheam.grey,
                 ),
@@ -437,8 +434,8 @@ class Searchview extends GetView<Searchdatacontroller> {
               child: Text(
                 collection['name'] ?? '',
                 style: TextStyle(
-                  fontFamily: 'DMSans',
                   fontSize: 14.sp,
+                  fontFamily: 'DMSans',
                   fontWeight: FontWeight.w500,
                   color: Colorstheam.nobelblack,
                 ),
@@ -454,5 +451,4 @@ class Searchview extends GetView<Searchdatacontroller> {
       ),
     );
   }
-
 }

@@ -55,15 +55,11 @@ class Viewclass extends GetView<Viewclasscontroller> {
               },
             ),
             SizedBox(width: 20.w),
-
             Padding(
-              padding: EdgeInsets.only(
-                right: screensize.width * 0.04,
-              ),
+              padding: EdgeInsets.only(right: screensize.width * 0.04),
               child: GestureDetector(
                 onTap: () {
                   HapticFeedback.lightImpact();
-
                   final bottomNav = Get.find<Bottomnavigationcontroller>();
                   bottomNav.selectedIndex.value = 0;
                   bottomNav.currentPage.value = PageType.viewcart;
@@ -82,7 +78,6 @@ class Viewclass extends GetView<Viewclasscontroller> {
                         height: 22.h,
                         width: 22.w,
                       ),
-
                       if (quantity > 0)
                         Positioned(
                           right: -9.w,
@@ -92,10 +87,7 @@ class Viewclass extends GetView<Viewclasscontroller> {
                               minWidth: 17.w,
                               minHeight: 17.h,
                             ),
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 4.w,
-                              vertical: 2.h,
-                            ),
+                            padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 2.h,),
                             decoration: BoxDecoration(
                               color: Colorstheam.nobelblack,
                               shape: BoxShape.circle,
@@ -104,10 +96,10 @@ class Viewclass extends GetView<Viewclasscontroller> {
                             child: Text(
                               quantity > 99 ? '99+' : quantity.toString(),
                               style: TextStyle(
-                                fontFamily: "Urbanist",
                                 fontSize: 11.sp,
-                                fontWeight: FontWeight.w700,
+                                fontFamily: "Urbanist",
                                 color: Colorstheam.white,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
                           ),
@@ -117,7 +109,6 @@ class Viewclass extends GetView<Viewclasscontroller> {
                 }),
               ),
             ),
-
           ],
         ),
         body: SingleChildScrollView(
@@ -141,10 +132,7 @@ class Viewclass extends GetView<Viewclasscontroller> {
                     bottom: -20.h,
                     left: 20.w,
                     child: Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 20.w,
-                        vertical: 13.h,
-                      ),
+                      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 13.h,),
                       decoration: BoxDecoration(
                         color: Colorstheam.burntearth,
                       ),
@@ -282,8 +270,7 @@ class Viewclass extends GetView<Viewclasscontroller> {
               Padding(
                 padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.01),
                 child: AnimatedButton(
-                  onTap: () {
-                  },
+                  onTap: () {},
                   child: Container(
                     height: 40.h,
                     decoration: BoxDecoration(
@@ -628,11 +615,11 @@ class Viewclass extends GetView<Viewclasscontroller> {
                             child: Text(
                               "The full Malia Butterfly Method™ (rows in 15 minutes — yes, really!)",
                               style: TextStyle(
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.w700,
-                                fontFamily: "DMSans",
-                                color: Colorstheam.nobelblack,
                                 height: 1.4,
+                                fontSize: 14.sp,
+                                fontFamily: "DMSans",
+                                fontWeight: FontWeight.w700,
+                                color: Colorstheam.nobelblack,
                               ),
                             ),
                           ),
@@ -666,11 +653,11 @@ class Viewclass extends GetView<Viewclasscontroller> {
                             child: Text(
                               "All 3 Butterfly Wefts (Classic, Skinny and Luxe)",
                               style: TextStyle(
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.w700,
-                                fontFamily: "DMSans",
-                                color: Colorstheam.nobelblack,
                                 height: 1.4,
+                                fontSize: 14.sp,
+                                fontFamily: "DMSans",
+                                fontWeight: FontWeight.w700,
+                                color: Colorstheam.nobelblack,
                               ),
                             ),
                           ),
@@ -700,11 +687,11 @@ class Viewclass extends GetView<Viewclasscontroller> {
                             child: Text(
                               "Proper sectioning, placement, and tension control",
                               style: TextStyle(
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.w700,
-                                fontFamily: "DMSans",
-                                color: Colorstheam.nobelblack,
                                 height: 1.4,
+                                fontSize: 14.sp,
+                                fontFamily: "DMSans",
+                                fontWeight: FontWeight.w700,
+                                color: Colorstheam.nobelblack,
                               ),
                             ),
                           ),
@@ -734,11 +721,11 @@ class Viewclass extends GetView<Viewclasscontroller> {
                             child: Text(
                               "How to create seamless, comfortable, long-lasting installs",
                               style: TextStyle(
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.w700,
-                                fontFamily: "DMSans",
-                                color: Colorstheam.nobelblack,
                                 height: 1.4,
+                                fontSize: 14.sp,
+                                fontFamily: "DMSans",
+                                fontWeight: FontWeight.w700,
+                                color: Colorstheam.nobelblack,
                               ),
                             ),
                           ),
@@ -768,11 +755,11 @@ class Viewclass extends GetView<Viewclasscontroller> {
                             child: Text(
                               "Techniques to dramatically speed up install times",
                               style: TextStyle(
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.w700,
-                                fontFamily: "DMSans",
-                                color: Colorstheam.nobelblack,
                                 height: 1.4,
+                                fontSize: 14.sp,
+                                fontFamily: "DMSans",
+                                fontWeight: FontWeight.w700,
+                                color: Colorstheam.nobelblack,
                               ),
                             ),
                           ),
@@ -802,11 +789,11 @@ class Viewclass extends GetView<Viewclasscontroller> {
                             child: Text(
                               "Hands-on practice with guidance from a certified malia educator",
                               style: TextStyle(
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.w700,
-                                fontFamily: "DMSans",
-                                color: Colorstheam.nobelblack,
                                 height: 1.4,
+                                fontSize: 14.sp,
+                                fontFamily: "DMSans",
+                                fontWeight: FontWeight.w700,
+                                color: Colorstheam.nobelblack,
                               ),
                             ),
                           ),

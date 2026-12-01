@@ -46,19 +46,19 @@ class Wishlistview extends GetView<Wishlistcontroller> {
               Text(
                 'REMOVE WISHLIST',
                 style: TextStyle(
-                  fontFamily: 'DMSans',
                   fontSize: 11.sp,
-                  fontWeight: FontWeight.w600,
                   letterSpacing: 1.5,
+                  fontFamily: 'DMSans',
                   color: Colorstheam.grey,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
               SizedBox(height: 14.h),
               Text(
                 'Delete "$name"?',
                 style: TextStyle(
-                  fontFamily: 'Urbanist',
                   fontSize: 22.sp,
+                  fontFamily: 'Urbanist',
                   fontWeight: FontWeight.bold,
                   color: Colorstheam.nobelblack,
                 ),
@@ -68,9 +68,9 @@ class Wishlistview extends GetView<Wishlistcontroller> {
                 'This wishlist will be permanently removed. '
                     'Products in this collection will no longer be saved here.',
                 style: TextStyle(
-                  fontFamily: 'DMSans',
-                  fontSize: 13.sp,
                   height: 1.6,
+                  fontSize: 13.sp,
+                  fontFamily: 'DMSans',
                   color: Colorstheam.grey,
                 ),
               ),
@@ -89,18 +89,14 @@ class Wishlistview extends GetView<Wishlistcontroller> {
                         onPressed: () => Get.back(),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: Colorstheam.nobelblack,
-                          side: BorderSide(
-                            color: Colorstheam.clusterwhite,
-                          ),
-                          shape: const RoundedRectangleBorder(
-                            borderRadius: BorderRadius.zero,
-                          ),
+                          side: BorderSide(color: Colorstheam.clusterwhite),
+                          shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
                         ),
                         child: Text(
                           'Cancel',
                           style: TextStyle(
-                            fontFamily: 'DMSans',
                             fontSize: 13.sp,
+                            fontFamily: 'DMSans',
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -127,8 +123,8 @@ class Wishlistview extends GetView<Wishlistcontroller> {
                         child: Text(
                           'Delete',
                           style: TextStyle(
-                            fontFamily: 'DMSans',
                             fontSize: 13.sp,
+                            fontFamily: 'DMSans',
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -256,10 +252,10 @@ class Wishlistview extends GetView<Wishlistcontroller> {
                             child: Text(
                               quantity > 99 ? '99+' : quantity.toString(),
                               style: TextStyle(
-                                fontFamily: "Urbanist",
                                 fontSize: 11.sp,
-                                fontWeight: FontWeight.w700,
+                                fontFamily: "Urbanist",
                                 color: Colorstheam.white,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
                           ),
@@ -297,8 +293,8 @@ class Wishlistview extends GetView<Wishlistcontroller> {
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              fontFamily: 'Urbanist',
                               fontSize: 24.sp,
+                              fontFamily: 'Urbanist',
                               fontWeight: FontWeight.bold,
                               color: Colorstheam.nobelblack,
                             ),
@@ -315,8 +311,8 @@ class Wishlistview extends GetView<Wishlistcontroller> {
                               Text(
                                 'Private',
                                 style: TextStyle(
-                                  fontFamily: 'DMSans',
                                   fontSize: 13.sp,
+                                  fontFamily: 'DMSans',
                                   color: Colorstheam.grey,
                                 ),
                               ),
@@ -324,8 +320,8 @@ class Wishlistview extends GetView<Wishlistcontroller> {
                               Text(
                                 '${products.length} products',
                                 style: TextStyle(
-                                  fontFamily: 'DMSans',
                                   fontSize: 13.sp,
+                                  fontFamily: 'DMSans',
                                   color: Colorstheam.grey,
                                 ),
                               ),
@@ -410,8 +406,8 @@ class Wishlistview extends GetView<Wishlistcontroller> {
                     child: Text(
                       'Add All to Cart',
                       style: TextStyle(
-                        fontFamily: 'DMSans',
                         fontSize: 15.sp,
+                        fontFamily: 'DMSans',
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -440,7 +436,7 @@ class Wishlistview extends GetView<Wishlistcontroller> {
                 fontSize: 18.sp,
                 fontFamily: 'DMSans',
                 fontWeight: FontWeight.w600,
-                color: Colorstheam.black,
+                color: Colorstheam.nobelblack,
               ),
               textAlign: TextAlign.center,
             ),
@@ -461,8 +457,8 @@ class Wishlistview extends GetView<Wishlistcontroller> {
               child: Text(
                 'MY WISHLISTS',
                 style: TextStyle(
-                  fontFamily: 'Urbanist',
                   fontSize: 22.sp,
+                  fontFamily: 'Urbanist',
                   fontWeight: FontWeight.bold,
                   color: Colorstheam.nobelblack,
                 ),
@@ -516,8 +512,8 @@ class Wishlistview extends GetView<Wishlistcontroller> {
                           style: TextStyle(
                             fontSize: 14.sp,
                             fontFamily: 'DMSans',
-                            fontWeight: FontWeight.w600,
                             color: Colorstheam.black,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                       ],
@@ -631,8 +627,8 @@ class Wishlistview extends GetView<Wishlistcontroller> {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontFamily: 'DMSans',
                                 fontSize: 14.sp,
+                                fontFamily: 'DMSans',
                                 fontWeight: FontWeight.w600,
                                 color: Colorstheam.nobelblack,
                               ),
@@ -695,19 +691,19 @@ class Wishlistview extends GetView<Wishlistcontroller> {
                                           Text(
                                             'YOUR COLLECTION',
                                             style: TextStyle(
-                                              fontFamily: 'DMSans',
                                               fontSize: 9.sp,
-                                              fontWeight: FontWeight.w700,
                                               letterSpacing: 1.1,
+                                              fontFamily: 'DMSans',
                                               color: Colorstheam.grey,
+                                              fontWeight: FontWeight.w700,
                                             ),
                                           ),
                                           SizedBox(height: 4.h),
                                           Text(
                                             'Wishlist options',
                                             style: TextStyle(
-                                              fontFamily: 'DMSans',
                                               fontSize: 15.sp,
+                                              fontFamily: 'DMSans',
                                               fontWeight: FontWeight.w700,
                                               color: Colorstheam.nobelblack,
                                             ),
@@ -841,8 +837,8 @@ class Wishlistview extends GetView<Wishlistcontroller> {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontFamily: 'DMSans',
                   fontSize: 12.sp,
+                  fontFamily: 'DMSans',
                   fontWeight: FontWeight.w600,
                   color: titleColor ?? Colorstheam.nobelblack,
                 ),
@@ -853,10 +849,10 @@ class Wishlistview extends GetView<Wishlistcontroller> {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontFamily: 'DMSans',
                   fontSize: 10.sp,
-                  fontWeight: FontWeight.w400,
+                  fontFamily: 'DMSans',
                   color: Colorstheam.grey,
+                  fontWeight: FontWeight.w400,
                 ),
               ),
             ],
@@ -992,8 +988,8 @@ class Wishlistview extends GetView<Wishlistcontroller> {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                fontFamily: "DMSans",
                 fontSize: 14.sp,
+                fontFamily: "DMSans",
                 fontWeight: FontWeight.w600,
                 color: Colorstheam.nobelblack,
               ),
@@ -1058,8 +1054,8 @@ class Wishlistview extends GetView<Wishlistcontroller> {
                     Text(
                       "Move to Bag",
                       style: TextStyle(
-                        fontFamily: "DMSans",
                         fontSize: 14.sp,
+                        fontFamily: "DMSans",
                         fontWeight: FontWeight.w500,
                         color: Colorstheam.nobelblack,
                       ),
@@ -1189,8 +1185,8 @@ class _CreateWishlistSheetState extends State<_CreateWishlistSheet> {
               Text(
                 'Create New Wishlist',
                 style: TextStyle(
-                  fontFamily: 'Urbanist',
                   fontSize: 22.sp,
+                  fontFamily: 'Urbanist',
                   fontWeight: FontWeight.bold,
                   color: Colorstheam.nobelblack,
                 ),
@@ -1200,8 +1196,8 @@ class _CreateWishlistSheetState extends State<_CreateWishlistSheet> {
                 'Give your wishlist a name to organize '
                     'your favorite products.',
                 style: TextStyle(
-                  fontFamily: 'DMSans',
                   fontSize: 14.sp,
+                  fontFamily: 'DMSans',
                   color: Colorstheam.grey,
                 ),
               ),
@@ -1349,8 +1345,8 @@ class _RenameWishlistDialogState extends State<RenameWishlistDialog> {
             Text(
               'Rename wishlist',
               style: TextStyle(
-                fontFamily: 'Urbanist',
                 fontSize: 22.sp,
+                fontFamily: 'Urbanist',
                 fontWeight: FontWeight.w700,
                 color: Colorstheam.nobelblack,
               ),
@@ -1359,8 +1355,8 @@ class _RenameWishlistDialogState extends State<RenameWishlistDialog> {
             Text(
               'Give your wishlist a new name.',
               style: TextStyle(
-                fontFamily: 'DMSans',
                 fontSize: 12.sp,
+                fontFamily: 'DMSans',
                 color: Colorstheam.grey,
               ),
             ),
@@ -1373,8 +1369,8 @@ class _RenameWishlistDialogState extends State<RenameWishlistDialog> {
               textInputAction: TextInputAction.done,
               onSubmitted: (_) => _save(),
               style: TextStyle(
-                fontFamily: 'DMSans',
                 fontSize: 14.sp,
+                fontFamily: 'DMSans',
                 fontWeight: FontWeight.w500,
                 color: Colorstheam.nobelblack,
               ),
@@ -1413,8 +1409,8 @@ class _RenameWishlistDialogState extends State<RenameWishlistDialog> {
                     child: Text(
                       'Cancel',
                       style: TextStyle(
-                        fontFamily: 'DMSans',
                         fontSize: 13.sp,
+                        fontFamily: 'DMSans',
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -1437,8 +1433,8 @@ class _RenameWishlistDialogState extends State<RenameWishlistDialog> {
                       child: Text(
                         'Save changes',
                         style: TextStyle(
-                          fontFamily: 'DMSans',
                           fontSize: 12.sp,
+                          fontFamily: 'DMSans',
                           fontWeight: FontWeight.w600,
                         ),
                       ),

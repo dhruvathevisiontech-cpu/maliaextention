@@ -1,13 +1,3 @@
-
-// ignore_for_file: prefer_const_constructors_in_immutables
-
-/// ------------------------------------------------------------
-/// Change Log
-/// ------------------------------------------------------------
-/// 2026-08-06
-/// - Build This Screen
-/// ------------------------------------------------------------
-
 import 'package:get/get.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -21,7 +11,6 @@ import 'package:maliaextention/apps/module/Authentication/accountoption/controll
 
 class Accountoptionview extends GetView<Accountoptioncontroller> {
   Accountoptionview({super.key});
-
   @override
   Widget build(BuildContext context) {
     return AnnotatedRegion<SystemUiOverlayStyle>(
@@ -90,11 +79,9 @@ class Accountoptionview extends GetView<Accountoptioncontroller> {
               ),
             ),
           ),
-
           body: LayoutBuilder(
             builder: (context, constraints) {
               final bool isTablet = constraints.maxWidth >= 600;
-
               return SingleChildScrollView(
                 physics: const BouncingScrollPhysics(),
                 child: Align(
@@ -104,63 +91,48 @@ class Accountoptionview extends GetView<Accountoptioncontroller> {
                       maxWidth: isTablet ? 620 : double.infinity,
                     ),
                     child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: isTablet ? 28 : 16,
-                      ),
+                      padding: EdgeInsets.symmetric(horizontal: isTablet ? 28 : 16,),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
+                        children: <Widget>[
                           SizedBox(height: isTablet ? 36 : 20.h),
-
-                          // Create Account title
                           Text(
                             Apptext.createaccount,
                             style: TextStyle(
-                              fontSize: isTablet ? 38 : 30.sp,
                               fontFamily: "Urbanist",
-                              fontWeight: FontWeight.bold,
                               color: Colorstheam.black,
+                              fontWeight: FontWeight.bold,
+                              fontSize: isTablet ? 38 : 30.sp,
                             ),
                           ),
-
-                          // Subtitle
                           Text(
                             Apptext.subtitle,
                             style: TextStyle(
-                              fontSize: isTablet ? 18 : 16.sp,
                               fontFamily: "DMSans",
-                              fontWeight: FontWeight.w400,
                               color: Colorstheam.black,
+                              fontWeight: FontWeight.w400,
+                              fontSize: isTablet ? 18 : 16.sp,
                             ),
                           ),
-
                           SizedBox(height: isTablet ? 28 : 18.h),
-
-                          // Professional stylist heading
                           Center(
                             child: Text(
                               Apptext.areyouprosytlist,
                               textAlign: TextAlign.center,
                               style: TextStyle(
-                                fontSize: isTablet ? 27 : 22.sp,
                                 fontFamily: "Urbanist",
                                 fontWeight: FontWeight.bold,
                                 color: Colorstheam.nobelblack,
+                                fontSize: isTablet ? 27 : 22.sp,
                               ),
                             ),
                           ),
-
                           SizedBox(height: isTablet ? 18 : 12.h),
-
-                          // Professional stylist card
-                          Obx(
-                                () => _optionCard(
+                          Obx(() => _optionCard(
                               isTablet: isTablet,
-                              selected:
-                              controller.selectedOption.value == 0,
+                              selected: controller.selectedOption.value == 0,
                               title: "Yes, I’m a Licensed Stylist",
-                              description:
-                              "Unlock pro pricing, exclusive education resources, and early access to new collections.",
+                              description: "Unlock pro pricing, exclusive education resources, and early access to new collections.",
                               buttonText: "Pro Stylist Registration",
                               onTap: () {
                                 HapticFeedback.lightImpact();
@@ -171,18 +143,12 @@ class Accountoptionview extends GetView<Accountoptioncontroller> {
                               },
                             ),
                           ),
-
                           SizedBox(height: isTablet ? 20 : 16.h),
-
-                          // Consumer card
-                          Obx(
-                                () => _optionCard(
+                          Obx(() => _optionCard(
                               isTablet: isTablet,
-                              selected:
-                              controller.selectedOption.value == 1,
+                              selected: controller.selectedOption.value == 1,
                               title: "No, I’m a Consumer",
-                              description:
-                              "Create a basic account to browse collections and purchase premium hair extensions.",
+                              description: "Create a basic account to browse collections and purchase premium hair extensions.",
                               buttonText: "Create Your Account",
                               onTap: () {
                                 HapticFeedback.lightImpact();
@@ -191,29 +157,26 @@ class Accountoptionview extends GetView<Accountoptioncontroller> {
                               },
                             ),
                           ),
-
                           SizedBox(height: isTablet ? 34 : 28.h),
-
-                          // Sign in
                           Center(
                             child: RichText(
                               textAlign: TextAlign.center,
                               text: TextSpan(
                                 text: "Have an account?",
                                 style: TextStyle(
-                                  fontSize: isTablet ? 17 : 16.sp,
-                                  fontWeight: FontWeight.w400,
                                   fontFamily: "DMSans",
+                                  fontWeight: FontWeight.w400,
                                   color: Colorstheam.nobelblack,
+                                  fontSize: isTablet ? 17 : 16.sp,
                                 ),
                                 children: [
                                   TextSpan(
                                     text: " Sign in",
                                     style: TextStyle(
-                                      fontSize: isTablet ? 17 : 16.sp,
-                                      color: Colorstheam.nobelblack,
-                                      fontWeight: FontWeight.bold,
                                       fontFamily: "DMSans",
+                                      fontWeight: FontWeight.bold,
+                                      color: Colorstheam.nobelblack,
+                                      fontSize: isTablet ? 17 : 16.sp,
                                     ),
                                     recognizer: TapGestureRecognizer()
                                       ..onTap = () {
@@ -224,7 +187,6 @@ class Accountoptionview extends GetView<Accountoptioncontroller> {
                               ),
                             ),
                           ),
-
                           SizedBox(height: isTablet ? 36 : 24.h),
                         ],
                       ),
@@ -238,7 +200,6 @@ class Accountoptionview extends GetView<Accountoptioncontroller> {
       ),
     );
   }
-
   Widget _optionCard({
     required bool isTablet,
     required bool selected,
@@ -252,58 +213,43 @@ class Accountoptionview extends GetView<Accountoptioncontroller> {
       child: Container(
         width: double.infinity,
         height: isTablet ? 220 : 186.h,
-        padding: EdgeInsets.symmetric(
-          horizontal: isTablet ? 20 : 10,
-          vertical: isTablet ? 18 : 14.h,
-        ),
+        padding: EdgeInsets.symmetric(horizontal: isTablet ? 20 : 10, vertical: isTablet ? 18 : 14.h),
         decoration: BoxDecoration(
-          color: selected
-              ? Colorstheam.nobelblack
-              : Colorstheam.white,
+          color: selected ? Colorstheam.nobelblack : Colorstheam.white,
           border: Border.all(
             color: Colorstheam.nobelblack,
           ),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
+          children: <Widget>[
             Text(
               title,
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: isTablet ? 25 : 22.sp,
                 fontFamily: "Urbanist",
                 fontWeight: FontWeight.bold,
-                color: selected
-                    ? Colorstheam.clusterwhite
-                    : Colorstheam.nobelblack,
+                fontSize: isTablet ? 25 : 22.sp,
+                color: selected ? Colorstheam.clusterwhite : Colorstheam.nobelblack,
               ),
             ),
-
             Text(
               description,
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: isTablet ? 16 : 14.sp,
                 fontFamily: "Urbanist",
                 fontWeight: FontWeight.w500,
-                color: selected
-                    ? Colorstheam.clusterwhite
-                    : Colorstheam.nobelblack,
+                fontSize: isTablet ? 16 : 14.sp,
+                color: selected ? Colorstheam.clusterwhite : Colorstheam.nobelblack,
               ),
             ),
-
             Container(
               width: double.infinity,
               height: isTablet ? 50 : 44.h,
               decoration: BoxDecoration(
-                color: selected
-                    ? Colorstheam.clusterwhite
-                    : Colorstheam.white,
+                color: selected ? Colorstheam.clusterwhite : Colorstheam.white,
                 border: Border.all(
-                  color: selected
-                      ? Colorstheam.clusterwhite
-                      : Colorstheam.nobelblack,
+                  color: selected ? Colorstheam.clusterwhite : Colorstheam.nobelblack,
                   width: 1,
                 ),
               ),
@@ -312,10 +258,10 @@ class Accountoptionview extends GetView<Accountoptioncontroller> {
                   buttonText,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: isTablet ? 17 : 16.sp,
                     fontFamily: "DMSans",
                     fontWeight: FontWeight.bold,
                     color: Colorstheam.nobelblack,
+                    fontSize: isTablet ? 17 : 16.sp,
                   ),
                 ),
               ),

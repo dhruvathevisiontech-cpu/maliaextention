@@ -45,7 +45,7 @@ class Addresslistview extends GetView<Addresslistcontroller> {
               left: screensize.width * 0.04,
             ),
             child: Row(
-              children: [
+              children: <Widget>[
                 _backButton(),
                 SizedBox(width: 12.w),
                 Text(
@@ -93,7 +93,7 @@ class Addresslistview extends GetView<Addresslistcontroller> {
                   final quantity = cartController.totalQuantity;
                   return Stack(
                     clipBehavior: Clip.none,
-                    children: [
+                    children: <Widget>[
                       SvgPicture.asset(
                         "asset/svg/cart.svg",
                         height: 22.h,
@@ -152,7 +152,7 @@ class Addresslistview extends GetView<Addresslistcontroller> {
                 padding: EdgeInsets.symmetric(horizontal: 25.w),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
+                  children: <Widget>[
                     Text(
                       controller.errorMessage.value,
                       textAlign: TextAlign.center,
@@ -180,21 +180,14 @@ class Addresslistview extends GetView<Addresslistcontroller> {
               ),
             );
           }
-
           if (controller.addresses.isEmpty) {
             return _emptyAddressView();
           }
-
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
+            children: <Widget>[
               Padding(
-                padding: EdgeInsets.fromLTRB(
-                  16.w,
-                  20.h,
-                  16.w,
-                  0,
-                ),
+                padding: EdgeInsets.fromLTRB(16.w, 20.h, 16.w, 0,),
                 child: Text(
                   Apptext.selectanaddress,
                   style: TextStyle(
@@ -288,7 +281,7 @@ class Addresslistview extends GetView<Addresslistcontroller> {
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
+                  children: <Widget>[
                     Container(
                       width: 25.w,
                       height: 25.h,
@@ -378,10 +371,10 @@ class Addresslistview extends GetView<Addresslistcontroller> {
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
+          children: <Widget>[
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
+              children: <Widget>[
                 _addressTypeBadge(
                   address["type"] ?? "ADDRESS",
                 ),
@@ -468,9 +461,9 @@ class Addresslistview extends GetView<Addresslistcontroller> {
             SizedBox(height: 9.h),
             Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
+                children: <Widget>[
                   Row(
-                    children: [
+                    children: <Widget>[
                       Icon(
                         Icons.check_circle_outline_rounded,
                         size: 15.sp,
@@ -524,7 +517,7 @@ class Addresslistview extends GetView<Addresslistcontroller> {
             ),
             SizedBox(height: 12.h),
             Row(
-              children: [
+              children: <Widget>[
                 Expanded(
                   child: _addressAction(
                     title: "Edit Address",
@@ -653,7 +646,7 @@ class Addresslistview extends GetView<Addresslistcontroller> {
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
-          children: [
+          children: <Widget>[
             Container(
               width: 74.w,
               height: 74.w,
@@ -719,7 +712,7 @@ class Addresslistview extends GetView<Addresslistcontroller> {
           child: SafeArea(
             child: Column(
               mainAxisSize: MainAxisSize.min,
-              children: [
+              children: <Widget>[
                 Container(
                   width: 38.w,
                   height: 4.h,
@@ -750,7 +743,7 @@ class Addresslistview extends GetView<Addresslistcontroller> {
                 ),
                 SizedBox(height: 24.h),
                 Row(
-                  children: [
+                  children: <Widget>[
                     Expanded(
                       child: GestureDetector(
                         onTap: () {

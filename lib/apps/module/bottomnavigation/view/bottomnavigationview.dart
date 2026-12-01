@@ -16,18 +16,46 @@ class Bottomnavigationview extends GetView<Bottomnavigationcontroller> {
         },
         child: Scaffold(
           backgroundColor: Colorstheam.white,
+
           body: Obx(() {
+            NavigationDebug.log(
+              'IndexedStack BUILD START | index=${controller.selectedIndex.value}',
+            );
+
+            final stopwatch = Stopwatch()..start();
+
+            final pages = [
+              controller.visitedTabs.contains(0)
+                  ? controller.currentHomePage
+                  : const SizedBox.shrink(),
+
+              controller.visitedTabs.contains(1)
+                  ? controller.currentCollectionPage
+                  : const SizedBox.shrink(),
+
+              controller.visitedTabs.contains(2)
+                  ? controller.currentWishlist
+                  : const SizedBox.shrink(),
+
+              controller.visitedTabs.contains(3)
+                  ? controller.currentEducationPage
+                  : const SizedBox.shrink(),
+
+              controller.visitedTabs.contains(4)
+                  ? controller.currentPofile
+                  : const SizedBox.shrink(),
+            ];
+
+            NavigationDebug.log(
+              'IndexedStack CHILDREN CREATED | ${stopwatch.elapsedMilliseconds}ms',
+            );
+
             return IndexedStack(
               index: controller.selectedIndex.value,
-              children: [
-                controller.currentHomePage,
-                controller.currentCollectionPage,
-                controller.currentWishlist,
-                controller.currentEducationPage,
-                controller.currentPofile,
-              ],
+              children: pages,
             );
           }),
+
           bottomNavigationBar: Obx(() {
             return Container(
               height: 72.h,
@@ -75,10 +103,21 @@ class Bottomnavigationview extends GetView<Bottomnavigationcontroller> {
     final bool isSelected = controller.selectedIndex.value == index;
     return Expanded(
       child: GestureDetector(
+
         onTap: () {
+          NavigationDebug.log('TAP START | $label');
+
           HapticFeedback.lightImpact();
-          controller.selectedIndex.value = index;
+
+          final stopwatch = Stopwatch()..start();
+
+          controller.changeIndex(index);
+
+          NavigationDebug.log(
+            'TAP END | $label | ${stopwatch.elapsedMilliseconds}ms',
+          );
         },
+
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 300),
           curve: Curves.easeOutCubic,
@@ -113,8 +152,8 @@ class Bottomnavigationview extends GetView<Bottomnavigationcontroller> {
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        fontFamily: "Urbanist",
                         fontSize: 12.sp,
+                        fontFamily: "Urbanist",
                         fontWeight: FontWeight.w600,
                         color: Colorstheam.clusterwhite,
                       ),

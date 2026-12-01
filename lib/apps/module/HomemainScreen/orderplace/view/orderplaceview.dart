@@ -10,7 +10,6 @@ import 'package:maliaextention/apps/module/HomemainScreen/orderplace/controller/
 
 class Orderplaceview extends GetView<Orderplacecontroller> {
   const Orderplaceview({super.key});
-
   @override
   Widget build(BuildContext context) {
     final Size screensize = MediaQuery.of(context).size;
@@ -39,7 +38,7 @@ class Orderplaceview extends GetView<Orderplacecontroller> {
           title: Padding(
             padding: EdgeInsets.only(left: screensize.width * 0.04),
             child: Row(
-              children: [
+              children: <Widget>[
                 _backButton(),
                 SizedBox(width: 12.w),
                 Text(

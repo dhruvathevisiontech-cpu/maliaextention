@@ -84,6 +84,7 @@ class Bottomnavigationcontroller extends GetxController {
   var currentPage = PageType.list.obs;
   var selectedCollectionIndex = 0.obs;
   var selectedCollectionName = ''.obs;
+  final RxSet<int> visitedTabs = <int>{0}.obs;
   final Rxn<Map<String, String>> selectedProduct = Rxn<Map<String, String>>();
   void openProductDetails(Map<String, String> product) {
     selectedProduct.value = product;
@@ -97,19 +98,36 @@ class Bottomnavigationcontroller extends GetxController {
   }
 
   void changeIndex(int index) {
-    if ((index == 0 || index == 1 || index == 2||index == 3||index == 4)) {
-      selectedIndex.value = index;
-      currentPage.value = PageType.list;
+    NavigationDebug.log(
+      'changeIndex START | old=${selectedIndex.value} | new=$index',
+    );
+
+    if (index < 0 || index > 4) {
+      NavigationDebug.log('INVALID TAB INDEX: $index');
       return;
     }
-    selectedIndex.value = index;
-    currentPage.value = PageType.list;
-  }
 
+    selectedIndex.value = index;
+
+    NavigationDebug.log(
+      'changeIndex END | selected=${selectedIndex.value}',
+    );
+
+    visitedTabs.add(index);
+  }
   @override
   void onInit() {
-    // TODO: implement onInit
     super.onInit();
+
+    NavigationDebug.log('Bottomnavigationcontroller onInit START');
+
+    ever<int>(selectedIndex, (index) {
+      NavigationDebug.log(
+        'selectedIndex OBSERVER: $index',
+      );
+    });
+
+    NavigationDebug.log('Bottomnavigationcontroller onInit END');
   }
   Widget get currentCollectionPage {
     switch (currentPage.value) {
@@ -337,5 +355,15 @@ class Bottomnavigationcontroller extends GetxController {
       default:
         return Homeview();
     }
+  }
+}
+
+class NavigationDebug {
+  static final Stopwatch _watch = Stopwatch()..start();
+
+  static void log(String message) {
+    debugPrint(
+      '[NAV ${_watch.elapsedMilliseconds}ms] $message',
+    );
   }
 }

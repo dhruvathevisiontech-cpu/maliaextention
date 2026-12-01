@@ -459,9 +459,9 @@ class Viewcart extends GetView<Viewcartcontroller> {
                     "Processing...",
                     style: TextStyle(
                       fontSize: 13.sp,
+                      letterSpacing: 0.8,
                       fontFamily: "DMSans",
                       fontWeight: FontWeight.w700,
-                      letterSpacing: 0.8,
                       color: Colorstheam.clusterwhite,
                     ),
                   ),
@@ -475,9 +475,9 @@ class Viewcart extends GetView<Viewcartcontroller> {
                     "APPLY",
                     style: TextStyle(
                       fontSize: 13.sp,
+                      letterSpacing: 0.8,
                       fontFamily: "DMSans",
                       fontWeight: FontWeight.w700,
-                      letterSpacing: 0.8,
                       color: Colorstheam.clusterwhite,
                     ),
                   ),
@@ -509,11 +509,11 @@ class Viewcart extends GetView<Viewcartcontroller> {
                   Text(
                     controller.appliedPromoCode.value,
                     style: TextStyle(
-                      fontFamily: "DMSans",
                       fontSize: 12.sp,
-                      fontWeight: FontWeight.w700,
                       letterSpacing: 0.6,
+                      fontFamily: "DMSans",
                       color: Colorstheam.white,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                   SizedBox(width: 14.w),
@@ -565,8 +565,8 @@ class Viewcart extends GetView<Viewcartcontroller> {
                     Text(
                       Apptext.deliveryto,
                       style: TextStyle(
-                        fontFamily: "DMSans",
                         fontSize: 13.sp,
+                        fontFamily: "DMSans",
                         fontWeight: FontWeight.w600,
                         color: Colorstheam.dimgrey,
                       ),
@@ -576,11 +576,11 @@ class Viewcart extends GetView<Viewcartcontroller> {
                 Text(
                   "DELIVERY ADDRESS",
                   style: TextStyle(
-                    fontFamily: "DMSans",
                     fontSize: 9.sp,
-                    fontWeight: FontWeight.w700,
                     letterSpacing: 1,
+                    fontFamily: "DMSans",
                     color: Colorstheam.dimgrey,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ],
@@ -592,8 +592,8 @@ class Viewcart extends GetView<Viewcartcontroller> {
                   child: Text(
                     "Jems",
                     style: TextStyle(
-                      fontFamily: "Urbanist",
                       fontSize: 17.sp,
+                      fontFamily: "Urbanist",
                       fontWeight: FontWeight.w700,
                       color: Colorstheam.nobelblack,
                     ),
@@ -616,10 +616,10 @@ class Viewcart extends GetView<Viewcartcontroller> {
                     child: Text(
                       "EDIT",
                       style: TextStyle(
-                        fontFamily: "DMSans",
                         fontSize: 10.sp,
-                        fontWeight: FontWeight.bold,
                         letterSpacing: 0.7,
+                        fontFamily: "DMSans",
+                        fontWeight: FontWeight.bold,
                         color: Colorstheam.nobelblack,
                       ),
                     ),
@@ -633,11 +633,11 @@ class Viewcart extends GetView<Viewcartcontroller> {
                   "City, State, Country - Zip Code.\n"
                   "+1 12345 67890",
               style: TextStyle(
-                fontFamily: "DMSans",
-                fontSize: 12.sp,
                 height: 1.6,
-                fontWeight: FontWeight.w500,
+                fontSize: 12.sp,
+                fontFamily: "DMSans",
                 color: Colorstheam.dimgrey,
+                fontWeight: FontWeight.w500,
               ),
             ),
             SizedBox(height: 14.h),
@@ -678,10 +678,10 @@ class Viewcart extends GetView<Viewcartcontroller> {
                       child: Text(
                         "Use this address for delivery",
                         style: TextStyle(
-                          fontFamily: "DMSans",
                           fontSize: 11.sp,
-                          fontWeight: FontWeight.w500,
+                          fontFamily: "DMSans",
                           color: Colorstheam.dimgrey,
+                          fontWeight: FontWeight.w500,
                         ),
                       ),
                     ),
@@ -703,10 +703,10 @@ class Viewcart extends GetView<Viewcartcontroller> {
                   child: Text(
                     Apptext.addnewaddress,
                     style: TextStyle(
-                      fontFamily: "DMSans",
                       fontSize: 13.sp,
-                      fontWeight: FontWeight.bold,
+                      fontFamily: "DMSans",
                       color: Colorstheam.white,
+                      fontWeight: FontWeight.bold,
                     ),
                   ),
                 ),
@@ -769,10 +769,10 @@ class Viewcart extends GetView<Viewcartcontroller> {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontFamily: "Urbanist",
-                    fontSize: 15.sp,
-                    fontWeight: FontWeight.w700,
                     height: 1.3,
+                    fontSize: 15.sp,
+                    fontFamily: "Urbanist",
+                    fontWeight: FontWeight.w700,
                     color: Colorstheam.nobelblack,
                   ),
                 ),
@@ -780,8 +780,8 @@ class Viewcart extends GetView<Viewcartcontroller> {
                 Text(
                   '$currencyCode ${price.toStringAsFixed(2)}',
                   style: TextStyle(
-                    fontFamily: "DMSans",
                     fontSize: 14.sp,
+                    fontFamily: "DMSans",
                     fontWeight: FontWeight.w700,
                     color: Colorstheam.nobelblack,
                   ),
@@ -836,8 +836,8 @@ class Viewcart extends GetView<Viewcartcontroller> {
                                 quantity.toString(),
                                 key: ValueKey('$lineId-$quantity'),
                                 style: TextStyle(
-                                  fontFamily: "Urbanist",
                                   fontSize: 13.sp,
+                                  fontFamily: "Urbanist",
                                   fontWeight: FontWeight.w500,
                                   color: Colorstheam.nobelblack,
                                 ),
@@ -1017,10 +1017,10 @@ class Viewcart extends GetView<Viewcartcontroller> {
                             "ADD",
                             style: TextStyle(
                               fontSize: 10.sp,
-                              fontFamily: "DMSans",
-                              fontWeight: FontWeight.w700,
                               letterSpacing: 0.8,
+                              fontFamily: "DMSans",
                               color: Colorstheam.white,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
                         ),
@@ -1193,12 +1193,10 @@ class Viewcart extends GetView<Viewcartcontroller> {
                       SizedBox(width: 9.w),
                       Expanded(
                         child: Text(
-                          freeShippingUnlocked
-                              ? "You've unlocked free shipping!"
-                              : "Spend \$${remaining.toStringAsFixed(2)} more to reach free shipping!",
+                          freeShippingUnlocked ? "You've unlocked free shipping!" : "Spend \$${remaining.toStringAsFixed(2)} more to reach free shipping!",
                           style: TextStyle(
-                            fontFamily: "DMSans",
                             fontSize: 13.sp,
+                            fontFamily: "DMSans",
                             fontWeight: FontWeight.w700,
                             color: Colorstheam.nobelblack,
                           ),
@@ -1229,8 +1227,8 @@ class Viewcart extends GetView<Viewcartcontroller> {
             Text(
               "Price Details",
               style: TextStyle(
-                fontFamily: "Urbanist",
                 fontSize: 19.sp,
+                fontFamily: "Urbanist",
                 fontWeight: FontWeight.w700,
                 color: Colorstheam.nobelblack,
               ),
@@ -1242,16 +1240,16 @@ class Viewcart extends GetView<Viewcartcontroller> {
                 Text(
                   "Subtotal ($quantity ${quantity == 1 ? 'item' : 'items'})",
                   style: TextStyle(
-                    fontFamily: "DMSans",
                     fontSize: 13.sp,
+                    fontFamily: "DMSans",
                     color: Colorstheam.dimgrey,
                   ),
                 ),
                 Text(
                   "\$${subtotal.toStringAsFixed(2)}",
                   style: TextStyle(
-                    fontFamily: "DMSans",
                     fontSize: 14.sp,
+                    fontFamily: "DMSans",
                     fontWeight: FontWeight.w600,
                     color: Colorstheam.nobelblack,
                   ),
@@ -1265,20 +1263,16 @@ class Viewcart extends GetView<Viewcartcontroller> {
                 Text(
                   "Shipping Charges",
                   style: TextStyle(
-                    fontFamily: "DMSans",
                     fontSize: 13.sp,
+                    fontFamily: "DMSans",
                     color: Colorstheam.dimgrey,
                   ),
                 ),
                 Text(
-                  !hasShippingOption
-                      ? "Calculated after address"
-                      : shippingCharges == 0
-                      ? "FREE"
-                      : "\$${shippingCharges.toStringAsFixed(2)}",
+                  !hasShippingOption ? "Calculated after address" : shippingCharges == 0 ? "FREE" : "\$${shippingCharges.toStringAsFixed(2)}",
                   style: TextStyle(
-                    fontFamily: "DMSans",
                     fontSize: 14.sp,
+                    fontFamily: "DMSans",
                     fontWeight: FontWeight.w600,
                     color: Colorstheam.nobelblack,
                   ),
@@ -1297,8 +1291,8 @@ class Viewcart extends GetView<Viewcartcontroller> {
                 Text(
                   "Estimated total",
                   style: TextStyle(
-                    fontFamily: "Urbanist",
                     fontSize: 16.sp,
+                    fontFamily: "Urbanist",
                     fontWeight: FontWeight.w700,
                     color: Colorstheam.nobelblack,
                   ),
@@ -1306,8 +1300,8 @@ class Viewcart extends GetView<Viewcartcontroller> {
                 Text(
                   "\$${total.toStringAsFixed(2)} USD",
                   style: TextStyle(
-                    fontFamily: "Urbanist",
                     fontSize: 18.sp,
+                    fontFamily: "Urbanist",
                     fontWeight: FontWeight.w800,
                     color: Colorstheam.nobelblack,
                   ),
@@ -1320,8 +1314,8 @@ class Viewcart extends GetView<Viewcartcontroller> {
             Text(
               "Taxes and final shipping charges may be confirmed at checkout.",
               style: TextStyle(
-                fontFamily: "DMSans",
                 fontSize: 11.sp,
+                fontFamily: "DMSans",
                 color: Colorstheam.dimgrey,
               ),
             ),
@@ -1364,8 +1358,8 @@ class Viewcart extends GetView<Viewcartcontroller> {
                 Text(
                   "Checkout+",
                   style: TextStyle(
-                    fontFamily: "Urbanist",
                     fontSize: 17.sp,
+                    fontFamily: "Urbanist",
                     fontWeight: FontWeight.w700,
                     color: Colorstheam.nobelblack,
                   ),
@@ -1373,8 +1367,8 @@ class Viewcart extends GetView<Viewcartcontroller> {
                 Text(
                   "$currencyCode ${price.toStringAsFixed(2)}",
                   style: TextStyle(
-                    fontFamily: "DMSans",
                     fontSize: 15.sp,
+                    fontFamily: "DMSans",
                     fontWeight: FontWeight.w700,
                     color: Colorstheam.nobelblack,
                   ),
@@ -1385,8 +1379,8 @@ class Viewcart extends GetView<Viewcartcontroller> {
             Text(
               "Unlock free returns",
               style: TextStyle(
-                fontFamily: "DMSans",
                 fontSize: 13.sp,
+                fontFamily: "DMSans",
                 fontWeight: FontWeight.w500,
                 color: Colorstheam.dimgrey,
               ),
@@ -1407,8 +1401,8 @@ class Viewcart extends GetView<Viewcartcontroller> {
                           title: Text(
                             "Checkout+",
                             style: TextStyle(
-                              fontFamily: "Urbanist",
                               fontSize: 19.sp,
+                              fontFamily: "Urbanist",
                               fontWeight: FontWeight.w700,
                               color: Colorstheam.nobelblack,
                             ),
@@ -1418,9 +1412,9 @@ class Viewcart extends GetView<Viewcartcontroller> {
                                 "Add Checkout+ to your order to enjoy "
                                 "this benefit.",
                             style: TextStyle(
-                              fontFamily: "DMSans",
-                              fontSize: 13.sp,
                               height: 1.5,
+                              fontSize: 13.sp,
+                              fontFamily: "DMSans",
                               color: Colorstheam.dimgrey,
                             ),
                           ),
@@ -1443,24 +1437,19 @@ class Viewcart extends GetView<Viewcartcontroller> {
                     child: Text(
                       "Learn more about Checkout+",
                       style: TextStyle(
-                        fontFamily: "DMSans",
                         fontSize: 12.sp,
+                        fontFamily: "DMSans",
                         fontWeight: FontWeight.w600,
-                        decoration: TextDecoration.underline,
                         color: Colorstheam.nobelblack,
+                        decoration: TextDecoration.underline,
                       ),
                     ),
                   ),
                 ),
-
                 SizedBox(width: 12.w),
-
                 GestureDetector(
-                  onTap: isUpdating
-                      ? null
-                      : () async {
+                  onTap: isUpdating ? null : () async {
                     HapticFeedback.lightImpact();
-
                     if (isAdded) {
                       await cartController.removeCheckoutPlus();
                     } else {
@@ -1471,29 +1460,24 @@ class Viewcart extends GetView<Viewcartcontroller> {
                     width: 94.w,
                     height: 38.h,
                     alignment: Alignment.center,
-                    color: isUpdating
-                        ? Colorstheam.grey
-                        : Colorstheam.nobelblack,
-                    child: isUpdating
-                        ? SizedBox(
+                    color: isUpdating ? Colorstheam.grey : Colorstheam.nobelblack,
+                    child: isUpdating ? SizedBox(
                       width: 16.w,
                       height: 16.w,
                       child: CircularProgressIndicator(
                         strokeWidth: 2,
-                        valueColor:
-                        AlwaysStoppedAnimation<Color>(
+                        valueColor: AlwaysStoppedAnimation<Color>(
                           Colorstheam.white,
                         ),
                       ),
-                    )
-                        : Text(
+                    ) : Text(
                       isAdded ? "REMOVE" : "ADD",
                       style: TextStyle(
-                        fontFamily: "DMSans",
                         fontSize: 12.sp,
-                        fontWeight: FontWeight.w700,
                         letterSpacing: 0.7,
+                        fontFamily: "DMSans",
                         color: Colorstheam.white,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ),
@@ -1505,7 +1489,6 @@ class Viewcart extends GetView<Viewcartcontroller> {
       );
     });
   }
-
   Widget _buildBottomCheckoutBar() {
     final cartController = controller.cartController;
     return Obx(() {
@@ -1535,19 +1518,19 @@ class Viewcart extends GetView<Viewcartcontroller> {
                   Text(
                     "TOTAL AMOUNT",
                     style: TextStyle(
-                      fontFamily: "DMSans",
                       fontSize: 10.sp,
-                      fontWeight: FontWeight.w600,
                       letterSpacing: 0.8,
+                      fontFamily: "DMSans",
                       color: Colorstheam.dimgrey,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                   SizedBox(height: 3.h),
                   Text(
                     "\$${total.toStringAsFixed(2)}",
                     style: TextStyle(
-                      fontFamily: "Urbanist",
                       fontSize: 21.sp,
+                      fontFamily: "Urbanist",
                       fontWeight: FontWeight.w800,
                       color: Colorstheam.nobelblack,
                     ),
@@ -1559,36 +1542,22 @@ class Viewcart extends GetView<Viewcartcontroller> {
             Expanded(
               child: Obx(() {
                 final isLoading = controller.isCheckoutLoading.value;
-
                 return AnimatedButton(
                   onTap: () async {
                     HapticFeedback.lightImpact();
-
                     if (isLoading) return;
-
                     if (cartController.cartItems.isEmpty) return;
-
                     controller.isCheckoutLoading.value = true;
-
                     try {
                       final checkoutUrl = cartController.checkoutUrl.value.trim();
                       if (checkoutUrl.isEmpty) {
                         return;
                       }
-
                       final uri = Uri.tryParse(checkoutUrl);
-
-                      if (uri == null ||
-                          !uri.hasScheme ||
-                          !uri.hasAuthority ||
-                          uri.scheme != "https") {
+                      if (uri == null || !uri.hasScheme || !uri.hasAuthority || uri.scheme != "https") {
                         return;
                       }
-
-                      Get.to(
-                            () => CheckoutWebView(
-                          checkoutUrl: checkoutUrl,
-                        ),
+                      Get.to(() => CheckoutWebView(checkoutUrl: checkoutUrl),
                         transition: Transition.rightToLeft,
                         duration: const Duration(milliseconds: 300),
                       );
@@ -1626,10 +1595,10 @@ class Viewcart extends GetView<Viewcartcontroller> {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontFamily: "Urbanist",
                                 fontSize: 13.sp,
-                                fontWeight: FontWeight.w700,
+                                fontFamily: "Urbanist",
                                 color: Colorstheam.white,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
                           ),
@@ -1642,10 +1611,10 @@ class Viewcart extends GetView<Viewcartcontroller> {
                           Text(
                             "Proceed to Pay",
                             style: TextStyle(
-                              fontFamily: "Urbanist",
                               fontSize: 14.sp,
-                              fontWeight: FontWeight.w700,
+                              fontFamily: "Urbanist",
                               color: Colorstheam.white,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
                           SizedBox(width: 7.w),
@@ -1666,7 +1635,6 @@ class Viewcart extends GetView<Viewcartcontroller> {
       );
     });
   }
-
   Widget _backButton() {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -1693,7 +1661,6 @@ class Viewcart extends GetView<Viewcartcontroller> {
       ),
     );
   }
-
   Widget _headerIcon({required String icon, VoidCallback? onTap}) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,

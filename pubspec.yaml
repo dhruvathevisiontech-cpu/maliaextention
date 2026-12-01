@@ -65,6 +65,7 @@ dependencies:
   google_sign_in: ^7.2.0
   sign_in_with_apple: ^8.2.0
   crypto: ^3.0.8
+  internet_connection_checker_plus: ^3.1.2
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -107,6 +108,13 @@ flutter:
     - asset/svg/loader/loader_ruler.svg
     - asset/svg/loader/loader_scissors.svg
     - asset/svg/loader/loader_sparkles.svg
+    - asset/svg/loader/icon1.svg
+    - asset/svg/loader/icon2.svg
+    - asset/svg/loader/icon3.svg
+    - asset/svg/loader/icon4.svg
+    - asset/svg/loader/icon5.svg
+    - asset/svg/loader/icon6.svg
+    - asset/svg/loader/icon7.svg
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

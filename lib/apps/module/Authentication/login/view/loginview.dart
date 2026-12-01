@@ -42,24 +42,47 @@ class Loginview extends GetView<Logincontroller> {
         child: Scaffold(
           backgroundColor: Colorstheam.white,
           appBar: AppBar(
-            automaticallyImplyLeading: false,
-            backgroundColor: Colorstheam.white,
+            backgroundColor: Colors.transparent,
             surfaceTintColor: Colors.transparent,
-            elevation: 0,
-            scrolledUnderElevation: 0,
-            toolbarHeight: 56,
-            titleSpacing: 0,
-            leadingWidth: 56,
-            leading: Padding(
-              padding: const EdgeInsets.only(left: 8),
-              child: Center(
-                child: _backButton(),
-              ),
-            ),
             systemOverlayStyle: const SystemUiOverlayStyle(
               statusBarColor: Colors.transparent,
               statusBarIconBrightness: Brightness.dark,
               statusBarBrightness: Brightness.light,
+            ),
+            elevation: 0,
+            centerTitle:true,
+            leading: Padding(
+              padding: EdgeInsets.only(left: screensize.width * 0.04),
+              child: InkWell(
+                splashColor: Colors.transparent,
+                highlightColor: Colors.transparent,
+                hoverColor: Colors.transparent,
+                focusColor: Colors.transparent,
+                borderRadius: BorderRadius.circular(100),
+                onTap: () {
+                  HapticFeedback.lightImpact();
+                  Get.offAllNamed(Routes.ACCOUNTOPTION);
+                },
+                child: Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colorstheam.black,
+                    border: Border.all(
+                      color: Colorstheam.black,
+                      width: 1.5,
+                    ),
+                  ),
+                  child: Center(
+                    child: SvgPicture.asset(
+                      "asset/svg/arrowleft.svg",
+                      width: 10,
+                      height: 10,
+                    ),
+                  ),
+                ),
+              ),
             ),
           ),
           body: SafeArea(
@@ -99,8 +122,8 @@ class Loginview extends GetView<Logincontroller> {
                                   Text(
                                     Apptext.subtitletext,
                                     style: TextStyle(
-                                      fontSize: subtitleSize,
                                       fontFamily: "DMSans",
+                                      fontSize: subtitleSize,
                                       fontWeight: FontWeight.w400,
                                       color: Colorstheam.nobelblack,
                                     ),
@@ -117,19 +140,19 @@ class Loginview extends GetView<Logincontroller> {
                                               TextSpan(
                                                 text: 'Email',
                                                 style: TextStyle(
-                                                  fontFamily: 'DMSans',
                                                   fontSize: labelSize,
-                                                  fontWeight: FontWeight.w600,
+                                                  fontFamily: 'DMSans',
                                                   color: Colorstheam.black,
+                                                  fontWeight: FontWeight.w600,
                                                 ),
                                               ),
                                               TextSpan(
                                                 text: '*',
                                                 style: TextStyle(
-                                                  fontFamily: 'DMSans',
                                                   fontSize: labelSize,
-                                                  fontWeight: FontWeight.w600,
+                                                  fontFamily: 'DMSans',
                                                   color: Colorstheam.black,
+                                                  fontWeight: FontWeight.w600,
                                                 ),
                                               ),
                                             ],
@@ -163,17 +186,17 @@ class Loginview extends GetView<Logincontroller> {
                                                 cursorColor: Colorstheam.black,
                                                 selectionControls: Textselect(),
                                                 style: TextStyle(
-                                                  fontSize: fieldFontSize,
                                                   fontFamily: "DMSans",
+                                                  fontSize: fieldFontSize,
                                                   color: Colorstheam.black,
                                                   fontWeight: FontWeight.w400,
                                                 ),
                                                 decoration: InputDecoration(
                                                   hintText: "Enter your email",
                                                   hintStyle: TextStyle(
+                                                    fontFamily: "DMSans",
                                                     fontSize: fieldFontSize,
                                                     fontWeight: FontWeight.w400,
-                                                    fontFamily: "DMSans",
                                                     color: Colorstheam.lightgrey,
                                                   ),
                                                   contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: isTablet ? 18 : 14,),
@@ -199,10 +222,10 @@ class Loginview extends GetView<Logincontroller> {
                                                     ),
                                                   ),
                                                   errorStyle: TextStyle(
-                                                    fontSize: isTablet ? 14 : 14.sp,
-                                                    fontWeight: FontWeight.w400,
                                                     fontFamily: "DMSans",
+                                                    fontWeight: FontWeight.w400,
                                                     color: Colorstheam.Racingred,
+                                                    fontSize: isTablet ? 14 : 14.sp,
                                                   ),
                                                   errorBorder:
                                                   OutlineInputBorder(
@@ -236,10 +259,10 @@ class Loginview extends GetView<Logincontroller> {
                                             child: Text(
                                               "Forgot Password?",
                                               style: TextStyle(
-                                                fontSize: isTablet ? 15 : 13.sp,
                                                 fontFamily: "DMSans",
                                                 fontWeight: FontWeight.w500,
                                                 color: Colorstheam.nobelblack,
+                                                fontSize: isTablet ? 15 : 13.sp,
                                               ),
                                             ),
                                           ),
@@ -281,10 +304,10 @@ class Loginview extends GetView<Logincontroller> {
                                                       Text(
                                                         "Sign In...",
                                                         style: TextStyle(
-                                                          fontSize: buttonFontSize,
                                                           fontFamily: "Urbanist",
-                                                          fontWeight: FontWeight.bold,
                                                           color: Colorstheam.white,
+                                                          fontSize: buttonFontSize,
+                                                          fontWeight: FontWeight.bold,
                                                         ),
                                                       ),
                                                     ],
@@ -292,10 +315,10 @@ class Loginview extends GetView<Logincontroller> {
                                                     Apptext.login,
                                                     key: const ValueKey("login",),
                                                     style: TextStyle(
-                                                      fontSize: buttonFontSize,
                                                       fontFamily: "Urbanist",
-                                                      fontWeight: FontWeight.bold,
+                                                      fontSize: buttonFontSize,
                                                       color: Colorstheam.white,
+                                                      fontWeight: FontWeight.bold,
                                                     ),
                                                   ),
                                                 ),
@@ -317,10 +340,10 @@ class Loginview extends GetView<Logincontroller> {
                                               child: Text(
                                                 "Or Continue With",
                                                 style: TextStyle(
-                                                  fontSize: isTablet ? 15 : 14.sp,
                                                   fontFamily: "DMSans",
                                                   fontWeight: FontWeight.w500,
                                                   color: Colorstheam.nobelblack,
+                                                  fontSize: isTablet ? 15 : 14.sp,
                                                 ),
                                               ),
                                             ),
@@ -385,19 +408,19 @@ class Loginview extends GetView<Logincontroller> {
                                 text: TextSpan(
                                   text: "Don’t have an account?",
                                   style: TextStyle(
-                                    fontSize: isTablet ? 17 : 16.sp,
-                                    fontWeight: FontWeight.w400,
                                     fontFamily: "DMSans",
                                     color: Colorstheam.black,
+                                    fontWeight: FontWeight.w400,
+                                    fontSize: isTablet ? 17 : 16.sp,
                                   ),
                                   children: [
                                     TextSpan(
                                       text: " Sign up",
                                       style: TextStyle(
-                                        fontSize: isTablet ? 17 : 16.sp,
+                                        fontFamily: "DMSans",
                                         color: Colorstheam.black,
                                         fontWeight: FontWeight.bold,
-                                        fontFamily: "DMSans",
+                                        fontSize: isTablet ? 17 : 16.sp,
                                       ),
                                       recognizer: TapGestureRecognizer()
                                         ..onTap = () {

@@ -9,6 +9,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maliaextention/animation/animated_button.dart';
 import 'package:maliaextention/apps/module/EducationScreen/InPerson/controller/inpersoncontroller.dart';
 import 'package:maliaextention/apps/module/bottomnavigation/controller/bottomnavigationcontroller.dart';
+import 'package:maliaextention/utils/malia_product_loader.dart';
 
 
 class Inpersonview extends GetView<Inpersoncontroller> {
@@ -106,10 +107,10 @@ class Inpersonview extends GetView<Inpersoncontroller> {
                             child: Text(
                               quantity > 99 ? '99+' : quantity.toString(),
                               style: TextStyle(
-                                fontFamily: "Urbanist",
                                 fontSize: 11.sp,
-                                fontWeight: FontWeight.w700,
+                                fontFamily: "Urbanist",
                                 color: Colorstheam.white,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
                           ),
@@ -125,7 +126,7 @@ class Inpersonview extends GetView<Inpersoncontroller> {
         body: Obx(() {
           if (controller.isLoadingEducation.value) {
             return Center(
-              child: CircularProgressIndicator(),
+              child: MaliaProductLoader(),
             );
           }
           if (controller.education.isEmpty) {
@@ -134,9 +135,7 @@ class Inpersonview extends GetView<Inpersoncontroller> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
                   Text(
-                    controller.educationError.value.isNotEmpty
-                        ? controller.educationError.value
-                        : "No education data found.",
+                    controller.educationError.value.isNotEmpty ? controller.educationError.value : "No education data found.",
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 16.sp,
@@ -359,8 +358,8 @@ class Inpersonview extends GetView<Inpersoncontroller> {
                           style: TextStyle(
                             fontSize: 16.sp,
                             fontFamily: "DMSans",
-                            fontWeight: FontWeight.bold,
                             color: Colorstheam.white,
+                            fontWeight: FontWeight.bold,
                           ),
                         ),
                       ),
@@ -448,7 +447,7 @@ class Inpersonview extends GetView<Inpersoncontroller> {
                       width: double.infinity,
                       child: controller.carouselImages.isEmpty
                           ? const Center(
-                        child: CircularProgressIndicator(),
+                        child: MaliaProductLoader(),
                       )
                           : Stack(
                         children: <Widget>[
@@ -679,10 +678,6 @@ class Inpersonview extends GetView<Inpersoncontroller> {
               ],
             ),
           ),
-
-          // ============================================================
-          // DATE BADGE
-          // ============================================================
           Positioned(
             top: 0,
             left: 20.w,
@@ -709,10 +704,6 @@ class Inpersonview extends GetView<Inpersoncontroller> {
       ),
     );
   }
-  // ============================================================
-  // HEADER ICON
-  // ============================================================
-
   Widget _headerIcon({
     required String icon,
     VoidCallback? onTap,

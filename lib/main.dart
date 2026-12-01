@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -6,9 +7,11 @@ import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:maliaextention/apps/module/Authentication/googleauthcontroller.dart';
 import 'firebase_options.dart';
+import 'package:maliaextention/apps/module/Authentication/googleauthcontroller.dart';
 import 'package:maliaextention/apps/module/WishlistScreen/wishlist/controller/wishlistcontroller.dart';
+import 'package:maliaextention/apps/module/Nointernet/controller/nointernetcontroller.dart';
+import 'package:maliaextention/apps/module/Nointernet/view/nointernetview.dart';
 import 'package:maliaextention/apps/routes/app_pages.dart';
 
 Future<void> main() async {
@@ -29,9 +32,12 @@ Future<void> main() async {
     GoogleAuthController(),
     permanent: true,
   );
+  Get.put(
+    Nointernetcontroller(),
+    permanent: true,
+  );
   runApp(const MyApp());
 }
-
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
   @override
@@ -47,14 +53,33 @@ class MyApp extends StatelessWidget {
           theme: ThemeData(
             pageTransitionsTheme: const PageTransitionsTheme(
               builders: {
-                TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
-                TargetPlatform.android: CupertinoPageTransitionsBuilder(),
+                TargetPlatform.iOS:
+                CupertinoPageTransitionsBuilder(),
+                TargetPlatform.android:
+                CupertinoPageTransitionsBuilder(),
               },
             ),
           ),
           debugShowCheckedModeBanner: false,
           initialRoute: AppPages.INITIAL,
           getPages: AppPages.routes,
+          builder: (context, child) {
+            final internetController = Get.find<Nointernetcontroller>();
+            return Stack(
+              fit: StackFit.expand,
+              children: [
+                child ?? const SizedBox.shrink(),
+                Obx(() {
+                  if (internetController.isOffline.value) {
+                    return const Positioned.fill(
+                      child: Nointernetview(),
+                    );
+                  }
+                  return const SizedBox.shrink();
+                }),
+              ],
+            );
+          },
         );
       },
     );

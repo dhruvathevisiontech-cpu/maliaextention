@@ -114,8 +114,8 @@ class Forgotpasscodeview extends GetView<Forgotpasscodecontroller> {
                               style: TextStyle(
                                 fontSize: titleSize,
                                 fontFamily: "Urbanist",
-                                fontWeight: FontWeight.bold,
                                 color: Colorstheam.black,
+                                fontWeight: FontWeight.bold,
                               ),
                             ),
                             SizedBox(height: isTablet ? 8 : 2.h),
@@ -124,9 +124,9 @@ class Forgotpasscodeview extends GetView<Forgotpasscodecontroller> {
                                 text:
                                 "Enter 6 digit code that you receive on your email",
                                 style: TextStyle(
+                                  fontFamily: "DMSans",
                                   fontSize: subtitleSize,
                                   fontWeight: FontWeight.w500,
-                                  fontFamily: "DMSans",
                                   color: Colorstheam.nobelblack,
                                 ),
                                 children: [
@@ -134,9 +134,9 @@ class Forgotpasscodeview extends GetView<Forgotpasscodecontroller> {
                                     text: " (${controller.email})",
                                     style: TextStyle(
                                       fontSize: subtitleSize,
-                                      color: Colorstheam.nobelblack,
-                                      fontWeight: FontWeight.bold,
                                       fontFamily: "DMSans",
+                                      fontWeight: FontWeight.bold,
+                                      color: Colorstheam.nobelblack,
                                     ),
                                   ),
                                 ],
@@ -152,10 +152,10 @@ class Forgotpasscodeview extends GetView<Forgotpasscodecontroller> {
                                   width: pinWidth,
                                   height: pinHeight,
                                   textStyle: TextStyle(
-                                    fontSize: isTablet ? 22 : 16.sp,
-                                    fontWeight: FontWeight.bold,
                                     fontFamily: "DMSans",
+                                    fontWeight: FontWeight.bold,
                                     color: Colorstheam.nobelblack,
+                                    fontSize: isTablet ? 22 : 16.sp,
                                   ),
                                   decoration: BoxDecoration(
                                     color: Colorstheam.white,
@@ -175,10 +175,10 @@ class Forgotpasscodeview extends GetView<Forgotpasscodecontroller> {
                                   defaultPinTheme: defaultPinTheme,
                                   focusedPinTheme: defaultPinTheme.copyWith(
                                     textStyle: TextStyle(
-                                      fontSize: isTablet ? 24 : 22.sp,
                                       fontFamily: "DMSans",
-                                      fontWeight: FontWeight.bold,
                                       color: Colorstheam.black,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: isTablet ? 24 : 22.sp,
                                     ),
                                     decoration: BoxDecoration(
                                       color: Colorstheam.white,
@@ -190,10 +190,10 @@ class Forgotpasscodeview extends GetView<Forgotpasscodecontroller> {
                                   ),
                                   submittedPinTheme: defaultPinTheme.copyWith(
                                     textStyle: TextStyle(
-                                      fontSize: isTablet ? 24 : 22.sp,
                                       fontFamily: "DMSans",
                                       fontWeight: FontWeight.bold,
                                       color: Colorstheam.nobelblack,
+                                      fontSize: isTablet ? 24 : 22.sp,
                                     ),
                                     decoration: BoxDecoration(
                                       color: Colorstheam.white,
@@ -216,10 +216,10 @@ class Forgotpasscodeview extends GetView<Forgotpasscodecontroller> {
                                   Text(
                                     "Email not received?",
                                     style: TextStyle(
-                                      fontSize: isTablet ? 16 : 16.sp,
                                       fontFamily: "DMSans",
                                       fontWeight: FontWeight.w400,
                                       color: Colorstheam.nobelblack,
+                                      fontSize: isTablet ? 16 : 16.sp,
                                     ),
                                   ),
                                   GestureDetector(
@@ -234,10 +234,10 @@ class Forgotpasscodeview extends GetView<Forgotpasscodecontroller> {
                                           Text(
                                             "Resend Code",
                                             style: TextStyle(
-                                              fontSize: isTablet ? 16 : 16.sp,
                                               fontFamily: "DMSans",
                                               fontWeight: FontWeight.w600,
                                               color: Colorstheam.nobelblack,
+                                              fontSize: isTablet ? 16 : 16.sp,
                                             ),
                                           ),
                                           Container(
@@ -253,10 +253,10 @@ class Forgotpasscodeview extends GetView<Forgotpasscodecontroller> {
                               ) : Text(
                                 "Resend code in ${controller.seconds.value}s",
                                 style: TextStyle(
-                                  fontSize: isTablet ? 16 : 16.sp,
                                   fontFamily: "DMSans",
                                   fontWeight: FontWeight.w400,
                                   color: Colorstheam.nobelblack,
+                                  fontSize: isTablet ? 16 : 16.sp,
                                 ),
                               );
                             }),
@@ -296,8 +296,8 @@ class Forgotpasscodeview extends GetView<Forgotpasscodecontroller> {
                                           Text(
                                             "Confirm...",
                                             style: TextStyle(
-                                              fontSize: buttonFontSize,
                                               fontFamily: "DMSans",
+                                              fontSize: buttonFontSize,
                                               fontWeight: FontWeight.bold,
                                               color: Colorstheam.clusterwhite,
                                             ),
@@ -307,8 +307,8 @@ class Forgotpasscodeview extends GetView<Forgotpasscodecontroller> {
                                         "Confirm",
                                         key: const ValueKey("Confirm"),
                                         style: TextStyle(
-                                          fontSize: buttonFontSize,
                                           fontFamily: "DMSans",
+                                          fontSize: buttonFontSize,
                                           fontWeight: FontWeight.bold,
                                           color: Colorstheam.clusterwhite,
                                         ),

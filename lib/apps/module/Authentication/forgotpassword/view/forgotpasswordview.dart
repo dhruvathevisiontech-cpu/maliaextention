@@ -110,16 +110,16 @@ class Forgotpasswordview extends GetView<Forgotpasswordcontroller> {
                               style: TextStyle(
                                 fontSize: titleSize,
                                 fontFamily: "Urbanist",
-                                fontWeight: FontWeight.bold,
                                 color: Colorstheam.black,
+                                fontWeight: FontWeight.bold,
                               ),
                             ),
                             SizedBox(height: isTablet ? 8 : 2.h),
                             Text(
                               Apptext.forgotpasswordsubtitle,
                               style: TextStyle(
-                                fontSize: subtitleSize,
                                 fontFamily: "DMSans",
+                                fontSize: subtitleSize,
                                 fontWeight: FontWeight.w400,
                                 color: Colorstheam.nobelblack,
                               ),
@@ -136,8 +136,8 @@ class Forgotpasswordview extends GetView<Forgotpasswordcontroller> {
                                         TextSpan(
                                           text: 'Email',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: labelSize,
+                                            fontFamily: 'DMSans',
                                             fontWeight: FontWeight.w600,
                                             color: Colorstheam.nobelblack,
                                           ),
@@ -145,8 +145,8 @@ class Forgotpasswordview extends GetView<Forgotpasswordcontroller> {
                                         TextSpan(
                                           text: '*',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: labelSize,
+                                            fontFamily: 'DMSans',
                                             fontWeight: FontWeight.w600,
                                             color: Colorstheam.nobelblack,
                                           ),
@@ -171,17 +171,17 @@ class Forgotpasswordview extends GetView<Forgotpasswordcontroller> {
                                         cursorColor: Colorstheam.black,
                                         selectionControls: Textselect(),
                                         style: TextStyle(
-                                          fontSize: fieldFontSize,
-                                          fontWeight: FontWeight.w500,
                                           fontFamily: "DMSans",
+                                          fontSize: fieldFontSize,
                                           color: Colorstheam.black,
+                                          fontWeight: FontWeight.w500,
                                         ),
                                         decoration: InputDecoration(
                                           hintText: "Enter your email",
                                           hintStyle: TextStyle(
+                                            fontFamily: "DMSans",
                                             fontSize: fieldFontSize,
                                             fontWeight: FontWeight.w500,
-                                            fontFamily: "DMSans",
                                             color: Colorstheam.lightgrey,
                                           ),
                                           contentPadding: EdgeInsets.symmetric(
@@ -276,10 +276,10 @@ class Forgotpasswordview extends GetView<Forgotpasswordcontroller> {
                                                 Text(
                                                   "Send...",
                                                   style: TextStyle(
-                                                    fontSize: buttonFontSize,
                                                     fontFamily: "DMSans",
-                                                    fontWeight: FontWeight.bold,
+                                                    fontSize: buttonFontSize,
                                                     color: Colorstheam.white,
+                                                    fontWeight: FontWeight.bold,
                                                   ),
                                                 ),
                                               ],
@@ -287,10 +287,9 @@ class Forgotpasswordview extends GetView<Forgotpasswordcontroller> {
                                               Apptext.send,
                                               key: const ValueKey("Send",),
                                               style: TextStyle(
-                                                fontSize: buttonFontSize,
-                                                fontFamily: "DMSans", fontWeight:
-                                                FontWeight.bold,
                                                 color: Colorstheam.white,
+                                                fontSize: buttonFontSize,
+                                                fontFamily: "DMSans", fontWeight: FontWeight.bold,
                                               ),
                                             ),
                                           ),

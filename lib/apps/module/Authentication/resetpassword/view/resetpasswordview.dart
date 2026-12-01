@@ -1,11 +1,3 @@
-// ignore_for_file: prefer_const_constructors_in_immutables
-
-/// ------------------------------------------------------------
-/// Change Log
-/// ------------------------------------------------------------
-/// 2026-08-06
-/// - Build This Screen
-/// ------------------------------------------------------------
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -20,12 +12,9 @@ import 'package:maliaextention/apps/module/Authentication/resetpassword/controll
 
 class Resetpasswordview extends GetView<Resetpasswordcontroller> {
   Resetpasswordview({super.key});
-
   @override
   Widget build(BuildContext context) {
-    Size screensize = MediaQuery
-        .of(context)
-        .size;
+    Size screensize = MediaQuery.of(context).size;
     return AnnotatedRegion<SystemUiOverlayStyle>(
         value: const SystemUiOverlayStyle(
           statusBarColor: Colors.transparent,
@@ -111,21 +100,20 @@ class Resetpasswordview extends GetView<Resetpasswordcontroller> {
                           style: TextStyle(
                               fontSize: 30.sp,
                               fontFamily: "Urbanist",
+                              color: Colorstheam.black,
                               fontWeight: FontWeight.bold,
-                              color: Colorstheam.black
                           ),
                         ),
                       ),
                       Padding(
-                        padding: EdgeInsets.only(left: screensize.width * 0.04,
-                            right: screensize.width * 0.04),
+                        padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
                         child: Text(
                           Apptext.resetsubtitle,
                           style: TextStyle(
                               fontSize: 16.sp,
                               fontFamily: "DMSans",
+                              color: Colorstheam.black,
                               fontWeight: FontWeight.w400,
-                              color: Colorstheam.black
                           ),
                         ),
                       ),
@@ -135,8 +123,7 @@ class Resetpasswordview extends GetView<Resetpasswordcontroller> {
                           children: <Widget>[
                             SizedBox(height: screensize.height * 0.025),
                             Padding(
-                                padding: EdgeInsets.only(left: screensize
-                                    .width * 0.04),
+                                padding: EdgeInsets.only(left: screensize.width * 0.04),
                                 child: Align(
                                   alignment: Alignment.topLeft,
                                   child: Text.rich(
@@ -145,19 +132,19 @@ class Resetpasswordview extends GetView<Resetpasswordcontroller> {
                                         TextSpan(
                                           text: 'New Password',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                         TextSpan(
                                           text: '*',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                       ],
@@ -189,16 +176,16 @@ class Resetpasswordview extends GetView<Resetpasswordcontroller> {
                                         .value,
                                     style: TextStyle(
                                       fontSize: 14.sp,
-                                      fontWeight: FontWeight.w600,
                                       fontFamily: "DMSans",
                                       color: Colorstheam.black,
+                                      fontWeight: FontWeight.w600,
                                     ),
                                     decoration: InputDecoration(
                                       hintText: "Enter your password",
                                       hintStyle: TextStyle(
                                         fontSize: 14.sp,
-                                        fontWeight: FontWeight.w600,
                                         fontFamily: "DMSans",
+                                        fontWeight: FontWeight.w600,
                                         color: Colorstheam.lightgrey,
                                       ),
                                       errorText: controller.passworderror.value
@@ -261,8 +248,8 @@ class Resetpasswordview extends GetView<Resetpasswordcontroller> {
                                       ),
                                       errorStyle: TextStyle(
                                         fontSize: 14.sp,
-                                        fontWeight: FontWeight.w600,
                                         fontFamily: "DMSans",
+                                        fontWeight: FontWeight.w600,
                                         color: Colorstheam.Racingred,
                                       ),
                                       errorBorder: OutlineInputBorder(
@@ -294,19 +281,19 @@ class Resetpasswordview extends GetView<Resetpasswordcontroller> {
                                         TextSpan(
                                           text: 'Confirm Password',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                         TextSpan(
                                           text: '*',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                       ],
@@ -341,16 +328,16 @@ class Resetpasswordview extends GetView<Resetpasswordcontroller> {
                                         .isConfirmPasswordVisible.value,
                                     style: TextStyle(
                                       fontSize: 14.sp,
-                                      fontWeight: FontWeight.w600,
                                       fontFamily: "DMSans",
                                       color: Colorstheam.black,
+                                      fontWeight: FontWeight.w600,
                                     ),
                                     decoration: InputDecoration(
                                       hintText: "Enter your confirm password",
                                       hintStyle: TextStyle(
                                         fontSize: 14.sp,
-                                        fontWeight: FontWeight.w600,
                                         fontFamily: "DMSans",
+                                        fontWeight: FontWeight.w600,
                                         color: Colorstheam.lightgrey,
                                       ),
                                       errorText: controller.confirmpassworderror
@@ -422,8 +409,8 @@ class Resetpasswordview extends GetView<Resetpasswordcontroller> {
                                       ),
                                       errorStyle: TextStyle(
                                         fontSize: 14.sp,
-                                        fontWeight: FontWeight.w600,
                                         fontFamily: "DMSans",
+                                        fontWeight: FontWeight.w600,
                                         color: Colorstheam.Racingred,
                                       ),
                                       errorBorder: OutlineInputBorder(
@@ -494,10 +481,8 @@ class Resetpasswordview extends GetView<Resetpasswordcontroller> {
                                                     style: TextStyle(
                                                       fontSize: 32.sp,
                                                       fontFamily: "Urbanist",
-                                                      fontWeight: FontWeight
-                                                          .bold,
-                                                      color: Colorstheam
-                                                          .nobelblack,
+                                                      fontWeight: FontWeight.bold,
+                                                      color: Colorstheam.nobelblack,
                                                     ),
                                                   ),
                                                   SizedBox(height: 6.h),
@@ -507,10 +492,8 @@ class Resetpasswordview extends GetView<Resetpasswordcontroller> {
                                                     style: TextStyle(
                                                       fontSize: 16.sp,
                                                       fontFamily: "DMSans",
-                                                      fontWeight: FontWeight
-                                                          .w500,
-                                                      color: Colorstheam
-                                                          .nobelblack,
+                                                      fontWeight: FontWeight.w500,
+                                                      color: Colorstheam.nobelblack,
                                                     ),
                                                   ),
                                                   SizedBox(height: 20.h),
@@ -525,8 +508,7 @@ class Resetpasswordview extends GetView<Resetpasswordcontroller> {
                                                       height: 44.h,
                                                       width: 322.w,
                                                       decoration: BoxDecoration(
-                                                          color: Colorstheam
-                                                              .nobelblack
+                                                          color: Colorstheam.nobelblack
                                                       ),
                                                       child: Align(
                                                         alignment: Alignment
@@ -536,10 +518,8 @@ class Resetpasswordview extends GetView<Resetpasswordcontroller> {
                                                           style: TextStyle(
                                                             fontSize: 16.sp,
                                                             fontFamily: "DMSans",
-                                                            fontWeight: FontWeight
-                                                                .bold,
-                                                            color: Colorstheam
-                                                                .white,
+                                                            color: Colorstheam.white,
+                                                            fontWeight: FontWeight.bold,
                                                           ),
                                                         ),
                                                       ),
@@ -583,20 +563,19 @@ class Resetpasswordview extends GetView<Resetpasswordcontroller> {
                                                 style: TextStyle(
                                                     fontSize: 16.sp,
                                                     fontFamily: "DMSans",
+                                                    color: Colorstheam.white,
                                                     fontWeight: FontWeight.bold,
-                                                    color: Colorstheam.white
                                                 ),
                                               ),
                                             ],
-                                          )
-                                              : Text(
+                                          ) : Text(
                                             "Continue",
                                             key: const ValueKey("Continue"),
                                             style: TextStyle(
                                                 fontSize: 16.sp,
                                                 fontFamily: "DMSans",
+                                                color: Colorstheam.white,
                                                 fontWeight: FontWeight.bold,
-                                                color: Colorstheam.white
                                             ),
                                           ),
                                         ),

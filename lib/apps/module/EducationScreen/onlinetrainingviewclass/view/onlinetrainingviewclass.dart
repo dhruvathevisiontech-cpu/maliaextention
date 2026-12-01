@@ -133,10 +133,10 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                             child: Text(
                               quantity > 99 ? '99+' : quantity.toString(),
                               style: TextStyle(
-                                fontFamily: "Urbanist",
                                 fontSize: 11.sp,
-                                fontWeight: FontWeight.w700,
+                                fontFamily: "Urbanist",
                                 color: Colorstheam.white,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
                           ),
@@ -218,8 +218,8 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                       child: Text(
                         "Online Education for The Butterfly Method",
                         style: TextStyle(
+                          fontSize: 22.sp,
                           fontFamily: "DMSans",
-                          fontSize: 22.sp                                                                                                                                                                                                                                                                                                                                                                                                                                                                              .sp,
                           fontWeight: FontWeight.w600,
                           color: Colorstheam.nobelblack,
                         ),
@@ -236,8 +236,8 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                       style: TextStyle(
                         fontSize: 13.sp,
                         fontFamily: "DMSans",
-                        fontWeight: FontWeight.w600,
                         color: Colorstheam.grey,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                   ],
@@ -267,8 +267,8 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                   child: Text(
                     "\$299.00",
                     style: TextStyle(
-                      fontFamily: "DMSans",
                       fontSize: 24.sp,
+                      fontFamily: "DMSans",
                       fontWeight: FontWeight.w900,
                       color: Colorstheam.nobelblack,
                     ),
@@ -348,9 +348,7 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                                     fontSize: 14.sp,
                                     fontFamily: "DMSans",
                                     fontWeight: FontWeight.bold,
-                                    color: controller.selectedAction.value == 0
-                                        ? Colorstheam.white
-                                        : Colorstheam.nobelblack,
+                                    color: controller.selectedAction.value == 0 ? Colorstheam.white : Colorstheam.nobelblack,
                                   ),
                                 ),
                               ),
@@ -388,9 +386,7 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                                     fontSize: 14.sp,
                                     fontFamily: "DMSans",
                                     fontWeight: FontWeight.bold,
-                                    color: controller.selectedAction.value == 1
-                                        ? Colorstheam.white
-                                        : Colorstheam.nobelblack,
+                                    color: controller.selectedAction.value == 1 ? Colorstheam.white : Colorstheam.nobelblack,
                                   ),
                                 ),
                               ),
@@ -465,11 +461,11 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                               child: Text(
                                 "Transform your craft and elevate your extension artistry with the Butterfly Method & Flutter Luxe Online Course - a complete start-to-finish education experience designed for stylists who want to work smarter, faster, and more luxuriously.",
                                 style: TextStyle(
+                                  height: 1.5,
                                   fontSize: 14.sp,
-                                  fontWeight: FontWeight.w500,
                                   fontFamily: "DMSans",
                                   color: Colorstheam.dimgrey,
-                                  height: 1.5,
+                                  fontWeight: FontWeight.w500,
                                 ),
                               ),
                             ),
@@ -481,11 +477,11 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                               child: Text(
                                 "This immersive course walks you through every step of mastering The Butterfly Method - our exclusive 15-minute-per-row install technique - and introduces Flutter Luxe, the elevated hidden-bead weft designed for versatility, comfort, and seamless styling.",
                                 style: TextStyle(
+                                  height: 1.5,
                                   fontSize: 14.sp,
-                                  fontWeight: FontWeight.w500,
                                   fontFamily: "DMSans",
                                   color: Colorstheam.dimgrey,
-                                  height: 1.5,
+                                  fontWeight: FontWeight.w500,
                                 ),
                               ),
                             ),
@@ -497,11 +493,11 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                               child: Text(
                                 "Whether you’re brand-new to extensions or ready to refine your current method, this course breaks down every detail you need to know - from client consultation to maintenance and beyond.",
                                 style: TextStyle(
+                                  height: 1.5,
                                   fontSize: 14.sp,
-                                  fontWeight: FontWeight.w500,
                                   fontFamily: "DMSans",
                                   color: Colorstheam.dimgrey,
-                                  height: 1.5,
+                                  fontWeight: FontWeight.w500,
                                 ),
                               ),
                             ),
@@ -577,11 +573,11 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                                 child: Text(
                                   "Preparing for the Install",
                                   style: TextStyle(
-                                    fontSize: 14.sp,
-                                    fontWeight: FontWeight.w700,
-                                    fontFamily: "DMSans",
-                                    color: Colorstheam.nobelblack,
                                     height: 1.4,
+                                    fontSize: 14.sp,
+                                    fontFamily: "DMSans",
+                                    fontWeight: FontWeight.w700,
+                                    color: Colorstheam.nobelblack,
                                   ),
                                 ),
                               ),
@@ -595,11 +591,11 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                             child: Text(
                               "Tray setup, preparation, color matching, and how to utilize your Malia color ring for flawless shade selection.",
                               style: TextStyle(
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.w400,
-                                fontFamily: "DMSans",
-                                color: Colorstheam.nobelblack,
                                 height: 1.4,
+                                fontSize: 14.sp,
+                                fontFamily: "DMSans",
+                                fontWeight: FontWeight.w400,
+                                color: Colorstheam.nobelblack,
                               ),
                             ),
                           ),
@@ -638,11 +634,11 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                                 child: Text(
                                   "Beads 101",
                                   style: TextStyle(
-                                    fontSize: 14.sp,
-                                    fontWeight: FontWeight.w700,
-                                    fontFamily: "DMSans",
-                                    color: Colorstheam.nobelblack,
                                     height: 1.4,
+                                    fontSize: 14.sp,
+                                    fontFamily: "DMSans",
+                                    fontWeight: FontWeight.w700,
+                                    color: Colorstheam.nobelblack,
                                   ),
                                 ),
                               ),
@@ -656,11 +652,11 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                             child: Text(
                               "Choosing the right bead, placement strategy, and achieving a comfortable, damage-free foundation.",
                               style: TextStyle(
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.w400,
-                                fontFamily: "DMSans",
-                                color: Colorstheam.nobelblack,
                                 height: 1.4,
+                                fontSize: 14.sp,
+                                fontFamily: "DMSans",
+                                fontWeight: FontWeight.w400,
+                                color: Colorstheam.nobelblack,
                               ),
                             ),
                           ),
@@ -699,11 +695,11 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                                 child: Text(
                                   "Client Management & Pricing",
                                   style: TextStyle(
-                                    fontSize: 14.sp,
-                                    fontWeight: FontWeight.w700,
-                                    fontFamily: "DMSans",
-                                    color: Colorstheam.nobelblack,
                                     height: 1.4,
+                                    fontSize: 14.sp,
+                                    fontFamily: "DMSans",
+                                    fontWeight: FontWeight.w700,
+                                    color: Colorstheam.nobelblack,
                                   ),
                                 ),
                               ),
@@ -717,11 +713,11 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                             child: Text(
                               "Consultation expectations, paperwork, ideal client red flags, pricing structures, and how to confidently position your services.",
                               style: TextStyle(
+                                height: 1.4,
                                 fontSize: 14.sp,
-                                fontWeight: FontWeight.w400,
                                 fontFamily: "DMSans",
                                 color: Colorstheam.nobelblack,
-                                height: 1.4,
+                                fontWeight: FontWeight.w400,
                               ),
                             ),
                           ),
@@ -760,11 +756,11 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                                 child: Text(
                                   "Installation Mastery",
                                   style: TextStyle(
-                                    fontSize: 14.sp,
-                                    fontWeight: FontWeight.w700,
-                                    fontFamily: "DMSans",
-                                    color: Colorstheam.nobelblack,
                                     height: 1.4,
+                                    fontSize: 14.sp,
+                                    fontFamily: "DMSans",
+                                    fontWeight: FontWeight.w700,
+                                    color: Colorstheam.nobelblack,
                                   ),
                                 ),
                               ),
@@ -778,11 +774,11 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                             child: Text(
                               "Complete step-by-step walkthroughs — from nape row to row one and the signature 3-point anchor method - all designed to speed up your installs without compromising quality.",
                               style: TextStyle(
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.w400,
-                                fontFamily: "DMSans",
-                                color: Colorstheam.nobelblack,
                                 height: 1.4,
+                                fontSize: 14.sp,
+                                fontFamily: "DMSans",
+                                fontWeight: FontWeight.w400,
+                                color: Colorstheam.nobelblack,
                               ),
                             ),
                           ),
@@ -821,11 +817,11 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                                 child: Text(
                                   "Move-Ups & Maintenance",
                                   style: TextStyle(
-                                    fontSize: 14.sp,
-                                    fontWeight: FontWeight.w700,
-                                    fontFamily: "DMSans",
-                                    color: Colorstheam.nobelblack,
                                     height: 1.4,
+                                    fontSize: 14.sp,
+                                    fontFamily: "DMSans",
+                                    fontWeight: FontWeight.w700,
+                                    color: Colorstheam.nobelblack,
                                   ),
                                 ),
                               ),
@@ -839,11 +835,11 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                             child: Text(
                               "Learn mini move-ups, dry-clean techniques, and best practices for long-term wear and client retention.",
                               style: TextStyle(
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.w400,
-                                fontFamily: "DMSans",
-                                color: Colorstheam.nobelblack,
                                 height: 1.4,
+                                fontSize: 14.sp,
+                                fontFamily: "DMSans",
+                                fontWeight: FontWeight.w400,
+                                color: Colorstheam.nobelblack,
                               ),
                             ),
                           ),
@@ -882,11 +878,11 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                                 child: Text(
                                   "Tips, Tricks & Styling Secrets",
                                   style: TextStyle(
-                                    fontSize: 14.sp,
-                                    fontWeight: FontWeight.w700,
-                                    fontFamily: "DMSans",
-                                    color: Colorstheam.nobelblack,
                                     height: 1.4,
+                                    fontSize: 14.sp,
+                                    fontFamily: "DMSans",
+                                    fontWeight: FontWeight.w700,
+                                    color: Colorstheam.nobelblack,
                                   ),
                                 ),
                               ),
@@ -900,11 +896,11 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                             child: Text(
                               "Band blending, aftercare routines, creating client aftercare boxes, and styling techniques for photo-worthy results.",
                               style: TextStyle(
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.w400,
-                                fontFamily: "DMSans",
-                                color: Colorstheam.nobelblack,
                                 height: 1.4,
+                                fontSize: 14.sp,
+                                fontFamily: "DMSans",
+                                fontWeight: FontWeight.w400,
+                                color: Colorstheam.nobelblack,
                               ),
                             ),
                           ),
@@ -943,11 +939,11 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                                 child: Text(
                                   "Flutter Luxe Install",
                                   style: TextStyle(
-                                    fontSize: 14.sp,
-                                    fontWeight: FontWeight.w700,
-                                    fontFamily: "DMSans",
-                                    color: Colorstheam.nobelblack,
                                     height: 1.4,
+                                    fontSize: 14.sp,
+                                    fontFamily: "DMSans",
+                                    fontWeight: FontWeight.w700,
+                                    color: Colorstheam.nobelblack,
                                   ),
                                 ),
                               ),
@@ -961,11 +957,11 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                             child: Text(
                               "A full introduction to Flutter Luxe vs. Butterfly Wefts, plus installation techniques for hidden-bead wefts and flawless ponytail styling.",
                               style: TextStyle(
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.w400,
-                                fontFamily: "DMSans",
-                                color: Colorstheam.nobelblack,
                                 height: 1.4,
+                                fontSize: 14.sp,
+                                fontFamily: "DMSans",
+                                fontWeight: FontWeight.w400,
+                                color: Colorstheam.nobelblack,
                               ),
                             ),
                           ),
@@ -1058,11 +1054,11 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                               child: Text(
                                 "5% Off All Butterfly Extensions",
                                 style: TextStyle(
-                                  fontSize: 14.sp,
-                                  fontWeight: FontWeight.w700,
-                                  fontFamily: "DMSans",
-                                  color: Colorstheam.nobelblack,
                                   height: 1.4,
+                                  fontSize: 14.sp,
+                                  fontFamily: "DMSans",
+                                  fontWeight: FontWeight.w700,
+                                  color: Colorstheam.nobelblack,
                                 ),
                               ),
                             ),
@@ -1076,11 +1072,11 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                           child: Text(
                             "Save big and receive 5% off ALL Butterfly Weft Extensions.",
                             style: TextStyle(
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w400,
-                              fontFamily: "DMSans",
-                              color: Colorstheam.nobelblack,
                               height: 1.4,
+                              fontSize: 14.sp,
+                              fontFamily: "DMSans",
+                              fontWeight: FontWeight.w400,
+                              color: Colorstheam.nobelblack,
                             ),
                           ),
                         ),
@@ -1119,11 +1115,10 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                               child: Text(
                                 "Exclusive Flash Sales",
                                 style: TextStyle(
+                                  height: 1.4,
                                   fontSize: 14.sp,
                                   fontWeight: FontWeight.w700,
-                                  fontFamily: "DMSans",
                                   color: Colorstheam.nobelblack,
-                                  height: 1.4,
                                 ),
                               ),
                             ),

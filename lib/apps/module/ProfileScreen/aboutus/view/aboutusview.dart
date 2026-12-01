@@ -38,15 +38,15 @@ class Aboutusview extends GetView<Aboutuscontroller> {
           title: Padding(
             padding: EdgeInsets.symmetric(horizontal: 20.w),
             child: Row(
-              children: [
+              children: <Widget>[
                 _backButton(),
                 SizedBox(width: 14.w),
                 Expanded(
                   child: Text(
                     Apptext.aboutustitle,
                     style: TextStyle(
-                      fontFamily: 'Urbanist',
                       fontSize: 21.sp,
+                      fontFamily: 'Urbanist',
                       fontWeight: FontWeight.w800,
                       color: Colorstheam.nobelblack,
                     ),
@@ -91,15 +91,15 @@ class Aboutusview extends GetView<Aboutuscontroller> {
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
+                      children: <Widget>[
                         _eyebrow(controller.text('hero_eyebrow')),
                         SizedBox(height: 22.h),
                         Text(
                           controller.text('hero_title'),
                           style: TextStyle(
-                            fontFamily: 'Urbanist',
-                            fontSize: 29.sp,
                             height: 1.18,
+                            fontSize: 29.sp,
+                            fontFamily: 'Urbanist',
                             fontWeight: FontWeight.w800,
                             color: Colorstheam.nobelblack,
                           ),
@@ -141,32 +141,25 @@ class Aboutusview extends GetView<Aboutuscontroller> {
                   SizedBox(height: 36.h),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
+                    children: <Widget>[
                       _eyebrow('FOUNDER'),
-
                       SizedBox(height: 12.h),
-
                       Text(
                         controller.text('founder_name'),
                         style: TextStyle(
-                          fontFamily: 'Urbanist',
                           fontSize: 29.sp,
+                          fontFamily: 'Urbanist',
                           fontWeight: FontWeight.w800,
                           color: Colorstheam.nobelblack,
                         ),
                       ),
-
                       SizedBox(height: 20.h),
-
                       _buildImage(
                         controller.text('founder_image'),
                         aspectRatio: 0.9,
                       ),
-
                       SizedBox(height: 18.h),
-
-                      ...controller.stringList('founder_paragraphs').map(
-                            (paragraph) => Padding(
+                      ...controller.stringList('founder_paragraphs').map((paragraph) => Padding(
                           padding: EdgeInsets.only(bottom: 14.h),
                           child: Text(
                             paragraph,
@@ -209,8 +202,8 @@ class Aboutusview extends GetView<Aboutuscontroller> {
                             ],
                           ),
                           style: TextStyle(
-                            fontSize: 13.sp,
                             height: 1.85,
+                            fontSize: 13.sp,
                           ),
                         ),
                       ),
@@ -219,25 +212,20 @@ class Aboutusview extends GetView<Aboutuscontroller> {
                   SizedBox(height: 38.h),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _eyebrow(
-                        controller.text('quality_section_eyebrow'),
-                      ),
+                    children: <Widget>[
+                      _eyebrow(controller.text('quality_section_eyebrow')),
                       SizedBox(height: 18.h),
                       Wrap(
                         spacing: 8.w,
                         runSpacing: 8.h,
-                        children: controller.stringList('quality_tags').map(
-                              (tag) => _qualityTag(tag),
-                        ).toList(),
+                        children: controller.stringList('quality_tags').map((tag) => _qualityTag(tag)).toList(),
                       ),
                       SizedBox(height: 24.h),
-                      ...controller.objectList('quality_features').map(
-                            (feature) => Padding(
+                      ...controller.objectList('quality_features').map((feature) => Padding(
                           padding: EdgeInsets.only(bottom: 28.h),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
+                            children: <Widget>[
                               _buildImage(
                                 feature['image']?.toString() ?? '',
                                 aspectRatio: 0.95,
@@ -246,19 +234,19 @@ class Aboutusview extends GetView<Aboutuscontroller> {
                               Text(
                                 feature['number']?.toString() ?? '',
                                 style: TextStyle(
-                                  fontFamily: 'Urbanist',
                                   fontSize: 14.sp,
-                                  fontWeight: FontWeight.w800,
+                                  fontFamily: 'Urbanist',
                                   color: Colorstheam.dimgrey,
+                                  fontWeight: FontWeight.w800,
                                 ),
                               ),
                               SizedBox(height: 7.h),
                               Text(
                                 feature['title']?.toString() ?? '',
                                 style: TextStyle(
-                                  fontFamily: 'Urbanist',
-                                  fontSize: 18.sp,
                                   height: 1.3,
+                                  fontSize: 18.sp,
+                                  fontFamily: 'Urbanist',
                                   fontWeight: FontWeight.w800,
                                   color: Colorstheam.nobelblack,
                                 ),
@@ -289,47 +277,41 @@ class Aboutusview extends GetView<Aboutuscontroller> {
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
+                      children: <Widget>[
                         Text(
                           controller.text('why_malia_title'),
                           style: TextStyle(
-                            fontFamily: 'DMSans',
                             fontSize: 10.sp,
-                            fontWeight: FontWeight.w700,
                             letterSpacing: 2,
+                            fontFamily: 'DMSans',
                             color: Colorstheam.white,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
-
                         SizedBox(height: 19.h),
-
                         Text(
                           controller.text('why_malia_headline'),
                           style: TextStyle(
-                            fontFamily: 'Urbanist',
-                            fontSize: 25.sp,
                             height: 1.35,
-                            fontWeight: FontWeight.w500,
+                            fontSize: 25.sp,
+                            fontFamily: 'Urbanist',
                             color: Colorstheam.white,
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
-
                         SizedBox(height: 19.h),
-
                         Container(
                           width: 40.w,
                           height: 2.h,
                           color: Colorstheam.white,
                         ),
-
                         SizedBox(height: 18.h),
-
                         Text(
                           controller.text('why_malia_description'),
                           style: TextStyle(
-                            fontFamily: 'DMSans',
-                            fontSize: 13.sp,
                             height: 1.9,
+                            fontSize: 13.sp,
+                            fontFamily: 'DMSans',
                             color: Colorstheam.white,
                           ),
                         ),
@@ -353,34 +335,26 @@ class Aboutusview extends GetView<Aboutuscontroller> {
   }
   Widget _buildChallengeSection() {
     final priorities = controller.stringList('challenge_priorities');
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
+      children: <Widget>[
         _eyebrow(
           controller.text('challenge_eyebrow'),
         ),
-
         SizedBox(height: 12.h),
-
         Text(
           controller.text('challenge_title'),
           style: TextStyle(
-            fontFamily: 'Urbanist',
             fontSize: 29.sp,
+            fontFamily: 'Urbanist',
             fontWeight: FontWeight.w800,
             color: Colorstheam.nobelblack,
           ),
         ),
-
         SizedBox(height: 22.h),
-
         Container(
           width: double.infinity,
-          padding: EdgeInsets.symmetric(
-            horizontal: 17.w,
-            vertical: 6.h,
-          ),
+          padding: EdgeInsets.symmetric(horizontal: 17.w, vertical: 6.h,),
           decoration: BoxDecoration(
             border: Border.all(
               color: Colorstheam.clusterwhite,
@@ -393,22 +367,20 @@ class Aboutusview extends GetView<Aboutuscontroller> {
                 padding: EdgeInsets.symmetric(vertical: 13.h),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
+                  children: <Widget>[
                     SvgPicture.asset(
                       'asset/svg/verified.svg',
                       width: 22.w,
                       height: 22.w,
                     ),
-
                     SizedBox(width: 13.w),
-
                     Expanded(
                       child: Text(
                         priority,
                         style: TextStyle(
-                          fontFamily: 'DMSans',
-                          fontSize: 13.sp,
                           height: 1.65,
+                          fontSize: 13.sp,
+                          fontFamily: 'DMSans',
                           fontWeight: FontWeight.w500,
                           color: Colorstheam.burntearth,
                         ),
@@ -430,7 +402,7 @@ class Aboutusview extends GetView<Aboutuscontroller> {
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
+      children: <Widget>[
         if (eyebrow.isNotEmpty) ...[
           _eyebrow(eyebrow),
           SizedBox(height: 12.h),
@@ -438,9 +410,9 @@ class Aboutusview extends GetView<Aboutuscontroller> {
         Text(
           title,
           style: TextStyle(
-            fontFamily: 'Urbanist',
-            fontSize: 27.sp,
             height: 1.2,
+            fontSize: 27.sp,
+            fontFamily: 'Urbanist',
             fontWeight: FontWeight.w800,
             color: Colorstheam.nobelblack,
           ),
@@ -453,11 +425,11 @@ class Aboutusview extends GetView<Aboutuscontroller> {
               paragraph,
               textAlign: TextAlign.left,
               style: TextStyle(
-                fontFamily: 'DMSans',
-                fontSize: 13.5.sp,
                 height: 1.85,
-                fontWeight: FontWeight.w400,
+                fontSize: 13.5.sp,
+                fontFamily: 'DMSans',
                 color: Colorstheam.dimgrey,
+                fontWeight: FontWeight.w400,
               ),
             ),
           ),
@@ -465,7 +437,6 @@ class Aboutusview extends GetView<Aboutuscontroller> {
       ],
     );
   }
-
   Widget _qualityTag(String title) {
     return Container(
       padding: EdgeInsets.symmetric(
@@ -479,21 +450,15 @@ class Aboutusview extends GetView<Aboutuscontroller> {
       child: Text(
         title,
         style: TextStyle(
-          fontFamily: 'DMSans',
           fontSize: 11.sp,
+          fontFamily: 'DMSans',
           fontWeight: FontWeight.w600,
           color: Colorstheam.nobelblack,
         ),
       ),
     );
   }
-
-
-  // Shared image widget
-  Widget _buildImage(
-      String url, {
-        required double aspectRatio,
-      }) {
+  Widget _buildImage(String url, {required double aspectRatio,}) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(4.r),
       child: AspectRatio(
@@ -504,7 +469,6 @@ class Aboutusview extends GetView<Aboutuscontroller> {
           fit: BoxFit.cover,
           loadingBuilder: (context, child, progress) {
             if (progress == null) return child;
-
             return Container(
               color: Colorstheam.clusterwhite,
               alignment: Alignment.center,
@@ -533,10 +497,9 @@ class Aboutusview extends GetView<Aboutuscontroller> {
       ),
     );
   }
-
   Widget _eyebrow(String title) {
     return Row(
-      children: [
+      children: <Widget>[
         Container(
           width: 22.w,
           height: 1.5.h,
@@ -547,18 +510,17 @@ class Aboutusview extends GetView<Aboutuscontroller> {
           child: Text(
             title,
             style: TextStyle(
-              fontFamily: 'DMSans',
               fontSize: 10.sp,
-              fontWeight: FontWeight.w700,
               letterSpacing: 1.5,
+              fontFamily: 'DMSans',
               color: Colorstheam.dimgrey,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ),
       ],
     );
   }
-
   TextStyle _bodyStyle() {
     return TextStyle(
       fontFamily: 'DMSans',
@@ -568,7 +530,6 @@ class Aboutusview extends GetView<Aboutuscontroller> {
       color: Colorstheam.dimgrey,
     );
   }
-
   Widget _backButton() {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,

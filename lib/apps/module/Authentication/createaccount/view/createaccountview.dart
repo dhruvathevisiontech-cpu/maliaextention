@@ -48,14 +48,6 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                   statusBarIconBrightness: Brightness.dark,
                   statusBarBrightness: Brightness.light,
                 ),
-                bottom: PreferredSize(
-                  preferredSize: Size.fromHeight(1.h),
-                  child: Container(
-                    height: 1.h,
-                    width: double.infinity,
-                    color: Colorstheam.clusterwhite,
-                  ),
-                ),
                 elevation: 0,
                 centerTitle:true,
                 leading: Padding(
@@ -121,8 +113,8 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                           style: TextStyle(
                               fontSize: 16.sp,
                               fontFamily: "DMSans",
+                              color: Colorstheam.black,
                               fontWeight: FontWeight.w400,
-                              color: Colorstheam.black
                           ),
                         ),
                       ),
@@ -141,19 +133,19 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                         TextSpan(
                                           text: 'First Name',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                         TextSpan(
                                           text: '*',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                       ],
@@ -179,9 +171,9 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                     selectionControls: Textselect(),
                                     style: TextStyle(
                                         fontSize: 14.sp,
-                                        fontWeight: FontWeight.w500,
                                         fontFamily: "DMSans",
-                                        color: Colorstheam.black
+                                        color: Colorstheam.black,
+                                        fontWeight: FontWeight.w500
                                     ),
                                     decoration: InputDecoration(
                                         errorText: controller.firstNameError.value.isEmpty ? null : controller.firstNameError.value,
@@ -202,9 +194,9 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                         ),
                                         errorStyle: TextStyle(
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w500,
                                             fontFamily: "DMSans",
-                                            color: Colorstheam.Racingred
+                                            color: Colorstheam.Racingred,
+                                            fontWeight: FontWeight.w500,
                                         ),
                                         errorBorder: OutlineInputBorder(
                                           borderSide: BorderSide(color: Colorstheam.Racingred),
@@ -230,19 +222,19 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                         TextSpan(
                                           text: 'Last Name',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                         TextSpan(
                                           text: '*',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                       ],
@@ -269,9 +261,9 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                     selectionControls: Textselect(),
                                     style: TextStyle(
                                         fontSize: 14.sp,
-                                        fontWeight: FontWeight.w500,
                                         fontFamily: "DMSans",
-                                        color: Colorstheam.black
+                                        color: Colorstheam.black,
+                                        fontWeight: FontWeight.w500,
                                     ),
                                     decoration: InputDecoration(
                                       errorText: controller.lastNameError.value.isEmpty ? null : controller.lastNameError.value,
@@ -298,9 +290,9 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                         ),
                                         errorStyle: TextStyle(
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w500,
                                             fontFamily: "DMSans",
-                                            color: Colorstheam.Racingred
+                                            fontWeight: FontWeight.w500,
+                                            color: Colorstheam.Racingred,
                                         ),
                                         errorBorder: OutlineInputBorder(
                                           borderSide: BorderSide(color: Colorstheam.Racingred),
@@ -320,25 +312,25 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                 padding: EdgeInsets.only(left: screensize.width * 0.04),
                                 child: Align(
                                   alignment: Alignment.topLeft,
-                                  child:  Text.rich(
+                                  child:Text.rich(
                                     TextSpan(
                                       children: [
                                         TextSpan(
                                           text: 'Email',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                         TextSpan(
                                           text: '*',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                       ],
@@ -365,9 +357,9 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                     selectionControls: Textselect(),
                                     style: TextStyle(
                                         fontSize: 14.sp,
-                                        fontWeight: FontWeight.w500,
                                         fontFamily: "DMSans",
-                                        color: Colorstheam.black
+                                        color: Colorstheam.black,
+                                        fontWeight: FontWeight.w500,
                                     ),
                                     decoration: InputDecoration(
                                         hintText: "Enter your email",
@@ -396,9 +388,9 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                         ),
                                         errorStyle: TextStyle(
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w500,
                                             fontFamily: "DMSans",
-                                            color: Colorstheam.Racingred
+                                            fontWeight: FontWeight.w500,
+                                            color: Colorstheam.Racingred,
                                         ),
                                         errorBorder: OutlineInputBorder(
                                           borderSide: BorderSide(color: Colorstheam.Racingred),
@@ -424,19 +416,19 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                         TextSpan(
                                           text: 'Phone',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                         TextSpan(
                                           text: '*',
                                           style: TextStyle(
-                                            fontFamily: 'DMSans',
                                             fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
+                                            fontFamily: 'DMSans',
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                       ],
@@ -464,9 +456,9 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                     inputFormatters: [USPhoneNumberFormatter()],
                                     style: TextStyle(
                                       fontSize: 14.sp,
-                                      fontWeight: FontWeight.w500,
                                       fontFamily: "DMSans",
                                       color: Colorstheam.black,
+                                      fontWeight: FontWeight.w500,
                                     ),
                                     decoration: InputDecoration(
                                       hintText: "(123) 456-7890",
@@ -493,8 +485,8 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                       ),
                                       errorStyle: TextStyle(
                                         fontSize: 14.sp,
-                                        fontWeight: FontWeight.w500,
                                         fontFamily: "DMSans",
+                                        fontWeight: FontWeight.w500,
                                         color: Colorstheam.Racingred,
                                       ),
                                       errorBorder: OutlineInputBorder(
@@ -550,8 +542,8 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                           style: TextStyle(
                                             fontSize: 14.sp,
                                             fontFamily: "DMSans",
-                                            fontWeight: FontWeight.w400,
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w400,
                                           ),
                                         ),
                                       ),
@@ -595,8 +587,8 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                           style: TextStyle(
                                             fontSize: 14.sp,
                                             fontFamily: "DMSans",
-                                            fontWeight: FontWeight.w400,
                                             color: Colorstheam.black,
+                                            fontWeight: FontWeight.w400,
                                           ),
                                         ),
                                       ),
@@ -643,8 +635,8 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                                 style: TextStyle(
                                                     fontSize: 16.sp,
                                                     fontFamily: "DMSans",
+                                                    color: Colorstheam.white,
                                                     fontWeight: FontWeight.bold,
-                                                    color: Colorstheam.white
                                                 ),
                                               ),
                                             ],
@@ -654,8 +646,8 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                             style: TextStyle(
                                                 fontSize: 16.sp,
                                                 fontFamily: "DMSans",
+                                                color: Colorstheam.white,
                                                 fontWeight: FontWeight.bold,
-                                                color: Colorstheam.white
                                             ),
                                           ),
                                         ),
@@ -674,18 +666,18 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                     text: "Have an account?",
                                     style: TextStyle(
                                         fontSize: 16.sp,
-                                        fontWeight: FontWeight.w400,
                                         fontFamily: "DMSans",
-                                        color: Colorstheam.black
+                                        color: Colorstheam.black,
+                                        fontWeight: FontWeight.w400,
                                     ),
                                     children: [
                                       TextSpan(
                                         text: " Sign in",
                                         style: TextStyle(
                                             fontSize: 16.sp,
+                                            fontFamily: "DMSans",
                                             color: Colorstheam.black,
                                             fontWeight: FontWeight.bold,
-                                            fontFamily: "DMSans"
                                         ),
                                         recognizer: TapGestureRecognizer()
                                           ..onTap = () {

@@ -38,9 +38,7 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
             ),
           ),
           title: Padding(
-            padding: EdgeInsets.only(
-              left: screensize.width * 0.04,
-            ),
+            padding: EdgeInsets.only(left: screensize.width * 0.04,),
             child: Row(
               children: <Widget>[
                 _backButton(),
@@ -58,15 +56,11 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
               },
             ),
             SizedBox(width: 20.w),
-
             Padding(
-              padding: EdgeInsets.only(
-                right: screensize.width * 0.04,
-              ),
+              padding: EdgeInsets.only(right: screensize.width * 0.04,),
               child: GestureDetector(
                 onTap: () {
                   HapticFeedback.lightImpact();
-
                   final bottomNav = Get.find<Bottomnavigationcontroller>();
                   bottomNav.selectedIndex.value = 0;
                   bottomNav.currentPage.value = PageType.viewcart;
@@ -79,13 +73,12 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                   final quantity = cartController.totalQuantity;
                   return Stack(
                     clipBehavior: Clip.none,
-                    children: [
+                    children: <Widget>[
                       SvgPicture.asset(
                         "asset/svg/cart.svg",
                         height: 22.h,
                         width: 22.w,
                       ),
-
                       if (quantity > 0)
                         Positioned(
                           right: -9.w,
@@ -107,10 +100,10 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                             child: Text(
                               quantity > 99 ? '99+' : quantity.toString(),
                               style: TextStyle(
-                                fontFamily: "Urbanist",
                                 fontSize: 11.sp,
-                                fontWeight: FontWeight.w700,
+                                fontFamily: "Urbanist",
                                 color: Colorstheam.white,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
                           ),
@@ -120,7 +113,6 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                 }),
               ),
             ),
-
           ],
         ),
         body: SingleChildScrollView(
@@ -143,20 +135,17 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(
-                  left: screensize.width * 0.04,
-                  right: screensize.width * 0.04,
-                ),
+                padding: EdgeInsets.only(left: screensize.width * 0.04, right: screensize.width * 0.04),
                 child: Align(
                   alignment: Alignment.topLeft,
                   child: Text(
                     "Learn directly from Dimitra and certified Malia instructors with hands-on practice, real-time feedback, and the confidence to start booking clients immediately.",
                     style: TextStyle(
+                      height: 1.4,
                       fontSize: 14.sp,
                       fontFamily: "DMSans",
                       fontWeight: FontWeight.w500,
                       color: Colorstheam.nobelblack,
-                      height: 1.4,
                     ),
                   )
                 ),
@@ -198,12 +187,8 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
               ),
               SizedBox(height: screensize.height * 0.01),
               Container(
-                margin: EdgeInsets.symmetric(
-                  horizontal: screensize.width * 0.04,
-                ),
-                padding: EdgeInsets.only(
-                  bottom: 20.h,
-                ),
+                margin: EdgeInsets.symmetric(horizontal: screensize.width * 0.04,),
+                padding: EdgeInsets.only(bottom: 20.h,),
                 color: Colorstheam.clusterwhite,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -260,9 +245,7 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                               ),
                               SizedBox(height: 4.h),
                               Container(
-                                padding: EdgeInsets.only(
-                                  bottom: 2.h,
-                                ),
+                                padding: EdgeInsets.only(bottom: 2.h,),
                                 decoration: const BoxDecoration(
                                   border: Border(
                                     bottom: BorderSide(
@@ -319,12 +302,8 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
               ),
               SizedBox(height: screensize.height * 0.01),
               Container(
-                margin: EdgeInsets.symmetric(
-                  horizontal: screensize.width * 0.04,
-                ),
-                padding: EdgeInsets.only(
-                  bottom: 20.h,
-                ),
+                margin: EdgeInsets.symmetric(horizontal: screensize.width * 0.04,),
+                padding: EdgeInsets.only(bottom: 20.h,),
                 color: Colorstheam.clusterwhite,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -354,9 +333,7 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                     ),
                     SizedBox(height: screensize.height * 0.01),
                     Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: screensize.width * 0.04,
-                      ),
+                      padding: EdgeInsets.symmetric(horizontal: screensize.width * 0.04),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: <Widget>[
@@ -387,9 +364,7 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                               ),
                               SizedBox(height: 4.h),
                               Container(
-                                padding: EdgeInsets.only(
-                                  bottom: 2.h,
-                                ),
+                                padding: EdgeInsets.only(bottom: 2.h),
                                 decoration: const BoxDecoration(
                                   border: Border(
                                     bottom: BorderSide(
@@ -446,12 +421,8 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
               ),
               SizedBox(height: screensize.height * 0.01),
               Container(
-                margin: EdgeInsets.symmetric(
-                  horizontal: screensize.width * 0.04,
-                ),
-                padding: EdgeInsets.only(
-                  bottom: 20.h,
-                ),
+                margin: EdgeInsets.symmetric(horizontal: screensize.width * 0.04),
+                padding: EdgeInsets.only(bottom: 20.h),
                 color: Colorstheam.clusterwhite,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -481,9 +452,7 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                     ),
                     SizedBox(height: screensize.height * 0.01),
                     Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: screensize.width * 0.04,
-                      ),
+                      padding: EdgeInsets.symmetric(horizontal: screensize.width * 0.04),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: <Widget>[
@@ -514,9 +483,7 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                               ),
                               SizedBox(height: 4.h),
                               Container(
-                                padding: EdgeInsets.only(
-                                  bottom: 2.h,
-                                ),
+                                padding: EdgeInsets.only(bottom: 2.h),
                                 decoration: const BoxDecoration(
                                   border: Border(
                                     bottom: BorderSide(
@@ -573,9 +540,7 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
               ),
               SizedBox(height: screensize.height * 0.02),
               Container(
-                padding: EdgeInsets.only(
-                  bottom: 2.h,
-                ),
+                padding: EdgeInsets.only(bottom: 2.h),
                 decoration: const BoxDecoration(
                   border: Border(
                     bottom: BorderSide(
@@ -630,16 +595,11 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                       fontWeight: FontWeight.w500,
                       color: Colorstheam.nobelblack
                     ),
-
                   ),
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(
-                    top: screensize.height * 0.02,
-                    left: screensize.width * 0.04,
-                    right: screensize.width * 0.04
-                ),
+                padding: EdgeInsets.only(top: screensize.height * 0.02, left: screensize.width * 0.04, right: screensize.width * 0.04),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
@@ -666,22 +626,22 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                           Text(
                             "Expert Instruction",
                             style: TextStyle(
+                              height: 1.2,
                               fontSize: 14.sp,
                               fontFamily: "DMSans",
                               fontWeight: FontWeight.w600,
                               color: Colorstheam.nobelblack,
-                              height: 1.2,
                             ),
                           ),
                           SizedBox(height: 4.h),
                           Text(
                             "Learn from industry professionals with years of experience in extension application and education",
                             style: TextStyle(
+                              height: 1.4,
                               fontSize: 14.sp,
                               fontFamily: "DMSans",
                               fontWeight: FontWeight.w300,
                               color: Colorstheam.nobelblack,
-                              height: 1.4,
                             ),
                           ),
                         ],
@@ -691,11 +651,7 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(
-                    top: screensize.height * 0.02,
-                    left: screensize.width * 0.04,
-                    right: screensize.width * 0.04
-                ),
+                padding: EdgeInsets.only(top: screensize.height * 0.02, left: screensize.width * 0.04, right: screensize.width * 0.04),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
@@ -722,22 +678,22 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                           Text(
                             "Premium Products",
                             style: TextStyle(
+                              height: 1.2,
                               fontSize: 14.sp,
                               fontFamily: "DMSans",
                               fontWeight: FontWeight.w600,
                               color: Colorstheam.nobelblack,
-                              height: 1.2,
                             ),
                           ),
                           SizedBox(height: 4.h),
                           Text(
                             "Train with our high-quality 100% human hair extensions and professional installation tools",
                             style: TextStyle(
+                              height: 1.4,
                               fontSize: 14.sp,
                               fontFamily: "DMSans",
                               fontWeight: FontWeight.w300,
                               color: Colorstheam.nobelblack,
-                              height: 1.4,
                             ),
                           ),
                         ],
@@ -774,22 +730,22 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                           Text(
                             "Ongoing Support",
                             style: TextStyle(
+                              height: 1.2,
                               fontSize: 14.sp,
                               fontFamily: "DMSans",
                               fontWeight: FontWeight.w600,
                               color: Colorstheam.nobelblack,
-                              height: 1.2,
                             ),
                           ),
                           SizedBox(height: 4.h),
                           Text(
                             "Join our community of professionals with continued education and support after your class",
                             style: TextStyle(
+                              height: 1.4,
                               fontSize: 14.sp,
                               fontFamily: "DMSans",
                               fontWeight: FontWeight.w300,
                               color: Colorstheam.nobelblack,
-                              height: 1.4,
                             ),
                           ),
                         ],
@@ -799,11 +755,7 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(
-                    left: screensize.width * 0.04,
-                    right: screensize.width * 0.04,
-                    top: screensize.height * 0.02
-                ),
+                padding: EdgeInsets.only(left: screensize.width * 0.04, right: screensize.width * 0.04, top: screensize.height * 0.02),
                 child: AnimatedButton(
                   onTap: (){},
                   child: Container(
@@ -856,12 +808,8 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
               ),
               SizedBox(height: screensize.height * 0.01),
               Container(
-                margin: EdgeInsets.symmetric(
-                  horizontal: screensize.width * 0.04,
-                ),
-                padding: EdgeInsets.only(
-                  bottom: 20.h,
-                ),
+                margin: EdgeInsets.symmetric(horizontal: screensize.width * 0.04),
+                padding: EdgeInsets.only(bottom: 20.h,),
                 color: Colorstheam.clusterwhite,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -905,11 +853,7 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                       ),
                     ),
                     Padding(
-                      padding: EdgeInsets.only(
-                          left: screensize.width * 0.04,
-                          right: screensize.width * 0.04,
-                          top: screensize.height * 0.02
-                      ),
+                      padding: EdgeInsets.only(left: screensize.width * 0.04, right: screensize.width * 0.04, top: screensize.height * 0.02),
                       child: AnimatedButton(
                         onTap: (){},
                         child: Container(
@@ -943,12 +887,8 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
               ),
               SizedBox(height: screensize.height * 0.01),
               Container(
-                margin: EdgeInsets.symmetric(
-                  horizontal: screensize.width * 0.04,
-                ),
-                padding: EdgeInsets.only(
-                  bottom: 20.h,
-                ),
+                margin: EdgeInsets.symmetric(horizontal: screensize.width * 0.04),
+                padding: EdgeInsets.only(bottom: 20.h),
                 color: Colorstheam.clusterwhite,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

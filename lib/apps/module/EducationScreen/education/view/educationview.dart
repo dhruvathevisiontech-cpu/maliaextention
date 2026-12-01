@@ -1,5 +1,4 @@
 // ignore_for_file: prefer_const_constructors_in_immutables
-
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -12,7 +11,6 @@ import 'package:maliaextention/apps/module/bottomnavigation/controller/bottomnav
 import 'package:maliaextention/apps/module/cartcontroller.dart';
 import 'package:maliaextention/color/colorstheam.dart';
 import 'package:marquee/marquee.dart';
-
 class Educationview extends GetView<Educationcontroller> {
   const Educationview({super.key});
   @override
@@ -68,15 +66,11 @@ class Educationview extends GetView<Educationcontroller> {
               },
             ),
             SizedBox(width: 20.w),
-
             Padding(
-              padding: EdgeInsets.only(
-                right: screensize.width * 0.04,
-              ),
+              padding: EdgeInsets.only(right: screensize.width * 0.04,),
               child: GestureDetector(
                 onTap: () {
                   HapticFeedback.lightImpact();
-
                   final bottomNav = Get.find<Bottomnavigationcontroller>();
                   bottomNav.selectedIndex.value = 0;
                   bottomNav.currentPage.value = PageType.viewcart;
@@ -87,16 +81,14 @@ class Educationview extends GetView<Educationcontroller> {
                   }
                   final cartController = Get.find<Cartcontroller>();
                   final quantity = cartController.totalQuantity;
-
                   return Stack(
                     clipBehavior: Clip.none,
-                    children: [
+                    children: <Widget>[
                       SvgPicture.asset(
                         "asset/svg/cart.svg",
                         height: 22.h,
                         width: 22.w,
                       ),
-
                       if (quantity > 0)
                         Positioned(
                           right: -9.w,
@@ -118,10 +110,10 @@ class Educationview extends GetView<Educationcontroller> {
                             child: Text(
                               quantity > 99 ? '99+' : quantity.toString(),
                               style: TextStyle(
-                                fontFamily: "Urbanist",
                                 fontSize: 11.sp,
-                                fontWeight: FontWeight.w700,
+                                fontFamily: "Urbanist",
                                 color: Colorstheam.white,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
                           ),
@@ -131,7 +123,6 @@ class Educationview extends GetView<Educationcontroller> {
                 }),
               ),
             ),
-
           ],
         ),
         body: Obx(() {
@@ -178,7 +169,7 @@ class Educationview extends GetView<Educationcontroller> {
                 Obx(() {
                   final benefits = controller.getList('benefits');
                   return Column(
-                    children: [
+                    children: <Widget>[
                       for (int i = 0; i < benefits.length; i++) ...[
                         _divider(screensize),
                         _benefitItem(
@@ -207,9 +198,7 @@ class Educationview extends GetView<Educationcontroller> {
                   return _educationCard(
                     image: controller.getImage('in_person_image'),
                     title: controller.getText('in_person_title'),
-                    bullets: controller.getList('in_person_bullets')
-                        .map((item) => item.toString())
-                        .toList(),
+                    bullets: controller.getList('in_person_bullets').map((item) => item.toString()).toList(),
                     buttonText: controller.getText('in_person_button_text'),
                     screensize: screensize,
                   );
@@ -219,9 +208,7 @@ class Educationview extends GetView<Educationcontroller> {
                   return _educationCard1(
                     image: controller.getImage('online_image'),
                     title: controller.getText('online_title'),
-                    bullets: controller.getList('online_bullets')
-                        .map((item) => item.toString())
-                        .toList(),
+                    bullets: controller.getList('online_bullets').map((item) => item.toString()).toList(),
                     buttonText: controller.getText('online_button_text'),
                     screensize: screensize,
                   );
@@ -230,10 +217,7 @@ class Educationview extends GetView<Educationcontroller> {
                 Container(
                     width: double.infinity,
                     color: Colorstheam.nobelblack,
-                    padding: EdgeInsets.symmetric(
-                      horizontal: screensize.width * 0.04,
-                      vertical: 24.h,
-                    ),
+                    padding: EdgeInsets.symmetric(horizontal: screensize.width * 0.04, vertical: 24.h),
                     child: Column(
                       children: <Widget>[
                         Align(
@@ -295,9 +279,7 @@ class Educationview extends GetView<Educationcontroller> {
                               founderBenefits.length, (index) {
                                 final item = founderBenefits[index];
                                 return Padding(
-                                  padding: EdgeInsets.only(
-                                    top: screensize.height * 0.02,
-                                  ),
+                                  padding: EdgeInsets.only(top: screensize.height * 0.02),
                                   child: Row(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: <Widget>[
@@ -316,11 +298,11 @@ class Educationview extends GetView<Educationcontroller> {
                                         child: Text(
                                           item['title']?.toString() ?? '',
                                           style: TextStyle(
+                                            height: 1.2,
                                             fontSize: 18.sp,
                                             fontFamily: "DMSans",
                                             fontWeight: FontWeight.w600,
                                             color: Colorstheam.clusterwhite,
-                                            height: 1.2,
                                           ),
                                         ),
                                       ),
@@ -340,8 +322,8 @@ class Educationview extends GetView<Educationcontroller> {
                   child: Marquee(
                     text: controller.getText('marquee_text'),
                     style: TextStyle(
-                      fontFamily: 'Urbanist',
                       fontSize: 22.sp,
+                      fontFamily: 'Urbanist',
                       fontWeight: FontWeight.w700,
                       color: Colorstheam.nobelblack,
                     ),
@@ -423,22 +405,22 @@ class Educationview extends GetView<Educationcontroller> {
                                       Text(
                                         title,
                                         style: TextStyle(
+                                          height: 1.2,
                                           fontSize: 18.sp,
                                           fontFamily: "DMSans",
                                           fontWeight: FontWeight.w600,
                                           color: Colorstheam.clusterwhite,
-                                          height: 1.2,
                                         ),
                                       ),
                                       SizedBox(height: 4.h),
                                       Text(
                                         description,
                                         style: TextStyle(
+                                          height: 1.4,
                                           fontSize: 14.sp,
                                           fontFamily: "DMSans",
                                           fontWeight: FontWeight.w300,
                                           color: Colorstheam.clusterwhite,
-                                          height: 1.4,
                                         ),
                                       ),
                                     ],
@@ -502,8 +484,8 @@ class Educationview extends GetView<Educationcontroller> {
                                 style: TextStyle(
                                   fontSize: 14.sp,
                                   fontFamily: "DMSans",
-                                  color: Colorstheam.clusterwhite,
                                   fontWeight: FontWeight.w600,
+                                  color: Colorstheam.clusterwhite,
                                 ),
                               ),
                             ),
@@ -550,11 +532,11 @@ class Educationview extends GetView<Educationcontroller> {
         maxFontSize: 14,
         overflow: TextOverflow.visible,
         style: TextStyle(
+          height: 1.4,
           fontSize: 14.sp,
           fontFamily: "DMSans",
           fontWeight: FontWeight.w500,
           color: Colorstheam.nobelblack,
-          height: 1.4,
         ),
       ),
     );
@@ -581,23 +563,21 @@ class Educationview extends GetView<Educationcontroller> {
             number,
             style: TextStyle(
               fontSize: 20.sp,
-              fontWeight: FontWeight.bold,
               fontFamily: "DMSans",
+              fontWeight: FontWeight.bold,
               color: Colorstheam.burntearth,
             ),
           ),
-
           SizedBox(width: 12.w),
-
           Expanded(
             child: Text(
               text,
               style: TextStyle(
+                height: 1.4,
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w600,
                 fontFamily: "DMSans",
                 color: Colorstheam.nobelblack,
-                height: 1.4,
               ),
             ),
           ),
@@ -655,8 +635,8 @@ class Educationview extends GetView<Educationcontroller> {
                     "•",
                     style: TextStyle(
                       fontSize: 16.sp,
-                      fontWeight: FontWeight.bold,
                       fontFamily: "DMSans",
+                      fontWeight: FontWeight.bold,
                       color: Colorstheam.nobelblack,
                     ),
                   ),
@@ -665,11 +645,11 @@ class Educationview extends GetView<Educationcontroller> {
                     child: Text(
                       bullet,
                       style: TextStyle(
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.w600,
-                        fontFamily: "DMSans",
-                        color: Colorstheam.nobelblack,
                         height: 1.35,
+                        fontSize: 14.sp,
+                        fontFamily: "DMSans",
+                        fontWeight: FontWeight.w600,
+                        color: Colorstheam.nobelblack,
                       ),
                     ),
                   ),
@@ -735,8 +715,8 @@ class Educationview extends GetView<Educationcontroller> {
                     "•",
                     style: TextStyle(
                       fontSize: 16.sp,
-                      fontWeight: FontWeight.bold,
                       fontFamily: "DMSans",
+                      fontWeight: FontWeight.bold,
                       color: Colorstheam.nobelblack,
                     ),
                   ),
@@ -745,11 +725,11 @@ class Educationview extends GetView<Educationcontroller> {
                     child: Text(
                       bullet,
                       style: TextStyle(
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.w600,
-                        fontFamily: "DMSans",
-                        color: Colorstheam.nobelblack,
                         height: 1.35,
+                        fontSize: 14.sp,
+                        fontFamily: "DMSans",
+                        fontWeight: FontWeight.w600,
+                        color: Colorstheam.nobelblack,
                       ),
                     ),
                   ),
@@ -772,7 +752,6 @@ class Educationview extends GetView<Educationcontroller> {
       ),
     );
   }
-
   Widget _primaryButton({
     required String title,
     required Size screensize,
@@ -797,8 +776,8 @@ class Educationview extends GetView<Educationcontroller> {
               style: TextStyle(
                 fontSize: 16.sp,
                 fontFamily: "DMSans",
-                fontWeight: FontWeight.bold,
                 color: Colorstheam.white,
+                fontWeight: FontWeight.bold,
               ),
             ),
           ),
@@ -832,7 +811,6 @@ class Educationview extends GetView<Educationcontroller> {
       ),
     );
   }
-
   Widget _headerIcon({
     required String icon,
     VoidCallback? onTap,

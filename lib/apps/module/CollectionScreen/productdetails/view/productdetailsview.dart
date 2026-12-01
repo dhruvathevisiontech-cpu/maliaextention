@@ -5,6 +5,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
+import 'package:maliaextention/apps/model/product_review_model.dart';
+import 'package:maliaextention/apps/module/CollectionScreen/premium_customer_reviews_section.dart';
 import 'package:maliaextention/color/colorstheam.dart';
 import 'package:maliaextention/apps/module/cartcontroller.dart';
 import 'package:maliaextention/typo/appsnackbar.dart';
@@ -79,8 +81,8 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
                 Text(
                   'Save to wishlist',
                   style: TextStyle(
-                    fontFamily: 'Urbanist',
                     fontSize: 23.sp,
+                    fontFamily: 'Urbanist',
                     fontWeight: FontWeight.bold,
                     color: Colorstheam.nobelblack,
                   ),
@@ -89,8 +91,8 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
                 Text(
                   'Choose a collection for this product.',
                   style: TextStyle(
-                    fontFamily: 'DMSans',
                     fontSize: 13.sp,
+                    fontFamily: 'DMSans',
                     color: Colorstheam.grey,
                   ),
                 ),
@@ -112,8 +114,8 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
                         title: Text(
                           name,
                           style: TextStyle(
-                            fontFamily: 'DMSans',
                             fontSize: 15.sp,
+                            fontFamily: 'DMSans',
                             fontWeight: FontWeight.w600,
                             color: Colorstheam.nobelblack,
                           ),
@@ -121,8 +123,8 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
                         subtitle: Text(
                           '$count ${count == 1 ? 'item' : 'items'}',
                           style: TextStyle(
-                            fontFamily: 'DMSans',
                             fontSize: 12.sp,
+                            fontFamily: 'DMSans',
                             color: Colorstheam.grey,
                           ),
                         ),
@@ -179,8 +181,8 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
               child: Text(
                 'Product details not available.',
                 style: TextStyle(
-                  fontFamily: 'DMSans',
                   fontSize: 14.sp,
+                  fontFamily: 'DMSans',
                   color: Colorstheam.nobelblack,
                 ),
               ),
@@ -228,88 +230,32 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
                               _buildWarrantyInfo(screenSize),
                               _buildRecommendedProducts(screenSize),
                               Obx(() {
-                                if (controller.isLoadingRating.value) {
-                                  return const SizedBox(
-                                    height: 22,
-                                    width: 22,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
+                                if (controller.isLoadingReviews.value) {
+                                  return const Center(
+                                    child: CircularProgressIndicator(),
+                                  );
+                                }
+                                if (controller.customerReviews.isEmpty) {
+                                  return Padding(
+                                    padding: EdgeInsets.symmetric(vertical: 25.h),
+                                    child: Center(
+                                      child: Text(
+                                        controller.reviewsError.value.isNotEmpty
+                                            ? controller.reviewsError.value
+                                            : 'No reviews available yet.',
+                                        style: TextStyle(
+                                          fontFamily: 'DMSans',
+                                          fontSize: 13.sp,
+                                          color: Colorstheam.grey,
+                                        ),
+                                      ),
                                     ),
                                   );
                                 }
-                                if (controller.productReviewCount.value == 0) {
-                                  return const SizedBox.shrink();
-                                }
-                                return Row(
-                                  children: [
-                                    Icon(
-                                      Icons.star,
-                                      size: 17.sp,
-                                      color: Colorstheam.Racingred,
-                                    ),
-                                    SizedBox(width: 4.w),
-                                    Text(
-                                      controller.formattedRating,
-                                      style: TextStyle(
-                                        fontFamily: 'DMSans',
-                                        fontSize: 13.sp,
-                                        fontWeight: FontWeight.w600,
-                                        color: Colorstheam.nobelblack,
-                                      ),
-                                    ),
-                                    SizedBox(width: 5.w),
-                                    Text(
-                                      '(${controller.productReviewCount.value} Reviews)',
-                                      style: TextStyle(
-                                        fontFamily: 'DMSans',
-                                        fontSize: 12.sp,
-                                        color: Colorstheam.grey,
-                                      ),
-                                    ),
-                                  ],
+                                return PremiumCustomerReviewsSection(
+                                  controller: controller,
                                 );
                               }),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  SizedBox(height: 25.h),
-                                  Text(
-                                    'CUSTOMER REVIEWS',
-                                    style: TextStyle(
-                                      fontFamily: 'Urbanist',
-                                      fontSize: 19.sp,
-                                      fontWeight: FontWeight.w700,
-                                      color: Colorstheam.nobelblack,
-                                    ),
-                                  ),
-                                  SizedBox(height: 15.h),
-                                  Obx(() {
-                                    if (controller.isLoadingReviews.value) {
-                                      return const Center(
-                                        child: CircularProgressIndicator(),
-                                      );
-                                    }
-                                    if (controller.productReviewsHtml.value.isEmpty) {
-                                      return Padding(
-                                        padding: EdgeInsets.symmetric(vertical: 15.h),
-                                        child: Text(
-                                          controller.reviewsError.value.isNotEmpty
-                                              ? controller.reviewsError.value
-                                              : 'No reviews available yet.',
-                                          style: TextStyle(
-                                            fontFamily: 'DMSans',
-                                            fontSize: 13.sp,
-                                            color: Colorstheam.grey,
-                                          ),
-                                        ),
-                                      );
-                                    }
-                                    return HtmlWidget(
-                                      controller.productReviewsHtml.value,
-                                    );
-                                  }),
-                                ],
-                              ),
                               SizedBox(height: 35.h),
                             ],
                           ),
@@ -419,10 +365,10 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
                         child: Text(
                           quantity > 99 ? '99+' : quantity.toString(),
                           style: TextStyle(
-                            fontFamily: 'Urbanist',
                             fontSize: 11.sp,
-                            fontWeight: FontWeight.w700,
+                            fontFamily: 'Urbanist',
                             color: Colorstheam.white,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ),
@@ -506,8 +452,8 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
                 child: Text(
                   '$current / $total',
                   style: TextStyle(
-                    fontFamily: 'DMSans',
                     fontSize: 11.sp,
+                    fontFamily: 'DMSans',
                     fontWeight: FontWeight.w600,
                     color: Colorstheam.nobelblack,
                   ),
@@ -611,11 +557,11 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
         Text(
           controller.productName,
           style: TextStyle(
+            height: 1.2,
             fontFamily: 'Urbanist',
-            fontSize: screenSize.width >= 600 ? 32 : 26.sp,
             fontWeight: FontWeight.w700,
             color: Colorstheam.nobelblack,
-            height: 1.2,
+            fontSize: screenSize.width >= 600 ? 32 : 26.sp,
           ),
         ),
         SizedBox(height: 9.h),
@@ -634,8 +580,8 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
               Text(
                 controller.formattedRating,
                 style: TextStyle(
-                  fontFamily: 'DMSans',
                   fontSize: 13.sp,
+                  fontFamily: 'DMSans',
                   fontWeight: FontWeight.w600,
                   color: Colorstheam.nobelblack,
                 ),
@@ -644,8 +590,8 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
               Text(
                 '(${controller.productReviewCount.value} reviews)',
                 style: TextStyle(
-                  fontFamily: 'DMSans',
                   fontSize: 12.sp,
+                  fontFamily: 'DMSans',
                   color: Colorstheam.grey,
                 ),
               ),
@@ -672,8 +618,8 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
         Text(
           '45 Minutes',
           style: TextStyle(
-            fontFamily: 'DMSans',
             fontSize: 13.sp,
+            fontFamily: 'DMSans',
             fontWeight: FontWeight.w600,
             color: Colorstheam.burntearth,
           ),
@@ -1206,53 +1152,78 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
                 separatorBuilder: (_, _) => SizedBox(width: 14.w),
                 itemBuilder: (context, index) {
                   final item = controller.recommendedProducts[index];
-                  final imageUrl = item['featuredImage']?['url']?.toString() ?? '';
+
+                  final imageUrl =
+                      item['featuredImage']?['url']?.toString() ?? '';
                   final title = item['title']?.toString() ?? '';
-                  final amount = item['priceRange']?['minVariantPrice']?['amount']?.toString() ?? '0.00';
-                  final currency = item['priceRange']?['minVariantPrice']?['currencyCode']?.toString() ?? 'USD';
-                  return SizedBox(
-                    width: 165.w,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        SizedBox(
-                          width: 165.w,
-                          height: 165.w,
-                          child: imageUrl.isEmpty ? Container(
-                            color: Colorstheam.clusterwhite,
-                            child: Icon(
-                              Icons.image_outlined,
-                              color: Colorstheam.grey,
+                  final amount =
+                      item['priceRange']?['minVariantPrice']?['amount']?.toString() ?? '0.00';
+                  final currency =
+                      item['priceRange']?['minVariantPrice']?['currencyCode']?.toString() ?? 'USD';
+
+                  return GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () {
+                      final productData = <String, String>{
+                        'id': item['id']?.toString() ?? '',
+                        'name': title,
+                        'title': title,
+                        'handle': item['handle']?.toString() ?? '',
+                        'image': imageUrl,
+                        'price': amount,
+                      };
+                      HapticFeedback.lightImpact();
+                      final bottomNav = Get.find<Bottomnavigationcontroller>();
+                      bottomNav.selectedIndex.value = 1;
+                      bottomNav.openProductDetails(productData);
+                    },
+                    child: SizedBox(
+                      width: 165.w,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(
+                            width: 165.w,
+                            height: 165.w,
+                            child: imageUrl.isEmpty
+                                ? Container(
+                              color: Colorstheam.clusterwhite,
+                              child: Icon(
+                                Icons.image_outlined,
+                                color: Colorstheam.grey,
+                              ),
+                            )
+                                : Image.network(
+                              imageUrl,
+                              fit: BoxFit.cover,
+                              errorBuilder: (_, __, ___) =>
+                              const SizedBox.shrink(),
                             ),
-                          ) : Image.network(
-                            imageUrl,
-                            fit: BoxFit.cover,
-                            errorBuilder: (_, _, _) => const SizedBox.shrink(),
                           ),
-                        ),
-                        SizedBox(height: 9.h),
-                        Text(
-                          title,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontFamily: 'DMSans',
-                            fontSize: 13.sp,
-                            fontWeight: FontWeight.w600,
-                            color: Colorstheam.nobelblack,
+                          SizedBox(height: 9.h),
+                          Text(
+                            title,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontFamily: 'DMSans',
+                              fontSize: 13.sp,
+                              fontWeight: FontWeight.w600,
+                              color: Colorstheam.nobelblack,
+                            ),
                           ),
-                        ),
-                        SizedBox(height: 5.h),
-                        Text(
-                          '$currency $amount',
-                          style: TextStyle(
-                            fontFamily: 'DMSans',
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.w700,
-                            color: Colorstheam.nobelblack,
+                          SizedBox(height: 5.h),
+                          Text(
+                            '$currency $amount',
+                            style: TextStyle(
+                              fontFamily: 'DMSans',
+                              fontSize: 12.sp,
+                              fontWeight: FontWeight.w700,
+                              color: Colorstheam.nobelblack,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   );
                 },
