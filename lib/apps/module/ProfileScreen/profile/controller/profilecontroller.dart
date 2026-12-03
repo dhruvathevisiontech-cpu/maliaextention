@@ -1,26 +1,34 @@
-import 'dart:async';
+
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import 'package:maliaextention/color/colorstheam.dart';
 import 'package:maliaextention/apps/routes/app_pages.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maliaextention/animation/animated_button.dart';
 import 'package:maliaextention/apps/module/Authentication/auth_session_helper.dart';
+import 'package:flutter/foundation.dart';
 
 class Profilecontroller extends GetxController {
   final RxBool isProfileExpanded = false.obs;
   final RxInt selectedLogoutButton = (-1).obs;
+  final RxBool isLoggingOut = false.obs;
   void showLogoutBottomSheet() {
+    if (isLoggingOut.value) return;
+
     selectedLogoutButton.value = -1;
+
     Get.bottomSheet(
       Container(
         width: double.infinity,
         color: Colorstheam.white,
-        padding: EdgeInsets.fromLTRB(26.w, 30.h, 26.w, 24.h,),
+        padding: EdgeInsets.fromLTRB(26.w, 30.h, 26.w, 24.h),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
+          children: [
             Text(
               'ACCOUNT',
               style: TextStyle(
@@ -61,23 +69,34 @@ class Profilecontroller extends GetxController {
             ),
             SizedBox(height: 22.h),
             Row(
-              children: <Widget>[
+              children: [
                 Expanded(
                   child: Obx(() {
-                    final isSelected = selectedLogoutButton.value == 0;
+                    final isSelected =
+                        selectedLogoutButton.value == 0;
+
                     return AnimatedButton(
-                      onTap: () async {
+                      onTap: () {
+                        if (isLoggingOut.value) return;
+
                         selectedLogoutButton.value = 0;
-                        await Future.delayed(
+
+                        Future.delayed(
                           const Duration(milliseconds: 200),
+                              () {
+                            if (Get.isBottomSheetOpen ?? false) {
+                              Get.back();
+                            }
+                          },
                         );
-                        Get.back();
                       },
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 200),
                         height: 50.h,
                         decoration: BoxDecoration(
-                          color: isSelected ? Colorstheam.lightgrey : Colorstheam.white,
+                          color: isSelected
+                              ? Colorstheam.lightgrey
+                              : Colorstheam.white,
                           border: Border.all(
                             color: Colorstheam.nobelblack,
                             width: 1,
@@ -101,21 +120,23 @@ class Profilecontroller extends GetxController {
                 SizedBox(width: 12.w),
                 Expanded(
                   child: Obx(() {
-                    final isSelected = selectedLogoutButton.value == 1;
+                    final isSelected =
+                        selectedLogoutButton.value == 1;
+
                     return AnimatedButton(
-                      onTap: () async {
+                      onTap: () {
+                        if (isLoggingOut.value) return;
+
                         selectedLogoutButton.value = 1;
-                        await Future.delayed(
-                          const Duration(milliseconds: 250),
-                        );
-                        Get.back();
                         logout();
                       },
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 200),
                         height: 50.h,
                         decoration: BoxDecoration(
-                          color: isSelected ? Colorstheam.grey : Colorstheam.nobelblack,
+                          color: isSelected
+                              ? Colorstheam.grey
+                              : Colorstheam.nobelblack,
                           border: Border.all(
                             color: Colorstheam.nobelblack,
                             width: 1,
@@ -149,8 +170,34 @@ class Profilecontroller extends GetxController {
       ignoreSafeArea: true,
     );
   }
+
   Future<void> logout() async {
-    await AuthSessionHelper.logout();
-    Get.offAllNamed(Routes.ONBOARDING);
+    if (isLoggingOut.value) return;
+
+    isLoggingOut.value = true;
+
+    try {
+      debugPrint('[PROFILE] Logout started');
+
+      if (Get.isBottomSheetOpen ?? false) {
+        Get.back();
+      }
+
+      // Clear the app's locally stored session.
+      await AuthSessionHelper.logout();
+
+      // Sign out from Firebase as well.
+      await FirebaseAuth.instance.signOut();
+
+      debugPrint('[PROFILE] Firebase signed out');
+      debugPrint('[PROFILE] Logout completed');
+
+      Get.offAllNamed(Routes.ONBOARDING);
+    } catch (e, stackTrace) {
+      debugPrint('[PROFILE] Logout error: $e');
+      debugPrintStack(stackTrace: stackTrace);
+
+      isLoggingOut.value = false;
+    }
   }
 }

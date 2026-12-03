@@ -9,6 +9,12 @@ import 'package:maliaextention/apps/module/ProfileScreen/deleteaccount/bindings/
 import 'package:maliaextention/apps/module/ProfileScreen/deleteaccount/view/deleteaccountview.dart';
 import 'package:maliaextention/apps/module/ProfileScreen/editaddress/bindings/editaddressbinding.dart';
 import 'package:maliaextention/apps/module/ProfileScreen/editaddress/view/editaddressview.dart';
+import 'package:maliaextention/apps/module/ProfileScreen/mycourses/bindings/mycoursebinding.dart';
+import 'package:maliaextention/apps/module/ProfileScreen/mycourses/view/mycourseview.dart';
+import 'package:maliaextention/apps/module/ProfileScreen/mycoursesdetails/bindings/mycoursesdetailsbinding.dart';
+import 'package:maliaextention/apps/module/ProfileScreen/mycoursesdetails/view/mycoursedetailsview.dart';
+import 'package:maliaextention/apps/module/ProfileScreen/mylesson/bindings/mylessonbinding.dart';
+import 'package:maliaextention/apps/module/ProfileScreen/mylesson/view/mylessonview.dart';
 import 'package:maliaextention/apps/module/ProfileScreen/policy/view/policyview.dart';
 import 'package:maliaextention/apps/module/HomemainScreen/search/view/searchview.dart';
 import 'package:maliaextention/apps/module/HomemainScreen/viewcart/view/viewcart.dart';
@@ -420,6 +426,27 @@ class AppPages {
       binding: Nointernetbinding(),
       transition: Transition.noTransition,
       curve: Curves.elasticIn
+    ),
+    GetPage(
+      name: _Paths.MYCOURSE,
+      page: () => Mycourseview(),
+      binding: Mycoursebinding(),
+      transition: Transition.noTransition,
+      curve: Curves.elasticIn
+    ),
+    GetPage(
+        name: _Paths.MYCOURSEDETAILS,
+        page: () => Mycoursedetailsview(),
+        binding: Mycoursesdetailsbinding(),
+        transition: Transition.noTransition,
+        curve: Curves.elasticIn
+    ),
+    GetPage(
+        name: _Paths.MYLESSON,
+        page: () => Mylessonview(),
+        binding: Mylessonbinding(),
+        transition: Transition.noTransition,
+        curve: Curves.elasticIn
     )
   ];
 }

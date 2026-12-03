@@ -52,6 +52,8 @@ abstract class Routes {
   static const BLOG = _Paths.BLOG;
   static const DELETEACCOUNT = _Paths.DELETEACCOUNT;
   static const EDITADDRESS = _Paths.EDITADDRESS;
+  static const MYCOURSE = _Paths.MYCOURSE;
+  static const MYLESSON = _Paths.MYLESSON;
 }
 
 abstract class _Paths {
@@ -103,4 +105,7 @@ abstract class _Paths {
   static const BLOG = '/blog';
   static const DELETEACCOUNT = '/deleteaccount';
   static const EDITADDRESS = '/editaddress';
+  static const MYCOURSE = '/mycourse';
+  static const MYCOURSEDETAILS = '/mycoursedetails';
+  static const MYLESSON = '/mylesson';
 }

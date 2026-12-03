@@ -38,5 +38,4 @@ class Colorstheam {
   static const Color warningColor = Color(0xFFF59E0B);
   // Help / Info
   static const Color infoColor = Color(0xFF3B82F6);
-
 }

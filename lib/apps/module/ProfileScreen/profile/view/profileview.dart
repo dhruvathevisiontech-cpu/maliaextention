@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:maliaextention/apps/module/ProfileScreen/kajabi_course_service.dart';
 import 'package:maliaextention/apps/module/cartcontroller.dart';
 import 'package:maliaextention/apps/routes/app_pages.dart';
 import 'package:maliaextention/typo/apptext.dart';
@@ -104,7 +105,10 @@ class Profileview extends GetView<Profilecontroller> {
                 title: 'My Courses',
                 subtitle: 'Explore your education and courses',
                 asset: 'asset/svg/cource.svg',
-                onTap: () {},
+                onTap: () => _navigate(
+                  bottomController,
+                  PageType.mycourse,
+                ),
               ),
               _divider(),
               _menuItem(

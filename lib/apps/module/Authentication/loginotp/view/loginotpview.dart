@@ -207,6 +207,7 @@ class Loginotpview extends GetView<Loginotpcontroller> {
                                   child: GestureDetector(
                                     onTap: () {
                                       HapticFeedback.lightImpact();
+                                      controller.resendOtp();
                                     },
                                     child: Column(
                                       mainAxisSize: MainAxisSize.min,

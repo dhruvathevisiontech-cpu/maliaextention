@@ -1,8 +1,13 @@
 import 'dart:async';
 import 'dart:convert';
+import 'package:cloud_functions/cloud_functions.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
+import 'package:maliaextention/apps/module/HomemainScreen/viewcart/controller/viewcartcontroller.dart';
+import 'package:maliaextention/apps/module/WishlistScreen/wishlist/controller/wishlistcontroller.dart';
 import 'package:maliaextention/typo/appsnackbar.dart';
 import 'package:flutter_appauth/flutter_appauth.dart';
 import 'package:maliaextention/apps/routes/app_pages.dart';
@@ -27,48 +32,147 @@ class Logincontroller extends GetxController {
   static const String _customerApiUrl = 'https://shopify.com/59194507347/account/customer/api/2026-10/graphql';
   static const List<String> _scopes = ['openid', 'email', 'customer-account-api:full',];
   Timer? _debounce;
+
   Future<void> login() async {
     if (isLoading.value) return;
+
     if (!(formKey.currentState?.validate() ?? false)) {
       return;
     }
+
     final email = inputController.text.trim().toLowerCase();
+
     isLoading.value = true;
+
     try {
-      final result = await _appAuth.authorizeAndExchangeCode(
-        AuthorizationTokenRequest(
-          _clientId,
-          _redirectUrl,
-          serviceConfiguration: _serviceConfiguration,
-          scopes: _scopes,
-          loginHint: email,
-        ),
+      debugPrint("LOGIN: Checking Malia Extensions account: $email");
+
+      final authApp = FirebaseAuth.instance.app;
+
+      final functions = FirebaseFunctions.instanceFor(
+        app: authApp,
+        region: "us-central1",
       );
-      final accessToken = result.accessToken;
-      final idToken = result.idToken;
-      if (accessToken == null || accessToken.isEmpty) {
-        throw Exception('Shopify access token was not returned.');
+
+      final callable = functions.httpsCallable("sendOtpEmail");
+
+      final result = await callable.call({
+        "email": email,
+      });
+
+      final response = Map<String, dynamic>.from(result.data as Map);
+
+      debugPrint("SEND OTP RESPONSE: $response");
+
+      if (response["success"] != true) {
+        throw Exception("OTP could not be sent.");
       }
-      final customer = await getAuthenticatedCustomer(accessToken);
-      final customerId = customer['id']?.toString() ?? '';
-      final customerEmail = customer['emailAddress']?['emailAddress']?.toString() ?? email;
+
+      final customer = Map<String, dynamic>.from(
+        response["customer"] as Map,
+      );
+
+      final customerId = customer["id"]?.toString() ?? "";
+
       if (customerId.isEmpty) {
-        throw Exception('Shopify customer ID was not returned.');
+        throw Exception("Shopify customer ID was not returned.");
       }
-      await AuthSessionHelper.saveSession(
-        email: customerEmail,
-        customerId: customerId,
-        token: accessToken,
-        idToken: idToken,
-        loginType: 'shopify_customer_account',
-        accessTokenExpiresAt: result.accessTokenExpirationDateTime,
+
+      AppSnackbar.success(
+        "Verification code sent to your email.",
       );
-      Get.offAllNamed(Routes.BOTTOMNAV);
-    } on FlutterAppAuthUserCancelledException {
+
+      Get.toNamed(
+        Routes.LOGINOTP,
+        arguments: {
+          "email": email,
+          "customerId": customerId,
+          "customer": customer,
+        },
+      );
+    } on FirebaseFunctionsException catch (e) {
+      debugPrint("LOGIN FIREBASE ERROR: ${e.code}");
+      debugPrint("LOGIN FIREBASE MESSAGE: ${e.message}");
+      debugPrint("LOGIN FIREBASE DETAILS: ${e.details}");
+
+      if (e.code == "not-found") {
+        AppSnackbar.error(
+          "No Malia Extensions customer account was found with this email address.",
+        );
+      } else if (e.code == "unavailable") {
+        AppSnackbar.error(
+          e.message ??
+              "Unable to verify your account. Please try again.",
+        );
+      } else {
+        AppSnackbar.error(
+          e.message ?? "Unable to send verification code.",
+        );
+      }
     } catch (e, stackTrace) {
+      debugPrint("LOGIN ERROR: $e");
+      debugPrint("$stackTrace");
+
       AppSnackbar.error(
-        'Unable to sign in. Please try again.',
+        "Unable to continue. Please try again.",
       );
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  Future<void> completeLoginSession({
+    required String email,
+    required String customerId,
+    required String loginType,
+  }) async {
+    final normalizedCustomerId = customerId.split("/").last;
+    final storage = GetStorage();
+    await AuthSessionHelper.saveSession(
+      email: email,
+      token: FirebaseAuth.instance.currentUser?.uid ?? "",
+      customerId: normalizedCustomerId,
+      loginType: loginType,
+    );
+    await storage.write(
+      "customerId",
+      normalizedCustomerId,
+    );
+
+  }
+  Future<Map<String, dynamic>?> getShopifyCustomerByEmail(
+      String email,
+      ) async {
+    try {
+      final result = await FirebaseFunctions.instanceFor(
+        region: "us-central1",
+      ).httpsCallable(
+        "checkShopifyCustomerByEmail",
+      ).call({
+        "email": email.trim().toLowerCase(),
+      });
+
+      final response = Map<String, dynamic>.from(
+        result.data as Map,
+      );
+
+      if (response["exists"] != true) {
+        return null;
+      }
+
+      final customer = response["customer"];
+
+      if (customer is! Map) {
+        throw Exception("Invalid Shopify customer response.");
+      }
+
+      return Map<String, dynamic>.from(customer);
+    } on FirebaseFunctionsException catch (e) {
+      debugPrint("SHOPIFY CUSTOMER CHECK ERROR: ${e.code}");
+      debugPrint("SHOPIFY CUSTOMER CHECK MESSAGE: ${e.message}");
+
+      // Do not treat a server/API error as a non-existing customer.
+      rethrow;
     }
   }
   Future<Map<String, dynamic>> getAuthenticatedCustomer(String accessToken) async {
