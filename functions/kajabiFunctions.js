@@ -52,6 +52,296 @@ function normalizeCourse(course) {
     type: course.type || "courses",
   };
 }
+
+const KAJABI_SITE_ID = "2148832193";
+
+function normalizeEmail(email) {
+  return String(email || "").trim().toLowerCase();
+}
+
+async function findKajabiCustomerByEmail(email) {
+  const normalizedEmail = normalizeEmail(email);
+
+  // Search Kajabi contacts using the verified Firebase email.
+  const contacts = await fetchAllPages("contacts", {
+    "filter[site_id]": KAJABI_SITE_ID,
+    "filter[search]": normalizedEmail,
+  });
+
+  const matchingContact = contacts.find(
+    (contact) =>
+      normalizeEmail(contact.attributes?.email) === normalizedEmail
+  );
+
+  if (!matchingContact) {
+    return null;
+  }
+
+  // Retrieve the contact's customer relationship.
+  const contactResult = await kajabiGet(
+    `contacts/${encodeURIComponent(matchingContact.id)}`
+  );
+
+  const contact = contactResult.data;
+
+  const customerId =
+    contact?.relationships?.customer?.data?.id;
+
+  if (!customerId) {
+    return null;
+  }
+  const customerResult = await kajabiGet(
+    `customers/${encodeURIComponent(customerId)}`
+  );
+
+  const kajabiCustomer = customerResult.data;
+
+  if (
+    String(kajabiCustomer?.relationships?.site?.data?.id || "") !==
+    KAJABI_SITE_ID
+  ) {
+    return null;
+  }
+
+  if (
+    normalizeEmail(kajabiCustomer?.attributes?.email) !==
+    normalizedEmail
+  ) {
+    return null;
+  }
+
+  return {
+    customerId: String(customerId),
+    contactId: String(contact.id),
+  };
+}
+
+
+async function getKajabiCustomerOffers(customerId) {
+  return fetchAllPages(
+    `customers/${encodeURIComponent(customerId)}/relationships/offers`
+  );
+}
+
+async function getKajabiCustomerPurchases(customerId) {
+  return fetchAllPages("purchases", {
+    "filter[customer_id]": customerId,
+  });
+}
+
+async function getKajabiCourseOffers(courseId) {
+  try {
+    const result = await kajabiGet(
+      `courses/${encodeURIComponent(courseId)}`,
+      { include: "offers" }
+    );
+
+    if (!result.data) {
+      throw new HttpsError(
+        "not-found",
+        "The requested Kajabi course could not be found."
+      );
+    }
+
+    return {
+      course: result.data,
+      offers: result.data.relationships?.offers?.data || [],
+    };
+  } catch (error) {
+    if (error instanceof HttpsError) {
+      throw error;
+    }
+
+    if (error.response?.status === 404) {
+      throw new HttpsError(
+        "not-found",
+        "The requested Kajabi course could not be found."
+      );
+    }
+
+    throw error;
+  }
+}
+
+async function verifyKajabiCourseAccess(email, courseId) {
+  try {
+    // 1. Confirm that the requested course exists.
+    const courseResult = await getKajabiCourseOffers(courseId);
+
+    const courseOfferIds = new Set(
+      courseResult.offers
+        .filter((offer) => offer.type === "offers")
+        .map((offer) => String(offer.id))
+    );
+
+    if (courseOfferIds.size === 0) {
+      return {
+        success: true,
+        status: "denied",
+        hasAccess: false,
+        reason: "course_has_no_associated_offers",
+      };
+    }
+
+    // 2. Find the Kajabi customer using the verified Firebase email.
+    const customer = await findKajabiCustomerByEmail(email);
+
+    if (!customer) {
+      return {
+        success: true,
+        status: "denied",
+        hasAccess: false,
+        reason: "kajabi_customer_not_found",
+      };
+    }
+
+    // 3. Retrieve currently assigned offers and purchases.
+    const [customerOffers, purchases] = await Promise.all([
+      getKajabiCustomerOffers(customer.customerId),
+      getKajabiCustomerPurchases(customer.customerId),
+    ]);
+
+    // 4. Check currently assigned offers.
+    const assignedOfferIds = new Set(
+      customerOffers
+        .filter((offer) => offer.type === "offers")
+        .map((offer) => String(offer.id))
+    );
+
+    const matchingAssignedOfferIds = [...courseOfferIds].filter(
+      (id) => assignedOfferIds.has(id)
+    );
+
+    if (matchingAssignedOfferIds.length > 0) {
+      return {
+        success: true,
+        status: "allowed",
+        hasAccess: true,
+        course: {
+          id: String(courseResult.course.id),
+          title: courseResult.course.attributes?.title || "",
+        },
+        reason: "matching_assigned_offer",
+        matchingOfferIds: matchingAssignedOfferIds,
+      };
+    }
+
+    // 5. Check purchase records.
+    const now = Date.now();
+
+    const matchingPurchases = purchases.filter((purchase) => {
+      const attributes = purchase.attributes || {};
+      const relationships = purchase.relationships || {};
+
+      const purchaseCustomerId = String(
+        relationships.customer?.data?.id || ""
+      );
+
+      const purchaseOfferId = String(
+        relationships.offer?.data?.id || ""
+      );
+
+      const effectiveStart = attributes.effective_start_at
+        ? Date.parse(attributes.effective_start_at)
+        : NaN;
+
+      const deactivatedAt = attributes.deactivated_at;
+
+      const hasValidStart =
+        Number.isFinite(effectiveStart) && effectiveStart <= now;
+
+      const isNotDeactivated =
+        deactivatedAt === null ||
+        deactivatedAt === undefined ||
+        deactivatedAt === "";
+
+      const belongsToCustomer =
+        purchaseCustomerId === customer.customerId;
+
+      const belongsToCourseOffer =
+        courseOfferIds.has(purchaseOfferId);
+
+      return (
+        belongsToCustomer &&
+        belongsToCourseOffer &&
+        hasValidStart &&
+        isNotDeactivated
+      );
+    });
+
+    const hasAccess = matchingPurchases.length > 0;
+
+    return {
+      success: true,
+      status: hasAccess ? "allowed" : "denied",
+      hasAccess,
+      course: {
+        id: String(courseResult.course.id),
+        title: courseResult.course.attributes?.title || "",
+      },
+      reason: hasAccess
+        ? "matching_active_purchase"
+        : "no_valid_course_entitlement",
+      matchingPurchaseIds: matchingPurchases.map(
+        (purchase) => String(purchase.id)
+      ),
+    };
+  } catch (error) {
+    if (error instanceof HttpsError) {
+      throw error;
+    }
+
+    console.error("KAJABI COURSE ACCESS CHECK ERROR:", {
+      status: error.response?.status,
+      message: error.response?.data || error.message,
+    });
+
+    throw new HttpsError(
+      "unavailable",
+      "Unable to verify Kajabi course access. Please try again."
+    );
+  }
+}
+
+exports.verifyKajabiCourseAccess = verifyKajabiCourseAccess;
+exports.getKajabiSecrets = () => [
+  kajabiClientId,
+  kajabiClientSecret,
+];
+
+exports.checkKajabiCourseAccess = onCall(
+  kajabiOptions,
+  async (request) => {
+    if (!request.auth) {
+      throw new HttpsError(
+        "unauthenticated",
+        "Please sign in first."
+      );
+    }
+
+    const email = normalizeEmail(request.auth.token.email);
+
+    if (!email || request.auth.token.email_verified !== true) {
+      throw new HttpsError(
+        "failed-precondition",
+        "A verified email address is required."
+      );
+    }
+
+    const courseId = String(request.data?.courseId || "").trim();
+
+    if (!courseId) {
+      throw new HttpsError(
+        "invalid-argument",
+        "Course ID is required."
+      );
+    }
+
+    return verifyKajabiCourseAccess(email, courseId);
+  }
+);
+
+
 exports.testKajabiConnection = onCall(
   kajabiOptions,
   async (request) => {
@@ -303,7 +593,7 @@ exports.getKajabiCourseDetails = onCall(
       // TEMPORARY DIAGNOSTIC: inspect one individual Kajabi media resource
       const mediaDetailCheck = await fetchSingle(
         "media",
-        "2181723506"
+        "2181711283"
       );
 
       console.log(

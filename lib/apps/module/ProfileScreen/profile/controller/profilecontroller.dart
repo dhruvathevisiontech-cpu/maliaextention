@@ -1,20 +1,59 @@
 
-import 'package:cloud_functions/cloud_functions.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:maliaextention/color/colorstheam.dart';
 import 'package:maliaextention/apps/routes/app_pages.dart';
 import 'package:maliaextention/animation/animated_button.dart';
 import 'package:maliaextention/apps/module/Authentication/auth_session_helper.dart';
-import 'package:flutter/foundation.dart';
 
 class Profilecontroller extends GetxController {
   final RxBool isProfileExpanded = false.obs;
   final RxInt selectedLogoutButton = (-1).obs;
   final RxBool isLoggingOut = false.obs;
+  final RxString customerName = ''.obs;
+  final RxBool isLoadingCustomerName = false.obs;
+
+  final FirebaseFunctions _functions =
+  FirebaseFunctions.instanceFor(region: 'us-central1');
+
+  @override
+  void onInit() {
+    super.onInit();
+    loadCustomerName();
+  }
+
+  Future<void> loadCustomerName() async {
+    final user = FirebaseAuth.instance.currentUser;
+
+    if (user == null || user.isAnonymous) {
+      customerName.value = '';
+      return;
+    }
+
+    isLoadingCustomerName.value = true;
+
+    try {
+      final callable = _functions.httpsCallable('getCustomerProfile');
+      final result = await callable.call();
+
+      final response = Map<String, dynamic>.from(result.data as Map);
+      final customer = Map<String, dynamic>.from(
+        response['customer'] as Map? ?? {},
+      );
+
+      final firstName = (customer['firstName'] ?? '').toString().trim();
+      final lastName = (customer['lastName'] ?? '').toString().trim();
+
+      customerName.value = '$firstName $lastName'.trim();
+    } catch (error) {
+      debugPrint('[PROFILE] Unable to load customer name: $error');
+    } finally {
+      isLoadingCustomerName.value = false;
+    }
+  }
   void showLogoutBottomSheet() {
     if (isLoggingOut.value) return;
 

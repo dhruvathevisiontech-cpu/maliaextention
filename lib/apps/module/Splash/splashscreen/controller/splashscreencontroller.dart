@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:maliaextention/apps/routes/app_pages.dart';
 import 'package:maliaextention/apps/module/Authentication/auth_session_helper.dart';
 
@@ -83,16 +84,29 @@ class SplashController extends GetxController with GetSingleTickerProviderStateM
     if (isClosed) return;
 
     final session = AuthSessionHelper.getSession();
+    final firebaseUser = FirebaseAuth.instance.currentUser;
 
-    final isLoggedIn = session?['isLoggedIn'] == true;
+    final hasLocalSession = session?['isLoggedIn'] == true;
+    final hasFirebaseUser =
+        firebaseUser != null && !firebaseUser.isAnonymous;
 
-    if (isLoggedIn) {
+    if (hasLocalSession && hasFirebaseUser) {
       Get.offAllNamed(Routes.BOTTOMNAV);
-    } else {
-      Get.offAllNamed(Routes.LOGIN);
+      return;
     }
-  }
 
+    // Clear any stale local session.
+    await AuthSessionHelper.clearSession();
+
+    // Remove a registered Firebase session if its local session is missing.
+    if (firebaseUser != null && !firebaseUser.isAnonymous) {
+      await FirebaseAuth.instance.signOut();
+    }
+
+    if (isClosed) return;
+
+    Get.offAllNamed(Routes.LOGIN);
+  }
   @override
   void onClose() {
     animationController.dispose();

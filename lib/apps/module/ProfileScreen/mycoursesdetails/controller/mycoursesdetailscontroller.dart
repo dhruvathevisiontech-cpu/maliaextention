@@ -37,6 +37,34 @@ class Mycoursesdetailscontroller extends GetxController {
       final details = await _courseService.fetchCourseDetails(courseId);
 
       courseDetails.value = details;
+      print('\n========== BUTTERFLY LESSON MEDIA MAPPING ==========');
+      print('COURSE: ${details.title}');
+      print('COURSE ID: ${details.id}');
+
+      for (final module in details.modules) {
+        print('\nMODULE: ${module.title} (${module.id})');
+
+        for (final lesson in module.lessons) {
+          print('''
+LESSON ID: ${lesson.id}
+TITLE: ${lesson.title}
+MEDIA ID: ${lesson.mediaId ?? 'NO MEDIA'}
+DURATION: ${lesson.duration ?? 'UNKNOWN'}
+''');
+        }
+      }
+
+      for (final lesson in details.unassignedLessons) {
+        print('''
+UNASSIGNED LESSON:
+LESSON ID: ${lesson.id}
+TITLE: ${lesson.title}
+MEDIA ID: ${lesson.mediaId ?? 'NO MEDIA'}
+DURATION: ${lesson.duration ?? 'UNKNOWN'}
+''');
+      }
+
+      print('========== END BUTTERFLY MAPPING ==========\n');
     } catch (e) {
       errorMessage.value = e.toString();
     } finally {

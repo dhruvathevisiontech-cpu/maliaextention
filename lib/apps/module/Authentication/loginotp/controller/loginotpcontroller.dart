@@ -9,13 +9,9 @@ import 'package:maliaextention/apps/module/Authentication/login/controller/login
 
 import 'package:maliaextention/typo/appsnackbar.dart';
 import 'package:maliaextention/apps/routes/app_pages.dart';
-import 'package:maliaextention/apps/module/Authentication/auth_session_helper.dart';
 
 class Loginotpcontroller extends GetxController {
-  final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
-
-  final FirebaseFunctions _functions =
-  FirebaseFunctions.instanceFor(region: 'us-central1');
+  final FirebaseFunctions _functions = FirebaseFunctions.instanceFor(region: 'us-central1');
 
   final otpController = TextEditingController();
   final otpFocusNode = FocusNode();
@@ -26,7 +22,7 @@ class Loginotpcontroller extends GetxController {
   final email = ''.obs;
 
   final canResend = false.obs;
-  final seconds = 30.obs;
+  final seconds = 60.obs;
 
   Timer? _timer;
 
@@ -47,7 +43,7 @@ class Loginotpcontroller extends GetxController {
     _timer?.cancel();
 
     canResend.value = false;
-    seconds.value = 30;
+    seconds.value = 60;
 
     _timer = Timer.periodic(
       const Duration(seconds: 1),

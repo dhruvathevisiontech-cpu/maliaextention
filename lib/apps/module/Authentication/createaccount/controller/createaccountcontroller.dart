@@ -1,10 +1,8 @@
-
-import 'dart:math';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:maliaextention/apps/module/shopify_collection_service.dart';
+import 'package:cloud_functions/cloud_functions.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:maliaextention/typo/appsnackbar.dart';
 import 'package:maliaextention/apps/routes/app_pages.dart';
 import 'package:maliaextention/apps/module/Authentication/auth_session_helper.dart';
@@ -14,12 +12,10 @@ import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 
 class Createaccountcontroller extends GetxController {
   final formKey = GlobalKey<FormState>();
-
   final firstNameController = TextEditingController();
   final lastNameController = TextEditingController();
   final emailController = TextEditingController();
   final phoneController = TextEditingController();
-
   String countryCode = '+1';
   String countryIsoCode = 'US';
 
@@ -49,8 +45,7 @@ class Createaccountcontroller extends GetxController {
     } else if (trimmed.length < 2) {
       firstNameError.value = 'Minimum 2 characters required';
       isFirstNameValid.value = false;
-    } else if (!RegExp(r'^[a-zA-Z]+( [a-zA-Z]+)*$')
-        .hasMatch(trimmed)) {
+    } else if (!RegExp(r'^[a-zA-Z]+( [a-zA-Z]+)*$').hasMatch(trimmed)) {
       firstNameError.value = 'Enter a valid name';
       isFirstNameValid.value = false;
     } else {
@@ -66,8 +61,7 @@ class Createaccountcontroller extends GetxController {
     if (trimmed.length < 2) {
       return 'Minimum 2 characters required';
     }
-    if (!RegExp(r'^[a-zA-Z]+( [a-zA-Z]+)*$')
-        .hasMatch(trimmed)) {
+    if (!RegExp(r'^[a-zA-Z]+( [a-zA-Z]+)*$').hasMatch(trimmed)) {
       return 'Enter a valid name';
     }
 
@@ -85,8 +79,7 @@ class Createaccountcontroller extends GetxController {
     } else if (trimmed.length < 2) {
       lastNameError.value = 'Minimum 2 characters required';
       isLastNameValid.value = false;
-    } else if (!RegExp(r'^[a-zA-Z]+( [a-zA-Z]+)*$')
-        .hasMatch(trimmed)) {
+    } else if (!RegExp(r'^[a-zA-Z]+( [a-zA-Z]+)*$').hasMatch(trimmed)) {
       lastNameError.value = 'Enter a valid name';
       isLastNameValid.value = false;
     } else {
@@ -102,8 +95,7 @@ class Createaccountcontroller extends GetxController {
     if (trimmed.length < 2) {
       return 'Minimum 2 characters required';
     }
-    if (!RegExp(r'^[a-zA-Z]+( [a-zA-Z]+)*$')
-        .hasMatch(trimmed)) {
+    if (!RegExp(r'^[a-zA-Z]+( [a-zA-Z]+)*$').hasMatch(trimmed)) {
       return 'Enter a valid name';
     }
 
@@ -140,18 +132,16 @@ class Createaccountcontroller extends GetxController {
 
   // ---------------- PHONE ----------------
 
-  void updateCountry({
-    required String dialCode,
-    required String isoCode,
-  }) {
+  void updateCountry({required String dialCode, required String isoCode}) {
     countryCode = dialCode;
     countryIsoCode = isoCode;
     validatePhoneLive(phoneController.text);
   }
+
   bool isValidUSPhone(String digits) {
-    return RegExp(r'^[2-9][0-9]{2}[2-9][0-9]{6}$')
-        .hasMatch(digits);
+    return RegExp(r'^[2-9][0-9]{2}[2-9][0-9]{6}$').hasMatch(digits);
   }
+
   void validatePhoneLive(String value) {
     final digits = value.replaceAll(RegExp(r'\D'), '');
     if (digits.isEmpty) {
@@ -160,7 +150,9 @@ class Createaccountcontroller extends GetxController {
       return;
     }
     if (countryIsoCode == 'US') {
-      final valid = digits.length == 10 && RegExp(r'^[2-9][0-9]{2}[2-9][0-9]{6}$').hasMatch(digits);
+      final valid =
+          digits.length == 10 &&
+          RegExp(r'^[2-9][0-9]{2}[2-9][0-9]{6}$').hasMatch(digits);
       isPhoneValid.value = valid;
       phoneError.value = valid ? '' : 'Enter a valid phone number';
       return;
@@ -172,8 +164,7 @@ class Createaccountcontroller extends GetxController {
       );
 
       isPhoneValid.value = parsedPhone.isValid();
-      phoneError.value =
-      isPhoneValid.value ? '' : 'Enter a valid phone number';
+      phoneError.value = isPhoneValid.value ? '' : 'Enter a valid phone number';
     } catch (_) {
       isPhoneValid.value = false;
       phoneError.value = 'Enter a valid phone number';
@@ -188,9 +179,7 @@ class Createaccountcontroller extends GetxController {
     }
 
     if (countryIsoCode == 'US') {
-      return isValidUSPhone(digits)
-          ? null
-          : 'Enter a valid phone number';
+      return isValidUSPhone(digits) ? null : 'Enter a valid phone number';
     }
 
     try {
@@ -199,14 +188,13 @@ class Createaccountcontroller extends GetxController {
         destinationCountry: IsoCode.fromJson(countryIsoCode),
       );
 
-      return parsedPhone.isValid()
-          ? null
-          : 'Enter a valid phone number';
+      return parsedPhone.isValid() ? null : 'Enter a valid phone number';
     } catch (_) {
       return 'Enter a valid phone number';
     }
   }
-// Keep these names because your existing UI may call them.
+
+  // Keep these names because your existing UI may call them.
   void validatephoneLive(String value) {
     validatePhoneLive(value);
   }
@@ -218,7 +206,17 @@ class Createaccountcontroller extends GetxController {
   String getFullPhoneNumber() {
     final digits = phoneController.text.replaceAll(RegExp(r'\D'), '');
 
-    return '$countryCode$digits';
+    final parsedPhone = PhoneNumber.parse(
+      digits,
+      destinationCountry: IsoCode.fromJson(countryIsoCode),
+    );
+
+    final internationalDigits = parsedPhone.international.replaceAll(
+      RegExp(r'\D'),
+      '',
+    );
+
+    return '+$internationalDigits';
   }
 
   // ---------------- FORM VALIDATION ----------------
@@ -238,210 +236,6 @@ class Createaccountcontroller extends GetxController {
         isPhoneValid.value;
   }
 
-  // ---------------- RANDOM PASSWORD ----------------
-
-  String generateRandomPassword() {
-    const chars =
-        'abcdefghijklmnopqrstuvwxyz'
-        'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
-        '0123456789';
-
-    final random = Random.secure();
-
-    final randomPart = List.generate(
-      24,
-          (_) => chars[random.nextInt(chars.length)],
-    ).join();
-
-    return 'Malia$randomPart@9Aa';
-  }
-
-  // ---------------- SHOPIFY CUSTOMER CREATE ----------------
-
-  Future<String> createShopifyCustomer({
-    required String email,
-    required String password,
-    required String firstName,
-    required String lastName,
-    required String phone,
-  }) async {
-    const mutation = r'''
-      mutation CustomerCreate($input: CustomerCreateInput!) {
-        customerCreate(input: $input) {
-          customer {
-            id
-            firstName
-            lastName
-            email
-            phone
-          }
-          customerUserErrors {
-            field
-            message
-            code
-          }
-        }
-      }
-    ''';
-
-    final data = await ShopifyCollectionService.query(
-      mutation,
-      variables: {
-        'input': {
-          'email': email,
-          'password': password,
-          'firstName': firstName,
-          'lastName': lastName,
-          'phone': phone,
-        },
-      },
-    );
-
-    final result = data['customerCreate'];
-
-    if (result == null) {
-      throw Exception('Shopify customer creation returned no response.');
-    }
-
-    final errors =
-        result['customerUserErrors'] as List<dynamic>? ?? [];
-
-    if (errors.isNotEmpty) {
-      throw Exception(
-        errors.first['message'] ?? 'Unable to create customer.',
-      );
-    }
-
-    final customer = result['customer'];
-
-    if (customer == null || customer['id'] == null) {
-      throw Exception('Shopify customer ID was not returned.');
-    }
-
-    return customer['id'].toString();
-  }
-  void validatePhoneLive1(String value) {
-    final phone = value.trim();
-    if (phone.isEmpty) {
-      phoneError.value = "Phone number is required";
-      isPhoneValid.value = false;
-      return;
-    }
-    try {
-      final isoCode = IsoCode.fromJson(countryIsoCode);
-      final parsedPhone = PhoneNumber.parse(
-        phone,
-        destinationCountry: isoCode,
-      );
-      if (!parsedPhone.isValid()) {
-        phoneError.value = "Enter a valid phone number";
-        isPhoneValid.value = false;
-        return;
-      }
-      phoneError.value = "";
-      isPhoneValid.value = true;
-    } catch (e) {
-      phoneError.value = "Enter a valid phone number";
-      isPhoneValid.value = false;
-    }
-  }
-
-
-  // ---------------- SHOPIFY CUSTOMER LOGIN ----------------
-
-  Future<Map<String, dynamic>> shopifyLogin({
-    required String email,
-    required String password,
-  }) async {
-    const mutation = r'''
-      mutation CustomerAccessTokenCreate(
-        $input: CustomerAccessTokenCreateInput!
-      ) {
-        customerAccessTokenCreate(input: $input) {
-          customerAccessToken {
-            accessToken
-            expiresAt
-          }
-          customerUserErrors {
-            field
-            message
-            code
-          }
-        }
-      }
-    ''';
-
-    final data = await ShopifyCollectionService.query(
-      mutation,
-      variables: {
-        'input': {
-          'email': email,
-          'password': password,
-        },
-      },
-    );
-
-    final result = data['customerAccessTokenCreate'];
-
-    if (result == null) {
-      throw Exception('Shopify login returned no response.');
-    }
-
-    final errors =
-        result['customerUserErrors'] as List<dynamic>? ?? [];
-
-    if (errors.isNotEmpty) {
-      throw Exception(
-        errors.first['message'] ?? 'Shopify login failed.',
-      );
-    }
-
-    final accessToken = result['customerAccessToken'];
-
-    if (accessToken == null ||
-        accessToken['accessToken'] == null) {
-      throw Exception('Customer access token was not returned.');
-    }
-
-    return {
-      'token': accessToken['accessToken'].toString(),
-      'expiresAt': accessToken['expiresAt'],
-    };
-  }
-
-  // ---------------- CUSTOMER DETAILS ----------------
-
-  Future<Map<String, dynamic>> getCustomerDetails(
-      String token,
-      ) async {
-    const query = r'''
-      query GetCustomer($customerAccessToken: String!) {
-        customer(customerAccessToken: $customerAccessToken) {
-          id
-          firstName
-          lastName
-          email
-          phone
-        }
-      }
-    ''';
-
-    final data = await ShopifyCollectionService.query(
-      query,
-      variables: {
-        'customerAccessToken': token,
-      },
-    );
-
-    final customer = data['customer'];
-
-    if (customer == null || customer['id'] == null) {
-      throw Exception('Unable to load Shopify customer details.');
-    }
-
-    return Map<String, dynamic>.from(customer);
-  }
-
   // ---------------- CREATE ACCOUNT ----------------
 
   Future<void> createAccount() async {
@@ -459,49 +253,85 @@ class Createaccountcontroller extends GetxController {
       final firstName = firstNameController.text.trim();
       final lastName = lastNameController.text.trim();
       final phone = getFullPhoneNumber();
-      final digits = phoneController.text.replaceAll(RegExp(r'\D'), '');
-      final password = generateRandomPassword();
-      await createShopifyCustomer(
+
+      // Create Shopify customer through Firebase Cloud Function.
+      final callable = FirebaseFunctions.instanceFor(
+        region: 'us-central1',
+      ).httpsCallable('createShopifyCustomer');
+
+      final result = await callable.call({
+        'email': email,
+        'firstName': firstName,
+        'lastName': lastName,
+        'phone': phone,
+        'smsMarketingConsent': isAccepted.value,
+        'emailMarketingConsent': isAccepted1.value,
+      });
+
+      final response = Map<String, dynamic>.from(result.data as Map);
+
+      if (response['success'] != true) {
+        throw Exception('Unable to create your account.');
+      }
+
+      final customToken = response['customToken']?.toString() ?? '';
+
+      if (customToken.isEmpty) {
+        throw Exception('Firebase authentication token was not returned.');
+      }
+
+      final customer = Map<String, dynamic>.from(response['customer'] as Map);
+
+      final customerId = customer['id']?.toString() ?? '';
+
+      if (customerId.isEmpty) {
+        throw Exception('Shopify customer ID was not returned.');
+      }
+
+      // Sign in to Firebase using the custom token.
+      final credential = await FirebaseAuth.instance.signInWithCustomToken(
+        customToken,
+      );
+
+      final firebaseUser = credential.user;
+
+      if (firebaseUser == null) {
+        throw Exception('Firebase sign-in failed.');
+      }
+
+      final firebaseIdToken = await firebaseUser.getIdToken();
+
+      if (firebaseIdToken == null || firebaseIdToken.isEmpty) {
+        throw Exception('Unable to retrieve Firebase session.');
+      }
+
+      // Save the Firebase session.
+      await AuthSessionHelper.saveFirebaseSession(
         email: email,
-        password: password,
-        firstName: firstName,
-        lastName: lastName,
+        firebaseUid: firebaseUser.uid,
+        firebaseIdToken: firebaseIdToken,
+        customerId: customerId.split('/').last,
+        loginType: 'email',
         phone: phone,
       );
 
-      // 2. Generate Shopify customer access token.
-      final loginResult = await shopifyLogin(
-        email: email,
-        password: password,
-      );
-
-      final token = loginResult['token'].toString();
-
-      // 3. Fetch Shopify customer details.
-      final customer = await getCustomerDetails(token);
-
-      final customerId = customer['id'].toString();
-
-      // 4. Save Malia customer session.
-      await AuthSessionHelper.saveSession(
-        email: customer['email']?.toString() ?? email,
-        customerId: customerId.split('/').last,
-        token: token,
-        loginType: 'email',
-        phone: customer['phone']?.toString() ?? phone,
-        accessTokenExpiresAt:
-        DateTime.tryParse(loginResult['expiresAt']?.toString() ?? ''),
-      );
-
-      // 5. Navigate to home.
       AppSnackbar.success('Account created successfully!');
 
-      await Future.delayed(
-        const Duration(milliseconds: 500),
-      );
+      await Future.delayed(const Duration(milliseconds: 500));
+
       Get.offAllNamed(Routes.BOTTOMNAV);
+    } on FirebaseFunctionsException catch (e, stackTrace) {
+      debugPrint('Signup Firebase error: ${e.code} - ${e.message}');
+      debugPrintStack(stackTrace: stackTrace);
+
+      AppSnackbar.error(
+        e.message ?? 'Unable to create your account. Please try again.',
+      );
     } catch (e, stackTrace) {
-      AppSnackbar.error(e.toString());
+      debugPrint('Signup error: $e');
+      debugPrintStack(stackTrace: stackTrace);
+
+      AppSnackbar.error('Unable to create your account. Please try again.');
     } finally {
       isLoading.value = false;
     }
@@ -517,17 +347,16 @@ class Createaccountcontroller extends GetxController {
     super.onClose();
   }
 }
+
 class UsPhoneNumberFormatter extends TextInputFormatter {
   @override
   TextEditingValue formatEditUpdate(
-      TextEditingValue oldValue,
-      TextEditingValue newValue,
-      ) {
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
     final digits = newValue.text.replaceAll(RegExp(r'\D'), '');
 
-    final limitedDigits = digits.length > 10
-        ? digits.substring(0, 10)
-        : digits;
+    final limitedDigits = digits.length > 10 ? digits.substring(0, 10) : digits;
 
     final buffer = StringBuffer();
 
@@ -543,9 +372,7 @@ class UsPhoneNumberFormatter extends TextInputFormatter {
 
     return TextEditingValue(
       text: formatted,
-      selection: TextSelection.collapsed(
-        offset: formatted.length,
-      ),
+      selection: TextSelection.collapsed(offset: formatted.length),
     );
   }
 }

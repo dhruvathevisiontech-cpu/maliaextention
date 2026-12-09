@@ -4,12 +4,8 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
-import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
-import 'package:maliaextention/apps/module/HomemainScreen/viewcart/controller/viewcartcontroller.dart';
-import 'package:maliaextention/apps/module/WishlistScreen/wishlist/controller/wishlistcontroller.dart';
 import 'package:maliaextention/typo/appsnackbar.dart';
-import 'package:flutter_appauth/flutter_appauth.dart';
 import 'package:maliaextention/apps/routes/app_pages.dart';
 import 'package:maliaextention/apps/module/Authentication/auth_session_helper.dart';
 
@@ -19,69 +15,39 @@ class Logincontroller extends GetxController {
   final isEmailValid = false.obs;
   final RxBool isLoading = false.obs;
   final inputController = TextEditingController();
-  final FlutterAppAuth _appAuth = FlutterAppAuth();
-  static const String _clientId = '6ddc14ee-d8e6-403b-b938-7cbf9b6d9423';
-  static const String _redirectUrl = 'shop.59194507347.app://callback';
-  static const String _discoveryUrl = 'https://maliaextensions.com/.well-known/openid-configuration';
-  static const AuthorizationServiceConfiguration _serviceConfiguration =
-  AuthorizationServiceConfiguration(
-    authorizationEndpoint: 'https://shopify.com/authentication/59194507347/oauth/authorize',
-    tokenEndpoint: 'https://shopify.com/authentication/59194507347/oauth/token',
-    endSessionEndpoint: 'https://shopify.com/authentication/59194507347/logout',
-  );
   static const String _customerApiUrl = 'https://shopify.com/59194507347/account/customer/api/2026-10/graphql';
-  static const List<String> _scopes = ['openid', 'email', 'customer-account-api:full',];
   Timer? _debounce;
-
   Future<void> login() async {
     if (isLoading.value) return;
-
     if (!(formKey.currentState?.validate() ?? false)) {
       return;
     }
-
     final email = inputController.text.trim().toLowerCase();
-
     isLoading.value = true;
-
     try {
       debugPrint("LOGIN: Checking Malia Extensions account: $email");
-
       final authApp = FirebaseAuth.instance.app;
-
       final functions = FirebaseFunctions.instanceFor(
         app: authApp,
         region: "us-central1",
       );
-
       final callable = functions.httpsCallable("sendOtpEmail");
-
       final result = await callable.call({
         "email": email,
       });
-
       final response = Map<String, dynamic>.from(result.data as Map);
-
       debugPrint("SEND OTP RESPONSE: $response");
-
       if (response["success"] != true) {
         throw Exception("OTP could not be sent.");
       }
-
       final customer = Map<String, dynamic>.from(
         response["customer"] as Map,
       );
-
       final customerId = customer["id"]?.toString() ?? "";
-
       if (customerId.isEmpty) {
         throw Exception("Shopify customer ID was not returned.");
       }
-
-      AppSnackbar.success(
-        "Verification code sent to your email.",
-      );
-
+      AppSnackbar.success("Verification code sent to your email.",);
       Get.toNamed(
         Routes.LOGINOTP,
         arguments: {
@@ -126,20 +92,30 @@ class Logincontroller extends GetxController {
     required String customerId,
     required String loginType,
   }) async {
-    final normalizedCustomerId = customerId.split("/").last;
-    final storage = GetStorage();
-    await AuthSessionHelper.saveSession(
+    final firebaseUser = FirebaseAuth.instance.currentUser;
+
+    if (firebaseUser == null) {
+      throw Exception('Firebase user is not authenticated.');
+    }
+
+    final firebaseIdToken = await firebaseUser.getIdToken();
+
+    if (firebaseIdToken == null || firebaseIdToken.isEmpty) {
+      throw Exception('Firebase ID token is missing.');
+    }
+
+    final normalizedCustomerId = customerId.split('/').last;
+
+    await AuthSessionHelper.saveFirebaseSession(
       email: email,
-      token: FirebaseAuth.instance.currentUser?.uid ?? "",
+      firebaseUid: firebaseUser.uid,
+      firebaseIdToken: firebaseIdToken,
       customerId: normalizedCustomerId,
       loginType: loginType,
+      phone: firebaseUser.phoneNumber,
     );
-    await storage.write(
-      "customerId",
-      normalizedCustomerId,
-    );
-
   }
+
   Future<Map<String, dynamic>?> getShopifyCustomerByEmail(
       String email,
       ) async {

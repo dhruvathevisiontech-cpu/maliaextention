@@ -17,15 +17,6 @@ class Createaccountview extends GetView<Createaccountcontroller> {
   @override
   Widget build(BuildContext context) {
     final Size screensize = MediaQuery.of(context).size;
-    final bool isTablet = screensize.width >= 600;
-    final double contentMaxWidth = isTablet ? 720.0 : double.infinity;
-    final double titleFontSize = isTablet ? 36.0 : 30.sp;
-    final double subtitleFontSize = isTablet ? 18.0 : 16.sp;
-    final double labelFontSize = isTablet ? 16.0 : 14.sp;
-    final double fieldFontSize = isTablet ? 16.0 : 14.sp;
-    final double errorFontSize = isTablet ? 14.0 : 14.sp;
-    final double checkboxFontSize = isTablet ? 16.0 : 14.sp;
-    final double buttonFontSize = isTablet ? 18.0 : 16.sp;
     return AnnotatedRegion<SystemUiOverlayStyle>(
         value: const SystemUiOverlayStyle(
           statusBarColor: Colors.transparent,

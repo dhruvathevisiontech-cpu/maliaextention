@@ -1,11 +1,10 @@
-
 const fs = require("fs");
 const { v2: cloudinary } = require("cloudinary");
 
 const videoPath =
-  "/Users/thevisiontech/Downloads/introduction-compressed.mp4";
+  "/Users/thevisiontech/Downloads/d32c07-07f0-6e01-833-aaf1b8104f_freestyle-it-video-7-1080.mp4";
 
-const publicId = "malia-courses/introduction-test";
+const publicId = "malia-courses/freestyle-share-placements";
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -90,7 +89,6 @@ async function uploadVideo() {
 async function main() {
   try {
     const result = await uploadVideo();
-
     console.log("\nUPLOAD SUCCESSFUL");
     console.log("Public ID:", result.public_id);
     console.log("Asset ID:", result.asset_id);

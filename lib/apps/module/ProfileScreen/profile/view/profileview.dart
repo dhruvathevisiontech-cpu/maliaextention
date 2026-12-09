@@ -1,8 +1,10 @@
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:maliaextention/apps/module/ProfileScreen/kajabi_course_service.dart';
+import 'package:maliaextention/apps/module/ProfileScreen/profiledetails/controller/profiledetailscontroller.dart';
 import 'package:maliaextention/apps/module/cartcontroller.dart';
 import 'package:maliaextention/apps/routes/app_pages.dart';
 import 'package:maliaextention/typo/apptext.dart';
@@ -13,10 +15,14 @@ import 'package:maliaextention/apps/module/bottomnavigation/controller/bottomnav
 
 class Profileview extends GetView<Profilecontroller> {
   const Profileview({super.key});
+
   @override
   Widget build(BuildContext context) {
-    final Bottomnavigationcontroller bottomController = Get.find<Bottomnavigationcontroller>();
+    final Bottomnavigationcontroller bottomController =
+        Get.find<Bottomnavigationcontroller>();
+
     final Size screensize = MediaQuery.of(context).size;
+
     return Scaffold(
       backgroundColor: Colorstheam.white,
       appBar: AppBar(
@@ -27,15 +33,12 @@ class Profileview extends GetView<Profilecontroller> {
         titleSpacing: 0,
         bottom: PreferredSize(
           preferredSize: Size.fromHeight(1.h),
-          child: Container(
-            height: 1.h,
-            color: Colorstheam.clusterwhite,
-          ),
+          child: Container(height: 1.h, color: Colorstheam.clusterwhite),
         ),
         title: Padding(
           padding: EdgeInsets.only(left: screensize.width * 0.04),
           child: Row(
-            children: <Widget>[
+            children: [
               _backButton(),
               SizedBox(width: 12.w),
               Text(
@@ -68,98 +71,135 @@ class Profileview extends GetView<Profilecontroller> {
       ),
       body: SafeArea(
         top: false,
-        child: SingleChildScrollView(
-          physics: const BouncingScrollPhysics(),
-          padding: EdgeInsets.symmetric(horizontal: 19.w),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              SizedBox(height: 27.h),
-              _buildWelcomeSection(),
-              SizedBox(height: 25.h),
-              _buildProfileButton(),
-              SizedBox(height: 35.h),
-              _sectionLabel('MY ACCOUNT'),
-              SizedBox(height: 10.h),
-              _menuItem(
-                title: 'Salon Locator',
-                subtitle: 'Discover a salon near you',
-                asset: 'asset/svg/salonlocator.svg',
-                onTap: () => _navigate(
-                  bottomController,
-                  PageType.salonlocator,
-                ),
+        child: StreamBuilder<User?>(
+          stream: FirebaseAuth.instance.authStateChanges(),
+          initialData: FirebaseAuth.instance.currentUser,
+          builder: (context, snapshot) {
+            final firebaseUser = snapshot.data;
+
+            // Anonymous Firebase users are treated as guests.
+            final bool isLoggedIn =
+                firebaseUser != null && !firebaseUser.isAnonymous;
+
+            // Initialize the Shopify profile controller for signed-in users.
+            if (isLoggedIn && !Get.isRegistered<Profiledetailscontroller>()) {
+              Get.put(Profiledetailscontroller());
+            }
+
+            return SingleChildScrollView(
+              physics: const BouncingScrollPhysics(),
+              padding: EdgeInsets.symmetric(horizontal: 19.w),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(height: 27.h),
+
+                  _buildWelcomeSection(
+                    user: firebaseUser,
+                    isLoggedIn: isLoggedIn,
+                  ),
+
+                  // Show Sign In / Sign Up only for guests.
+                  if (!isLoggedIn) ...[
+                    SizedBox(height: 25.h),
+                    _buildProfileButton(),
+                  ],
+
+                  SizedBox(height: 35.h),
+
+                  _sectionLabel('MY ACCOUNT'),
+                  SizedBox(height: 10.h),
+
+                  _menuItem(
+                    title: 'Salon Locator',
+                    subtitle: 'Discover a salon near you',
+                    asset: 'asset/svg/salonlocator.svg',
+                    onTap: () =>
+                        _navigate(bottomController, PageType.salonlocator),
+                  ),
+
+                  _divider(),
+
+                  _menuItem(
+                    title: 'Profile Details',
+                    subtitle: 'Manage your personal information',
+                    asset: 'asset/svg/profile.svg',
+                    onTap: () =>
+                        _navigate(bottomController, PageType.profiledetails),
+                  ),
+
+                  _divider(),
+
+                  _menuItem(
+                    title: 'My Courses',
+                    subtitle: 'Explore your education and courses',
+                    asset: 'asset/svg/cource.svg',
+                    onTap: () => _navigate(bottomController, PageType.mycourse),
+                  ),
+
+                  _divider(),
+
+                  _menuItem(
+                    title: 'Address Book',
+                    subtitle: 'Manage your saved addresses',
+                    asset: 'asset/svg/address.svg',
+                    onTap: () =>
+                        _navigate(bottomController, PageType.addresslist),
+                  ),
+
+                  _divider(),
+
+                  _menuItem(
+                    title: 'Order History',
+                    subtitle: 'View your previous purchases',
+                    asset: 'asset/svg/orders.svg',
+                    onTap: () =>
+                        _navigate(bottomController, PageType.orderhistory),
+                  ),
+
+                  SizedBox(height: 28.h),
+
+                  _sectionLabel('DISCOVER MORE'),
+                  SizedBox(height: 5.h),
+
+                  _buildInformationSection(bottomController),
+
+                  _divider(),
+
+                  // Account settings are only for signed-in users.
+                  if (isLoggedIn) ...[
+                    SizedBox(height: 29.h),
+
+                    _sectionLabel('ACCOUNT SETTINGS'),
+                    SizedBox(height: 10.h),
+
+                    _accountAction(
+                      title: 'Delete Account',
+                      onTap: () =>
+                          _navigate(bottomController, PageType.deleteaccount),
+                    ),
+
+                    _divider(),
+
+                    _accountAction(
+                      title: 'Log Out',
+                      onTap: () {
+                        HapticFeedback.lightImpact();
+                        controller.showLogoutBottomSheet();
+                      },
+                    ),
+                  ],
+
+                  SizedBox(height: 35.h),
+                ],
               ),
-              _divider(),
-              _menuItem(
-                title: 'Profile Details',
-                subtitle: 'Manage your personal information',
-                asset: 'asset/svg/profile.svg',
-                onTap: () => _navigate(
-                  bottomController,
-                  PageType.profiledetails,
-                ),
-              ),
-              _divider(),
-              _menuItem(
-                title: 'My Courses',
-                subtitle: 'Explore your education and courses',
-                asset: 'asset/svg/cource.svg',
-                onTap: () => _navigate(
-                  bottomController,
-                  PageType.mycourse,
-                ),
-              ),
-              _divider(),
-              _menuItem(
-                title: 'Address Book',
-                subtitle: 'Manage your saved addresses',
-                asset: 'asset/svg/address.svg',
-                onTap: () => _navigate(
-                  bottomController,
-                  PageType.addresslist,
-                ),
-              ),
-              _divider(),
-              _menuItem(
-                title: 'Order History',
-                subtitle: 'View your previous purchases',
-                asset: 'asset/svg/orders.svg',
-                onTap: () => _navigate(
-                  bottomController,
-                  PageType.orderhistory,
-                ),
-              ),
-              SizedBox(height: 28.h),
-              _sectionLabel('DISCOVER MORE'),
-              SizedBox(height: 5.h),
-              _buildInformationSection(bottomController),
-              _divider(),
-              SizedBox(height: 29.h),
-              _sectionLabel('ACCOUNT SETTINGS'),
-              SizedBox(height: 10.h),
-              _accountAction(
-                title: 'Delete Account',
-                onTap: () => _navigate(
-                  bottomController,
-                  PageType.deleteaccount,
-                ),
-              ),
-              _divider(),
-              _accountAction(
-                title: 'Log Out',
-                onTap: () {
-                  HapticFeedback.lightImpact();
-                  controller.showLogoutBottomSheet();
-                },
-              ),
-              SizedBox(height: 35.h),
-            ],
-          ),
+            );
+          },
         ),
       ),
     );
   }
+
   Widget _backButton() {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -186,37 +226,91 @@ class Profileview extends GetView<Profilecontroller> {
       ),
     );
   }
-  Widget _buildWelcomeSection() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Text(
-          Apptext.profilewelcome,
-          style: TextStyle(
-            fontFamily: 'Urbanist',
-            fontSize: 30.sp,
-            height: 1.15,
-            fontWeight: FontWeight.w700,
-            color: Colorstheam.nobelblack,
-          ),
-        ),
-        SizedBox(height: 10.h),
-        SizedBox(
-          width: 290.w,
-          child: Text(
-            Apptext.profilewelcomesubtitle,
-            style: TextStyle(
-              fontFamily: 'DMSans',
-              fontSize: 12.sp,
-              height: 1.65,
-              fontWeight: FontWeight.w400,
-              color: Colorstheam.dimgrey,
+
+
+  Widget _buildWelcomeSection({
+    required User? user,
+    required bool isLoggedIn,
+  }) {
+    final Profiledetailscontroller? profileController =
+    Get.isRegistered<Profiledetailscontroller>()
+        ? Get.find<Profiledetailscontroller>()
+        : null;
+
+    return Obx(() {
+      final bool isLoading =
+          profileController?.isLoading.value ?? false;
+
+      final String shopifyName =
+          profileController?.displayName.value.trim() ?? '';
+
+      final String firebaseName =
+          user?.displayName?.trim() ?? '';
+
+      final String fullName = shopifyName.isNotEmpty
+          ? shopifyName
+          : firebaseName;
+
+      final String email =
+      profileController?.profileEmail.value.trim().isNotEmpty == true
+          ? profileController!.profileEmail.value.trim()
+          : (user?.email?.trim() ?? '');
+
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (isLoggedIn && isLoading && fullName.isEmpty)
+            SizedBox(
+              height: 35.h,
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: SizedBox(
+                  width: 18.w,
+                  height: 18.w,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 1.5,
+                    color: Colorstheam.nobelblack,
+                  ),
+                ),
+              ),
+            )
+          else
+            Text(
+              isLoggedIn
+                  ? 'Hello, ${fullName.isNotEmpty ? fullName : 'there'}'
+                  : Apptext.profilewelcome,
+              style: TextStyle(
+                fontFamily: 'Urbanist',
+                fontSize: 30.sp,
+                height: 1.15,
+                fontWeight: FontWeight.w700,
+                color: Colorstheam.nobelblack,
+              ),
+            ),
+
+          SizedBox(height: 10.h),
+
+          SizedBox(
+            width: 290.w,
+            child: Text(
+              isLoggedIn
+                  ? (email.isNotEmpty ? email : 'Welcome to MALIÁ.')
+                  : Apptext.profilewelcomesubtitle,
+              style: TextStyle(
+                fontFamily: 'DMSans',
+                fontSize: 12.sp,
+                height: 1.65,
+                fontWeight: FontWeight.w400,
+                color: Colorstheam.dimgrey,
+              ),
             ),
           ),
-        ),
-      ],
-    );
+        ],
+      );
+    });
   }
+
+
   Widget _buildProfileButton() {
     return Material(
       color: Colorstheam.nobelblack,
@@ -253,6 +347,7 @@ class Profileview extends GetView<Profilecontroller> {
       ),
     );
   }
+
   Widget _menuItem({
     required String title,
     required String subtitle,
@@ -326,8 +421,10 @@ class Profileview extends GetView<Profilecontroller> {
       ),
     );
   }
-  Widget _buildInformationSection(Bottomnavigationcontroller bottomController,) {
-    return Obx(() => Column(
+
+  Widget _buildInformationSection(Bottomnavigationcontroller bottomController) {
+    return Obx(
+      () => Column(
         children: <Widget>[
           Material(
             color: Colorstheam.white,
@@ -384,67 +481,58 @@ class Profileview extends GetView<Profilecontroller> {
           AnimatedSize(
             duration: const Duration(milliseconds: 250),
             curve: Curves.easeInOut,
-            child: controller.isProfileExpanded.value ? Padding(
-              padding: EdgeInsets.only(left: 52.w, bottom: 12.h),
-              child: Column(
-                children: <Widget>[
-                  _informationLink(
-                    title: 'Education FAQs',
-                    onTap: () => _navigate(
-                      bottomController,
-                      PageType.educationfaq,
+            child: controller.isProfileExpanded.value
+                ? Padding(
+                    padding: EdgeInsets.only(left: 52.w, bottom: 12.h),
+                    child: Column(
+                      children: <Widget>[
+                        _informationLink(
+                          title: 'Education FAQs',
+                          onTap: () => _navigate(
+                            bottomController,
+                            PageType.educationfaq,
+                          ),
+                        ),
+                        _informationLink(
+                          title: 'Contact Us',
+                          onTap: () =>
+                              _navigate(bottomController, PageType.contactus),
+                        ),
+                        _informationLink(
+                          title: 'About Us',
+                          onTap: () =>
+                              _navigate(bottomController, PageType.aboutus),
+                        ),
+                        _informationLink(
+                          title: 'Policies',
+                          onTap: () =>
+                              _navigate(bottomController, PageType.policy),
+                        ),
+                        _informationLink(
+                          title: 'Gallery',
+                          onTap: () =>
+                              _navigate(bottomController, PageType.gallary),
+                        ),
+                        _informationLink(
+                          title: 'FAQs',
+                          onTap: () =>
+                              _navigate(bottomController, PageType.faqlist),
+                        ),
+                        _informationLink(
+                          title: 'Blog',
+                          onTap: () =>
+                              _navigate(bottomController, PageType.blog),
+                        ),
+                      ],
                     ),
-                  ),
-                  _informationLink(
-                    title: 'Contact Us',
-                    onTap: () => _navigate(
-                      bottomController,
-                      PageType.contactus,
-                    ),
-                  ),
-                  _informationLink(
-                    title: 'About Us',
-                    onTap: () => _navigate(
-                      bottomController,
-                      PageType.aboutus,
-                    ),
-                  ),
-                  _informationLink(
-                    title: 'Policies',
-                    onTap: () => _navigate(
-                      bottomController,
-                      PageType.policy,
-                    ),
-                  ),
-                  _informationLink(
-                    title: 'Gallery',
-                    onTap: () => _navigate(
-                      bottomController,
-                      PageType.gallary,
-                    ),
-                  ),
-                  _informationLink(
-                    title: 'FAQs',
-                    onTap: () => _navigate(
-                      bottomController,
-                      PageType.faqlist,
-                    ),
-                  ),
-                  _informationLink(
-                    title: 'Blog',
-                    onTap: () => _navigate(
-                      bottomController,
-                      PageType.blog,
-                    ),
-                  ),
-                ],
-              ),
-            ) : const SizedBox.shrink(),
+                  )
+                : const SizedBox.shrink(),
           ),
         ],
       ),
     );
   }
+
   Widget _sectionLabel(String title) {
     return Text(
       title,
@@ -457,10 +545,8 @@ class Profileview extends GetView<Profilecontroller> {
       ),
     );
   }
-  Widget _headerAction({
-    required String icon,
-    required VoidCallback onTap,
-  }) {
+
+  Widget _headerAction({required String icon, required VoidCallback onTap}) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
@@ -468,15 +554,12 @@ class Profileview extends GetView<Profilecontroller> {
         width: 25.w,
         height: 42.h,
         child: Center(
-          child: SvgPicture.asset(
-            icon,
-            width: 21.w,
-            height: 21.w,
-          ),
+          child: SvgPicture.asset(icon, width: 21.w, height: 21.w),
         ),
       ),
     );
   }
+
   Widget _cartAction(Bottomnavigationcontroller bottomNav) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -494,24 +577,14 @@ class Profileview extends GetView<Profilecontroller> {
         return Stack(
           clipBehavior: Clip.none,
           children: <Widget>[
-            SvgPicture.asset(
-              'asset/svg/cart.svg',
-              height: 22.h,
-              width: 22.w,
-            ),
+            SvgPicture.asset('asset/svg/cart.svg', height: 22.h, width: 22.w),
             if (quantity > 0)
               Positioned(
                 right: -8.w,
                 top: -7.h,
                 child: Container(
-                  constraints: BoxConstraints(
-                    minWidth: 17.w,
-                    minHeight: 17.h,
-                  ),
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 4.w,
-                    vertical: 2.h,
-                  ),
+                  constraints: BoxConstraints(minWidth: 17.w, minHeight: 17.h),
+                  padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 2.h),
                   decoration: BoxDecoration(
                     color: Colorstheam.nobelblack,
                     shape: BoxShape.circle,
@@ -533,6 +606,7 @@ class Profileview extends GetView<Profilecontroller> {
       }),
     );
   }
+
   Widget _informationLink({
     required String title,
     required VoidCallback onTap,
@@ -572,6 +646,7 @@ class Profileview extends GetView<Profilecontroller> {
       ),
     );
   }
+
   Widget _accountAction({required String title, required VoidCallback onTap}) {
     return GestureDetector(
       onTap: onTap,
@@ -593,10 +668,16 @@ class Profileview extends GetView<Profilecontroller> {
       ),
     );
   }
+
   Widget _divider() {
     return Divider(height: 1, thickness: 0.6, color: Colorstheam.clusterwhite);
   }
-  void _navigate(Bottomnavigationcontroller bottomController, PageType page, {int index = 4}) {
+
+  void _navigate(
+    Bottomnavigationcontroller bottomController,
+    PageType page, {
+    int index = 4,
+  }) {
     HapticFeedback.lightImpact();
     bottomController.selectedIndex.value = index;
     bottomController.currentPage.value = page;
