@@ -153,8 +153,6 @@ async function findShopifyCustomerByEmail(email) {
   }
   return customer;
 }
-
-// Send a GraphQL request to Shopify Admin API.
 async function callShopifyGraphQL(query, variables = {}) {
   const accessToken = await getShopifyAdminToken();
 
@@ -210,19 +208,14 @@ async function uploadImageToShopify({
       "Only JPEG, PNG, and WebP images are supported."
     );
   }
-
   const buffer = Buffer.from(base64Data, "base64");
-
   if (!buffer.length || buffer.length > 4 * 1024 * 1024) {
     throw new HttpsError(
       "invalid-argument",
       "Profile image must be smaller than 4 MB."
     );
   }
-
   const filename = `customer-${uid}-profile.${extension}`;
-
-  // Step 1: Ask Shopify for a staged upload target.
   const stagedData = await callShopifyGraphQL(
     `
       mutation CreateProfileImageUpload(
@@ -253,43 +246,32 @@ async function uploadImageToShopify({
       }],
     }
   );
-
   const staged = stagedData?.stagedUploadsCreate;
-
   if (staged?.userErrors?.length || !staged?.stagedTargets?.length) {
     throw new Error(
       staged?.userErrors?.map(e => e.message).join(", ") ||
       "Shopify could not prepare the image upload."
     );
   }
-
   const target = staged.stagedTargets[0];
-
-  // Step 2: Upload the image to Shopify's temporary upload URL.
   const form = new FormData();
-
   for (const parameter of target.parameters) {
     form.append(parameter.name, parameter.value);
   }
-
   form.append(
     "file",
     new Blob([buffer], { type: mimeType }),
     filename
   );
-
   const uploadResponse = await fetch(target.url, {
     method: "POST",
     body: form,
   });
-
   if (!uploadResponse.ok) {
     throw new Error(
       `Shopify image upload failed: ${uploadResponse.status}`
     );
   }
-
-  // Step 3: Create a permanent Shopify Files asset.
   const fileData = await callShopifyGraphQL(
     `
       mutation CreateProfileFile($files: [FileCreateInput!]!) {
@@ -382,10 +364,7 @@ async function saveCustomerProfileMetaobject({
       "Could not save customer profile Metaobject."
     );
   }
-
   const metaobjectId = result.metaobject.id;
-
-  // Link the Metaobject to the Shopify customer.
   const linkData = await callShopifyGraphQL(
     `
       mutation LinkCustomerProfile(
@@ -414,21 +393,14 @@ async function saveCustomerProfileMetaobject({
       }],
     }
   );
-
   const linkResult = linkData?.metafieldsSet;
-
   if (linkResult?.userErrors?.length) {
     throw new Error(
       linkResult.userErrors.map(e => e.message).join(", ")
     );
   }
-
   return metaobjectId;
 }
-
-
-// Upload a profile photo to Cloudinary and save its URL
-// to the authenticated Shopify customer's custom.profile_image1 metafield.
 exports.uploadProfilePhoto = onCall(
   {
     region: "us-central1",
@@ -504,23 +476,15 @@ exports.uploadProfilePhoto = onCall(
           "The uploaded file is not a valid supported image."
         );
       }
-
-      // Resolve the Shopify customer using the authenticated
-      // Firebase user's email. Never trust a customer ID from Flutter.
       const customer = await getAuthenticatedShopifyCustomer(uid);
-
-      // Upload to Cloudinary using the existing Malia service.
       const uploaded = await uploadProfileImage(
         uid,
         mimeType,
         base64Data
       );
-
       if (!uploaded?.secureUrl) {
         throw new Error("Cloudinary did not return an image URL.");
       }
-
-      // Save the Cloudinary URL to the Shopify customer metafield.
       const result = await callShopifyGraphQL(
         `
           mutation SaveCustomerProfileImage(
@@ -599,9 +563,6 @@ exports.uploadProfilePhoto = onCall(
     }
   }
 );
-
-
-// Remove the profile image URL from the Shopify customer metafield.
 exports.deleteProfilePhoto = onCall(
   {
     region: "us-central1",
@@ -686,60 +647,36 @@ exports.deleteProfilePhoto = onCall(
     }
   }
 );
-
-
-// Get the authenticated user's Shopify customer.
-
-// Get the authenticated user's Shopify customer.
-// Cache the Shopify customer ID on the server to avoid
-// searching Shopify by email on every profile request.
 async function getAuthenticatedShopifyCustomer(uid) {
-  const linkRef = admin.firestore()
-    .collection("shopifyCustomerLinks")
-    .doc(uid);
-
-  // First check the server-side customer ID cache.
+  const linkRef = admin.firestore().collection("shopifyCustomerLinks").doc(uid);
   const linkSnapshot = await linkRef.get();
-
   if (linkSnapshot.exists) {
     const cachedCustomerId = linkSnapshot.data()?.customerId;
-
     if (cachedCustomerId) {
       return { id: cachedCustomerId };
     }
   }
-
-  // First-time lookup: resolve the Firebase user's email.
   const firebaseUser = await admin.auth().getUser(uid);
   const email = normalizeEmail(firebaseUser.email);
-
   if (!isValidEmail(email)) {
     throw new HttpsError(
       "failed-precondition",
       "Your account does not have a valid email address."
     );
   }
-
   const customer = await findShopifyCustomerByEmail(email);
-
   if (!customer) {
     throw new HttpsError(
       "not-found",
       "No Shopify customer account was found for your email address."
     );
   }
-
-  // Save the verified Shopify customer ID server-side.
   await linkRef.set({
     customerId: customer.id,
     updatedAt: admin.firestore.FieldValue.serverTimestamp(),
   }, { merge: true });
-
   return customer;
 }
-
-
-// Retrieve the signed-in user's profile.
 exports.getCustomerProfile = onCall(
   {
     region: "us-central1",
@@ -858,8 +795,6 @@ exports.getCustomerProfile = onCall(
     }
   }
 );
-
-// Update Shopify customer details and Firestore profile details.
 exports.updateCustomerProfile = onCall(
   {
     region: "us-central1",
@@ -1109,17 +1044,9 @@ async function getOrCreateFirebaseUser(email) {
   }
   return user;
 }
-
-// Creates or reuses a Firebase user WITHOUT verifying their email.
-// OTP login remains responsible for email verification.
-
-// Creates a Firebase user for signup or reuses an existing
-// unverified account. OTP login remains responsible for verification.
 async function getOrCreateFirebaseUserForSignup(email) {
   const normalizedEmail = normalizeEmail(email);
-
   let existingUser;
-
   try {
     existingUser = await admin.auth().getUserByEmail(normalizedEmail);
   } catch (error) {
@@ -1128,8 +1055,6 @@ async function getOrCreateFirebaseUserForSignup(email) {
       throw error;
     }
   }
-
-  // Reuse an existing unverified Firebase account.
   if (existingUser) {
     if (existingUser.emailVerified) {
       throw new HttpsError(
@@ -1137,25 +1062,18 @@ async function getOrCreateFirebaseUserForSignup(email) {
         "A Malia app account already exists with this email. Please log in."
       );
     }
-
     if (existingUser.disabled) {
       throw new HttpsError(
         "permission-denied",
         "This account is disabled. Please contact support."
       );
     }
-
-    console.log("SIGNUP: Reusing existing unverified Firebase user.", {
-      uid: existingUser.uid,
-    });
-
+    console.log("SIGNUP: Reusing existing unverified Firebase user.", {uid: existingUser.uid,});
     return {
       user: existingUser,
       created: false,
     };
   }
-
-  // Create a new Firebase user when no account exists.
   try {
     const user = await admin.auth().createUser({
       email: normalizedEmail,
@@ -1234,34 +1152,23 @@ exports.createShopifyCustomer = onCall(
           "Please provide a valid international phone number."
         );
       }
-
-      // STEP 1: Check whether the Shopify customer already exists.
       const existingCustomer = await findShopifyCustomerByEmail(email);
-
       if (existingCustomer) {
         throw new HttpsError(
           "already-exists",
           "An account with this email address already exists."
         );
       }
-
-      // STEP 2: Create or reuse the Firebase user.
-      const firebaseResult =
-        await getOrCreateFirebaseUserForSignup(email);
-
+      const firebaseResult =await getOrCreateFirebaseUserForSignup(email);
       firebaseUser = firebaseResult.user;
       createdFirebaseUser = firebaseResult.created;
-
-      // STEP 3: Prepare Shopify customer information.
       const customerInput = {
         email,
         firstName,
         lastName,
         phone,
       };
-
       const consentTimestamp = new Date().toISOString();
-
       if (emailMarketingConsent) {
         customerInput.emailMarketingConsent = {
           marketingState: "SUBSCRIBED",
@@ -1269,7 +1176,6 @@ exports.createShopifyCustomer = onCall(
           consentUpdatedAt: consentTimestamp,
         };
       }
-
       if (smsMarketingConsent) {
         customerInput.smsMarketingConsent = {
           marketingState: "SUBSCRIBED",
@@ -1277,10 +1183,7 @@ exports.createShopifyCustomer = onCall(
           consentUpdatedAt: consentTimestamp,
         };
       }
-
-      // STEP 4: Create Shopify customer using Admin GraphQL API.
       const accessToken = await getShopifyAdminToken();
-
       const mutation = `
         mutation CreateMaliaCustomer($input: CustomerInput!) {
           customerCreate(input: $input) {
@@ -1302,7 +1205,6 @@ exports.createShopifyCustomer = onCall(
           }
         }
       `;
-
       const response = await fetch(SHOPIFY_GRAPHQL_URL, {
         method: "POST",
         headers: {
@@ -1318,11 +1220,8 @@ exports.createShopifyCustomer = onCall(
         }),
         signal: AbortSignal.timeout(15000),
       });
-
       const responseText = await response.text();
-
       let responseData;
-
       try {
         responseData = JSON.parse(responseText);
       } catch (error) {
@@ -1330,41 +1229,27 @@ exports.createShopifyCustomer = onCall(
           "Shopify returned an invalid customer creation response."
         );
       }
-
       if (!response.ok || responseData.errors) {
         throw new Error(
           "Shopify customer creation request failed."
         );
       }
-
       const result = responseData.data?.customerCreate;
-
       if (result?.userErrors?.length) {
-        const messages = result.userErrors
-          .map((item) => item.message)
-          .join(", ");
-
+        const messages = result.userErrors.map((item) => item.message).join(", ");
         throw new HttpsError(
           "failed-precondition",
           messages || "Unable to create the Shopify customer."
         );
       }
-
       const customer = result?.customer;
-
       if (!customer?.id) {
         throw new Error(
           "Shopify did not return a customer ID."
         );
       }
-
       shopifyCustomerCreated = true;
-
-      // STEP 5: Create Firebase custom token.
-      const customToken = await admin.auth().createCustomToken(
-        firebaseUser.uid
-      );
-
+      const customToken = await admin.auth().createCustomToken(firebaseUser.uid);
       return {
         success: true,
         customToken,
@@ -1378,9 +1263,7 @@ exports.createShopifyCustomer = onCall(
           phone: customer.defaultPhoneNumber?.phoneNumber || phone,
         },
       };
-
     } catch (error) {
-      // Roll back a newly created Firebase user if Shopify creation failed.
       if (
         createdFirebaseUser &&
         firebaseUser &&
@@ -1395,13 +1278,10 @@ exports.createShopifyCustomer = onCall(
           );
         }
       }
-
       if (error instanceof HttpsError) {
         throw error;
       }
-
       console.error("createShopifyCustomer failed:", error);
-
       throw new HttpsError(
         "internal",
         "Unable to create your account. Please try again."
@@ -1409,35 +1289,21 @@ exports.createShopifyCustomer = onCall(
     }
   }
 );
-
 function getEmailDocumentId(email) {
-  return crypto.createHash("sha256")
-    .update(normalizeEmail(email))
-    .digest("hex");
+  return crypto.createHash("sha256").update(normalizeEmail(email)).digest("hex");
 }
-
 function createOtpHash(email, otp) {
-  return crypto.createHmac("sha256", OTP_HASH_SECRET.value())
-    .update(`${normalizeEmail(email)}:${otp}`)
-    .digest("hex");
+  return crypto.createHmac("sha256", OTP_HASH_SECRET.value()).update(`${normalizeEmail(email)}:${otp}`).digest("hex");
 }
-
 function hashesMatch(a, b) {
-  if (
-    typeof a !== "string" ||
-    typeof b !== "string" ||
-    !/^[a-f0-9]{64}$/i.test(a) ||
-    !/^[a-f0-9]{64}$/i.test(b)
-  ) {
+  if (typeof a !== "string" ||typeof b !== "string" ||!/^[a-f0-9]{64}$/i.test(a) ||!/^[a-f0-9]{64}$/i.test(b)) {
     return false;
   }
-
   return crypto.timingSafeEqual(
     Buffer.from(a, "hex"),
     Buffer.from(b, "hex")
   );
 }
-
 exports.sendOtpEmail = onCall(
   {
     region: "us-central1",
@@ -1452,40 +1318,27 @@ exports.sendOtpEmail = onCall(
   },
   async (request) => {
     const db = admin.firestore();
-
     try {
       const email = normalizeEmail(request.data?.email);
-
       if (!isValidEmail(email)) {
         throw new HttpsError(
           "invalid-argument",
           "Please provide a valid email address."
         );
       }
-
       const emailId = getEmailDocumentId(email);
       const rateRef = db.collection("otpRateLimits").doc(emailId);
-
       const now = Date.now();
       const windowMs = 15 * 60 * 1000;
       const cooldownMs = 60 * 1000;
       const maxSends = 3;
-
-      // Atomically enforce resend cooldown and sending limits.
       const rateResult = await db.runTransaction(async (tx) => {
         const snapshot = await tx.get(rateRef);
         const previous = snapshot.exists ? snapshot.data() : {};
-
         const windowStartedAt = Number(previous.windowStartedAt || 0);
         const lastSentAt = Number(previous.lastSentAt || 0);
-
-        const sameWindow =
-          now - windowStartedAt < windowMs;
-
-        const sendCount = sameWindow
-          ? Number(previous.sendCount || 0)
-          : 0;
-
+        const sameWindow = now - windowStartedAt < windowMs;
+        const sendCount = sameWindow ? Number(previous.sendCount || 0): 0;
         if (lastSentAt && now - lastSentAt < cooldownMs) {
           return {
             error: "cooldown",
@@ -1494,50 +1347,40 @@ exports.sendOtpEmail = onCall(
             ),
           };
         }
-
         if (sendCount >= maxSends) {
           return { error: "limit" };
         }
-
         tx.set(rateRef, {
           windowStartedAt: sameWindow ? windowStartedAt : now,
           sendCount: sendCount + 1,
           lastSentAt: now,
           updatedAt: admin.firestore.FieldValue.serverTimestamp(),
         });
-
         return { success: true };
       });
-
       if (rateResult.error === "cooldown") {
         throw new HttpsError(
           "resource-exhausted",
           `Please wait ${rateResult.remaining} seconds before requesting another code.`
         );
       }
-
       if (rateResult.error === "limit") {
         throw new HttpsError(
           "resource-exhausted",
           "Too many OTP requests. Please try again after 15 minutes."
         );
       }
-
       const customer = await findShopifyCustomerByEmail(email);
-
       if (!customer) {
         throw new HttpsError(
           "not-found",
           "No Malia Extensions customer account was found with this email address."
         );
       }
-
       const otp = crypto.randomInt(100000, 1000000).toString();
       const otpHash = createOtpHash(email, otp);
       const expiry = Date.now() + 5 * 60 * 1000;
-
       const otpRef = db.collection("otps").doc(emailId);
-
       await otpRef.set({
         otpHash,
         expiry,
@@ -1546,14 +1389,11 @@ exports.sendOtpEmail = onCall(
         shopifyCustomer: customer,
         createdAt: admin.firestore.FieldValue.serverTimestamp(),
       });
-
       const senderEmail = GMAIL_EMAIL.value();
       const senderPassword = GMAIL_PASSWORD.value();
-
       if (!senderEmail || !senderPassword) {
         throw new Error("Gmail credentials are missing.");
       }
-
       const transporter = nodemailer.createTransport({
         service: "gmail",
         auth: {
@@ -1561,7 +1401,6 @@ exports.sendOtpEmail = onCall(
           pass: senderPassword,
         },
       });
-
       await transporter.sendMail({
         from: `"Malia Extensions" <${senderEmail}>`,
         to: email,
@@ -1590,7 +1429,6 @@ exports.sendOtpEmail = onCall(
           </div>
         `,
       });
-
       return {
         success: true,
         message: "OTP sent successfully.",
@@ -1600,9 +1438,7 @@ exports.sendOtpEmail = onCall(
       if (error instanceof HttpsError) {
         throw error;
       }
-
       console.error("sendOtpEmail failed:", error.message);
-
       throw new HttpsError(
         "unavailable",
         "Unable to send verification email. Please try again."
@@ -1610,7 +1446,6 @@ exports.sendOtpEmail = onCall(
     }
   }
 );
-
 exports.verifyOtpEmail = onCall(
   {
     region: "us-central1",
@@ -1623,86 +1458,65 @@ exports.verifyOtpEmail = onCall(
   },
   async (request) => {
     const db = admin.firestore();
-
     let verificationId;
     let otpRef;
-
     try {
       const email = normalizeEmail(request.data?.email);
       const userOtp = String(request.data?.otp || "").trim();
-
       if (!isValidEmail(email) || !/^\d{6}$/.test(userOtp)) {
         throw new HttpsError(
           "invalid-argument",
           "Please provide a valid email and six-digit OTP."
         );
       }
-
       otpRef = db.collection("otps").doc(getEmailDocumentId(email));
-
       const candidateHash = createOtpHash(email, userOtp);
       verificationId = crypto.randomUUID();
-
-      // Atomically check attempts and reserve the OTP for one verifier.
       const result = await db.runTransaction(async (tx) => {
         const snapshot = await tx.get(otpRef);
-
         if (!snapshot.exists) {
           return { error: "missing" };
         }
-
         const data = snapshot.data();
         const now = Date.now();
-
         if (!data || !data.otpHash || !data.shopifyCustomer) {
           tx.delete(otpRef);
           return { error: "invalid" };
         }
-
         if (Number(data.expiry) <= now) {
           tx.delete(otpRef);
           return { error: "expired" };
         }
-
         if (
           data.status === "verifying" &&
           Number(data.lockUntil || 0) > now
         ) {
           return { error: "busy" };
         }
-
         const attempts = Number(data.attempts || 0);
-
         if (attempts >= 5) {
           tx.delete(otpRef);
           return { error: "limit" };
         }
-
         if (!hashesMatch(data.otpHash, candidateHash)) {
           const nextAttempts = attempts + 1;
-
           if (nextAttempts >= 5) {
             tx.delete(otpRef);
             return { error: "limit" };
           }
-
           tx.update(otpRef, { attempts: nextAttempts });
-
           return { error: "wrong" };
         }
-
         tx.update(otpRef, {
           status: "verifying",
           verificationId,
           lockUntil: now + 90 * 1000,
         });
-
         return {
           success: true,
           shopifyCustomer: data.shopifyCustomer,
         };
       });
-
       const errors = {
         missing: ["not-found", "OTP not found. Please request a new OTP."],
         invalid: ["failed-precondition", "Invalid verification data. Please request a new OTP."],
@@ -1711,21 +1525,16 @@ exports.verifyOtpEmail = onCall(
         wrong: ["permission-denied", "Invalid OTP. Please try again."],
         limit: ["resource-exhausted", "Too many incorrect attempts. Please request a new OTP."],
       };
-
       if (result.error) {
         const [code, message] = errors[result.error];
         throw new HttpsError(code, message);
       }
-
       let customer;
-
       try {
         customer = await findShopifyCustomerByEmail(email);
       } catch (error) {
-        // Allow a retry with the same OTP if Shopify is temporarily unavailable.
         await db.runTransaction(async (tx) => {
           const snapshot = await tx.get(otpRef);
-
           if (
             snapshot.exists &&
             snapshot.data().verificationId === verificationId
@@ -1737,37 +1546,24 @@ exports.verifyOtpEmail = onCall(
             });
           }
         });
-
         throw error;
       }
-
-      if (
-        !customer ||
-        customer.id !== result.shopifyCustomer.id
-      ) {
+      if (!customer || customer.id !== result.shopifyCustomer.id) {
         await db.runTransaction(async (tx) => {
           const snapshot = await tx.get(otpRef);
-
-          if (
-            snapshot.exists &&
-            snapshot.data().verificationId === verificationId
+          if (snapshot.exists && snapshot.data().verificationId === verificationId
           ) {
             tx.delete(otpRef);
           }
         });
-
         throw new HttpsError(
           "permission-denied",
           "Your Malia Extensions customer account could not be verified. Please request a new OTP."
         );
       }
-
       const firebaseUser = await getOrCreateFirebaseUser(email);
-
-      // Consume the OTP exactly once before issuing the Firebase token.
       await db.runTransaction(async (tx) => {
         const snapshot = await tx.get(otpRef);
-
         if (
           !snapshot.exists ||
           snapshot.data().verificationId !== verificationId ||
@@ -1778,14 +1574,11 @@ exports.verifyOtpEmail = onCall(
             "OTP verification expired. Please request a new OTP."
           );
         }
-
         tx.delete(otpRef);
       });
-
       const customToken = await admin.auth().createCustomToken(
         firebaseUser.uid
       );
-
       return {
         success: true,
         customToken,
@@ -1797,9 +1590,7 @@ exports.verifyOtpEmail = onCall(
       if (error instanceof HttpsError) {
         throw error;
       }
-
       console.error("verifyOtpEmail failed:", error.message);
-
       throw new HttpsError(
         "internal",
         "Unable to verify OTP. Please try again."
@@ -1807,7 +1598,6 @@ exports.verifyOtpEmail = onCall(
     }
   }
 );
-
 exports.getCountries = onCall(
   {
     region: "us-central1",
@@ -1816,7 +1606,6 @@ exports.getCountries = onCall(
   async () => {
     try {
       const countries = Country.getAllCountries();
-
       return {
         countries: countries.map((country) => ({
           name: country.name,
@@ -1824,8 +1613,6 @@ exports.getCountries = onCall(
         })),
       };
     } catch (error) {
-
-
       throw new HttpsError(
         "internal",
         "Unable to fetch countries."
@@ -1841,7 +1628,6 @@ exports.getStatesByCountry = onCall(
   async (request) => {
     try {
       const countryCode = request.data?.countryCode;
-
       if (
         !countryCode ||
         typeof countryCode !== "string"
@@ -1851,11 +1637,9 @@ exports.getStatesByCountry = onCall(
           "Country code is required."
         );
       }
-
       const states = State.getStatesOfCountry(
         countryCode.toUpperCase()
       );
-
       return {
         states: states.map((state) => ({
           name: state.name,
@@ -1866,9 +1650,6 @@ exports.getStatesByCountry = onCall(
       if (error instanceof HttpsError) {
         throw error;
       }
-
-
-
       throw new HttpsError(
         "internal",
         "Unable to fetch states."
