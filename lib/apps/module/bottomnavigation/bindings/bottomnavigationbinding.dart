@@ -5,7 +5,10 @@ import 'package:maliaextention/apps/module/bottomnavigation/controller/bottomnav
 class Bottomnavigationbinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Bottomnavigationcontroller>(Bottomnavigationcontroller(), permanent: true);
+    Get.put<Bottomnavigationcontroller>(
+      Bottomnavigationcontroller(),
+      permanent: true,
+    );
     Get.lazyPut<Homecontroller>(() => Homecontroller());
   }
 }

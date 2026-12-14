@@ -40,7 +40,6 @@ class Policyview extends GetView<Policycontoller> {
     },
   ];
 
-
   void openPolicy(Map<String, String> policy) {
     final policyKey = policy['content'];
     switch (policyKey) {
@@ -163,7 +162,7 @@ class Policyview extends GetView<Policycontoller> {
             ),
             SizedBox(height: 17.h),
             ..._policies.map(
-                  (policy) => Padding(
+              (policy) => Padding(
                 padding: EdgeInsets.only(bottom: 13.h),
                 child: _policyCard(
                   title: policy['title']!,
@@ -224,10 +223,7 @@ class Policyview extends GetView<Policycontoller> {
         onTap: onTap,
         borderRadius: BorderRadius.circular(17.r),
         child: Container(
-          padding: EdgeInsets.symmetric(
-            horizontal: 15.w,
-            vertical: 17.h,
-          ),
+          padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 17.h),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(17.r),
             border: Border.all(color: _border, width: 1),
@@ -241,11 +237,7 @@ class Policyview extends GetView<Policycontoller> {
                   color: _blush,
                   borderRadius: BorderRadius.circular(14.r),
                 ),
-                child: Icon(
-                  icon,
-                  size: 23.sp,
-                  color: _text,
-                ),
+                child: Icon(icon, size: 23.sp, color: _text),
               ),
               SizedBox(width: 14.w),
               Expanded(
@@ -277,11 +269,7 @@ class Policyview extends GetView<Policycontoller> {
                 ),
               ),
               SizedBox(width: 10.w),
-              Icon(
-                Icons.arrow_forward_ios_rounded,
-                size: 14.sp,
-                color: _muted,
-              ),
+              Icon(Icons.arrow_forward_ios_rounded, size: 14.sp, color: _muted),
             ],
           ),
         ),
@@ -316,4 +304,3 @@ class Policyview extends GetView<Policycontoller> {
     );
   }
 }
-

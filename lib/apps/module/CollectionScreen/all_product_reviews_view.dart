@@ -5,9 +5,10 @@ import 'package:get/get.dart';
 import 'package:maliaextention/apps/module/CollectionScreen/premium_customer_reviews_section.dart';
 import 'package:maliaextention/apps/module/CollectionScreen/productdetails/controller/productdetailscontroller.dart';
 import 'package:maliaextention/color/colorstheam.dart';
+
 class AllProductReviewsView extends StatelessWidget {
   final Productdetailscontroller controller;
-  const AllProductReviewsView({super.key, required this.controller,});
+  const AllProductReviewsView({super.key, required this.controller});
   @override
   Widget build(BuildContext context) {
     Size screensize = MediaQuery.of(context).size;
@@ -28,7 +29,7 @@ class AllProductReviewsView extends StatelessWidget {
           ),
         ),
         title: Padding(
-          padding: EdgeInsets.only(left: screensize.width * 0.04,),
+          padding: EdgeInsets.only(left: screensize.width * 0.04),
           child: Row(
             children: <Widget>[
               _backButton(),
@@ -49,19 +50,14 @@ class AllProductReviewsView extends StatelessWidget {
       body: Obx(() {
         if (controller.isLoadingReviews.value) {
           return const Center(
-            child: CircularProgressIndicator(color: Colors.black,),
+            child: CircularProgressIndicator(color: Colors.black),
           );
         }
         if (controller.customerReviews.isEmpty) {
-          return const Center(
-            child: Text('No customer reviews available.'),
-          );
+          return const Center(child: Text('No customer reviews available.'));
         }
         return SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 20,
-            vertical: 12,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
           child: PremiumCustomerReviewsSection(
             controller: controller,
             showAllReviews: true,
@@ -70,6 +66,7 @@ class AllProductReviewsView extends StatelessWidget {
       }),
     );
   }
+
   Widget _backButton() {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,

@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/EducationScreen/InPerson/controller/i
 class Inpersonbinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Inpersoncontroller>(
-      Inpersoncontroller(),
-    );
+    Get.put<Inpersoncontroller>(Inpersoncontroller());
   }
 }

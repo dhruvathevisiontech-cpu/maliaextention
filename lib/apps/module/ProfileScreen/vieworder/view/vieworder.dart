@@ -56,9 +56,7 @@ class Vieworder extends GetView<Viewordercontroller> {
                           color: Colorstheam.nobelblack,
                         ),
                       ),
-                      SizedBox(
-                        height: 3.h,
-                      ),
+                      SizedBox(height: 3.h),
                       Text(
                         Apptext.viewordersubtitle,
                         style: TextStyle(
@@ -97,7 +95,8 @@ class Vieworder extends GetView<Viewordercontroller> {
                   ),
                 ),
                 SizedBox(height: 4.h),
-                Obx(() => Text(
+                Obx(
+                  () => Text(
                     controller.trackingNumber.value,
                     style: TextStyle(
                       fontSize: 14.sp,
@@ -112,14 +111,18 @@ class Vieworder extends GetView<Viewordercontroller> {
                 SizedBox(height: 24.h),
                 _buildDashedLine(),
                 SizedBox(height: 20.h),
-                Obx(() => Column(
-                    children: controller.orderItems.map((item) => _buildOrderItemRow(item)).toList(),
+                Obx(
+                  () => Column(
+                    children: controller.orderItems
+                        .map((item) => _buildOrderItemRow(item))
+                        .toList(),
                   ),
                 ),
                 SizedBox(height: 12.h),
                 Divider(color: Colorstheam.nobelblack, thickness: 1.h),
                 SizedBox(height: 12.h),
-                Obx(() => Row(
+                Obx(
+                  () => Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: <Widget>[
                       Text(
@@ -145,11 +148,12 @@ class Vieworder extends GetView<Viewordercontroller> {
                 ),
               ],
             ),
-          )
+          ),
         ),
       ),
     );
   }
+
   Widget _backButton() {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -176,6 +180,7 @@ class Vieworder extends GetView<Viewordercontroller> {
       ),
     );
   }
+
   Widget _buildTimelineStepper() {
     return Obx(() {
       final steps = controller.statusSteps;
@@ -203,23 +208,20 @@ class Vieworder extends GetView<Viewordercontroller> {
                       height: 15.h,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(4.5.r),
-                        border: Border.all(
-                          color: Colors.black,
-                          width: 1.5,
-                        ),
+                        border: Border.all(color: Colors.black, width: 1.5),
                         color: Colors.white,
                       ),
                       child: step.isCompleted
                           ? Center(
-                        child: Container(
-                          width: 7.5.w,
-                          height: 7.5.h,
-                          decoration:  BoxDecoration(
-                            borderRadius: BorderRadius.circular(1.5.r),
-                            color: Colorstheam.nobelblack,
-                          ),
-                        ),
-                      )
+                              child: Container(
+                                width: 7.5.w,
+                                height: 7.5.h,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(1.5.r),
+                                  color: Colorstheam.nobelblack,
+                                ),
+                              ),
+                            )
                           : null,
                     ),
                     Expanded(
@@ -263,6 +265,7 @@ class Vieworder extends GetView<Viewordercontroller> {
       );
     });
   }
+
   Widget _buildOrderItemRow(OrderItem item) {
     return Padding(
       padding: EdgeInsets.only(bottom: 16.h),
@@ -307,6 +310,7 @@ class Vieworder extends GetView<Viewordercontroller> {
       ),
     );
   }
+
   Widget _buildDashedLine() {
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {

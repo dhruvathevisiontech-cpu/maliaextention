@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:maliaextention/typo/appsnackbar.dart';
 import 'package:maliaextention/apps/module/cartcontroller.dart';
+
 class Viewcartcontroller extends GetxController {
   late Cartcontroller cartController;
   final TextEditingController promoCodeController = TextEditingController();
@@ -12,7 +13,10 @@ class Viewcartcontroller extends GetxController {
   final RxBool isApplyingPromoCode = false.obs;
 
   final RxString appliedPromoCode = ''.obs;
-  Future<void> _runQuantityAnimation(String lineId, Future<void> Function() action,) async {
+  Future<void> _runQuantityAnimation(
+    String lineId,
+    Future<void> Function() action,
+  ) async {
     animatingLineId.value = lineId;
     try {
       await action();
@@ -22,6 +26,7 @@ class Viewcartcontroller extends GetxController {
       }
     }
   }
+
   @override
   void onInit() {
     super.onInit();
@@ -41,9 +46,11 @@ class Viewcartcontroller extends GetxController {
       await cartController.debugCompareStorefrontProducts();
     });
   }
+
   Future<void> refreshCart() async {
     await cartController.loadCart();
   }
+
   Future<void> incrementQuantity(int index) async {
     if (index < 0 || index >= cartController.cartItems.length) {
       return;
@@ -51,11 +58,11 @@ class Viewcartcontroller extends GetxController {
     final item = cartController.cartItems[index];
     await _runQuantityAnimation(
       item['lineId'].toString(),
-          () => cartController.increaseQuantity(index),
+      () => cartController.increaseQuantity(index),
     );
-    if (index < cartController.cartItems.length) {
-    }
+    if (index < cartController.cartItems.length) {}
   }
+
   Future<void> decrementQuantity(int index) async {
     if (index < 0 || index >= cartController.cartItems.length) {
       return;
@@ -63,24 +70,22 @@ class Viewcartcontroller extends GetxController {
     final item = cartController.cartItems[index];
     final productName = item['name']?.toString() ?? '';
     final lineId = item['lineId']?.toString() ?? '';
-    final quantity = int.tryParse(item['quantity']?.toString() ?? '1',) ?? 1;
+    final quantity = int.tryParse(item['quantity']?.toString() ?? '1') ?? 1;
     if (quantity <= 1) {
-      await _runQuantityAnimation(
-        lineId,
-            () => removeItem(index),
-      );
+      await _runQuantityAnimation(lineId, () => removeItem(index));
     } else {
       await _runQuantityAnimation(
         lineId,
-            () => cartController.decreaseQuantity(index),
+        () => cartController.decreaseQuantity(index),
       );
     }
-    for (int i = 0; i < cartController.cartItems.length; i++) {
-    }
+    for (int i = 0; i < cartController.cartItems.length; i++) {}
   }
+
   Future<void> removeItem(int index) async {
     await cartController.removeFromCart(index);
   }
+
   Future<void> applyPromoCode() async {
     final code = promoCodeController.text.trim().toUpperCase();
     if (code.isEmpty) {
@@ -110,6 +115,7 @@ class Viewcartcontroller extends GetxController {
       isApplyingPromoCode.value = false;
     }
   }
+
   Future<void> removePromoCode() async {
     if (appliedPromoCode.value.isEmpty) return;
 
@@ -139,11 +145,13 @@ class Viewcartcontroller extends GetxController {
       cartController.isApplyingPromoCode.value = false;
     }
   }
+
   @override
   void onClose() {
     promoCodeController.dispose();
     super.onClose();
   }
+
   Future<void> proceedToCheckout() async {
     if (cartController.isUpdating.value) return;
     await cartController.loadCart();
@@ -152,24 +160,23 @@ class Viewcartcontroller extends GetxController {
       return;
     }
     if (cartController.cartItems.isEmpty) {
-      AppSnackbar.error('Please add a product before checking out.',);
+      AppSnackbar.error('Please add a product before checking out.');
       return;
     }
     final checkout = cartController.checkoutUrl.value;
     if (checkout.isEmpty) {
-      AppSnackbar.error('Shopify did not return a checkout URL. Please try again.',);
+      AppSnackbar.error(
+        'Shopify did not return a checkout URL. Please try again.',
+      );
       return;
     }
     final uri = Uri.tryParse(checkout);
     if (uri == null || uri.scheme != 'https' || uri.host.isEmpty) {
-      AppSnackbar.error('The Shopify checkout URL is invalid.',);
+      AppSnackbar.error('The Shopify checkout URL is invalid.');
       return;
     }
     try {
-      final opened = await launchUrl(
-        uri,
-        mode: LaunchMode.externalApplication,
-      );
+      final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
       if (!opened) {
         AppSnackbar.error('Unable to open Shopify checkout.');
       }

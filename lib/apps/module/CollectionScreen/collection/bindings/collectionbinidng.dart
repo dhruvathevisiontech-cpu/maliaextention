@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/CollectionScreen/collection/controlle
 class Collectionbinidng extends Bindings {
   @override
   void dependencies() {
-    Get.put<Collectioncontroller>(
-      Collectioncontroller(),
-    );
+    Get.put<Collectioncontroller>(Collectioncontroller());
   }
 }

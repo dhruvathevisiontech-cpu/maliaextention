@@ -1,4 +1,3 @@
-
 class KajabiCourse {
   final String id;
   final String title;
@@ -22,9 +21,7 @@ class KajabiCourse {
   int get lessonCount => lessonIds.length;
 
   factory KajabiCourse.fromJson(Map<String, dynamic> json) {
-    final attributes = Map<String, dynamic>.from(
-      json['attributes'] ?? {},
-    );
+    final attributes = Map<String, dynamic>.from(json['attributes'] ?? {});
 
     final relationships = Map<String, dynamic>.from(
       json['relationships'] ?? {},

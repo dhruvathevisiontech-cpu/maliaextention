@@ -1,4 +1,3 @@
-
 import 'dart:convert';
 import 'package:get/get.dart';
 import 'package:maliaextention/apps/module/shopify_collection_service.dart';
@@ -43,8 +42,7 @@ class Educationcontroller extends GetxController {
 
       final data = await ShopifyCollectionService.query(query);
 
-      final List<dynamic> nodes =
-          data['metaobjects']?['nodes'] ?? [];
+      final List<dynamic> nodes = data['metaobjects']?['nodes'] ?? [];
 
       if (nodes.isEmpty) {
         throw Exception('No education_page entry found.');
@@ -57,8 +55,7 @@ class Educationcontroller extends GetxController {
       for (final field in fields) {
         final String key = field['key'];
 
-        final String? imageUrl =
-        field['reference']?['image']?['url'];
+        final String? imageUrl = field['reference']?['image']?['url'];
 
         result[key] = imageUrl ?? field['value'];
       }
@@ -78,8 +75,7 @@ class Educationcontroller extends GetxController {
         if (value is String && value.isNotEmpty) {
           try {
             result[key] = jsonDecode(value);
-          } catch (e) {
-          }
+          } catch (e) {}
         }
       }
       education.assignAll(result);

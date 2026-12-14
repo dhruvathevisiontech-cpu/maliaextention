@@ -1,4 +1,3 @@
-
 class KajabiCourseDetails {
   final String id;
   final String title;
@@ -20,15 +19,11 @@ class KajabiCourseDetails {
 
   int get lessonCount => modules.fold<int>(
     unassignedLessons.length,
-        (total, module) => total + module.lessons.length,
+    (total, module) => total + module.lessons.length,
   );
 
-  factory KajabiCourseDetails.fromResponse(
-      Map<String, dynamic> response,
-      ) {
-    final course = Map<String, dynamic>.from(
-      response['course'] as Map? ?? {},
-    );
+  factory KajabiCourseDetails.fromResponse(Map<String, dynamic> response) {
+    final course = Map<String, dynamic>.from(response['course'] as Map? ?? {});
 
     final attributes = Map<String, dynamic>.from(
       course['attributes'] as Map? ?? {},
@@ -63,10 +58,7 @@ class KajabiCourseDetails {
       }
     }
 
-    List<String> relationshipIds(
-        Map<String, dynamic> resource,
-        String key,
-        ) {
+    List<String> relationshipIds(Map<String, dynamic> resource, String key) {
       final relationships = Map<String, dynamic>.from(
         resource['relationships'] as Map? ?? {},
       );
@@ -93,10 +85,7 @@ class KajabiCourseDetails {
       return [];
     }
 
-    Map<String, dynamic>? findResource(
-        String id,
-        List<String> possibleTypes,
-        ) {
+    Map<String, dynamic>? findResource(String id, List<String> possibleTypes) {
       for (final type in possibleTypes) {
         final item = includedByKey['$type:$id'];
         if (item != null) return item;
@@ -139,9 +128,7 @@ class KajabiCourseDetails {
     if (moduleResources.isEmpty) {
       moduleResources.addAll(
         included.where(
-              (item) =>
-          item['type'] == 'modules' ||
-              item['type'] == 'module',
+          (item) => item['type'] == 'modules' || item['type'] == 'module',
         ),
       );
     }
@@ -153,18 +140,14 @@ class KajabiCourseDetails {
       final type = item['type']?.toString() ?? '';
       final id = item['id']?.toString() ?? '';
 
-      if ((type == 'lessons' || type == 'lesson') &&
-          id.isNotEmpty) {
+      if ((type == 'lessons' || type == 'lesson') && id.isNotEmpty) {
         allLessonResources[id] = item;
       }
     }
 
     // Fallback: use resolved lessons if missing from included.
     for (final entry in resolvedLessonById.entries) {
-      allLessonResources.putIfAbsent(
-        entry.key,
-            () => entry.value,
-      );
+      allLessonResources.putIfAbsent(entry.key, () => entry.value);
     }
 
     final modules = <KajabiModule>[];
@@ -177,10 +160,7 @@ class KajabiCourseDetails {
         module['attributes'] as Map? ?? {},
       );
 
-      final moduleLessonIds = relationshipIds(
-        module,
-        'lessons',
-      );
+      final moduleLessonIds = relationshipIds(module, 'lessons');
 
       final lessons = <KajabiLesson>[];
 
@@ -196,10 +176,7 @@ class KajabiCourseDetails {
       // Fallback: use each lesson's module relationship.
       if (lessons.isEmpty && moduleId.isNotEmpty) {
         for (final entry in allLessonResources.entries) {
-          final lessonModuleIds = relationshipIds(
-            entry.value,
-            'module',
-          );
+          final lessonModuleIds = relationshipIds(entry.value, 'module');
 
           if (lessonModuleIds.contains(moduleId)) {
             lessons.add(parseLesson(entry.value));
@@ -208,36 +185,28 @@ class KajabiCourseDetails {
         }
       }
 
-      lessons.sort(
-            (a, b) => a.position.compareTo(b.position),
-      );
+      lessons.sort((a, b) => a.position.compareTo(b.position));
 
       modules.add(
         KajabiModule(
           id: moduleId,
-          title: moduleAttributes['title']?.toString() ??
-              'Untitled Module',
-          description:
-          moduleAttributes['description']?.toString() ?? '',
+          title: moduleAttributes['title']?.toString() ?? 'Untitled Module',
+          description: moduleAttributes['description']?.toString() ?? '',
           position: _toInt(moduleAttributes['position']),
-          posterImageUrl:
-          moduleAttributes['poster_image_url']?.toString(),
+          posterImageUrl: moduleAttributes['poster_image_url']?.toString(),
           lessons: lessons,
         ),
       );
     }
 
-    modules.sort(
-          (a, b) => a.position.compareTo(b.position),
-    );
+    modules.sort((a, b) => a.position.compareTo(b.position));
 
-    final unassignedLessons = allLessonResources.entries
-        .where((entry) => !assignedLessonIds.contains(entry.key))
-        .map((entry) => parseLesson(entry.value))
-        .toList()
-      ..sort(
-            (a, b) => a.position.compareTo(b.position),
-      );
+    final unassignedLessons =
+        allLessonResources.entries
+            .where((entry) => !assignedLessonIds.contains(entry.key))
+            .map((entry) => parseLesson(entry.value))
+            .toList()
+          ..sort((a, b) => a.position.compareTo(b.position));
 
     return KajabiCourseDetails(
       id: course['id']?.toString() ?? '',
@@ -309,10 +278,10 @@ class KajabiLesson {
   });
 
   factory KajabiLesson.fromJson(
-      Map<String, dynamic> json, {
-        Map<String, dynamic>? mediaResource,
-        Map<String, dynamic>? resolvedLesson,
-      }) {
+    Map<String, dynamic> json, {
+    Map<String, dynamic>? mediaResource,
+    Map<String, dynamic>? resolvedLesson,
+  }) {
     final attributes = Map<String, dynamic>.from(
       json['attributes'] as Map? ?? {},
     );
@@ -330,8 +299,9 @@ class KajabiLesson {
     );
 
     final mediaRelationship = relationships['media'];
-    final mediaRelationshipData =
-    mediaRelationship is Map ? mediaRelationship['data'] : null;
+    final mediaRelationshipData = mediaRelationship is Map
+        ? mediaRelationship['data']
+        : null;
 
     final mediaId = mediaRelationshipData is Map
         ? mediaRelationshipData['id']?.toString()
@@ -339,28 +309,25 @@ class KajabiLesson {
 
     final durationValue =
         json['durationInMinutes'] ??
-            resolvedLesson?['durationInMinutes'] ??
-            mediaAttributes['duration_in_minutes'] ??
-            attributes['duration_in_minutes'] ??
-            resolvedAttributes['duration_in_minutes'];
+        resolvedLesson?['durationInMinutes'] ??
+        mediaAttributes['duration_in_minutes'] ??
+        attributes['duration_in_minutes'] ??
+        resolvedAttributes['duration_in_minutes'];
 
     final mediaUrlValue =
         mediaAttributes['media_url'] ??
-            mediaAttributes['video_url'] ??
-            mediaAttributes['url'] ??
-            attributes['media_url'] ??
-            attributes['video_url'];
+        mediaAttributes['video_url'] ??
+        mediaAttributes['url'] ??
+        attributes['media_url'] ??
+        attributes['video_url'];
 
     return KajabiLesson(
       id: json['id']?.toString() ?? '',
-      title: attributes['title']?.toString() ??
-          'Untitled Lesson',
-      description:
-      attributes['description']?.toString() ?? '',
+      title: attributes['title']?.toString() ?? 'Untitled Lesson',
+      description: attributes['description']?.toString() ?? '',
       position: _toInt(attributes['position']),
       status: attributes['status']?.toString() ?? '',
-      publishingOption:
-      attributes['publishing_option']?.toString() ?? '',
+      publishingOption: attributes['publishing_option']?.toString() ?? '',
       duration: durationValue?.toString(),
       mediaUrl: mediaUrlValue?.toString(),
       mediaId: mediaId,

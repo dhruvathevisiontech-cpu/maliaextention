@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -169,7 +168,7 @@ class Profiledetailsview extends GetView<Profiledetailscontroller> {
                           controller.saveProfile();
                         },
                         child: Obx(
-                              () => Container(
+                          () => Container(
                             height: 52.h,
                             width: double.infinity,
                             color: Colorstheam.nobelblack,
@@ -283,17 +282,17 @@ class Profiledetailsview extends GetView<Profiledetailscontroller> {
                         ),
                         image: imageProvider != null
                             ? DecorationImage(
-                          image: imageProvider,
-                          fit: BoxFit.cover,
-                        )
+                                image: imageProvider,
+                                fit: BoxFit.cover,
+                              )
                             : null,
                       ),
                       child: imageProvider == null
                           ? Icon(
-                        Icons.person_outline,
-                        color: Colorstheam.grey,
-                        size: 42.sp,
-                      )
+                              Icons.person_outline,
+                              color: Colorstheam.grey,
+                              size: 42.sp,
+                            )
                           : null,
                     ),
                     GestureDetector(
@@ -376,11 +375,7 @@ class Profiledetailsview extends GetView<Profiledetailscontroller> {
             ],
           ),
           SizedBox(height: 25.h),
-          Container(
-            height: 1,
-            width: double.infinity,
-            color: Colorstheam.grey,
-          ),
+          Container(height: 1, width: double.infinity, color: Colorstheam.grey),
           SizedBox(height: 15.h),
           Text(
             'Manage your personal information',
@@ -435,29 +430,17 @@ class Profiledetailsview extends GetView<Profiledetailscontroller> {
               fontSize: 12.sp,
               color: Colorstheam.grey,
             ),
-            prefixIcon: Icon(
-              icon,
-              size: 18.sp,
-              color: Colorstheam.grey,
-            ),
-            prefixIconConstraints: BoxConstraints(
-              minWidth: 40.w,
-            ),
+            prefixIcon: Icon(icon, size: 18.sp, color: Colorstheam.grey),
+            prefixIconConstraints: BoxConstraints(minWidth: 40.w),
             contentPadding: EdgeInsets.symmetric(
               horizontal: 10.w,
               vertical: 14.h,
             ),
             enabledBorder: UnderlineInputBorder(
-              borderSide: BorderSide(
-                color: Colorstheam.clusterwhite,
-                width: 1,
-              ),
+              borderSide: BorderSide(color: Colorstheam.clusterwhite, width: 1),
             ),
             focusedBorder: UnderlineInputBorder(
-              borderSide: BorderSide(
-                color: Colorstheam.nobelblack,
-                width: 1.3,
-              ),
+              borderSide: BorderSide(color: Colorstheam.nobelblack, width: 1.3),
             ),
           ),
         ),

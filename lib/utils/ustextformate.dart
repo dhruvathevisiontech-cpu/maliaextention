@@ -1,10 +1,11 @@
 import 'package:flutter/services.dart';
+
 class USPhoneNumberFormatter extends TextInputFormatter {
   @override
   TextEditingValue formatEditUpdate(
-      TextEditingValue oldValue,
-      TextEditingValue newValue,
-      ) {
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
     final digits = newValue.text.replaceAll(RegExp(r'\D'), '');
     final limitedDigits = digits.length > 10 ? digits.substring(0, 10) : digits;
     String formatted = '';
@@ -24,7 +25,10 @@ class USPhoneNumberFormatter extends TextInputFormatter {
     if (cursorPosition < 0) {
       cursorPosition = formatted.length;
     }
-    final digitsBeforeCursor = newValue.text.substring(0, cursorPosition.clamp(0, newValue.text.length),).replaceAll(RegExp(r'\D'), '').length;
+    final digitsBeforeCursor = newValue.text
+        .substring(0, cursorPosition.clamp(0, newValue.text.length))
+        .replaceAll(RegExp(r'\D'), '')
+        .length;
     int newCursorPosition = 0;
     int digitCount = 0;
     for (int i = 0; i < formatted.length; i++) {

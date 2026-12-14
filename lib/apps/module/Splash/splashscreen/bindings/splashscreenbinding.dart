@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/Splash/splashscreen/controller/splash
 class SplashBinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<SplashController>(
-      SplashController(),
-    );
+    Get.put<SplashController>(SplashController());
   }
 }

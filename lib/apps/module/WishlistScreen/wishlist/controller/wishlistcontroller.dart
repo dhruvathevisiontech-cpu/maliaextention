@@ -12,7 +12,8 @@ class Wishlistcontroller extends GetxController {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final GetStorage _storage = GetStorage();
   final RxList<Map<String, dynamic>> wishlists = <Map<String, dynamic>>[].obs;
-  final RxList<Map<String, dynamic>> wishlistProducts = <Map<String, dynamic>>[].obs;
+  final RxList<Map<String, dynamic>> wishlistProducts =
+      <Map<String, dynamic>>[].obs;
   final RxString activeWishlistId = ''.obs;
   final RxBool isLoading = false.obs;
   final RxBool isSyncing = false.obs;
@@ -25,6 +26,7 @@ class Wishlistcontroller extends GetxController {
     }
     return _firestore.collection('users').doc(uid).collection('wishlists');
   }
+
   String get _activeKey => 'malia_active_wishlist_${_currentUid ?? "guest"}';
   @override
   void onInit() {
@@ -47,13 +49,16 @@ class Wishlistcontroller extends GetxController {
       loadWishlists();
     }
   }
+
   @override
   void onClose() {
     _authSubscription?.cancel();
     _wishlistSubscription?.cancel();
     super.onClose();
   }
-  StreamSubscription<QuerySnapshot<Map<String, dynamic>>>?_wishlistSubscription;
+
+  StreamSubscription<QuerySnapshot<Map<String, dynamic>>>?
+  _wishlistSubscription;
   Future<void> loadWishlists() async {
     final user = _auth.currentUser;
     if (user == null) {
@@ -69,13 +74,11 @@ class Wishlistcontroller extends GetxController {
     await _wishlistSubscription?.cancel();
     _wishlistSubscription = null;
     isLoading.value = true;
-    _wishlistSubscription = _wishlistCollection.snapshots().listen((snapshot) async {
+    _wishlistSubscription = _wishlistCollection.snapshots().listen(
+      (snapshot) async {
         if (_auth.currentUser?.uid != user.uid) return;
         final loadedWishlists = snapshot.docs.map((doc) {
-          return {
-            'id': doc.id,
-            ...doc.data(),
-          };
+          return {'id': doc.id, ...doc.data()};
         }).toList();
         wishlists.assignAll(loadedWishlists);
         if (wishlists.isEmpty) {
@@ -85,7 +88,9 @@ class Wishlistcontroller extends GetxController {
           return;
         }
         final savedActiveId = _storage.read<String>(_activeKey);
-        final activeExists = wishlists.any((item) => item['id'].toString() == savedActiveId,);
+        final activeExists = wishlists.any(
+          (item) => item['id'].toString() == savedActiveId,
+        );
         if (!activeExists) {
           activeWishlistId.value = wishlists.first['id'].toString();
         }
@@ -100,6 +105,7 @@ class Wishlistcontroller extends GetxController {
       },
     );
   }
+
   Map<String, dynamic>? get activeWishlist {
     for (final wishlist in wishlists) {
       if (wishlist['id'].toString() == activeWishlistId.value) {
@@ -108,13 +114,20 @@ class Wishlistcontroller extends GetxController {
     }
     return null;
   }
+
   void _loadActiveProducts() {
     final wishlist = activeWishlist;
     final savedProducts = wishlist?['products'];
     wishlistProducts.assignAll(
-      savedProducts is List ? savedProducts.whereType<Map>().map((item) => Map<String, dynamic>.from(item)).toList() : <Map<String, dynamic>>[],
+      savedProducts is List
+          ? savedProducts
+                .whereType<Map>()
+                .map((item) => Map<String, dynamic>.from(item))
+                .toList()
+          : <Map<String, dynamic>>[],
     );
   }
+
   Future<void> createWishlist(String name) async {
     final cleanName = name.trim();
     if (cleanName.isEmpty) return;
@@ -148,25 +161,37 @@ class Wishlistcontroller extends GetxController {
       isSyncing.value = false;
     }
   }
+
   void selectWishlist(String id) {
     if (activeWishlistId.value == id) return;
-    final exists = wishlists.any((wishlist) => wishlist['id'].toString() == id,);
+    final exists = wishlists.any((wishlist) => wishlist['id'].toString() == id);
     if (!exists) return;
     activeWishlistId.value = id;
     _loadActiveProducts();
     _storage.write(_activeKey, id);
   }
-  Future<void> addProductToWishlist(String wishlistId, Map<String, dynamic> product,) async {
+
+  Future<void> addProductToWishlist(
+    String wishlistId,
+    Map<String, dynamic> product,
+  ) async {
     final productId = product['id']?.toString() ?? '';
     if (productId.isEmpty) {
       AppSnackbar.error('Product ID is missing.');
       return;
     }
-    final index = wishlists.indexWhere((item) => item['id'].toString() == wishlistId,);
+    final index = wishlists.indexWhere(
+      (item) => item['id'].toString() == wishlistId,
+    );
     if (index == -1) return;
     final rawProducts = wishlists[index]['products'];
-    final products = rawProducts is List ? rawProducts.whereType<Map>().map((item) => Map<String, dynamic>.from(item)).toList() : <Map<String, dynamic>>[];
-    if (products.any((item) => item['id']?.toString() == productId,)) {
+    final products = rawProducts is List
+        ? rawProducts
+              .whereType<Map>()
+              .map((item) => Map<String, dynamic>.from(item))
+              .toList()
+        : <Map<String, dynamic>>[];
+    if (products.any((item) => item['id']?.toString() == productId)) {
       AppSnackbar.error('This product is already in this wishlist.');
       return;
     }
@@ -188,6 +213,7 @@ class Wishlistcontroller extends GetxController {
       isSyncing.value = false;
     }
   }
+
   Future<void> addToWishlist(Map<String, dynamic> product) async {
     final productId = product['id']?.toString();
     if (productId == null || productId.isEmpty) {
@@ -200,14 +226,19 @@ class Wishlistcontroller extends GetxController {
       return;
     }
     final products = [
-      ...wishlistProducts.map((item) => Map<String, dynamic>.from(item),),
+      ...wishlistProducts.map((item) => Map<String, dynamic>.from(item)),
       Map<String, dynamic>.from(product),
     ];
     try {
       isSyncing.value = true;
-      await _wishlistCollection.doc(activeWishlistId.value).update({'products': products, 'updatedAt': FieldValue.serverTimestamp(),});
+      await _wishlistCollection.doc(activeWishlistId.value).update({
+        'products': products,
+        'updatedAt': FieldValue.serverTimestamp(),
+      });
       wishlistProducts.assignAll(products);
-      final index = wishlists.indexWhere((item) => item['id'].toString() == activeWishlistId.value,);
+      final index = wishlists.indexWhere(
+        (item) => item['id'].toString() == activeWishlistId.value,
+      );
       if (index != -1) {
         wishlists[index]['products'] = products;
         wishlists.refresh();
@@ -218,8 +249,12 @@ class Wishlistcontroller extends GetxController {
       isSyncing.value = false;
     }
   }
+
   Future<void> removeFromWishlist(String productId) async {
-    final updatedProducts = wishlistProducts.where((item) => item['id']?.toString() != productId).map((item) => Map<String, dynamic>.from(item)).toList();
+    final updatedProducts = wishlistProducts
+        .where((item) => item['id']?.toString() != productId)
+        .map((item) => Map<String, dynamic>.from(item))
+        .toList();
     try {
       isSyncing.value = true;
       await _wishlistCollection.doc(activeWishlistId.value).update({
@@ -227,7 +262,9 @@ class Wishlistcontroller extends GetxController {
         'updatedAt': FieldValue.serverTimestamp(),
       });
       wishlistProducts.assignAll(updatedProducts);
-      final index = wishlists.indexWhere((item) => item['id'].toString() == activeWishlistId.value,);
+      final index = wishlists.indexWhere(
+        (item) => item['id'].toString() == activeWishlistId.value,
+      );
       if (index != -1) {
         wishlists[index]['products'] = updatedProducts;
         wishlists.refresh();
@@ -238,6 +275,7 @@ class Wishlistcontroller extends GetxController {
       isSyncing.value = false;
     }
   }
+
   Future<void> deleteWishlist(String id) async {
     if (wishlists.length <= 1) {
       AppSnackbar.error('Keep at least one wishlist.');
@@ -246,7 +284,7 @@ class Wishlistcontroller extends GetxController {
     try {
       isSyncing.value = true;
       await _wishlistCollection.doc(id).delete();
-      wishlists.removeWhere((item) => item['id'].toString() == id,);
+      wishlists.removeWhere((item) => item['id'].toString() == id);
       if (activeWishlistId.value == id) {
         activeWishlistId.value = wishlists.first['id'].toString();
         _loadActiveProducts();
@@ -259,10 +297,11 @@ class Wishlistcontroller extends GetxController {
       isSyncing.value = false;
     }
   }
-  Future<void> renameWishlist(String id, String newName,) async {
+
+  Future<void> renameWishlist(String id, String newName) async {
     final cleanName = newName.trim();
     if (cleanName.isEmpty) return;
-    final index = wishlists.indexWhere((item) => item['id'].toString() == id,);
+    final index = wishlists.indexWhere((item) => item['id'].toString() == id);
     if (index == -1) return;
     try {
       isSyncing.value = true;
@@ -278,22 +317,33 @@ class Wishlistcontroller extends GetxController {
       isSyncing.value = false;
     }
   }
+
   bool isWishlisted(String productId) {
-    return wishlistProducts.any((item) => item['id']?.toString() == productId,);
+    return wishlistProducts.any((item) => item['id']?.toString() == productId);
   }
-  bool isProductInWishlist(String wishlistId, String productId,) {
-    final index = wishlists.indexWhere((item) => item['id'].toString() == wishlistId,);
+
+  bool isProductInWishlist(String wishlistId, String productId) {
+    final index = wishlists.indexWhere(
+      (item) => item['id'].toString() == wishlistId,
+    );
     if (index == -1) return false;
     final products = wishlists[index]['products'];
-    return products is List && products.whereType<Map>().any((item) => item['id']?.toString() == productId,);
+    return products is List &&
+        products.whereType<Map>().any(
+          (item) => item['id']?.toString() == productId,
+        );
   }
+
   bool isProductInAnyWishlist(String productId) {
     return wishlists.any((wishlist) {
       final products = wishlist['products'];
       return products is List &&
-          products.whereType<Map>().any((item) => item['id']?.toString() == productId);
+          products.whereType<Map>().any(
+            (item) => item['id']?.toString() == productId,
+          );
     });
   }
+
   Future<void> toggleWishlist(Map<String, dynamic> product) async {
     final productId = product['id']?.toString();
     if (productId == null || productId.isEmpty) return;
@@ -303,6 +353,7 @@ class Wishlistcontroller extends GetxController {
       await addToWishlist(product);
     }
   }
+
   Future<void> shareWishlist() async {
     final wishlist = activeWishlist;
     if (wishlist == null) {
@@ -312,16 +363,14 @@ class Wishlistcontroller extends GetxController {
     final wishlistName = wishlist['name']?.toString() ?? 'My Wishlist';
     final savedProducts = wishlist['products'] as List? ?? [];
     if (savedProducts.isEmpty) {
-      AppSnackbar.error(
-        'Add some products before sharing this wishlist.',
-      );
+      AppSnackbar.error('Add some products before sharing this wishlist.');
       return;
     }
     final message = StringBuffer();
     message.writeln('My Malia Extensions Wishlist');
     message.writeln(wishlistName);
     message.writeln('');
-    message.writeln('Here are my ${savedProducts.length} favorite products:',);
+    message.writeln('Here are my ${savedProducts.length} favorite products:');
     message.writeln('');
     for (var i = 0; i < savedProducts.length; i++) {
       final item = savedProducts[i];
@@ -338,13 +387,11 @@ class Wishlistcontroller extends GetxController {
         message.writeln('   Price: $price');
       }
       if (handle.isNotEmpty) {
-        message.writeln('   https://maliaextensions.com/products/$handle',);
+        message.writeln('   https://maliaextensions.com/products/$handle');
       }
       message.writeln('');
     }
-    message.writeln(
-      'Explore more at https://maliaextensions.com',
-    );
+    message.writeln('Explore more at https://maliaextensions.com');
     await SharePlus.instance.share(
       ShareParams(
         text: message.toString(),

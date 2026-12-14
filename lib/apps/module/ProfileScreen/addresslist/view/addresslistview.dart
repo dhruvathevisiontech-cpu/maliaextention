@@ -1,4 +1,3 @@
-
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -41,9 +40,7 @@ class Addresslistview extends GetView<Addresslistcontroller> {
             ),
           ),
           title: Padding(
-            padding: EdgeInsets.only(
-              left: screensize.width * 0.04,
-            ),
+            padding: EdgeInsets.only(left: screensize.width * 0.04),
             child: Row(
               children: <Widget>[
                 _backButton(),
@@ -64,8 +61,7 @@ class Addresslistview extends GetView<Addresslistcontroller> {
             _headerIcon(
               icon: "asset/svg/search.svg",
               onTap: () {
-                final bottomNav =
-                Get.find<Bottomnavigationcontroller>();
+                final bottomNav = Get.find<Bottomnavigationcontroller>();
 
                 bottomNav.selectedIndex.value = 0;
                 bottomNav.currentPage.value = PageType.search;
@@ -74,9 +70,7 @@ class Addresslistview extends GetView<Addresslistcontroller> {
             SizedBox(width: 16.w),
 
             Padding(
-              padding: EdgeInsets.only(
-                right: screensize.width * 0.04,
-              ),
+              padding: EdgeInsets.only(right: screensize.width * 0.04),
               child: GestureDetector(
                 onTap: () {
                   HapticFeedback.lightImpact();
@@ -134,16 +128,13 @@ class Addresslistview extends GetView<Addresslistcontroller> {
                 }),
               ),
             ),
-
           ],
         ),
 
         // ADDRESS LIST
         body: Obx(() {
           if (controller.isLoading.value) {
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
+            return const Center(child: CircularProgressIndicator());
           }
 
           if (controller.errorMessage.value.isNotEmpty) {
@@ -187,7 +178,7 @@ class Addresslistview extends GetView<Addresslistcontroller> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Padding(
-                padding: EdgeInsets.fromLTRB(16.w, 20.h, 16.w, 0,),
+                padding: EdgeInsets.fromLTRB(16.w, 20.h, 16.w, 0),
                 child: Text(
                   Apptext.selectanaddress,
                   style: TextStyle(
@@ -201,30 +192,26 @@ class Addresslistview extends GetView<Addresslistcontroller> {
               SizedBox(height: 14.h),
               Expanded(
                 child: ListView.separated(
-                  padding: EdgeInsets.fromLTRB(
-                    16.w,
-                    0,
-                    16.w,
-                    120.h,
-                  ),
+                  padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 120.h),
                   itemCount: controller.addresses.length,
                   separatorBuilder: (context, index) {
                     return SizedBox(height: 14.h);
                   },
                   itemBuilder: (context, index) {
-                    final Map<String, dynamic> address = controller.addresses[index];
-                    return Obx((){
-                      final bool selected = controller.selectedAddress.value == index;
+                    final Map<String, dynamic> address =
+                        controller.addresses[index];
+                    return Obx(() {
+                      final bool selected =
+                          controller.selectedAddress.value == index;
                       return _addressCard(
                         address: address,
-                        isSelected:
-                        controller.selectedAddress.value == index,
+                        isSelected: controller.selectedAddress.value == index,
                         onSelect: () {
                           controller.selectAddress(index);
                         },
                         onEdit: () {
                           final Editaddresscontroller editController =
-                          Get.isRegistered<Editaddresscontroller>()
+                              Get.isRegistered<Editaddresscontroller>()
                               ? Get.find<Editaddresscontroller>()
                               : Get.put(Editaddresscontroller());
 
@@ -233,7 +220,7 @@ class Addresslistview extends GetView<Addresslistcontroller> {
 
                           // Navigate to your separate Edit Address screen.
                           final bottomNav =
-                          Get.find<Bottomnavigationcontroller>();
+                              Get.find<Bottomnavigationcontroller>();
 
                           bottomNav.selectedIndex.value = 4;
                           bottomNav.currentPage.value = PageType.editaddress;
@@ -253,22 +240,14 @@ class Addresslistview extends GetView<Addresslistcontroller> {
         // ADD NEW ADDRESS BUTTON
         bottomNavigationBar: SafeArea(
           child: Container(
-            padding: EdgeInsets.fromLTRB(
-              16.w,
-              12.h,
-              16.w,
-              16.h,
-            ),
-            decoration: BoxDecoration(
-              color: Colorstheam.white,
-            ),
+            padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 16.h),
+            decoration: BoxDecoration(color: Colorstheam.white),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () {
                 HapticFeedback.lightImpact();
 
-                final bottomNav =
-                Get.find<Bottomnavigationcontroller>();
+                final bottomNav = Get.find<Bottomnavigationcontroller>();
 
                 bottomNav.selectedIndex.value = 4;
                 bottomNav.currentPage.value = PageType.saveaddress;
@@ -276,9 +255,7 @@ class Addresslistview extends GetView<Addresslistcontroller> {
               child: Container(
                 width: double.infinity,
                 height: 52.h,
-                decoration: BoxDecoration(
-                  color: Colorstheam.nobelblack,
-                ),
+                decoration: BoxDecoration(color: Colorstheam.nobelblack),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
@@ -287,9 +264,7 @@ class Addresslistview extends GetView<Addresslistcontroller> {
                       height: 25.h,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: Colorstheam.white.withValues(
-                          alpha: 0.12,
-                        ),
+                        color: Colorstheam.white.withValues(alpha: 0.12),
                       ),
                       child: SvgPicture.asset(
                         "asset/svg/plus.svg",
@@ -326,15 +301,12 @@ class Addresslistview extends GetView<Addresslistcontroller> {
     required VoidCallback onEdit,
     required VoidCallback onDelete,
   }) {
-    final String locationDetails = [
-      address["city"],
-      address["state"],
-      address["pincode"],
-    ]
-        .where((value) =>
-    value != null &&
-        value.toString().trim().isNotEmpty)
-        .join(", ");
+    final String locationDetails =
+        [address["city"], address["state"], address["pincode"]]
+            .where(
+              (value) => value != null && value.toString().trim().isNotEmpty,
+            )
+            .join(", ");
 
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -359,14 +331,12 @@ class Addresslistview extends GetView<Addresslistcontroller> {
           ),
           boxShadow: isSelected
               ? [
-            BoxShadow(
-              color: Colorstheam.nobelblack.withValues(
-                alpha: 0.08,
-              ),
-              blurRadius: 14,
-              offset: const Offset(0, 4),
-            ),
-          ]
+                  BoxShadow(
+                    color: Colorstheam.nobelblack.withValues(alpha: 0.08),
+                    blurRadius: 14,
+                    offset: const Offset(0, 4),
+                  ),
+                ]
               : [],
         ),
         child: Column(
@@ -375,16 +345,11 @@ class Addresslistview extends GetView<Addresslistcontroller> {
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: <Widget>[
-                _addressTypeBadge(
-                  address["type"] ?? "ADDRESS",
-                ),
+                _addressTypeBadge(address["type"] ?? "ADDRESS"),
                 const Spacer(),
-                if (address["isDefault"] == true)
-                  _defaultBadge(),
+                if (address["isDefault"] == true) _defaultBadge(),
                 SizedBox(width: 10.w),
-                _selectionIndicator(
-                  isSelected: isSelected,
-                ),
+                _selectionIndicator(isSelected: isSelected),
               ],
             ),
             SizedBox(height: 18.h),
@@ -460,55 +425,55 @@ class Addresslistview extends GetView<Addresslistcontroller> {
             ],
             SizedBox(height: 9.h),
             Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: <Widget>[
-                  Row(
-                    children: <Widget>[
-                      Icon(
-                        Icons.check_circle_outline_rounded,
-                        size: 15.sp,
-                        color: Colorstheam.grey,
-                      ),
-                      SizedBox(width: 6.w),
-                      Text(
-                        "Set as default",
-                        style: TextStyle(
-                          fontSize: 12.sp,
-                          fontFamily: "Urbanist",
-                          fontWeight: FontWeight.w600,
-                          color: Colorstheam.nobelblack,
-                        ),
-                      ),
-                    ],
-                  ),
-
-                  SizedBox(
-                    height: 25.h,
-                    child: Transform.scale(
-                      scale: 0.75,
-                      alignment: Alignment.centerRight,
-                      child: Switch.adaptive(
-                        value: address["isDefault"] == true,
-                        activeTrackColor: Colorstheam.nobelblack,
-                        inactiveTrackColor: Colorstheam.lightgrey,
-                        onChanged: (value) {
-                          if (value) {
-                            HapticFeedback.lightImpact();
-
-                            final index = controller.addresses.indexWhere(
-                                  (item) => item["id"] == address["id"],
-                            );
-
-                            if (index != -1) {
-                              controller.setDefaultAddress(index);
-                            }
-                          }
-                        },
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: <Widget>[
+                Row(
+                  children: <Widget>[
+                    Icon(
+                      Icons.check_circle_outline_rounded,
+                      size: 15.sp,
+                      color: Colorstheam.grey,
+                    ),
+                    SizedBox(width: 6.w),
+                    Text(
+                      "Set as default",
+                      style: TextStyle(
+                        fontSize: 12.sp,
+                        fontFamily: "Urbanist",
+                        fontWeight: FontWeight.w600,
+                        color: Colorstheam.nobelblack,
                       ),
                     ),
+                  ],
+                ),
+
+                SizedBox(
+                  height: 25.h,
+                  child: Transform.scale(
+                    scale: 0.75,
+                    alignment: Alignment.centerRight,
+                    child: Switch.adaptive(
+                      value: address["isDefault"] == true,
+                      activeTrackColor: Colorstheam.nobelblack,
+                      inactiveTrackColor: Colorstheam.lightgrey,
+                      onChanged: (value) {
+                        if (value) {
+                          HapticFeedback.lightImpact();
+
+                          final index = controller.addresses.indexWhere(
+                            (item) => item["id"] == address["id"],
+                          );
+
+                          if (index != -1) {
+                            controller.setDefaultAddress(index);
+                          }
+                        }
+                      },
+                    ),
                   ),
-                ],
-              ),
+                ),
+              ],
+            ),
             SizedBox(height: 16.h),
             Container(
               height: 1,
@@ -519,10 +484,7 @@ class Addresslistview extends GetView<Addresslistcontroller> {
             Row(
               children: <Widget>[
                 Expanded(
-                  child: _addressAction(
-                    title: "Edit Address",
-                    onTap: onEdit,
-                  ),
+                  child: _addressAction(title: "Edit Address", onTap: onEdit),
                 ),
                 Container(
                   width: 1,
@@ -552,22 +514,14 @@ class Addresslistview extends GetView<Addresslistcontroller> {
       height: 22.w,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: isSelected
-            ? Colorstheam.nobelblack
-            : Colorstheam.white,
+        color: isSelected ? Colorstheam.nobelblack : Colorstheam.white,
         border: Border.all(
-          color: isSelected
-              ? Colorstheam.nobelblack
-              : Colorstheam.grey,
+          color: isSelected ? Colorstheam.nobelblack : Colorstheam.grey,
           width: 1.5,
         ),
       ),
       child: isSelected
-          ? Icon(
-        Icons.check,
-        size: 14.sp,
-        color: Colorstheam.white,
-      )
+          ? Icon(Icons.check, size: 14.sp, color: Colorstheam.white)
           : null,
     );
   }
@@ -575,13 +529,8 @@ class Addresslistview extends GetView<Addresslistcontroller> {
   // ADDRESS TYPE BADGE
   Widget _addressTypeBadge(String type) {
     return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: 11.w,
-        vertical: 6.h,
-      ),
-      decoration: BoxDecoration(
-        color: Colorstheam.nobelblack,
-      ),
+      padding: EdgeInsets.symmetric(horizontal: 11.w, vertical: 6.h),
+      decoration: BoxDecoration(color: Colorstheam.nobelblack),
       child: Text(
         type.toUpperCase(),
         style: TextStyle(
@@ -627,9 +576,7 @@ class Addresslistview extends GetView<Addresslistcontroller> {
               fontSize: 13.5.sp,
               fontFamily: "Urbanist",
               fontWeight: FontWeight.w600,
-              color: isDelete
-                  ? Colors.grey.shade600
-                  : Colorstheam.nobelblack,
+              color: isDelete ? Colors.grey.shade600 : Colorstheam.nobelblack,
             ),
           ),
         ),
@@ -641,9 +588,7 @@ class Addresslistview extends GetView<Addresslistcontroller> {
   Widget _emptyAddressView() {
     return Center(
       child: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: 35.w,
-        ),
+        padding: EdgeInsets.symmetric(horizontal: 35.w),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
@@ -690,25 +635,15 @@ class Addresslistview extends GetView<Addresslistcontroller> {
   }
 
   // DELETE CONFIRMATION BOTTOM SHEET
-  void _showDeleteDialog(
-      BuildContext context,
-      int index,
-      ) {
+  void _showDeleteDialog(BuildContext context, int index) {
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
       isScrollControlled: true,
       builder: (context) {
         return Container(
-          padding: EdgeInsets.fromLTRB(
-            20.w,
-            20.h,
-            20.w,
-            25.h,
-          ),
-          decoration: BoxDecoration(
-            color: Colorstheam.white,
-          ),
+          padding: EdgeInsets.fromLTRB(20.w, 20.h, 20.w, 25.h),
+          decoration: BoxDecoration(color: Colorstheam.white),
           child: SafeArea(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -716,9 +651,7 @@ class Addresslistview extends GetView<Addresslistcontroller> {
                 Container(
                   width: 38.w,
                   height: 4.h,
-                  decoration: BoxDecoration(
-                    color: Colorstheam.clusterwhite,
-                  ),
+                  decoration: BoxDecoration(color: Colorstheam.clusterwhite),
                 ),
                 SizedBox(height: 22.h),
                 Text(
@@ -753,9 +686,7 @@ class Addresslistview extends GetView<Addresslistcontroller> {
                         child: Container(
                           height: 50.h,
                           decoration: BoxDecoration(
-                            border: Border.all(
-                              color: Colorstheam.clusterwhite,
-                            ),
+                            border: Border.all(color: Colorstheam.clusterwhite),
                           ),
                           child: Center(
                             child: Text(
@@ -816,7 +747,7 @@ class Addresslistview extends GetView<Addresslistcontroller> {
         HapticFeedback.lightImpact();
 
         final Bottomnavigationcontroller bottomNav =
-        Get.find<Bottomnavigationcontroller>();
+            Get.find<Bottomnavigationcontroller>();
 
         bottomNav.selectedIndex.value = 4;
         bottomNav.currentPage.value = PageType.profile;
@@ -840,21 +771,14 @@ class Addresslistview extends GetView<Addresslistcontroller> {
   }
 
   // HEADER ICON
-  Widget _headerIcon({
-    required String icon,
-    VoidCallback? onTap,
-  }) {
+  Widget _headerIcon({required String icon, VoidCallback? onTap}) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: SizedBox(
         width: 22.w,
         height: 22.w,
-        child: SvgPicture.asset(
-          icon,
-          width: 22.w,
-          height: 22.h,
-        ),
+        child: SvgPicture.asset(icon, width: 22.w, height: 22.h),
       ),
     );
   }

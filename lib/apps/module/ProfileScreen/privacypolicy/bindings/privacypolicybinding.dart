@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/ProfileScreen/privacypolicy/controlle
 class Privacypolicybinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Privacypolicycontroller>(
-      Privacypolicycontroller(),
-    );
+    Get.put<Privacypolicycontroller>(Privacypolicycontroller());
   }
 }

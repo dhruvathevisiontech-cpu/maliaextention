@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get.dart';
@@ -15,7 +16,8 @@ class Logincontroller extends GetxController {
   final isEmailValid = false.obs;
   final RxBool isLoading = false.obs;
   final inputController = TextEditingController();
-  static const String _customerApiUrl = 'https://shopify.com/59194507347/account/customer/api/2026-10/graphql';
+  static const String _customerApiUrl =
+      'https://shopify.com/59194507347/account/customer/api/2026-10/graphql';
   Timer? _debounce;
   Future<void> login() async {
     if (isLoading.value) return;
@@ -25,63 +27,53 @@ class Logincontroller extends GetxController {
     final email = inputController.text.trim().toLowerCase();
     isLoading.value = true;
     try {
-      debugPrint("LOGIN: Checking Malia Extensions account: $email");
       final authApp = FirebaseAuth.instance.app;
       final functions = FirebaseFunctions.instanceFor(
         app: authApp,
-        region: "us-central1",
+        region: 'us-central1',
       );
-      final callable = functions.httpsCallable("sendOtpEmail");
-      final result = await callable.call({
-        "email": email,
-      });
+      final callable = functions.httpsCallable('sendOtpEmail');
+      final result = await callable.call({'email': email});
+      if (result.data is! Map) {
+        throw Exception('Invalid OTP response.');
+      }
       final response = Map<String, dynamic>.from(result.data as Map);
-      debugPrint("SEND OTP RESPONSE: $response");
-      if (response["success"] != true) {
-        throw Exception("OTP could not be sent.");
+      if (response['success'] != true) {
+        throw Exception('OTP could not be sent.');
       }
-      final customer = Map<String, dynamic>.from(
-        response["customer"] as Map,
-      );
-      final customerId = customer["id"]?.toString() ?? "";
-      if (customerId.isEmpty) {
-        throw Exception("Shopify customer ID was not returned.");
+      Map<String, dynamic>? customer;
+      final customerData = response['customer'];
+      if (customerData is Map) {
+        customer = Map<String, dynamic>.from(customerData);
       }
-      AppSnackbar.success("Verification code sent to your email.",);
+      final customerId = customer?['id']?.toString();
+      if (customerId != null && customerId.trim().isEmpty) {
+        throw Exception('Invalid Shopify customer ID.');
+      }
+      AppSnackbar.success('Verification code sent to your email.');
       Get.toNamed(
         Routes.LOGINOTP,
         arguments: {
-          "email": email,
-          "customerId": customerId,
-          "customer": customer,
+          'email': email,
+          'customerId': customerId,
+          'customer': customer,
+          'isProStylist': response['isProStylist'] == true,
         },
       );
     } on FirebaseFunctionsException catch (e) {
-      debugPrint("LOGIN FIREBASE ERROR: ${e.code}");
-      debugPrint("LOGIN FIREBASE MESSAGE: ${e.message}");
-      debugPrint("LOGIN FIREBASE DETAILS: ${e.details}");
-
-      if (e.code == "not-found") {
+      if (e.code == 'not-found') {
         AppSnackbar.error(
-          "No Malia Extensions customer account was found with this email address.",
+          'No eligible Malia Extensions account was found with this email address.',
         );
-      } else if (e.code == "unavailable") {
+      } else if (e.code == 'unavailable') {
         AppSnackbar.error(
-          e.message ??
-              "Unable to verify your account. Please try again.",
+          e.message ?? 'Unable to verify your account. Please try again.',
         );
       } else {
-        AppSnackbar.error(
-          e.message ?? "Unable to send verification code.",
-        );
+        AppSnackbar.error(e.message ?? 'Unable to send verification code.');
       }
     } catch (e, stackTrace) {
-      debugPrint("LOGIN ERROR: $e");
-      debugPrint("$stackTrace");
-
-      AppSnackbar.error(
-        "Unable to continue. Please try again.",
-      );
+      AppSnackbar.error('Unable to continue. Please try again.');
     } finally {
       isLoading.value = false;
     }
@@ -89,69 +81,57 @@ class Logincontroller extends GetxController {
 
   Future<void> completeLoginSession({
     required String email,
-    required String customerId,
+    String? customerId,
     required String loginType,
+    bool isProStylist = false,
+    String proStylistStatus = 'unknown',
   }) async {
     final firebaseUser = FirebaseAuth.instance.currentUser;
-
     if (firebaseUser == null) {
       throw Exception('Firebase user is not authenticated.');
     }
-
     final firebaseIdToken = await firebaseUser.getIdToken();
-
     if (firebaseIdToken == null || firebaseIdToken.isEmpty) {
       throw Exception('Firebase ID token is missing.');
     }
-
-    final normalizedCustomerId = customerId.split('/').last;
-
+    String? normalizedCustomerId;
+    if (customerId != null && customerId.trim().isNotEmpty) {
+      normalizedCustomerId = customerId.trim().split('/').last;
+    }
     await AuthSessionHelper.saveFirebaseSession(
-      email: email,
+      email: email.trim().toLowerCase(),
       firebaseUid: firebaseUser.uid,
       firebaseIdToken: firebaseIdToken,
       customerId: normalizedCustomerId,
       loginType: loginType,
       phone: firebaseUser.phoneNumber,
+      isProStylist: isProStylist,
+      proStylistStatus: proStylistStatus,
     );
   }
 
-  Future<Map<String, dynamic>?> getShopifyCustomerByEmail(
-      String email,
-      ) async {
+  Future<Map<String, dynamic>?> getShopifyCustomerByEmail(String email) async {
     try {
-      final result = await FirebaseFunctions.instanceFor(
-        region: "us-central1",
-      ).httpsCallable(
-        "checkShopifyCustomerByEmail",
-      ).call({
-        "email": email.trim().toLowerCase(),
-      });
-
-      final response = Map<String, dynamic>.from(
-        result.data as Map,
-      );
-
-      if (response["exists"] != true) {
+      final result = await FirebaseFunctions.instanceFor(region: 'us-central1')
+          .httpsCallable('checkShopifyCustomerByEmail')
+          .call({'email': email.trim().toLowerCase()});
+      final response = Map<String, dynamic>.from(result.data as Map);
+      if (response['exists'] != true) {
         return null;
       }
-
-      final customer = response["customer"];
-
+      final customer = response['customer'];
       if (customer is! Map) {
-        throw Exception("Invalid Shopify customer response.");
+        throw Exception('Invalid Shopify customer response.');
       }
-
       return Map<String, dynamic>.from(customer);
     } on FirebaseFunctionsException catch (e) {
-      debugPrint("SHOPIFY CUSTOMER CHECK ERROR: ${e.code}");
-      debugPrint("SHOPIFY CUSTOMER CHECK MESSAGE: ${e.message}");
-
-      // Do not treat a server/API error as a non-existing customer.
       rethrow;
     }
   }
-  Future<Map<String, dynamic>> getAuthenticatedCustomer(String accessToken) async {
+
+  Future<Map<String, dynamic>> getAuthenticatedCustomer(
+    String accessToken,
+  ) async {
     const query = '''
       query {
         customer {
@@ -170,9 +150,7 @@ class Logincontroller extends GetxController {
         'Content-Type': 'application/json',
         'Authorization': accessToken,
       },
-      body: jsonEncode({
-        'query': query,
-      }),
+      body: jsonEncode({'query': query}),
     );
     if (response.statusCode != 200) {
       throw Exception(
@@ -181,9 +159,7 @@ class Logincontroller extends GetxController {
     }
     final decoded = jsonDecode(response.body) as Map<String, dynamic>;
     if (decoded['errors'] != null) {
-      throw Exception(
-        'Shopify GraphQL error: ${decoded['errors']}',
-      );
+      throw Exception('Shopify GraphQL error: ${decoded['errors']}');
     }
     final data = decoded['data'] as Map<String, dynamic>?;
     final customer = data?['customer'];
@@ -192,10 +168,15 @@ class Logincontroller extends GetxController {
     }
     return Map<String, dynamic>.from(customer);
   }
+
   void onInputChanged(String value) {
     _debounce?.cancel();
-    _debounce = Timer(const Duration(milliseconds: 300), () => validateEmailLive(value));
+    _debounce = Timer(
+      const Duration(milliseconds: 300),
+      () => validateEmailLive(value),
+    );
   }
+
   void validateEmailLive(String value) {
     if (value.isEmpty) {
       emailError.value = '';
@@ -210,6 +191,7 @@ class Logincontroller extends GetxController {
     emailError.value = '';
     isEmailValid.value = true;
   }
+
   String? validateEmailField(String? value) {
     if (value == null || value.trim().isEmpty) {
       return 'Email is required';
@@ -219,10 +201,12 @@ class Logincontroller extends GetxController {
     }
     return null;
   }
+
   @override
   void onClose() {
     _debounce?.cancel();
     inputController.dispose();
+
     super.onClose();
   }
 }

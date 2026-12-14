@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -70,11 +69,7 @@ class _NudeMinimalToast extends StatelessWidget {
       ),
       child: Row(
         children: <Widget>[
-          Icon(
-            icon,
-            size: 19.sp,
-            color: Colorstheam.burntearth,
-          ),
+          Icon(icon, size: 19.sp, color: Colorstheam.burntearth),
           SizedBox(width: 11.w),
           Expanded(
             child: Text(
@@ -96,10 +91,7 @@ class _NudeMinimalToast extends StatelessWidget {
             onPressed: onClose,
             tooltip: 'Dismiss notification',
             visualDensity: VisualDensity.compact,
-            constraints: BoxConstraints(
-              minWidth: 34.w,
-              minHeight: 40.h,
-            ),
+            constraints: BoxConstraints(minWidth: 34.w, minHeight: 40.h),
             padding: EdgeInsets.zero,
             splashRadius: 16.r,
             icon: Icon(

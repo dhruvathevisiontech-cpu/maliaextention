@@ -15,12 +15,14 @@ class Forgotpasswordcontroller extends GetxController {
     inputController.dispose();
     super.onClose();
   }
+
   void onInputChanged(String value) {
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 300), () {
       validateEmailLive(value);
     });
   }
+
   //Validation
   void validateEmailLive(String value) {
     if (value.isEmpty) {
@@ -38,6 +40,7 @@ class Forgotpasswordcontroller extends GetxController {
     emailError.value = "";
     isEmailValid.value = true;
   }
+
   String? validateEmailField(String? value) {
     if (value == null || value.trim().isEmpty) {
       return "Email is required";

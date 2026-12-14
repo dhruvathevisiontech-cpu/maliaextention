@@ -18,7 +18,8 @@ class Blogcontroller extends GetxController {
     try {
       isLoading.value = true;
 
-      final String query = '''
+      final String query =
+          '''
         query GetBlogArticles {
           metaobjects(type: "$blogType", first: 10) {
             nodes {
@@ -70,7 +71,6 @@ class Blogcontroller extends GetxController {
       print("========== FINAL BLOG DATA ==========");
       print(blog);
       print("BLOG COUNT: ${blog.length}");
-
     } catch (e, stackTrace) {
       print("BLOG FETCH ERROR: $e");
       print(stackTrace);

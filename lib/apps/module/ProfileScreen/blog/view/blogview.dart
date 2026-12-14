@@ -38,9 +38,7 @@ class Blogview extends GetView<Blogcontroller> {
             ),
           ),
           title: Padding(
-            padding: EdgeInsets.only(
-              left: screensize.width * 0.04,
-            ),
+            padding: EdgeInsets.only(left: screensize.width * 0.04),
             child: Row(
               children: [
                 _backButton(),
@@ -62,15 +60,11 @@ class Blogview extends GetView<Blogcontroller> {
           child: Obx(() {
             if (controller.isLoading.value) {
               return Center(
-                child: CircularProgressIndicator(
-                  color: Colorstheam.nobelblack,
-                ),
+                child: CircularProgressIndicator(color: Colorstheam.nobelblack),
               );
             }
             if (controller.blog.isEmpty) {
-              return const Center(
-                child: Text("No blog content available"),
-              );
+              return const Center(child: Text("No blog content available"));
             }
             return SingleChildScrollView(
               child: Column(
@@ -78,15 +72,19 @@ class Blogview extends GetView<Blogcontroller> {
                   Align(
                     alignment: Alignment.center,
                     child: Padding(
-                      padding: EdgeInsets.only(top: screensize.height * 0.02,left: screensize.width * 0.04,right: screensize.width * 0.04),
+                      padding: EdgeInsets.only(
+                        top: screensize.height * 0.02,
+                        left: screensize.width * 0.04,
+                        right: screensize.width * 0.04,
+                      ),
                       child: Text(
                         controller.getBlogText('wash_hair'),
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                            fontSize: 20.sp,
-                            fontFamily: "Urbanist",
-                            fontWeight: FontWeight.bold,
-                            color: Colorstheam.nobelblack
+                          fontSize: 20.sp,
+                          fontFamily: "Urbanist",
+                          fontWeight: FontWeight.bold,
+                          color: Colorstheam.nobelblack,
                         ),
                       ),
                     ),
@@ -95,7 +93,10 @@ class Blogview extends GetView<Blogcontroller> {
                   Align(
                     alignment: Alignment.topLeft,
                     child: Padding(
-                      padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                      padding: EdgeInsets.only(
+                        left: screensize.width * 0.04,
+                        right: screensize.width * 0.04,
+                      ),
                       child: Text(
                         controller.getBlogText('your_roots'),
                         textAlign: TextAlign.left,
@@ -112,7 +113,10 @@ class Blogview extends GetView<Blogcontroller> {
                   Align(
                     alignment: Alignment.topLeft,
                     child: Padding(
-                      padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                      padding: EdgeInsets.only(
+                        left: screensize.width * 0.04,
+                        right: screensize.width * 0.04,
+                      ),
                       child: Text(
                         controller.getBlogText('how_often'),
                         textAlign: TextAlign.left,
@@ -129,15 +133,18 @@ class Blogview extends GetView<Blogcontroller> {
                   Align(
                     alignment: Alignment.topLeft,
                     child: Padding(
-                      padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                      padding: EdgeInsets.only(
+                        left: screensize.width * 0.04,
+                        right: screensize.width * 0.04,
+                      ),
                       child: Text(
                         controller.getBlogText('should_i_wash'),
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                            fontSize: 15.sp,
-                            fontFamily: "DMSans",
-                            fontWeight: FontWeight.bold,
-                            color: Colorstheam.nobelblack
+                          fontSize: 15.sp,
+                          fontFamily: "DMSans",
+                          fontWeight: FontWeight.bold,
+                          color: Colorstheam.nobelblack,
                         ),
                       ),
                     ),
@@ -146,7 +153,10 @@ class Blogview extends GetView<Blogcontroller> {
                   Align(
                     alignment: Alignment.topLeft,
                     child: Padding(
-                      padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                      padding: EdgeInsets.only(
+                        left: screensize.width * 0.04,
+                        right: screensize.width * 0.04,
+                      ),
                       child: Text(
                         controller.getBlogText('most_stylist'),
                         textAlign: TextAlign.left,
@@ -163,7 +173,10 @@ class Blogview extends GetView<Blogcontroller> {
                   Align(
                     alignment: Alignment.topLeft,
                     child: Padding(
-                      padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                      padding: EdgeInsets.only(
+                        left: screensize.width * 0.04,
+                        right: screensize.width * 0.04,
+                      ),
                       child: Text(
                         controller.getBlogText('your_scalp'),
                         textAlign: TextAlign.left,
@@ -180,7 +193,10 @@ class Blogview extends GetView<Blogcontroller> {
                   Align(
                     alignment: Alignment.topLeft,
                     child: Padding(
-                      padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                      padding: EdgeInsets.only(
+                        left: screensize.width * 0.04,
+                        right: screensize.width * 0.04,
+                      ),
                       child: Text(
                         controller.getBlogText('always_follow'),
                         textAlign: TextAlign.left,
@@ -197,15 +213,18 @@ class Blogview extends GetView<Blogcontroller> {
                   Align(
                     alignment: Alignment.topLeft,
                     child: Padding(
-                      padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                      padding: EdgeInsets.only(
+                        left: screensize.width * 0.04,
+                        right: screensize.width * 0.04,
+                      ),
                       child: Text(
                         controller.getBlogText('signs'),
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                            fontSize: 15.sp,
-                            fontFamily: "DMSans",
-                            fontWeight: FontWeight.bold,
-                            color: Colorstheam.nobelblack
+                          fontSize: 15.sp,
+                          fontFamily: "DMSans",
+                          fontWeight: FontWeight.bold,
+                          color: Colorstheam.nobelblack,
                         ),
                       ),
                     ),
@@ -214,7 +233,10 @@ class Blogview extends GetView<Blogcontroller> {
                   Align(
                     alignment: Alignment.topLeft,
                     child: Padding(
-                      padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                      padding: EdgeInsets.only(
+                        left: screensize.width * 0.04,
+                        right: screensize.width * 0.04,
+                      ),
                       child: Text(
                         controller.getBlogText('not_sures'),
                         textAlign: TextAlign.left,
@@ -235,12 +257,14 @@ class Blogview extends GetView<Blogcontroller> {
       ),
     );
   }
+
   Widget _backButton() {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () {
         HapticFeedback.lightImpact();
-        final Bottomnavigationcontroller bottomNav = Get.find<Bottomnavigationcontroller>();
+        final Bottomnavigationcontroller bottomNav =
+            Get.find<Bottomnavigationcontroller>();
         bottomNav.selectedIndex.value = 0;
         bottomNav.currentPage.value = PageType.home;
       },

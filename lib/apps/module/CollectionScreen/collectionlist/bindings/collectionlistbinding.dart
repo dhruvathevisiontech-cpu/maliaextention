@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/CollectionScreen/collectionlist/contr
 class Collectionlistbinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Collectionlistcontroller>(
-      Collectionlistcontroller(),
-    );
+    Get.put<Collectionlistcontroller>(Collectionlistcontroller());
   }
 }

@@ -1,4 +1,3 @@
-
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:maliaextention/apps/model/kajabi_course_model.dart';
@@ -53,12 +52,10 @@ class Mycoursecontroller extends GetxController {
       const expectedCourseId = '2149589049';
 
       final missingCourseFound = result.any(
-            (course) => course.id == expectedCourseId,
+        (course) => course.id == expectedCourseId,
       );
 
-      debugPrint(
-        'FIFTH COURSE (2149589049) RECEIVED: $missingCourseFound',
-      );
+      debugPrint('FIFTH COURSE (2149589049) RECEIVED: $missingCourseFound');
 
       courses.assignAll(result);
 

@@ -1,4 +1,3 @@
 import 'package:get/get.dart';
 
-class Returnandrefundcontroller extends GetxController {
-}
+class Returnandrefundcontroller extends GetxController {}

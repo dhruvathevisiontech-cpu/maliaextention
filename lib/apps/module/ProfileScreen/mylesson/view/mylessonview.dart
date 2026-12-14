@@ -571,7 +571,9 @@ class _LessonVideoPlayerState extends State<LessonVideoPlayer> {
       if (!mounted || _controller != controller) return;
       await controller.setLooping(false);
       if (initialPosition > Duration.zero) {
-        final safePosition = initialPosition < controller.value.duration ? initialPosition : controller.value.duration;
+        final safePosition = initialPosition < controller.value.duration
+            ? initialPosition
+            : controller.value.duration;
         await controller.seekTo(safePosition);
       }
       if (!mounted || _controller != controller) return;
@@ -592,6 +594,7 @@ class _LessonVideoPlayerState extends State<LessonVideoPlayer> {
       });
     }
   }
+
   void _onVideoChanged() {
     final controller = _controller;
     if (controller == null || !mounted) return;
@@ -602,11 +605,16 @@ class _LessonVideoPlayerState extends State<LessonVideoPlayer> {
       }
       return;
     }
-    if (value.isInitialized && value.duration > Duration.zero && value.position >= value.duration && !_isAdvancing && !_isSeeking) {
+    if (value.isInitialized &&
+        value.duration > Duration.zero &&
+        value.position >= value.duration &&
+        !_isAdvancing &&
+        !_isSeeking) {
       _advanceToNextPart();
     }
     setState(() {});
   }
+
   Future<void> _togglePlayPause() async {
     final controller = _controller;
     if (controller == null || !controller.value.isInitialized) return;
@@ -655,7 +663,6 @@ class _LessonVideoPlayerState extends State<LessonVideoPlayer> {
     if (mounted) setState(() {});
   }
 
-
   Future<void> _toggleFullscreen() async {
     if (_isFullscreen) return;
 
@@ -696,10 +703,13 @@ class _LessonVideoPlayerState extends State<LessonVideoPlayer> {
       _isAdvancing = false;
     }
   }
+
   Future<void> _seekToGlobalPosition(Duration target) async {
     final total = _totalDuration;
     if (total <= Duration.zero || widget.videoUrls.isEmpty) return;
-    final targetMs = target.inMilliseconds.clamp(0, total.inMilliseconds).toInt();
+    final targetMs = target.inMilliseconds
+        .clamp(0, total.inMilliseconds)
+        .toInt();
     final wasPlaying = _controller?.value.isPlaying ?? false;
     if (widget.videoUrls.length == 1) {
       await _controller?.seekTo(Duration(milliseconds: targetMs));
@@ -733,15 +743,20 @@ class _LessonVideoPlayerState extends State<LessonVideoPlayer> {
       }
     }
   }
+
   String _formatDuration(Duration duration) {
     final hours = duration.inHours;
     final minutes = duration.inMinutes.remainder(60);
     final seconds = duration.inSeconds.remainder(60);
     if (hours > 0) {
-      return '${hours.toString().padLeft(2, '0')}:''${minutes.toString().padLeft(2, '0')}:''${seconds.toString().padLeft(2, '0')}';
+      return '${hours.toString().padLeft(2, '0')}:'
+          '${minutes.toString().padLeft(2, '0')}:'
+          '${seconds.toString().padLeft(2, '0')}';
     }
-    return '${minutes.toString().padLeft(2, '0')}:''${seconds.toString().padLeft(2, '0')}';
+    return '${minutes.toString().padLeft(2, '0')}:'
+        '${seconds.toString().padLeft(2, '0')}';
   }
+
   @override
   void dispose() {
     _controller?.removeListener(_onVideoChanged);
@@ -767,15 +782,18 @@ class _LessonVideoPlayerState extends State<LessonVideoPlayer> {
     if (_isLoading || !_isInitialized || controller == null) {
       return const ColoredBox(
         color: Colors.black,
-        child: Center(
-          child: CircularProgressIndicator(color: Colors.white),
-        ),
+        child: Center(child: CircularProgressIndicator(color: Colors.white)),
       );
     }
     final totalDuration = _totalDuration;
-    final currentPosition = _dragPositionMs != null ? Duration(milliseconds: _dragPositionMs!.round()) : _globalPosition;
+    final currentPosition = _dragPositionMs != null
+        ? Duration(milliseconds: _dragPositionMs!.round())
+        : _globalPosition;
     final maximumMs = totalDuration.inMilliseconds.toDouble();
-    final progressMs = currentPosition.inMilliseconds.toDouble().clamp(0.0, maximumMs > 0 ? maximumMs : 1.0).toDouble();
+    final progressMs = currentPosition.inMilliseconds
+        .toDouble()
+        .clamp(0.0, maximumMs > 0 ? maximumMs : 1.0)
+        .toDouble();
     return ColoredBox(
       color: Colors.black,
       child: GestureDetector(
@@ -826,7 +844,9 @@ class _LessonVideoPlayerState extends State<LessonVideoPlayer> {
                     color: Colors.white,
                     iconSize: 56,
                     icon: Icon(
-                      controller.value.isPlaying ? Icons.pause_circle_filled_rounded : Icons.play_circle_fill_rounded,
+                      controller.value.isPlaying
+                          ? Icons.pause_circle_filled_rounded
+                          : Icons.play_circle_fill_rounded,
                     ),
                   ),
                   const SizedBox(width: 18),
@@ -849,18 +869,23 @@ class _LessonVideoPlayerState extends State<LessonVideoPlayer> {
                       initialValue: _playbackSpeed,
                       color: const Color(0xFF222222),
                       onSelected: _setPlaybackSpeed,
-                      itemBuilder: (context) => [0.5, 0.75, 1.0, 1.25, 1.5, 2.0].map((speed) {
-                        return PopupMenuItem<double>(
-                          value: speed,
-                          child: Text(
-                            '${speed}x',
-                            style: TextStyle(
-                              color: speed == _playbackSpeed ? const Color(0xFFD5C19D) : Colors.white,
-                              fontWeight: speed == _playbackSpeed ? FontWeight.bold : FontWeight.normal,
-                            )
-                          ),
-                        );
-                      }).toList(),
+                      itemBuilder: (context) =>
+                          [0.5, 0.75, 1.0, 1.25, 1.5, 2.0].map((speed) {
+                            return PopupMenuItem<double>(
+                              value: speed,
+                              child: Text(
+                                '${speed}x',
+                                style: TextStyle(
+                                  color: speed == _playbackSpeed
+                                      ? const Color(0xFFD5C19D)
+                                      : Colors.white,
+                                  fontWeight: speed == _playbackSpeed
+                                      ? FontWeight.bold
+                                      : FontWeight.normal,
+                                ),
+                              ),
+                            );
+                          }).toList(),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 12,
@@ -880,7 +905,9 @@ class _LessonVideoPlayerState extends State<LessonVideoPlayer> {
                       onPressed: _toggleFullscreen,
                       color: Colors.white,
                       icon: Icon(
-                        _isFullscreen ? Icons.fullscreen_exit_rounded : Icons.fullscreen_rounded,
+                        _isFullscreen
+                            ? Icons.fullscreen_exit_rounded
+                            : Icons.fullscreen_rounded,
                       ),
                     ),
                   ],
@@ -954,7 +981,11 @@ class _LessonVideoPlayerState extends State<LessonVideoPlayer> {
                           color: Colors.white,
                           iconSize: 20,
                           icon: Icon(
-                            _isMuted || _volume == 0 ? Icons.volume_off_rounded : _volume < 0.5 ? Icons.volume_down_rounded : Icons.volume_up_rounded,
+                            _isMuted || _volume == 0
+                                ? Icons.volume_off_rounded
+                                : _volume < 0.5
+                                ? Icons.volume_down_rounded
+                                : Icons.volume_up_rounded,
                           ),
                         ),
                         SizedBox(
@@ -974,8 +1005,9 @@ class _LessonVideoPlayerState extends State<LessonVideoPlayer> {
                               max: 1,
                               value: _isMuted ? 0 : _volume,
                               activeColor: Colors.white,
-                              inactiveColor:
-                              Colors.white.withValues(alpha: 0.35),
+                              inactiveColor: Colors.white.withValues(
+                                alpha: 0.35,
+                              ),
                               onChanged: _setVolume,
                             ),
                           ),
@@ -992,6 +1024,7 @@ class _LessonVideoPlayerState extends State<LessonVideoPlayer> {
     );
   }
 }
+
 class _LessonFullscreenView extends StatefulWidget {
   final VideoPlayerController controller;
   final VoidCallback onClose;
@@ -1002,6 +1035,7 @@ class _LessonFullscreenView extends StatefulWidget {
   @override
   State<_LessonFullscreenView> createState() => _LessonFullscreenViewState();
 }
+
 class _LessonFullscreenViewState extends State<_LessonFullscreenView> {
   bool _showControls = true;
   bool _isMuted = false;
@@ -1016,11 +1050,17 @@ class _LessonFullscreenViewState extends State<_LessonFullscreenView> {
     }
     return '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
   }
+
   Future<void> _seek(Duration position) async {
     final duration = widget.controller.value.duration;
-    final target = Duration(milliseconds: position.inMilliseconds.clamp(0, duration.inMilliseconds).toInt());
+    final target = Duration(
+      milliseconds: position.inMilliseconds
+          .clamp(0, duration.inMilliseconds)
+          .toInt(),
+    );
     await widget.controller.seekTo(target);
   }
+
   Future<void> _playPause() async {
     if (widget.controller.value.isPlaying) {
       await widget.controller.pause();
@@ -1029,12 +1069,14 @@ class _LessonFullscreenViewState extends State<_LessonFullscreenView> {
     }
     if (mounted) setState(() {});
   }
+
   Future<void> _setVolume(double value) async {
     _volume = value;
     _isMuted = value == 0;
     await widget.controller.setVolume(value);
     if (mounted) setState(() {});
   }
+
   Future<void> _toggleMute() async {
     if (_isMuted) {
       await _setVolume(_volume == 0 ? 1 : _volume);
@@ -1045,11 +1087,13 @@ class _LessonFullscreenViewState extends State<_LessonFullscreenView> {
       if (mounted) setState(() {});
     }
   }
+
   Future<void> _setSpeed(double value) async {
     _speed = value;
     await widget.controller.setPlaybackSpeed(value);
     if (mounted) setState(() {});
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -1060,7 +1104,10 @@ class _LessonFullscreenViewState extends State<_LessonFullscreenView> {
           final duration = value.duration;
           final position = value.position;
           final max = duration.inMilliseconds.toDouble();
-          final progress = position.inMilliseconds.toDouble().clamp(0.0, max > 0 ? max : 1.0).toDouble();
+          final progress = position.inMilliseconds
+              .toDouble()
+              .clamp(0.0, max > 0 ? max : 1.0)
+              .toDouble();
           return GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () {
@@ -1113,9 +1160,8 @@ class _LessonFullscreenViewState extends State<_LessonFullscreenView> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         IconButton(
-                          onPressed: () => _seek(
-                            position - const Duration(seconds: 10),
-                          ),
+                          onPressed: () =>
+                              _seek(position - const Duration(seconds: 10)),
                           icon: const Icon(
                             Icons.replay_10_rounded,
                             color: Colors.white,
@@ -1127,15 +1173,16 @@ class _LessonFullscreenViewState extends State<_LessonFullscreenView> {
                           onPressed: _playPause,
                           iconSize: 64,
                           icon: Icon(
-                            value.isPlaying ? Icons.pause_circle_filled_rounded : Icons.play_circle_fill_rounded,
+                            value.isPlaying
+                                ? Icons.pause_circle_filled_rounded
+                                : Icons.play_circle_fill_rounded,
                             color: Colors.white,
                           ),
                         ),
                         const SizedBox(width: 20),
                         IconButton(
-                          onPressed: () => _seek(
-                            position + const Duration(seconds: 10),
-                          ),
+                          onPressed: () =>
+                              _seek(position + const Duration(seconds: 10)),
                           icon: const Icon(
                             Icons.forward_10_rounded,
                             color: Colors.white,
@@ -1175,7 +1222,9 @@ class _LessonFullscreenViewState extends State<_LessonFullscreenView> {
                             IconButton(
                               onPressed: _toggleMute,
                               icon: Icon(
-                                _isMuted ? Icons.volume_off_rounded : Icons.volume_up_rounded,
+                                _isMuted
+                                    ? Icons.volume_off_rounded
+                                    : Icons.volume_up_rounded,
                                 color: Colors.white,
                               ),
                             ),
@@ -1193,17 +1242,18 @@ class _LessonFullscreenViewState extends State<_LessonFullscreenView> {
                               initialValue: _speed,
                               color: const Color(0xFF222222),
                               onSelected: _setSpeed,
-                              itemBuilder: (_) => [0.5, 0.75, 1.0, 1.25, 1.5, 2.0].map((speed) {
-                                return PopupMenuItem(
-                                  value: speed,
-                                  child: Text(
-                                    '${speed}x',
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                    ),
-                                  ),
-                                );
-                              }).toList(),
+                              itemBuilder: (_) =>
+                                  [0.5, 0.75, 1.0, 1.25, 1.5, 2.0].map((speed) {
+                                    return PopupMenuItem(
+                                      value: speed,
+                                      child: Text(
+                                        '${speed}x',
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                    );
+                                  }).toList(),
                               child: Padding(
                                 padding: const EdgeInsets.all(10),
                                 child: Text(

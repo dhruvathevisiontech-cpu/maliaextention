@@ -28,13 +28,12 @@ class Wishlistview extends GetView<Wishlistcontroller> {
       enableDrag: true,
     );
   }
+
   void _confirmDeleteWishlist(String id, String name) {
     Get.dialog(
       Dialog(
         backgroundColor: Colorstheam.white,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.zero,
-        ),
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
         elevation: 0,
         insetPadding: EdgeInsets.symmetric(horizontal: 28.w),
         child: Padding(
@@ -66,7 +65,7 @@ class Wishlistview extends GetView<Wishlistcontroller> {
               SizedBox(height: 10.h),
               Text(
                 'This wishlist will be permanently removed. '
-                    'Products in this collection will no longer be saved here.',
+                'Products in this collection will no longer be saved here.',
                 style: TextStyle(
                   height: 1.6,
                   fontSize: 13.sp,
@@ -75,10 +74,7 @@ class Wishlistview extends GetView<Wishlistcontroller> {
                 ),
               ),
               SizedBox(height: 24.h),
-              Container(
-                height: 1.h,
-                color: Colorstheam.clusterwhite,
-              ),
+              Container(height: 1.h, color: Colorstheam.clusterwhite),
               SizedBox(height: 16.h),
               Row(
                 children: <Widget>[
@@ -90,7 +86,9 @@ class Wishlistview extends GetView<Wishlistcontroller> {
                         style: OutlinedButton.styleFrom(
                           foregroundColor: Colorstheam.nobelblack,
                           side: BorderSide(color: Colorstheam.clusterwhite),
-                          shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+                          shape: const RoundedRectangleBorder(
+                            borderRadius: BorderRadius.zero,
+                          ),
                         ),
                         child: Text(
                           'Cancel',
@@ -140,6 +138,7 @@ class Wishlistview extends GetView<Wishlistcontroller> {
       barrierDismissible: false,
     );
   }
+
   void _showRenameWishlistDialog(String id, String currentName) {
     Get.dialog<void>(
       RenameWishlistDialog(
@@ -150,6 +149,7 @@ class Wishlistview extends GetView<Wishlistcontroller> {
       barrierDismissible: true,
     );
   }
+
   @override
   Widget build(BuildContext context) {
     final Size screensize = MediaQuery.of(context).size;
@@ -176,9 +176,7 @@ class Wishlistview extends GetView<Wishlistcontroller> {
             ),
           ),
           title: Padding(
-            padding: EdgeInsets.only(
-              left: screensize.width * 0.04,
-            ),
+            padding: EdgeInsets.only(left: screensize.width * 0.04),
             child: Row(
               children: <Widget>[
                 _backButton(),
@@ -207,9 +205,7 @@ class Wishlistview extends GetView<Wishlistcontroller> {
             ),
             SizedBox(width: 16.w),
             Padding(
-              padding: EdgeInsets.only(
-                right: screensize.width * 0.04,
-              ),
+              padding: EdgeInsets.only(right: screensize.width * 0.04),
               child: GestureDetector(
                 onTap: () {
                   HapticFeedback.lightImpact();
@@ -272,10 +268,12 @@ class Wishlistview extends GetView<Wishlistcontroller> {
           if (products.isEmpty) {
             return _buildWishlistCollections(controller.wishlists);
           }
-          final activeWishlist = controller.wishlists.firstWhereOrNull((wishlist) =>
-            wishlist['id'].toString() == controller.activeWishlistId.value,
+          final activeWishlist = controller.wishlists.firstWhereOrNull(
+            (wishlist) =>
+                wishlist['id'].toString() == controller.activeWishlistId.value,
           );
-          final wishlistName = activeWishlist?['name']?.toString() ?? 'My Wishlist';
+          final wishlistName =
+              activeWishlist?['name']?.toString() ?? 'My Wishlist';
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
@@ -355,10 +353,7 @@ class Wishlistview extends GetView<Wishlistcontroller> {
                         }
                       },
                       itemBuilder: (context) => const [
-                        PopupMenuItem(
-                          value: 'rename',
-                          child: Text('Rename'),
-                        ),
+                        PopupMenuItem(value: 'rename', child: Text('Rename')),
                         PopupMenuItem(
                           value: 'delete',
                           child: Text('Delete wishlist'),
@@ -382,9 +377,7 @@ class Wishlistview extends GetView<Wishlistcontroller> {
                   ),
                   itemCount: products.length,
                   itemBuilder: (context, index) {
-                    return _wishlistProductCard(
-                      product: products[index],
-                    );
+                    return _wishlistProductCard(product: products[index]);
                   },
                 ),
               ),
@@ -393,8 +386,7 @@ class Wishlistview extends GetView<Wishlistcontroller> {
                 child: SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
-                    onPressed: () {
-                    },
+                    onPressed: () {},
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colorstheam.nobelblack,
                       foregroundColor: Colorstheam.white,
@@ -420,12 +412,10 @@ class Wishlistview extends GetView<Wishlistcontroller> {
       ),
     );
   }
+
   Widget _buildWishlistCollections(List<Map<String, dynamic>> wishlists) {
     return SingleChildScrollView(
-      padding: EdgeInsets.symmetric(
-        horizontal: 20.w,
-        vertical: 30.h,
-      ),
+      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 30.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: <Widget>[
@@ -483,9 +473,7 @@ class Wishlistview extends GetView<Wishlistcontroller> {
                   onTap: _showCreateWishlistSheet,
                   child: Container(
                     decoration: BoxDecoration(
-                      border: Border.all(
-                        color: Colorstheam.clusterwhite,
-                      ),
+                      border: Border.all(color: Colorstheam.clusterwhite),
                     ),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -551,46 +539,62 @@ class Wishlistview extends GetView<Wishlistcontroller> {
                               flex: 2,
                               child: ClipRRect(
                                 child: SizedBox.expand(
-                                  child: savedProducts.isNotEmpty &&
-                                      (savedProducts.first['image']?.toString().trim().isNotEmpty ?? false)
+                                  child:
+                                      savedProducts.isNotEmpty &&
+                                          (savedProducts.first['image']
+                                                  ?.toString()
+                                                  .trim()
+                                                  .isNotEmpty ??
+                                              false)
                                       ? Image.network(
-                                    savedProducts.first['image'].toString().trim(),
-                                    fit: BoxFit.cover,
-                                    loadingBuilder: (context, child, progress) {
-                                      if (progress == null) return child;
-                                      return Container(
-                                        color: Colorstheam.alabastergrey,
-                                        alignment: Alignment.center,
-                                        child: SizedBox(
-                                          width: 18.w,
-                                          height: 18.h,
-                                          child: CircularProgressIndicator(
-                                            strokeWidth: 2,
-                                            color: Colorstheam.nobelblack,
+                                          savedProducts.first['image']
+                                              .toString()
+                                              .trim(),
+                                          fit: BoxFit.cover,
+                                          loadingBuilder:
+                                              (context, child, progress) {
+                                                if (progress == null)
+                                                  return child;
+                                                return Container(
+                                                  color:
+                                                      Colorstheam.alabastergrey,
+                                                  alignment: Alignment.center,
+                                                  child: SizedBox(
+                                                    width: 18.w,
+                                                    height: 18.h,
+                                                    child:
+                                                        CircularProgressIndicator(
+                                                          strokeWidth: 2,
+                                                          color: Colorstheam
+                                                              .nobelblack,
+                                                        ),
+                                                  ),
+                                                );
+                                              },
+                                          errorBuilder:
+                                              (context, error, stackTrace) {
+                                                return Container(
+                                                  color:
+                                                      Colorstheam.alabastergrey,
+                                                  alignment: Alignment.center,
+                                                  child: Icon(
+                                                    Icons
+                                                        .image_not_supported_outlined,
+                                                    color: Colorstheam.grey,
+                                                    size: 22.sp,
+                                                  ),
+                                                );
+                                              },
+                                        )
+                                      : Container(
+                                          color: Colorstheam.alabastergrey,
+                                          alignment: Alignment.center,
+                                          child: Icon(
+                                            Icons.image_outlined,
+                                            color: Colorstheam.grey,
+                                            size: 22.sp,
                                           ),
                                         ),
-                                      );
-                                    },
-                                    errorBuilder: (context, error, stackTrace) {
-                                      return Container(
-                                        color: Colorstheam.alabastergrey,
-                                        alignment: Alignment.center,
-                                        child: Icon(
-                                          Icons.image_not_supported_outlined,
-                                          color: Colorstheam.grey,
-                                          size: 22.sp,
-                                        ),
-                                      );
-                                    },
-                                  ) : Container(
-                                    color: Colorstheam.alabastergrey,
-                                    alignment: Alignment.center,
-                                    child: Icon(
-                                      Icons.image_outlined,
-                                      color: Colorstheam.grey,
-                                      size: 22.sp,
-                                    ),
-                                  ),
                                 ),
                               ),
                             ),
@@ -643,7 +647,9 @@ class Wishlistview extends GetView<Wishlistcontroller> {
                             ),
                             color: Colorstheam.white,
                             elevation: 10,
-                            shadowColor: Colorstheam.black.withValues(alpha: 0.12),
+                            shadowColor: Colorstheam.black.withValues(
+                              alpha: 0.12,
+                            ),
                             surfaceTintColor: Colors.transparent,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(18.r),
@@ -680,13 +686,20 @@ class Wishlistview extends GetView<Wishlistcontroller> {
                               PopupMenuItem<String>(
                                 enabled: false,
                                 height: 65.h,
-                                padding: EdgeInsets.fromLTRB(14.w, 8.h, 14.w, 8.h),
+                                padding: EdgeInsets.fromLTRB(
+                                  14.w,
+                                  8.h,
+                                  14.w,
+                                  8.h,
+                                ),
                                 child: Row(
                                   children: <Widget>[
                                     Expanded(
                                       child: Column(
-                                        mainAxisAlignment: MainAxisAlignment.center,
-                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: <Widget>[
                                           Text(
                                             'YOUR COLLECTION',
@@ -716,7 +729,9 @@ class Wishlistview extends GetView<Wishlistcontroller> {
                                       height: 34.h,
                                       decoration: BoxDecoration(
                                         color: Colorstheam.clusterwhite,
-                                        borderRadius: BorderRadius.circular(10.r),
+                                        borderRadius: BorderRadius.circular(
+                                          10.r,
+                                        ),
                                       ),
                                       child: Icon(
                                         Icons.favorite_border_rounded,
@@ -801,6 +816,7 @@ class Wishlistview extends GetView<Wishlistcontroller> {
       ),
     );
   }
+
   Widget _wishlistActionTile({
     required IconData icon,
     required String title,
@@ -820,11 +836,7 @@ class Wishlistview extends GetView<Wishlistcontroller> {
             borderRadius: BorderRadius.circular(11.r),
           ),
           alignment: Alignment.center,
-          child: Icon(
-            icon,
-            size: 18.sp,
-            color: iconColor,
-          ),
+          child: Icon(icon, size: 18.sp, color: iconColor),
         ),
         SizedBox(width: 10.w),
         Expanded(
@@ -869,9 +881,8 @@ class Wishlistview extends GetView<Wishlistcontroller> {
       ],
     );
   }
-  Widget _wishlistProductCard({
-    required Map product,
-  }) {
+
+  Widget _wishlistProductCard({required Map product}) {
     final image = product["image"]?.toString() ?? "";
     final name = product["name"]?.toString() ?? "";
     final variant = product["variant"]?.toString() ?? "";
@@ -897,53 +908,55 @@ class Wishlistview extends GetView<Wishlistcontroller> {
                 child: ClipRRect(
                   child: image.isEmpty
                       ? Container(
-                    color: Colorstheam.clusterwhite,
-                    alignment: Alignment.center,
-                    child: Icon(
-                      Icons.image_not_supported_outlined,
-                      color: Colorstheam.grey,
-                      size: 24.sp,
-                    ),
-                  ) : Image.network(
-                    image,
-                    width: double.infinity,
-                    height: double.infinity,
-                    fit: BoxFit.contain,
-                    alignment: Alignment.center,
-                    filterQuality: FilterQuality.high,
-                    loadingBuilder: (context, child, loadingProgress) {
-                      if (loadingProgress == null) {
-                        return child;
-                      }
-                      return Container(
-                        color: Colorstheam.clusterwhite,
-                        alignment: Alignment.center,
-                        child: SizedBox(
-                          width: 20.w,
-                          height: 20.w,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: Colorstheam.nobelblack,
-                            value: loadingProgress.expectedTotalBytes != null
-                                ? loadingProgress.cumulativeBytesLoaded /
-                                loadingProgress.expectedTotalBytes!
-                                : null,
+                          color: Colorstheam.clusterwhite,
+                          alignment: Alignment.center,
+                          child: Icon(
+                            Icons.image_not_supported_outlined,
+                            color: Colorstheam.grey,
+                            size: 24.sp,
                           ),
+                        )
+                      : Image.network(
+                          image,
+                          width: double.infinity,
+                          height: double.infinity,
+                          fit: BoxFit.contain,
+                          alignment: Alignment.center,
+                          filterQuality: FilterQuality.high,
+                          loadingBuilder: (context, child, loadingProgress) {
+                            if (loadingProgress == null) {
+                              return child;
+                            }
+                            return Container(
+                              color: Colorstheam.clusterwhite,
+                              alignment: Alignment.center,
+                              child: SizedBox(
+                                width: 20.w,
+                                height: 20.w,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: Colorstheam.nobelblack,
+                                  value:
+                                      loadingProgress.expectedTotalBytes != null
+                                      ? loadingProgress.cumulativeBytesLoaded /
+                                            loadingProgress.expectedTotalBytes!
+                                      : null,
+                                ),
+                              ),
+                            );
+                          },
+                          errorBuilder: (context, error, stackTrace) {
+                            return Container(
+                              color: Colorstheam.clusterwhite,
+                              alignment: Alignment.center,
+                              child: Icon(
+                                Icons.image_not_supported_outlined,
+                                color: Colorstheam.grey,
+                                size: 24.sp,
+                              ),
+                            );
+                          },
                         ),
-                      );
-                    },
-                    errorBuilder: (context, error, stackTrace) {
-                      return Container(
-                        color: Colorstheam.clusterwhite,
-                        alignment: Alignment.center,
-                        child: Icon(
-                          Icons.image_not_supported_outlined,
-                          color: Colorstheam.grey,
-                          size: 24.sp,
-                        ),
-                      );
-                    },
-                  ),
                 ),
               ),
             ),
@@ -958,15 +971,13 @@ class Wishlistview extends GetView<Wishlistcontroller> {
                   if (productId == null || productId.isEmpty) {
                     return;
                   }
-                  controller.removeFromWishlist(
-                    productId,
-                  );
+                  controller.removeFromWishlist(productId);
                 },
                 child: Container(
                   padding: EdgeInsets.all(5.w),
                   height: 22.h,
                   width: 22.w,
-                  decoration:  BoxDecoration(
+                  decoration: BoxDecoration(
                     color: Colorstheam.clusterwhite,
                     shape: BoxShape.circle,
                   ),
@@ -974,7 +985,7 @@ class Wishlistview extends GetView<Wishlistcontroller> {
                     "asset/svg/bin.svg",
                     height: 10.5.h,
                     width: 10.5.w,
-                  )
+                  ),
                 ),
               ),
             ),
@@ -1034,7 +1045,7 @@ class Wishlistview extends GetView<Wishlistcontroller> {
                       fontSize: 12.sp,
                       fontFamily: "DMSans",
                       color: Colorstheam.grey,
-                      fontWeight: FontWeight.w500
+                      fontWeight: FontWeight.w500,
                     ),
                   ),
                 ],
@@ -1061,10 +1072,7 @@ class Wishlistview extends GetView<Wishlistcontroller> {
                       ),
                     ),
                     SizedBox(height: 2.h),
-                    Container(
-                      height: 1.h,
-                      color: Colorstheam.nobelblack,
-                    ),
+                    Container(height: 1.h, color: Colorstheam.nobelblack),
                   ],
                 ),
               ),
@@ -1074,6 +1082,7 @@ class Wishlistview extends GetView<Wishlistcontroller> {
       ],
     );
   }
+
   Widget _backButton() {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -1105,33 +1114,27 @@ class Wishlistview extends GetView<Wishlistcontroller> {
       ),
     );
   }
-  Widget _headerIcon({
-    required String icon,
-    VoidCallback? onTap,
-  }) {
+
+  Widget _headerIcon({required String icon, VoidCallback? onTap}) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: SizedBox(
         width: 22.w,
         height: 22.w,
-        child: SvgPicture.asset(
-          icon,
-          width: 22.w,
-          height: 22.h,
-        ),
+        child: SvgPicture.asset(icon, width: 22.w, height: 22.h),
       ),
     );
   }
 }
+
 class _CreateWishlistSheet extends StatefulWidget {
   final ValueChanged<String> onCreate;
-  const _CreateWishlistSheet({
-    required this.onCreate,
-  });
+  const _CreateWishlistSheet({required this.onCreate});
   @override
   State<_CreateWishlistSheet> createState() => _CreateWishlistSheetState();
 }
+
 class _CreateWishlistSheetState extends State<_CreateWishlistSheet> {
   late final TextEditingController _nameController;
   @override
@@ -1139,33 +1142,36 @@ class _CreateWishlistSheetState extends State<_CreateWishlistSheet> {
     super.initState();
     _nameController = TextEditingController();
   }
+
   @override
   void dispose() {
     _nameController.dispose();
     super.dispose();
   }
+
   void _createWishlist() {
     final name = _nameController.text.trim();
     if (name.isEmpty) {
-      AppSnackbar.error('Please enter a wishlist name.',);
+      AppSnackbar.error('Please enter a wishlist name.');
       return;
     }
     widget.onCreate(name);
     Get.back();
   }
+
   @override
   Widget build(BuildContext context) {
     return AnimatedPadding(
       duration: const Duration(milliseconds: 200),
       curve: Curves.easeOut,
-      padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).viewInsets.bottom,
+      ),
       child: SingleChildScrollView(
         child: Container(
           width: double.infinity,
-          padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 24.h,),
-          decoration: BoxDecoration(
-            color: Colorstheam.white,
-          ),
+          padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 24.h),
+          decoration: BoxDecoration(color: Colorstheam.white),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1176,8 +1182,7 @@ class _CreateWishlistSheetState extends State<_CreateWishlistSheet> {
                   height: 4.h,
                   decoration: BoxDecoration(
                     color: Colorstheam.grey,
-                    borderRadius:
-                    BorderRadius.circular(10.r),
+                    borderRadius: BorderRadius.circular(10.r),
                   ),
                 ),
               ),
@@ -1194,7 +1199,7 @@ class _CreateWishlistSheetState extends State<_CreateWishlistSheet> {
               SizedBox(height: 8.h),
               Text(
                 'Give your wishlist a name to organize '
-                    'your favorite products.',
+                'your favorite products.',
                 style: TextStyle(
                   fontSize: 14.sp,
                   fontFamily: 'DMSans',
@@ -1205,8 +1210,7 @@ class _CreateWishlistSheetState extends State<_CreateWishlistSheet> {
               TextField(
                 controller: _nameController,
                 autofocus: true,
-                textCapitalization:
-                TextCapitalization.words,
+                textCapitalization: TextCapitalization.words,
                 maxLength: 40,
                 cursorErrorColor: Colorstheam.nobelblack,
                 cursorColor: Colorstheam.nobelblack,
@@ -1219,16 +1223,10 @@ class _CreateWishlistSheetState extends State<_CreateWishlistSheet> {
                     fontFamily: 'DMSans',
                     color: Colorstheam.grey,
                   ),
-                  border: OutlineInputBorder(
-                    borderRadius:
-                    BorderRadius.zero,
-                  ),
+                  border: OutlineInputBorder(borderRadius: BorderRadius.zero),
                   focusedBorder: OutlineInputBorder(
-                    borderRadius:
-                    BorderRadius.zero,
-                    borderSide: BorderSide(
-                      color: Colorstheam.nobelblack,
-                    ),
+                    borderRadius: BorderRadius.zero,
+                    borderSide: BorderSide(color: Colorstheam.nobelblack),
                   ),
                 ),
               ),
@@ -1246,7 +1244,7 @@ class _CreateWishlistSheetState extends State<_CreateWishlistSheet> {
                         fontSize: 15.sp,
                         fontFamily: 'DMSans',
                         fontWeight: FontWeight.w600,
-                        color: Colorstheam.clusterwhite
+                        color: Colorstheam.clusterwhite,
                       ),
                     ),
                   ),
@@ -1259,6 +1257,7 @@ class _CreateWishlistSheetState extends State<_CreateWishlistSheet> {
     );
   }
 }
+
 class RenameWishlistDialog extends StatefulWidget {
   final String id;
   final String currentName;
@@ -1272,20 +1271,21 @@ class RenameWishlistDialog extends StatefulWidget {
   @override
   State<RenameWishlistDialog> createState() => _RenameWishlistDialogState();
 }
+
 class _RenameWishlistDialogState extends State<RenameWishlistDialog> {
   late final TextEditingController nameController;
   @override
   void initState() {
     super.initState();
-    nameController = TextEditingController(
-      text: widget.currentName,
-    );
+    nameController = TextEditingController(text: widget.currentName);
   }
+
   @override
   void dispose() {
     nameController.dispose();
     super.dispose();
   }
+
   void _save() {
     final newName = nameController.text.trim();
     if (newName.isEmpty) {
@@ -1299,6 +1299,7 @@ class _RenameWishlistDialogState extends State<RenameWishlistDialog> {
     widget.controller.renameWishlist(widget.id, newName);
     Get.back<void>();
   }
+
   @override
   Widget build(BuildContext context) {
     return Dialog(
@@ -1306,9 +1307,7 @@ class _RenameWishlistDialogState extends State<RenameWishlistDialog> {
       surfaceTintColor: Colors.transparent,
       elevation: 8,
       insetPadding: EdgeInsets.symmetric(horizontal: 28.w),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18.r),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18.r)),
       child: Padding(
         padding: EdgeInsets.all(22.w),
         child: Column(

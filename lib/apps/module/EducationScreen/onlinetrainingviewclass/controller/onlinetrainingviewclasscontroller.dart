@@ -6,6 +6,7 @@ class Onlinetrainingviewclasscontroller extends GetxController {
   void toggleWishlist() {
     isWishlisted.value = !isWishlisted.value;
   }
+
   final RxBool isExpanded = false.obs;
   void toggleExpanded() {
     isExpanded.value = !isExpanded.value;

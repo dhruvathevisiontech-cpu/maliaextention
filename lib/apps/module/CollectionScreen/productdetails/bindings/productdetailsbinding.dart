@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/CollectionScreen/productdetails/contr
 class Productdetailsbinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Productdetailscontroller>(
-      Productdetailscontroller(),
-    );
+    Get.put<Productdetailscontroller>(Productdetailscontroller());
   }
 }

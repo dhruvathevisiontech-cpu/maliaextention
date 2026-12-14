@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -24,11 +23,7 @@ class Mycoursedetailsview extends GetView<Mycoursesdetailscontroller> {
       appBar: _buildAppBar(),
       body: Obx(() {
         if (controller.isLoading.value) {
-          return const Center(
-            child: CircularProgressIndicator(
-              color: _gold,
-            ),
-          );
+          return const Center(child: CircularProgressIndicator(color: _gold));
         }
 
         if (controller.errorMessage.value.isNotEmpty) {
@@ -73,13 +68,8 @@ class Mycoursedetailsview extends GetView<Mycoursesdetailscontroller> {
             ),
             const Spacer(),
             Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: 11.w,
-                vertical: 7.h,
-              ),
-              decoration: const BoxDecoration(
-                color: Colorstheam.clusterwhite,
-              ),
+              padding: EdgeInsets.symmetric(horizontal: 11.w, vertical: 7.h),
+              decoration: const BoxDecoration(color: Colorstheam.clusterwhite),
               child: Row(
                 children: [
                   Icon(
@@ -106,10 +96,7 @@ class Mycoursedetailsview extends GetView<Mycoursesdetailscontroller> {
       ),
       bottom: PreferredSize(
         preferredSize: Size.fromHeight(1.h),
-        child: Container(
-          height: 1.h,
-          color: _border,
-        ),
+        child: Container(height: 1.h, color: _border),
       ),
     );
   }
@@ -153,10 +140,7 @@ class Mycoursedetailsview extends GetView<Mycoursesdetailscontroller> {
           child: ConstrainedBox(
             constraints: BoxConstraints(maxWidth: 1000.w),
             child: Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: 18.w,
-                vertical: 22.h,
-              ),
+              padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 22.h),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -172,17 +156,12 @@ class Mycoursedetailsview extends GetView<Mycoursesdetailscontroller> {
                     _buildNoCurriculum()
                   else ...[
                     ...course.modules.asMap().entries.map((entry) {
-                      return _buildModuleCard(
-                        entry.value,
-                        entry.key,
-                      );
+                      return _buildModuleCard(entry.value, entry.key);
                     }),
 
                     if (course.unassignedLessons.isNotEmpty) ...[
                       SizedBox(height: 12.h),
-                      _buildUnassignedLessons(
-                        course.unassignedLessons,
-                      ),
+                      _buildUnassignedLessons(course.unassignedLessons),
                     ],
                   ],
 
@@ -200,8 +179,7 @@ class Mycoursedetailsview extends GetView<Mycoursesdetailscontroller> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (course.thumbnailUrl != null &&
-            course.thumbnailUrl!.isNotEmpty) ...[
+        if (course.thumbnailUrl != null && course.thumbnailUrl!.isNotEmpty) ...[
           ClipRRect(
             borderRadius: BorderRadius.circular(12.r),
             child: AspectRatio(
@@ -257,20 +235,13 @@ class Mycoursedetailsview extends GetView<Mycoursesdetailscontroller> {
         color: const Color(0xFFF0EFEC),
         borderRadius: BorderRadius.circular(12.r),
       ),
-      child: Icon(
-        Icons.school_outlined,
-        size: 42.sp,
-        color: Colors.black38,
-      ),
+      child: Icon(Icons.school_outlined, size: 42.sp, color: Colors.black38),
     );
   }
 
   Widget _buildCourseStats(KajabiCourseDetails course) {
     return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: 16.w,
-        vertical: 18.h,
-      ),
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 18.h),
       decoration: BoxDecoration(
         color: Colors.white,
         border: Border.all(color: _border),
@@ -285,11 +256,7 @@ class Mycoursedetailsview extends GetView<Mycoursesdetailscontroller> {
               'Modules',
             ),
           ),
-          Container(
-            width: 1,
-            height: 35.h,
-            color: _border,
-          ),
+          Container(width: 1, height: 35.h, color: _border),
           Expanded(
             child: _statItem(
               Icons.play_lesson_outlined,
@@ -302,18 +269,10 @@ class Mycoursedetailsview extends GetView<Mycoursesdetailscontroller> {
     );
   }
 
-  Widget _statItem(
-      IconData icon,
-      String value,
-      String label,
-      ) {
+  Widget _statItem(IconData icon, String value, String label) {
     return Column(
       children: [
-        Icon(
-          icon,
-          size: 20.sp,
-          color: _gold,
-        ),
+        Icon(icon, size: 20.sp, color: _gold),
         SizedBox(height: 6.h),
         Text(
           value,
@@ -349,10 +308,7 @@ class Mycoursedetailsview extends GetView<Mycoursesdetailscontroller> {
     );
   }
 
-  Widget _buildModuleCard(
-      KajabiModule module,
-      int index,
-      ) {
+  Widget _buildModuleCard(KajabiModule module, int index) {
     return Container(
       margin: EdgeInsets.only(bottom: 12.h),
       decoration: BoxDecoration(
@@ -365,20 +321,12 @@ class Mycoursedetailsview extends GetView<Mycoursesdetailscontroller> {
         borderRadius: BorderRadius.circular(10.r),
         clipBehavior: Clip.antiAlias,
         child: Theme(
-          data: Theme.of(Get.context!).copyWith(
-            dividerColor: Colors.transparent,
-          ),
+          data: Theme.of(
+            Get.context!,
+          ).copyWith(dividerColor: Colors.transparent),
           child: ExpansionTile(
-            tilePadding: EdgeInsets.symmetric(
-              horizontal: 15.w,
-              vertical: 5.h,
-            ),
-            childrenPadding: EdgeInsets.fromLTRB(
-              15.w,
-              0,
-              15.w,
-              14.h,
-            ),
+            tilePadding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 5.h),
+            childrenPadding: EdgeInsets.fromLTRB(15.w, 0, 15.w, 14.h),
             leading: Container(
               width: 38.w,
               height: 38.w,
@@ -434,15 +382,12 @@ class Mycoursedetailsview extends GetView<Mycoursesdetailscontroller> {
                 ),
                 SizedBox(height: 12.h),
               ],
-        
+
               if (module.lessons.isEmpty)
                 _emptyLessons()
               else
                 ...module.lessons.asMap().entries.map((entry) {
-                  return _buildLessonTile(
-                    entry.value,
-                    entry.key,
-                  );
+                  return _buildLessonTile(entry.value, entry.key);
                 }),
             ],
           ),
@@ -451,10 +396,7 @@ class Mycoursedetailsview extends GetView<Mycoursesdetailscontroller> {
     );
   }
 
-  Widget _buildLessonTile(
-      KajabiLesson lesson,
-      int index,
-      ) {
+  Widget _buildLessonTile(KajabiLesson lesson, int index) {
     return Container(
       margin: EdgeInsets.only(bottom: 8.h),
       decoration: BoxDecoration(
@@ -470,8 +412,7 @@ class Mycoursedetailsview extends GetView<Mycoursesdetailscontroller> {
           onTap: () {
             HapticFeedback.lightImpact();
 
-            final bottomNav =
-            Get.find<Bottomnavigationcontroller>();
+            final bottomNav = Get.find<Bottomnavigationcontroller>();
 
             bottomNav.openLesson(lesson);
           },
@@ -523,11 +464,7 @@ class Mycoursedetailsview extends GetView<Mycoursesdetailscontroller> {
                     ),
                   ),
                 SizedBox(width: 5.w),
-                Icon(
-                  Icons.chevron_right,
-                  size: 19.sp,
-                  color: Colors.black45,
-                ),
+                Icon(Icons.chevron_right, size: 19.sp, color: Colors.black45),
               ],
             ),
           ),
@@ -558,10 +495,7 @@ class Mycoursedetailsview extends GetView<Mycoursesdetailscontroller> {
           ),
           SizedBox(height: 12.h),
           ...lessons.asMap().entries.map((entry) {
-            return _buildLessonTile(
-              entry.value,
-              entry.key,
-            );
+            return _buildLessonTile(entry.value, entry.key);
           }),
         ],
       ),
@@ -593,11 +527,7 @@ class Mycoursedetailsview extends GetView<Mycoursesdetailscontroller> {
       ),
       child: Column(
         children: [
-          Icon(
-            Icons.menu_book_outlined,
-            size: 35.sp,
-            color: Colors.black38,
-          ),
+          Icon(Icons.menu_book_outlined, size: 35.sp, color: Colors.black38),
           SizedBox(height: 10.h),
           Text(
             'No curriculum available yet',
@@ -620,11 +550,7 @@ class Mycoursedetailsview extends GetView<Mycoursesdetailscontroller> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              Icons.cloud_off_outlined,
-              size: 40.sp,
-              color: Colors.black45,
-            ),
+            Icon(Icons.cloud_off_outlined, size: 40.sp, color: Colors.black45),
             SizedBox(height: 14.h),
             Text(
               'Unable to load course',

@@ -1,4 +1,3 @@
-
 import 'package:get/get.dart';
 import 'package:maliaextention/apps/module/shopify_collection_service.dart';
 
@@ -19,7 +18,8 @@ class Gallarycontroller extends GetxController {
     try {
       isLoading.value = true;
       errorMessage.value = '';
-      final List<String> images = await ShopifyCollectionService.getGalleryImages();
+      final List<String> images =
+          await ShopifyCollectionService.getGalleryImages();
       galleryImages.assignAll(images);
     } catch (e) {
       errorMessage.value = e.toString();

@@ -12,6 +12,7 @@ class Viewclasscontroller extends GetxController {
   void onCarouselChanged(int index) {
     currentCarouselIndex.value = index;
   }
+
   @override
   void onClose() {
     carouselController.dispose();

@@ -9,7 +9,8 @@ import 'package:maliaextention/apps/module/bottomnavigation/controller/bottomnav
 import 'package:maliaextention/apps/module/cartcontroller.dart';
 import 'package:maliaextention/color/colorstheam.dart';
 
-class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>{
+class Onlinetrainingviewclass
+    extends GetView<Onlinetrainingviewclasscontroller> {
   final List<Map<String, String>> products = [
     {
       "image": "asset/image/image2.png",
@@ -19,7 +20,8 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
     },
     {
       "image": "asset/image/ig4.png",
-      "name": "Complete Starter Bundle (Online Education, Essentials Kit & Color Ring)",
+      "name":
+          "Complete Starter Bundle (Online Education, Essentials Kit & Color Ring)",
       "Price": "\$150.00",
       "rating": "4.9",
     },
@@ -31,7 +33,8 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
     },
     {
       "image": "asset/image/image2.png",
-      "name": "Complete Starter Bundle (Online Education, Essentials Kit & Color Ring)",
+      "name":
+          "Complete Starter Bundle (Online Education, Essentials Kit & Color Ring)",
       "Price": "\$150.00",
       "rating": "4.9",
     },
@@ -64,14 +67,8 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
             ),
           ),
           title: Padding(
-            padding: EdgeInsets.only(
-              left: screensize.width * 0.04,
-            ),
-            child: Row(
-              children: <Widget>[
-                _backButton(),
-              ],
-            ),
+            padding: EdgeInsets.only(left: screensize.width * 0.04),
+            child: Row(children: <Widget>[_backButton()]),
           ),
           actions: [
             _headerIcon(
@@ -86,9 +83,7 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
             SizedBox(width: 20.w),
 
             Padding(
-              padding: EdgeInsets.only(
-                right: screensize.width * 0.04,
-              ),
+              padding: EdgeInsets.only(right: screensize.width * 0.04),
               child: GestureDetector(
                 onTap: () {
                   HapticFeedback.lightImpact();
@@ -146,7 +141,6 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                 }),
               ),
             ),
-
           ],
         ),
         body: SingleChildScrollView(
@@ -211,7 +205,11 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(top: screensize.height * 0.04,left: screensize.width * 0.04,right: screensize.width * 0.04),
+                padding: EdgeInsets.only(
+                  top: screensize.height * 0.04,
+                  left: screensize.width * 0.04,
+                  right: screensize.width * 0.04,
+                ),
                 child: Row(
                   children: <Widget>[
                     Expanded(
@@ -245,7 +243,10 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
               ),
               SizedBox(height: screensize.height * 0.01),
               Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                padding: EdgeInsets.only(
+                  left: screensize.width * 0.04,
+                  right: screensize.width * 0.04,
+                ),
                 child: Align(
                   alignment: Alignment.center,
                   child: Text(
@@ -276,7 +277,11 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.005),
+                padding: EdgeInsets.only(
+                  left: screensize.width * 0.04,
+                  right: screensize.width * 0.04,
+                  top: screensize.height * 0.005,
+                ),
                 child: Row(
                   children: <Widget>[
                     Container(
@@ -293,9 +298,7 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                         child: Container(
                           width: 10.w,
                           height: 10.w,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                          ),
+                          decoration: BoxDecoration(shape: BoxShape.circle),
                         ),
                       ),
                     ),
@@ -319,7 +322,7 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                   top: screensize.height * 0.02,
                 ),
                 child: Obx(
-                      () => Row(
+                  () => Row(
                     children: <Widget>[
                       Expanded(
                         child: AnimatedButton(
@@ -348,7 +351,9 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                                     fontSize: 14.sp,
                                     fontFamily: "DMSans",
                                     fontWeight: FontWeight.bold,
-                                    color: controller.selectedAction.value == 0 ? Colorstheam.white : Colorstheam.nobelblack,
+                                    color: controller.selectedAction.value == 0
+                                        ? Colorstheam.white
+                                        : Colorstheam.nobelblack,
                                   ),
                                 ),
                               ),
@@ -386,7 +391,9 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                                     fontSize: 14.sp,
                                     fontFamily: "DMSans",
                                     fontWeight: FontWeight.bold,
-                                    color: controller.selectedAction.value == 1 ? Colorstheam.white : Colorstheam.nobelblack,
+                                    color: controller.selectedAction.value == 1
+                                        ? Colorstheam.white
+                                        : Colorstheam.nobelblack,
                                   ),
                                 ),
                               ),
@@ -399,20 +406,23 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.02),
-                child: Divider(
-                  height: 1,
-                  color: Colorstheam.burntearth,
+                padding: EdgeInsets.only(
+                  left: screensize.width * 0.04,
+                  right: screensize.width * 0.04,
+                  top: screensize.height * 0.02,
                 ),
+                child: Divider(height: 1, color: Colorstheam.burntearth),
               ),
               Obx(() {
                 final isExpanded = controller.isExpanded.value;
                 return Padding(
-                  padding: EdgeInsets.only(top: 0,left: screensize.width * 0.04,right: screensize.width * 0.04),
+                  padding: EdgeInsets.only(
+                    top: 0,
+                    left: screensize.width * 0.04,
+                    right: screensize.width * 0.04,
+                  ),
                   child: Container(
-                    decoration: BoxDecoration(
-                      color: Colorstheam.white,
-                    ),
+                    decoration: BoxDecoration(color: Colorstheam.white),
                     child: Theme(
                       data: Theme.of(Get.context!).copyWith(
                         dividerColor: Colors.transparent,
@@ -444,9 +454,7 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                         ),
                         trailing: AnimatedRotation(
                           turns: isExpanded ? 0.5 : 0,
-                          duration: const Duration(
-                            milliseconds: 250,
-                          ),
+                          duration: const Duration(milliseconds: 250),
                           child: SvgPicture.asset(
                             "asset/svg/plus.svg",
                             width: 18.w,
@@ -455,7 +463,9 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                         ),
                         children: <Widget>[
                           Padding(
-                            padding: EdgeInsets.only(top: screensize.height * 0.01),
+                            padding: EdgeInsets.only(
+                              top: screensize.height * 0.01,
+                            ),
                             child: Align(
                               alignment: Alignment.centerLeft,
                               child: Text(
@@ -471,7 +481,9 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                             ),
                           ),
                           Padding(
-                            padding: EdgeInsets.only(top: screensize.height * 0.01),
+                            padding: EdgeInsets.only(
+                              top: screensize.height * 0.01,
+                            ),
                             child: Align(
                               alignment: Alignment.centerLeft,
                               child: Text(
@@ -487,7 +499,9 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                             ),
                           ),
                           Padding(
-                            padding: EdgeInsets.only(top: screensize.height * 0.01),
+                            padding: EdgeInsets.only(
+                              top: screensize.height * 0.01,
+                            ),
                             child: Align(
                               alignment: Alignment.centerLeft,
                               child: Text(
@@ -502,7 +516,7 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                               ),
                             ),
                           ),
-                          SizedBox(height: screensize.height * 0.01)
+                          SizedBox(height: screensize.height * 0.01),
                         ],
                       ),
                     ),
@@ -521,14 +535,18 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                     Align(
                       alignment: Alignment.topLeft,
                       child: Padding(
-                        padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.01)                            ,
+                        padding: EdgeInsets.only(
+                          left: screensize.width * 0.04,
+                          right: screensize.width * 0.04,
+                          top: screensize.height * 0.01,
+                        ),
                         child: Text(
                           "What You'll Learn",
                           style: TextStyle(
                             fontSize: 22.sp,
                             fontFamily: "DMSans",
-                            fontWeight:FontWeight.bold,
-                            color: Colorstheam.nobelblack
+                            fontWeight: FontWeight.bold,
+                            color: Colorstheam.nobelblack,
                           ),
                         ),
                       ),
@@ -536,14 +554,17 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                     Align(
                       alignment: Alignment.topLeft,
                       child: Padding(
-                        padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                        padding: EdgeInsets.only(
+                          left: screensize.width * 0.04,
+                          right: screensize.width * 0.04,
+                        ),
                         child: Text(
                           "In this comprehensive course, Maliá Founder and Extensions Expert Dimitra Louro walks you through everything Butterfly Weft Extensions. From preparation, to install, to pricing and maintenance. You'll walk away from this course feeling confident to add the Butterfly Weft to your services.",
                           style: TextStyle(
                             fontSize: 14.sp,
                             fontFamily: "DMSans",
                             fontWeight: FontWeight.w500,
-                            color: Colorstheam.nobelblack
+                            color: Colorstheam.nobelblack,
                           ),
                         ),
                       ),
@@ -584,10 +605,7 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                             ],
                           ),
                           Padding(
-                            padding: EdgeInsets.only(
-                              left: 32.w,
-                              top: 4.h,
-                            ),
+                            padding: EdgeInsets.only(left: 32.w, top: 4.h),
                             child: Text(
                               "Tray setup, preparation, color matching, and how to utilize your Malia color ring for flawless shade selection.",
                               style: TextStyle(
@@ -603,11 +621,12 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                       ),
                     ),
                     Padding(
-                      padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.01),
-                      child: Divider(
-                        height: 1,
-                        color: Colorstheam.burntearth,
+                      padding: EdgeInsets.only(
+                        left: screensize.width * 0.04,
+                        right: screensize.width * 0.04,
+                        top: screensize.height * 0.01,
                       ),
+                      child: Divider(height: 1, color: Colorstheam.burntearth),
                     ),
                     Padding(
                       padding: EdgeInsets.only(
@@ -645,10 +664,7 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                             ],
                           ),
                           Padding(
-                            padding: EdgeInsets.only(
-                              left: 32.w,
-                              top: 4.h,
-                            ),
+                            padding: EdgeInsets.only(left: 32.w, top: 4.h),
                             child: Text(
                               "Choosing the right bead, placement strategy, and achieving a comfortable, damage-free foundation.",
                               style: TextStyle(
@@ -664,11 +680,12 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                       ),
                     ),
                     Padding(
-                      padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.01),
-                      child: Divider(
-                        height: 1,
-                        color: Colorstheam.burntearth,
+                      padding: EdgeInsets.only(
+                        left: screensize.width * 0.04,
+                        right: screensize.width * 0.04,
+                        top: screensize.height * 0.01,
                       ),
+                      child: Divider(height: 1, color: Colorstheam.burntearth),
                     ),
                     Padding(
                       padding: EdgeInsets.only(
@@ -706,10 +723,7 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                             ],
                           ),
                           Padding(
-                            padding: EdgeInsets.only(
-                              left: 32.w,
-                              top: 4.h,
-                            ),
+                            padding: EdgeInsets.only(left: 32.w, top: 4.h),
                             child: Text(
                               "Consultation expectations, paperwork, ideal client red flags, pricing structures, and how to confidently position your services.",
                               style: TextStyle(
@@ -725,11 +739,12 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                       ),
                     ),
                     Padding(
-                      padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.01),
-                      child: Divider(
-                        height: 1,
-                        color: Colorstheam.burntearth,
+                      padding: EdgeInsets.only(
+                        left: screensize.width * 0.04,
+                        right: screensize.width * 0.04,
+                        top: screensize.height * 0.01,
                       ),
+                      child: Divider(height: 1, color: Colorstheam.burntearth),
                     ),
                     Padding(
                       padding: EdgeInsets.only(
@@ -767,10 +782,7 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                             ],
                           ),
                           Padding(
-                            padding: EdgeInsets.only(
-                              left: 32.w,
-                              top: 4.h,
-                            ),
+                            padding: EdgeInsets.only(left: 32.w, top: 4.h),
                             child: Text(
                               "Complete step-by-step walkthroughs — from nape row to row one and the signature 3-point anchor method - all designed to speed up your installs without compromising quality.",
                               style: TextStyle(
@@ -786,11 +798,12 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                       ),
                     ),
                     Padding(
-                      padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.01),
-                      child: Divider(
-                        height: 1,
-                        color: Colorstheam.burntearth,
+                      padding: EdgeInsets.only(
+                        left: screensize.width * 0.04,
+                        right: screensize.width * 0.04,
+                        top: screensize.height * 0.01,
                       ),
+                      child: Divider(height: 1, color: Colorstheam.burntearth),
                     ),
                     Padding(
                       padding: EdgeInsets.only(
@@ -828,10 +841,7 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                             ],
                           ),
                           Padding(
-                            padding: EdgeInsets.only(
-                              left: 32.w,
-                              top: 4.h,
-                            ),
+                            padding: EdgeInsets.only(left: 32.w, top: 4.h),
                             child: Text(
                               "Learn mini move-ups, dry-clean techniques, and best practices for long-term wear and client retention.",
                               style: TextStyle(
@@ -847,11 +857,12 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                       ),
                     ),
                     Padding(
-                      padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.01),
-                      child: Divider(
-                        height: 1,
-                        color: Colorstheam.burntearth,
+                      padding: EdgeInsets.only(
+                        left: screensize.width * 0.04,
+                        right: screensize.width * 0.04,
+                        top: screensize.height * 0.01,
                       ),
+                      child: Divider(height: 1, color: Colorstheam.burntearth),
                     ),
                     Padding(
                       padding: EdgeInsets.only(
@@ -889,10 +900,7 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                             ],
                           ),
                           Padding(
-                            padding: EdgeInsets.only(
-                              left: 32.w,
-                              top: 4.h,
-                            ),
+                            padding: EdgeInsets.only(left: 32.w, top: 4.h),
                             child: Text(
                               "Band blending, aftercare routines, creating client aftercare boxes, and styling techniques for photo-worthy results.",
                               style: TextStyle(
@@ -908,11 +916,12 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                       ),
                     ),
                     Padding(
-                      padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.01),
-                      child: Divider(
-                        height: 1,
-                        color: Colorstheam.burntearth,
+                      padding: EdgeInsets.only(
+                        left: screensize.width * 0.04,
+                        right: screensize.width * 0.04,
+                        top: screensize.height * 0.01,
                       ),
+                      child: Divider(height: 1, color: Colorstheam.burntearth),
                     ),
                     Padding(
                       padding: EdgeInsets.only(
@@ -950,10 +959,7 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                             ],
                           ),
                           Padding(
-                            padding: EdgeInsets.only(
-                              left: 32.w,
-                              top: 4.h,
-                            ),
+                            padding: EdgeInsets.only(left: 32.w, top: 4.h),
                             child: Text(
                               "A full introduction to Flutter Luxe vs. Butterfly Wefts, plus installation techniques for hidden-bead wefts and flawless ponytail styling.",
                               style: TextStyle(
@@ -973,23 +979,28 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.01),
-                child: Image.asset(
-                  "asset/image/videoimage.png",
-                  height: 242.h,
+                padding: EdgeInsets.only(
+                  left: screensize.width * 0.04,
+                  right: screensize.width * 0.04,
+                  top: screensize.height * 0.01,
                 ),
+                child: Image.asset("asset/image/videoimage.png", height: 242.h),
               ),
               Align(
                 alignment: Alignment.topLeft,
                 child: Padding(
-                  padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.01),
+                  padding: EdgeInsets.only(
+                    left: screensize.width * 0.04,
+                    right: screensize.width * 0.04,
+                    top: screensize.height * 0.01,
+                  ),
                   child: Text(
                     "Certification Perks!",
                     style: TextStyle(
                       fontSize: 22.sp,
                       fontFamily: "Urbanist",
                       fontWeight: FontWeight.bold,
-                      color: Colorstheam.nobelblack
+                      color: Colorstheam.nobelblack,
                     ),
                   ),
                 ),
@@ -997,14 +1008,18 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
               Align(
                 alignment: Alignment.topLeft,
                 child: Padding(
-                  padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.01),
+                  padding: EdgeInsets.only(
+                    left: screensize.width * 0.04,
+                    right: screensize.width * 0.04,
+                    top: screensize.height * 0.01,
+                  ),
                   child: Text(
                     "Enjoy exclusive perks for being certified",
                     style: TextStyle(
                       fontSize: 14.sp,
                       fontFamily: "DMSans",
                       fontWeight: FontWeight.w600,
-                      color: Colorstheam.dimgrey
+                      color: Colorstheam.dimgrey,
                     ),
                   ),
                 ),
@@ -1012,20 +1027,28 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
               Align(
                 alignment: Alignment.topLeft,
                 child: Padding(
-                  padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.01),
+                  padding: EdgeInsets.only(
+                    left: screensize.width * 0.04,
+                    right: screensize.width * 0.04,
+                    top: screensize.height * 0.01,
+                  ),
                   child: Text(
                     "While you don't need a certification to purchase our hair, a Malia Butterfly Method certification does give you access to some pretty amazing perks!",
                     style: TextStyle(
                       fontSize: 14.sp,
                       fontFamily: "DMSans",
                       fontWeight: FontWeight.w500,
-                      color: Colorstheam.nobelblack
+                      color: Colorstheam.nobelblack,
                     ),
                   ),
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.01),
+                padding: EdgeInsets.only(
+                  left: screensize.width * 0.04,
+                  right: screensize.width * 0.04,
+                  top: screensize.height * 0.01,
+                ),
                 child: Container(
                   color: Colorstheam.clusterwhite,
                   child: Padding(
@@ -1033,7 +1056,7 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                       left: screensize.width * 0.04,
                       right: screensize.width * 0.04,
                       top: screensize.height * 0.01,
-                      bottom: screensize.height * 0.01
+                      bottom: screensize.height * 0.01,
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1065,10 +1088,7 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                           ],
                         ),
                         Padding(
-                          padding: EdgeInsets.only(
-                            left: 32.w,
-                            top: 4.h,
-                          ),
+                          padding: EdgeInsets.only(left: 32.w, top: 4.h),
                           child: Text(
                             "Save big and receive 5% off ALL Butterfly Weft Extensions.",
                             style: TextStyle(
@@ -1086,15 +1106,19 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.01),
+                padding: EdgeInsets.only(
+                  left: screensize.width * 0.04,
+                  right: screensize.width * 0.04,
+                  top: screensize.height * 0.01,
+                ),
                 child: Container(
                   color: Colorstheam.clusterwhite,
                   child: Padding(
                     padding: EdgeInsets.only(
-                        left: screensize.width * 0.04,
-                        right: screensize.width * 0.04,
-                        top: screensize.height * 0.01,
-                        bottom: screensize.height * 0.01
+                      left: screensize.width * 0.04,
+                      right: screensize.width * 0.04,
+                      top: screensize.height * 0.01,
+                      bottom: screensize.height * 0.01,
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1125,10 +1149,7 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                           ],
                         ),
                         Padding(
-                          padding: EdgeInsets.only(
-                            left: 32.w,
-                            top: 4.h,
-                          ),
+                          padding: EdgeInsets.only(left: 32.w, top: 4.h),
                           child: Text(
                             "Gain exclusive access to flash sales just for our certified stylists.",
                             style: TextStyle(
@@ -1146,15 +1167,19 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.01),
+                padding: EdgeInsets.only(
+                  left: screensize.width * 0.04,
+                  right: screensize.width * 0.04,
+                  top: screensize.height * 0.01,
+                ),
                 child: Container(
                   color: Colorstheam.clusterwhite,
                   child: Padding(
                     padding: EdgeInsets.only(
-                        left: screensize.width * 0.04,
-                        right: screensize.width * 0.04,
-                        top: screensize.height * 0.01,
-                        bottom: screensize.height * 0.01
+                      left: screensize.width * 0.04,
+                      right: screensize.width * 0.04,
+                      top: screensize.height * 0.01,
+                      bottom: screensize.height * 0.01,
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1186,10 +1211,7 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                           ],
                         ),
                         Padding(
-                          padding: EdgeInsets.only(
-                            left: 32.w,
-                            top: 4.h,
-                          ),
+                          padding: EdgeInsets.only(left: 32.w, top: 4.h),
                           child: Text(
                             "Enjoy 15% OFF all of our future online education and classes.",
                             style: TextStyle(
@@ -1209,14 +1231,17 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
               Align(
                 alignment: Alignment.topLeft,
                 child: Padding(
-                  padding: EdgeInsets.only(left: screensize.width * 0.04,top: screensize.height * 0.03),
+                  padding: EdgeInsets.only(
+                    left: screensize.width * 0.04,
+                    top: screensize.height * 0.03,
+                  ),
                   child: Text(
                     "You May Also Like",
                     style: TextStyle(
-                        fontSize: 20.sp,
-                        fontFamily: "Urbanist",
-                        fontWeight: FontWeight.bold,
-                        color: Colorstheam.nobelblack
+                      fontSize: 20.sp,
+                      fontFamily: "Urbanist",
+                      fontWeight: FontWeight.bold,
+                      color: Colorstheam.nobelblack,
                     ),
                   ),
                 ),
@@ -1237,9 +1262,11 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                         child: GestureDetector(
                           onTap: () {
                             HapticFeedback.lightImpact();
-                            final bottomNav = Get.find<Bottomnavigationcontroller>();
+                            final bottomNav =
+                                Get.find<Bottomnavigationcontroller>();
                             bottomNav.selectedIndex.value = 1;
-                            bottomNav.currentPage.value = PageType.productdetails;
+                            bottomNav.currentPage.value =
+                                PageType.productdetails;
                           },
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1263,8 +1290,9 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                                         HapticFeedback.lightImpact();
                                       },
                                       child: AnimatedContainer(
-                                        duration:
-                                        const Duration(milliseconds: 200),
+                                        duration: const Duration(
+                                          milliseconds: 200,
+                                        ),
                                         height: 34.h,
                                         width: 34.h,
                                         decoration: BoxDecoration(
@@ -1300,7 +1328,8 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                               SizedBox(height: 4.h),
 
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: <Widget>[
                                   Text(
                                     product["Price"]!,
@@ -1339,13 +1368,14 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
                     );
                   },
                 ),
-              )
+              ),
             ],
           ),
         ),
-      )
+      ),
     );
   }
+
   Widget _backButton() {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -1372,18 +1402,15 @@ class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller>
       ),
     );
   }
-  Widget _headerIcon({required String icon, VoidCallback? onTap,}) {
+
+  Widget _headerIcon({required String icon, VoidCallback? onTap}) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: SizedBox(
         width: 22.w,
         height: 22.w,
-        child: SvgPicture.asset(
-          icon,
-          width: 22.w,
-          height: 22.w,
-        ),
+        child: SvgPicture.asset(icon, width: 22.w, height: 22.w),
       ),
     );
   }

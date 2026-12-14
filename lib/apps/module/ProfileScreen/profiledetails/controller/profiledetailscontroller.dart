@@ -1,4 +1,3 @@
-
 import 'dart:convert';
 import 'dart:io';
 
@@ -12,8 +11,9 @@ import 'package:maliaextention/typo/appsnackbar.dart';
 class Profiledetailscontroller extends GetxController {
   final ImagePicker _picker = ImagePicker();
 
-  final FirebaseFunctions _functions =
-  FirebaseFunctions.instanceFor(region: 'us-central1');
+  final FirebaseFunctions _functions = FirebaseFunctions.instanceFor(
+    region: 'us-central1',
+  );
   final RxString displayName = ''.obs;
   final RxString profileEmail = ''.obs;
   // Customer fields
@@ -21,8 +21,7 @@ class Profiledetailscontroller extends GetxController {
   final TextEditingController lastNameController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
   final TextEditingController phoneController = TextEditingController();
-  final TextEditingController dateOfBirthController =
-  TextEditingController();
+  final TextEditingController dateOfBirthController = TextEditingController();
 
   // Reactive profile state
   final RxBool isLoading = true.obs;
@@ -60,11 +59,9 @@ class Profiledetailscontroller extends GetxController {
         response['profile'] as Map? ?? {},
       );
 
-      firstNameController.text =
-          (customer['firstName'] ?? '').toString();
+      firstNameController.text = (customer['firstName'] ?? '').toString();
 
-      lastNameController.text =
-          (customer['lastName'] ?? '').toString();
+      lastNameController.text = (customer['lastName'] ?? '').toString();
 
       emailController.text = (customer['email'] ?? '').toString();
       displayName.value =
@@ -72,8 +69,7 @@ class Profiledetailscontroller extends GetxController {
       profileEmail.value = emailController.text;
       phoneController.text = (customer['phone'] ?? '').toString();
 
-      profileImageUrl.value =
-          (profile['profilePhotoUrl'] ?? '').toString();
+      profileImageUrl.value = (profile['profilePhotoUrl'] ?? '').toString();
 
       final dob = (profile['dateOfBirth'] ?? '').toString();
 
@@ -135,10 +131,7 @@ class Profiledetailscontroller extends GetxController {
       profileImage.value = file;
       removePhotoRequested = false;
     } catch (error) {
-      _showMessage(
-        'Image Picker',
-        'Unable to select image. Please try again.',
-      );
+      _showMessage('Image Picker', 'Unable to select image. Please try again.');
     }
   }
 
@@ -247,11 +240,7 @@ class Profiledetailscontroller extends GetxController {
   }) {
     return ListTile(
       contentPadding: EdgeInsets.zero,
-      leading: Icon(
-        icon,
-        size: 23,
-        color: iconColor ?? Colorstheam.black,
-      ),
+      leading: Icon(icon, size: 23, color: iconColor ?? Colorstheam.black),
       title: Text(
         title,
         style: TextStyle(
@@ -287,7 +276,8 @@ class Profiledetailscontroller extends GetxController {
 
     final pickedDate = await showDatePicker(
       context: context,
-      initialDate: selectedDateOfBirth.value ??
+      initialDate:
+          selectedDateOfBirth.value ??
           DateTime(now.year - 18, now.month, now.day),
       firstDate: DateTime(1900),
       lastDate: now,
@@ -314,7 +304,7 @@ class Profiledetailscontroller extends GetxController {
 
   void _setDateOfBirthText(DateTime date) {
     dateOfBirthController.text =
-    '${date.day.toString().padLeft(2, '0')}/'
+        '${date.day.toString().padLeft(2, '0')}/'
         '${date.month.toString().padLeft(2, '0')}/'
         '${date.year}';
   }
@@ -365,10 +355,9 @@ class Profiledetailscontroller extends GetxController {
 
       final response = Map<String, dynamic>.from(result.data as Map);
 
-      final returnedUrl = (response['profilePhotoUrl'] ??
-          response['secureUrl'] ??
-          '')
-          .toString();
+      final returnedUrl =
+          (response['profilePhotoUrl'] ?? response['secureUrl'] ?? '')
+              .toString();
 
       if (returnedUrl.isNotEmpty) {
         profileImageUrl.value = returnedUrl;
@@ -421,8 +410,7 @@ class Profiledetailscontroller extends GetxController {
 
     try {
       // Save Shopify customer fields and Firestore date of birth.
-      final updateCallable =
-      _functions.httpsCallable('updateCustomerProfile');
+      final updateCallable = _functions.httpsCallable('updateCustomerProfile');
 
       await updateCallable.call({
         'firstName': firstName,
@@ -458,9 +446,7 @@ class Profiledetailscontroller extends GetxController {
   }
 
   void _showMessage(String title, String message) {
-    final isSuccess =
-        title == 'Photo removed' ||
-            title == 'Profile updated';
+    final isSuccess = title == 'Photo removed' || title == 'Profile updated';
 
     if (isSuccess) {
       AppSnackbar.success(message);
@@ -468,6 +454,7 @@ class Profiledetailscontroller extends GetxController {
       AppSnackbar.error(message);
     }
   }
+
   @override
   void onClose() {
     firstNameController.dispose();

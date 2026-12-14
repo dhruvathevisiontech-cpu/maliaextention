@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/HomemainScreen/viewcart/controller/vi
 class Viewcartbinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Viewcartcontroller>(
-      Viewcartcontroller(),
-    );
+    Get.put<Viewcartcontroller>(Viewcartcontroller());
   }
 }

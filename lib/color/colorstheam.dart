@@ -16,9 +16,9 @@ class Colorstheam {
   static const Color globalgrey = Color(0xFFE6E6E6);
   static const Color platinium = Color(0xFFEBEBEB);
   static const Color alabastergrey = Color(0xFFD9D9D9);
-  static const Color red  = Color(0xFFFF0000);
+  static const Color red = Color(0xFFFF0000);
   static const Color seagreen = Color(0xFF0C8548);
-  static const Color alabastergrey1 = Color(0xFFE8E8E8) ;
+  static const Color alabastergrey1 = Color(0xFFE8E8E8);
   static const Color parchment = Color(0xFFF5F3F0);
   static const Color charcol = Color(0xFF555555);
   static const Color dimgrey1 = Color(0xFF666666);
@@ -38,4 +38,5 @@ class Colorstheam {
   static const Color warningColor = Color(0xFFF59E0B);
   // Help / Info
   static const Color infoColor = Color(0xFF3B82F6);
+  static const String GoogleApiKey = "AIzaSyBgDZNecU491apKnCo-9Lg7ju-F07KgSaw";
 }

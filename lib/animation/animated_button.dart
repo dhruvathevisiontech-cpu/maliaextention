@@ -4,11 +4,7 @@ import 'package:flutter/services.dart';
 class AnimatedButton extends StatefulWidget {
   final Widget child;
   final VoidCallback? onTap;
-  const AnimatedButton({
-    super.key,
-    required this.child,
-    this.onTap,
-  });
+  const AnimatedButton({super.key, required this.child, this.onTap});
 
   @override
   State<AnimatedButton> createState() => _AnimatedButtonState();
@@ -21,6 +17,7 @@ class _AnimatedButtonState extends State<AnimatedButton> {
       _isPressed = true;
     });
   }
+
   void _onTapUp(TapUpDetails details) {
     setState(() {
       _isPressed = false;
@@ -48,11 +45,7 @@ class _AnimatedButtonState extends State<AnimatedButton> {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 150),
           curve: Curves.easeOutCubic,
-          transform: Matrix4.translationValues(
-            0,
-            _isPressed ? 2 : 0,
-            0,
-          ),
+          transform: Matrix4.translationValues(0, _isPressed ? 2 : 0, 0),
           child: widget.child,
         ),
       ),

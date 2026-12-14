@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/Nointernet/controller/nointernetcontr
 class Nointernetbinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Nointernetcontroller>(
-      Nointernetcontroller(),
-    );
+    Get.put<Nointernetcontroller>(Nointernetcontroller());
   }
 }

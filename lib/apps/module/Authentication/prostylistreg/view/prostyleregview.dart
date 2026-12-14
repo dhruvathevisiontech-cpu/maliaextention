@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:get/get.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -12,703 +14,677 @@ import 'package:maliaextention/apps/routes/app_pages.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maliaextention/animation/animated_button.dart';
 import 'package:maliaextention/apps/module/Authentication/prostylistreg/controller/prostyleregcontroller.dart';
+
 class Prostyleregview extends GetView<Prostyleregcontroller> {
   Prostyleregview({super.key});
   @override
   Widget build(BuildContext context) {
     Size screensize = MediaQuery.of(context).size;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-        value: const SystemUiOverlayStyle(
-          statusBarColor: Colors.transparent,
-          statusBarIconBrightness: Brightness.dark,
-          statusBarBrightness: Brightness.light,
-        ),
-        child: PopScope(
-            canPop: false,
-            onPopInvokedWithResult: (didPop, result) {
-              if (didPop) return;
-              Get.offAllNamed(Routes.ACCOUNTOPTION);
-            },
-            child: Scaffold(
-              backgroundColor: Colorstheam.white,
-              appBar: AppBar(
-                backgroundColor: Colors.transparent,
-                surfaceTintColor: Colors.transparent,
-                systemOverlayStyle: const SystemUiOverlayStyle(
-                  statusBarColor: Colors.transparent,
-                  statusBarIconBrightness: Brightness.dark,
-                  statusBarBrightness: Brightness.light,
-                ),
-                bottom: PreferredSize(
-                  preferredSize: Size.fromHeight(1.h),
-                  child: Container(
-                    height: 1.h,
-                    width: double.infinity,
-                    color: Colorstheam.clusterwhite,
+      value: const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.dark,
+        statusBarBrightness: Brightness.light,
+      ),
+      child: PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, result) {
+          if (didPop) return;
+          Get.offAllNamed(Routes.ACCOUNTOPTION);
+        },
+        child: Scaffold(
+          backgroundColor: Colorstheam.white,
+          appBar: AppBar(
+            backgroundColor: Colors.transparent,
+            surfaceTintColor: Colors.transparent,
+            systemOverlayStyle: const SystemUiOverlayStyle(
+              statusBarColor: Colors.transparent,
+              statusBarIconBrightness: Brightness.dark,
+              statusBarBrightness: Brightness.light,
+            ),
+            elevation: 0,
+            centerTitle: true,
+            leading: Padding(
+              padding: EdgeInsets.only(left: screensize.width * 0.04),
+              child: InkWell(
+                hoverColor: Colors.transparent,
+                focusColor: Colors.transparent,
+                splashColor: Colors.transparent,
+                highlightColor: Colors.transparent,
+                borderRadius: BorderRadius.circular(100),
+                onTap: () {
+                  HapticFeedback.lightImpact();
+                  Get.offAllNamed(Routes.ACCOUNTOPTION);
+                },
+                child: Container(
+                  width: 40.h,
+                  height: 40.h,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colorstheam.black,
+                    border: Border.all(color: Colorstheam.black, width: 1.5),
                   ),
-                ),
-                elevation: 0,
-                centerTitle:true,
-                leading: Padding(
-                  padding: EdgeInsets.only(left: screensize.width * 0.04),
-                  child: InkWell(
-                    splashColor: Colors.transparent,
-                    highlightColor: Colors.transparent,
-                    hoverColor: Colors.transparent,
-                    focusColor: Colors.transparent,
-                    borderRadius: BorderRadius.circular(100),
-                    onTap: () {HapticFeedback.lightImpact();Get.offAllNamed(Routes.ACCOUNTOPTION);},
-                    child: Container(
-                      width: 40.h,
-                      height: 40.h,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Colorstheam.black,
-                        border: Border.all(color: Colorstheam.black, width: 1.5),
-                      ),
-                      child: Center(
-                        child: SvgPicture.asset("asset/svg/arrowleft.svg", width: 10.w, height: 10.h,),
-                      ),
+                  child: Center(
+                    child: SvgPicture.asset(
+                      "asset/svg/arrowleft.svg",
+                      width: 10.w,
+                      height: 10.h,
                     ),
                   ),
                 ),
               ),
-              body: Container(
-                width: double.infinity,
-                height: double.infinity,
-                child: SingleChildScrollView(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      SizedBox(height: screensize.height * 0.03),
-                      Padding(
-                        padding: EdgeInsets.only(left: screensize.width * 0.04),
-                        child: Text(
-                          Apptext.prostylistreg,
-                          style: TextStyle(
-                              fontSize: 30.sp,
-                              fontFamily: "Urbanist",
-                              fontWeight: FontWeight.bold,
-                              color: Colorstheam.nobelblack
-                          ),
-                        ),
+            ),
+          ),
+          body: Container(
+            width: double.infinity,
+            height: double.infinity,
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  SizedBox(height: screensize.height * 0.01),
+                  Padding(
+                    padding: EdgeInsets.only(left: screensize.width * 0.04),
+                    child: Text(
+                      Apptext.prostylistreg,
+                      style: TextStyle(
+                        fontSize: 30.sp,
+                        fontFamily: "Urbanist",
+                        fontWeight: FontWeight.bold,
+                        color: Colorstheam.nobelblack,
                       ),
-                      Padding(
-                        padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
-                        child: Text(
-                          Apptext.prosubtitle,
-                          style: TextStyle(
-                              fontSize: 16.sp,
-                              fontFamily: "DMSans",
-                              fontWeight: FontWeight.w400,
-                              color: Colorstheam.black
-                          ),
-                        ),
+                    ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.only(
+                      left: screensize.width * 0.04,
+                      right: screensize.width * 0.04,
+                    ),
+                    child: Text(
+                      Apptext.prosubtitle,
+                      style: TextStyle(
+                        fontSize: 16.sp,
+                        fontFamily: "Urbanist",
+                        fontWeight: FontWeight.w400,
+                        color: Colorstheam.black,
                       ),
-                      Form(
-                        key: controller.formKey,
-                        child: Column(
-                          children: <Widget>[
-                            SizedBox(height: screensize.height * 0.025),
-                            Padding(
-                                padding: EdgeInsets.only(left: screensize.width * 0.04),
-                                child: Align(
-                                  alignment: Alignment.topLeft,
-                                  child:  Text.rich(
-                                    TextSpan(
-                                      children: [
-                                        TextSpan(
-                                          text: 'First Name',
-                                          style: TextStyle(
-                                            fontSize: 14.sp,
-                                            fontFamily: 'DMSans',
-                                            color: Colorstheam.black,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                        TextSpan(
-                                          text: '*',
-                                          style: TextStyle(
-                                            fontSize: 14.sp,
-                                            fontFamily: 'DMSans',
-                                            color: Colorstheam.black,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                )
-                            ),
-                            Padding(
-                              padding: EdgeInsets.only(left: screensize.width * 0.04,top: screensize.height * 0.01,right: screensize.width * 0.04),
-                              child: Obx((){
-                                return Theme(
-                                  data: Theme.of(context).copyWith(
-                                    textSelectionTheme: TextSelectionThemeData(
-                                      cursorColor: Colorstheam.black,
-                                      selectionColor: Colorstheam.black.withValues(alpha: 0.3),
-                                      selectionHandleColor: Colorstheam.black,
-                                    ),
-                                  ),
-                                  child: TextFormField(
-                                    controller: controller.firstnamecontroller,
-                                    onChanged: controller.validateFirstnameLive,
-                                    validator: controller.validateFirstnameField,
-                                    cursorColor: Colorstheam.black,
-                                    selectionControls: Textselect(),
-                                    style: TextStyle(
-                                        fontSize: 14.sp,
-                                        fontFamily: "DMSans",
-                                        color: Colorstheam.black,
-                                        fontWeight: FontWeight.w600,
-                                    ),
-                                    decoration: InputDecoration(
-                                        errorText: controller.firstnameerror.value.isEmpty ? null : controller.firstnameerror.value,
-                                        suffixIcon: controller.firstnamecontroller.text.isEmpty ? null : Icon(
-                                          controller.isFirstnamevalid.value ? Icons.check_circle_outline : Icons.error_outline,
-                                          color: controller.isFirstnamevalid.value ? Colorstheam.green : Colorstheam.Racingred,
-                                        ),
-                                        prefixIconConstraints: BoxConstraints(minWidth: 0, minHeight: 0),
-                                        enabledBorder: OutlineInputBorder(
-                                          borderSide: BorderSide(
-                                            color: controller.firstnamecontroller.text.isEmpty ? Colorstheam.clusterwhite : controller.isFirstnamevalid.value ? Colorstheam.green : Colorstheam.Racingred,
-                                          ),
-                                        ),
-                                        focusedBorder: OutlineInputBorder(
-                                          borderSide: BorderSide(
-                                            color: controller.isFirstnamevalid.value ? Colorstheam.green : Colorstheam.black,
-                                          ),
-                                        ),
-                                        errorStyle: TextStyle(
-                                            fontSize: 14.sp,
-                                            fontFamily: "DMSans",
-                                            fontWeight: FontWeight.w600,
-                                            color: Colorstheam.Racingred
-                                        ),
-                                        errorBorder: OutlineInputBorder(
-                                          borderSide: BorderSide(color: Colorstheam.Racingred),
-                                        ),
-                                        focusedErrorBorder: OutlineInputBorder(
-                                          borderSide: BorderSide(color: Colorstheam.Racingred),
-                                        ),
-                                        filled: true,
-                                        fillColor: Colorstheam.white
-                                    ),
-                                  ),
-                                );
-                              })
-                            ),
-                            SizedBox(height: screensize.height * 0.025),
-                            Padding(
-                                padding: EdgeInsets.only(left: screensize.width * 0.04),
-                                child: Align(
-                                  alignment: Alignment.topLeft,
-                                  child:  Text.rich(
-                                    TextSpan(
-                                      children: [
-                                        TextSpan(
-                                          text: 'Last Name',
-                                          style: TextStyle(
-                                            fontSize: 14.sp,
-                                            fontFamily: 'DMSans',
-                                            fontWeight: FontWeight.w600,
-                                            color: Colorstheam.nobelblack,
-                                          ),
-                                        ),
-                                        TextSpan(
-                                          text: '*',
-                                          style: TextStyle(
-                                            fontSize: 14.sp,
-                                            fontFamily: 'DMSans',
-                                            fontWeight: FontWeight.w600,
-                                            color: Colorstheam.nobelblack,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                )
-                            ),
-                            Padding(
-                                padding: EdgeInsets.only(left: screensize.width * 0.04,top: screensize.height * 0.01,right: screensize.width * 0.04),
-                                child: Obx((){
-                                  return Theme(
-                                    data: Theme.of(context).copyWith(
-                                      textSelectionTheme: TextSelectionThemeData(
-                                        cursorColor: Colorstheam.black,
-                                        selectionColor: Colorstheam.black.withValues(alpha: 0.3),
-                                        selectionHandleColor: Colorstheam.black,
-                                      ),
-                                    ),
-                                    child: TextFormField(
-                                      controller: controller.lastnamecontroller,
-                                      onChanged: controller.validatelastnameLive,
-                                      validator: controller.validateLastnameField,
-                                      cursorColor: Colorstheam.black,
-                                      selectionControls: Textselect(),
-                                      style: TextStyle(
-                                          fontSize: 14.sp,
-                                          fontFamily: "DMSans",
-                                          color: Colorstheam.black,
-                                          fontWeight: FontWeight.w600,
-                                      ),
-                                      decoration: InputDecoration(
-                                          errorText: controller.lastnameerror.value.isEmpty ? null : controller.lastnameerror.value,
-                                          suffixIcon: controller.lastnamecontroller.text.isEmpty ? null : Icon(
-                                            controller.isLastnamevalid.value ? Icons.check_circle_outline : Icons.error_outline,
-                                            color: controller.isLastnamevalid.value ? Colorstheam.green : Colorstheam.Racingred,
-                                          ),
-                                          prefixIconConstraints: BoxConstraints(minWidth: 0, minHeight: 0,),
-                                          enabledBorder: OutlineInputBorder(
-                                            borderSide: BorderSide(
-                                              color: controller.lastnamecontroller.text.isEmpty ? Colorstheam.clusterwhite : controller.isLastnamevalid.value ? Colorstheam.green : Colorstheam.Racingred,
-                                            ),
-                                          ),
-                                          focusedBorder: OutlineInputBorder(
-                                            borderSide: BorderSide(
-                                              color: controller.isLastnamevalid.value ? Colorstheam.green : Colorstheam.black,
-                                            ),
-                                          ),
-                                          errorStyle: TextStyle(
-                                              fontSize: 14.sp,
-                                              fontFamily: "DMSans",
-                                              fontWeight: FontWeight.w600,
-                                              color: Colorstheam.Racingred
-                                          ),
-                                          errorBorder: OutlineInputBorder(
-                                            borderSide: BorderSide(color: Colorstheam.Racingred),
-                                          ),
-                                          focusedErrorBorder: OutlineInputBorder(
-                                            borderSide: BorderSide(color: Colorstheam.Racingred),
-                                          ),
-                                          filled: true,
-                                          fillColor: Colorstheam.white
-                                      ),
-                                    ),
-                                  );
-                                })
-                            ),
-                            SizedBox(height: screensize.height * 0.025),
-                            Padding(
-                                padding: EdgeInsets.only(left: screensize.width * 0.04),
-                                child: Align(
-                                  alignment: Alignment.topLeft,
-                                  child:  Text.rich(
-                                    TextSpan(
-                                      children: [
-                                        TextSpan(
-                                          text: 'Email',
-                                          style: TextStyle(
-                                            fontSize: 14.sp,
-                                            fontFamily: 'DMSans',
-                                            color: Colorstheam.black,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                        TextSpan(
-                                          text: '*',
-                                          style: TextStyle(
-                                            fontSize: 14.sp,
-                                            fontFamily: 'DMSans',
-                                            color: Colorstheam.black,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                )
-                            ),
-                            Padding(
-                                padding: EdgeInsets.only(left: screensize.width * 0.04,top: screensize.height * 0.01,right: screensize.width * 0.04),
-                                child: Obx((){
-                                  return Theme(
-                                    data: Theme.of(context).copyWith(
-                                      textSelectionTheme: TextSelectionThemeData(
-                                        cursorColor: Colorstheam.black,
-                                        selectionColor: Colorstheam.black.withValues(alpha: 0.3),
-                                        selectionHandleColor: Colorstheam.black,
-                                      ),
-                                    ),
-                                    child: TextFormField(
-                                      controller: controller.emailcontroller,
-                                      onChanged: controller.validateemailLive,
-                                      validator: controller.validateemailField,
-                                      cursorColor: Colorstheam.black,
-                                      selectionControls: Textselect(),
-                                      style: TextStyle(
-                                          fontSize: 14.sp,
-                                          fontFamily: "DMSans",
-                                          color: Colorstheam.black,
-                                          fontWeight: FontWeight.w600,
-                                      ),
-                                      decoration: InputDecoration(
-                                          hintText: "Enter your email",
-                                          hintStyle: TextStyle(
-                                            fontSize: 14.sp,
-                                            fontFamily: "DMSans",
-                                            fontWeight: FontWeight.w500,
-                                            color: Colorstheam.lightgrey
-                                          ),
-                                          errorText: controller.emailerror.value.isEmpty ? null : controller.emailerror.value,
-                                          suffixIcon: controller.emailcontroller.text.isEmpty ? null : Icon(controller.isemailvalid.value ? Icons.check_circle_outline : Icons.error_outline,
-                                            color: controller.isemailvalid.value ? Colorstheam.green : Colorstheam.Racingred,
-                                          ),
-                                          prefixIconConstraints: BoxConstraints(minWidth: 0, minHeight: 0),
-                                          enabledBorder: OutlineInputBorder(
-                                            borderSide: BorderSide(
-                                              color: controller.emailcontroller.text.isEmpty ? Colorstheam.clusterwhite : controller.isemailvalid.value ? Colorstheam.green : Colorstheam.Racingred,
-                                            ),
-                                          ),
-                                          focusedBorder: OutlineInputBorder(
-                                            borderSide: BorderSide(
-                                              color: controller.isemailvalid.value ? Colorstheam.green : Colorstheam.black,
-                                            ),
-                                          ),
-                                          errorStyle: TextStyle(
-                                              fontSize: 14.sp,
-                                              fontFamily: "DMSans",
-                                              fontWeight: FontWeight.w500,
-                                              color: Colorstheam.Racingred
-                                          ),
-                                          errorBorder: OutlineInputBorder(
-                                            borderSide: BorderSide(color: Colorstheam.Racingred),
-                                          ),
-                                          focusedErrorBorder: OutlineInputBorder(
-                                            borderSide: BorderSide(color: Colorstheam.Racingred),
-                                          ),
-                                          filled: true,
-                                          fillColor: Colorstheam.white
-                                      ),
-                                    ),
-                                  );
-                                })
-                            ),
-                            SizedBox(height: screensize.height * 0.025),
-                            Padding(
-                                padding: EdgeInsets.only(left: screensize.width * 0.04),
-                                child: Align(
-                                  alignment: Alignment.topLeft,
-                                  child:  Text.rich(
-                                    TextSpan(
-                                      children: [
-                                        TextSpan(
-                                          text: 'Phone Number',
-                                          style: TextStyle(
-                                            fontSize: 14.sp,
-                                            fontFamily: 'DMSans',
-                                            color: Colorstheam.black,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                        TextSpan(
-                                          text: '*',
-                                          style: TextStyle(
-                                            fontSize: 14.sp,
-                                            fontFamily: 'DMSans',
-                                            color: Colorstheam.black,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                )
-                            ),
-                            Padding(
-                              padding: EdgeInsets.only(
-                                left: screensize.width * 0.04,
-                                top: screensize.height * 0.01,
-                                right: screensize.width * 0.04,
-                              ),
-                              child: Obx(() {
-                                return Theme(
-                                  data: Theme.of(context).copyWith(
-                                    textSelectionTheme: TextSelectionThemeData(
-                                      cursorColor: Colorstheam.black,
-                                      selectionColor: Colorstheam.black.withValues(alpha: 0.3),
-                                      selectionHandleColor: Colorstheam.black,
-                                    ),
-                                  ),
-                                  child: TextFormField(
-                                    controller: controller.phonecontroller,
-                                    onChanged: controller.validatephoneLive,
-                                    validator: controller.validatephoneField,
-                                    cursorColor: Colorstheam.black,
-                                    selectionControls: Textselect(),
-                                    keyboardType: TextInputType.phone,
-                                    inputFormatters: [USPhoneNumberFormatter()],
+                    ),
+                  ),
+                  Form(
+                    key: controller.formKey,
+                    child: Column(
+                      children: <Widget>[
+                        SizedBox(height: screensize.height * 0.025),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: screensize.width * 0.04,
+                          ),
+                          child: Align(
+                            alignment: Alignment.topLeft,
+                            child: Text.rich(
+                              TextSpan(
+                                children: [
+                                  TextSpan(
+                                    text: 'First Name',
                                     style: TextStyle(
                                       fontSize: 14.sp,
-                                      fontFamily: "DMSans",
+                                      fontFamily: 'DMSans',
                                       color: Colorstheam.black,
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                    decoration: InputDecoration(
-                                      hintText: "(123) 456-7890",
-                                      hintStyle: TextStyle(
-                                        fontSize: 14.sp,
-                                        fontFamily: "DMSans",
-                                        fontWeight: FontWeight.w500,
-                                        color: Colorstheam.lightgrey,
-                                      ),
-                                      errorText: controller.phoneerror.value.isEmpty ? null : controller.phoneerror.value,
-                                      suffixIcon: controller.phonecontroller.text.isEmpty ? null : Icon(
-                                        controller.isphonevalid.value ? Icons.check_circle_outline : Icons.error_outline,
-                                        color: controller.isphonevalid.value ? Colorstheam.green : Colorstheam.Racingred,
-                                      ),
-                                      enabledBorder: OutlineInputBorder(
-                                        borderSide: BorderSide(
-                                          color: controller.phonecontroller.text.isEmpty ? Colorstheam.clusterwhite : controller.isphonevalid.value ? Colorstheam.green : Colorstheam.Racingred,
-                                        ),
-                                      ),
-                                      focusedBorder: OutlineInputBorder(
-                                        borderSide: BorderSide(
-                                          color: controller.isphonevalid.value ? Colorstheam.green : Colorstheam.black,
-                                        ),
-                                      ),
-                                      errorStyle: TextStyle(
-                                        fontSize: 14.sp,
-                                        fontFamily: "DMSans",
-                                        fontWeight: FontWeight.w500,
-                                        color: Colorstheam.Racingred,
-                                      ),
-                                      errorBorder: OutlineInputBorder(
-                                        borderSide: BorderSide(
-                                          color: Colorstheam.Racingred,
-                                        ),
-                                      ),
-                                      focusedErrorBorder: OutlineInputBorder(
-                                        borderSide: BorderSide(
-                                          color: Colorstheam.Racingred,
-                                        ),
-                                      ),
-                                      filled: true,
-                                      fillColor: Colorstheam.white,
+                                      fontWeight: FontWeight.w600,
                                     ),
                                   ),
-                                );
-                              }),
-                            ),
-                            SizedBox(height: screensize.height * 0.025),
-                            Padding(
-                                padding: EdgeInsets.only(left: screensize.width * 0.04),
-                                child: Align(
-                                  alignment: Alignment.topLeft,
-                                  child:  Text.rich(
-                                    TextSpan(
-                                      children: [
-                                        TextSpan(
-                                          text: 'Address',
-                                          style: TextStyle(
-                                            fontSize: 14.sp,
-                                            fontFamily: 'DMSans',
-                                            color: Colorstheam.black,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                        TextSpan(
-                                          text: '*',
-                                          style: TextStyle(
-                                            fontSize: 14.sp,
-                                            fontFamily: 'DMSans',
-                                            color: Colorstheam.black,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                      ],
+                                  TextSpan(
+                                    text: '*',
+                                    style: TextStyle(
+                                      fontSize: 14.sp,
+                                      fontFamily: 'DMSans',
+                                      color: Colorstheam.black,
+                                      fontWeight: FontWeight.w600,
                                     ),
                                   ),
-                                )
+                                ],
+                              ),
                             ),
-                            Padding(
-                              padding: EdgeInsets.only(left: screensize.width * 0.04,top: screensize.height * 0.01, right: screensize.width * 0.04),
-                              child: Obx(() {
-                                return Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: <Widget>[
-                                    TextFormField(
-                                      controller: controller.addresscontroller,
-                                      onChanged: controller.onAddressChanged,
-                                      validator: controller.validateaddressField,
-                                      cursorColor: Colorstheam.black,
-                                      keyboardType: TextInputType.streetAddress,
-                                      textCapitalization: TextCapitalization.words,
-                                      textInputAction: TextInputAction.next,
-                                      selectionControls: Textselect(),
-                                      style: TextStyle(
-                                        fontSize: 14.sp,
-                                        fontFamily: "DMSans",
-                                        color: Colorstheam.black,
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                      decoration: InputDecoration(
-                                        hintText: "Enter your address",
-                                        hintStyle: TextStyle(
-                                          fontSize: 14.sp,
-                                          fontFamily: "DMSans",
-                                          fontWeight: FontWeight.w500,
-                                          color: Colorstheam.lightgrey,
-                                        ),
-                                        errorText: controller.addresserror.value.isEmpty ? null : controller.addresserror.value,
-                                        suffixIcon: controller.addresscontroller.text.isEmpty ? null : Icon(
-                                          controller.isaddressvalid.value ? Icons.check_circle_outline: Icons.error_outline,
-                                          color: controller.isaddressvalid.value ? Colorstheam.green : Colorstheam.Racingred,
-                                        ),
-                                        errorStyle: TextStyle(
-                                          fontSize: 14.sp,
-                                          fontFamily: "DMSans",
-                                          fontWeight: FontWeight.w500,
-                                          color: Colorstheam.Racingred,
-                                        ),
-                                        enabledBorder: OutlineInputBorder(
-                                          borderRadius: BorderRadius.circular(7),
-                                          borderSide: BorderSide(
-                                            color: controller.addresscontroller.text.isEmpty ? Colorstheam.clusterwhite
-                                                : controller.isaddressvalid.value ? Colorstheam.green : Colorstheam.Racingred,
-                                          ),
-                                        ),
-                                        focusedBorder: OutlineInputBorder(
-                                          borderRadius: BorderRadius.circular(7),
-                                          borderSide: BorderSide(
-                                            color: controller.isaddressvalid.value ? Colorstheam.green : Colorstheam.black,
-                                          ),
-                                        ),
-                                        errorBorder: OutlineInputBorder(
-                                          borderRadius: BorderRadius.circular(7),
-                                          borderSide: BorderSide(
-                                            color: Colorstheam.Racingred,
-                                          ),
-                                        ),
-                                        focusedErrorBorder: OutlineInputBorder(
-                                          borderRadius: BorderRadius.circular(7),
-                                          borderSide: BorderSide(
-                                            color: Colorstheam.Racingred,
-                                          ),
-                                        ),
-                                        filled: true,
-                                        fillColor: Colorstheam.white,
-                                      ),
-                                    ),
-                                    if (controller.addressSuggestions.isNotEmpty)
-                                      Container(
-                                        margin: EdgeInsets.only(top: 4.h),
-                                        decoration: BoxDecoration(
-                                          color: Colorstheam.white,
-                                          borderRadius: BorderRadius.circular(7),
-                                          boxShadow: [
-                                            BoxShadow(
-                                              color: Colors.black.withValues(alpha: 0.08),
-                                              blurRadius: 8,
-                                              offset: const Offset(0, 3),
-                                            ),
-                                          ],
-                                        ),
-                                        child: ListView.builder(
-                                          shrinkWrap: true,
-                                          physics: const NeverScrollableScrollPhysics(),
-                                          itemCount: controller.addressSuggestions.length,
-                                          itemBuilder: (context, index) {
-                                            final suggestion =
-                                            controller.addressSuggestions[index];
-                                            return InkWell(
-                                              onTap: () {
-                                                controller.selectAddress(suggestion);
-                                              },
-                                              child: Padding(
-                                                padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
-                                                child: Row(
-                                                  children: <Widget>[
-                                                    Icon(
-                                                      Icons.location_on_outlined,
-                                                      size: 20.sp,
-                                                      color: Colorstheam.black,
-                                                    ),
-                                                    SizedBox(width: 10.w),
-                                                    Expanded(
-                                                      child: Column(
-                                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                                        children: <Widget>[
-                                                          Text(
-                                                            suggestion.address,
-                                                            style: TextStyle(
-                                                              fontSize: 14.sp,
-                                                              fontFamily: "Urbanist",
-                                                              color: Colorstheam.black,
-                                                              fontWeight: FontWeight.w600,
-                                                            ),
-                                                          ),
-                                                          SizedBox(height: 3.h),
-                                                          Text(
-                                                            "${suggestion.city}, ""${suggestion.state} ""${suggestion.zipCode}",
-                                                            style: TextStyle(
-                                                              fontSize: 12.sp,
-                                                              fontFamily: "Urbanist",
-                                                              fontWeight: FontWeight.w400,
-                                                              color: Colorstheam.lightgrey,
-                                                            ),
-                                                          ),
-                                                        ],
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            );
-                                          },
-                                        ),
-                                      ),
-                                  ],
-                                );
-                              }),
-                            ),
-                            SizedBox(height: screensize.height * 0.025),
-                            Padding(
-                                padding: EdgeInsets.only(left: screensize.width * 0.04),
-                                child: Align(
-                                  alignment: Alignment.topLeft,
-                                  child:  Text.rich(
-                                    TextSpan(
-                                      children: [
-                                        TextSpan(
-                                          text: 'City',
-                                          style: TextStyle(
-                                            fontSize: 14.sp,
-                                            fontFamily: 'DMSans',
-                                            color: Colorstheam.black,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                        TextSpan(
-                                          text: '*',
-                                          style: TextStyle(
-                                            fontSize: 14.sp,
-                                            fontFamily: 'DMSans',
-                                            color: Colorstheam.black,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                )
-                            ),
-                            Padding(
-                              padding: EdgeInsets.only(left: screensize.width * 0.04, top: screensize.height * 0.01, right: screensize.width * 0.04,),
-                              child: Theme(
-                                data: Theme.of(context).copyWith(
-                                  textSelectionTheme: TextSelectionThemeData(
-                                    cursorColor: Colorstheam.black,
-                                    selectionColor: Colorstheam.black.withValues(alpha: 0.3),
-                                    selectionHandleColor: Colorstheam.black,
-                                  ),
-                                ),
-                                child: TextFormField(
-                                  controller: controller.citycontroller,
-                                  readOnly: true,
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: screensize.width * 0.04,
+                            top: screensize.height * 0.01,
+                            right: screensize.width * 0.04,
+                          ),
+                          child: Obx(() {
+                            return Theme(
+                              data: Theme.of(context).copyWith(
+                                textSelectionTheme: TextSelectionThemeData(
                                   cursorColor: Colorstheam.black,
+                                  selectionColor: Colorstheam.black.withValues(
+                                    alpha: 0.3,
+                                  ),
+                                  selectionHandleColor: Colorstheam.black,
+                                ),
+                              ),
+                              child: TextFormField(
+                                controller: controller.firstnamecontroller,
+                                onChanged: controller.validateFirstnameLive,
+                                validator: controller.validateFirstnameField,
+                                cursorColor: Colorstheam.black,
+                                selectionControls: Textselect(),
+                                style: TextStyle(
+                                  fontSize: 14.sp,
+                                  fontFamily: "DMSans",
+                                  color: Colorstheam.black,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                                decoration: InputDecoration(
+                                  errorText:
+                                      controller.firstnameerror.value.isEmpty
+                                      ? null
+                                      : controller.firstnameerror.value,
+                                  suffixIcon:
+                                      controller
+                                          .firstnamecontroller
+                                          .text
+                                          .isEmpty
+                                      ? null
+                                      : Icon(
+                                          controller.isFirstnamevalid.value
+                                              ? Icons.check_circle_outline
+                                              : Icons.error_outline,
+                                          color:
+                                              controller.isFirstnamevalid.value
+                                              ? Colorstheam.green
+                                              : Colorstheam.Racingred,
+                                        ),
+                                  prefixIconConstraints: BoxConstraints(
+                                    minWidth: 0,
+                                    minHeight: 0,
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color:
+                                          controller
+                                              .firstnamecontroller
+                                              .text
+                                              .isEmpty
+                                          ? Colorstheam.clusterwhite
+                                          : controller.isFirstnamevalid.value
+                                          ? Colorstheam.green
+                                          : Colorstheam.Racingred,
+                                    ),
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: controller.isFirstnamevalid.value
+                                          ? Colorstheam.green
+                                          : Colorstheam.black,
+                                    ),
+                                  ),
+                                  errorStyle: TextStyle(
+                                    fontSize: 14.sp,
+                                    fontFamily: "DMSans",
+                                    fontWeight: FontWeight.w600,
+                                    color: Colorstheam.Racingred,
+                                  ),
+                                  errorBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: Colorstheam.Racingred,
+                                    ),
+                                  ),
+                                  focusedErrorBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: Colorstheam.Racingred,
+                                    ),
+                                  ),
+                                  filled: true,
+                                  fillColor: Colorstheam.white,
+                                ),
+                              ),
+                            );
+                          }),
+                        ),
+                        SizedBox(height: screensize.height * 0.025),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: screensize.width * 0.04,
+                          ),
+                          child: Align(
+                            alignment: Alignment.topLeft,
+                            child: Text.rich(
+                              TextSpan(
+                                children: [
+                                  TextSpan(
+                                    text: 'Last Name',
+                                    style: TextStyle(
+                                      fontSize: 14.sp,
+                                      fontFamily: 'DMSans',
+                                      fontWeight: FontWeight.w600,
+                                      color: Colorstheam.nobelblack,
+                                    ),
+                                  ),
+                                  TextSpan(
+                                    text: '*',
+                                    style: TextStyle(
+                                      fontSize: 14.sp,
+                                      fontFamily: 'DMSans',
+                                      fontWeight: FontWeight.w600,
+                                      color: Colorstheam.nobelblack,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: screensize.width * 0.04,
+                            top: screensize.height * 0.01,
+                            right: screensize.width * 0.04,
+                          ),
+                          child: Obx(() {
+                            return Theme(
+                              data: Theme.of(context).copyWith(
+                                textSelectionTheme: TextSelectionThemeData(
+                                  cursorColor: Colorstheam.black,
+                                  selectionColor: Colorstheam.black.withValues(
+                                    alpha: 0.3,
+                                  ),
+                                  selectionHandleColor: Colorstheam.black,
+                                ),
+                              ),
+                              child: TextFormField(
+                                controller: controller.lastnamecontroller,
+                                onChanged: controller.validatelastnameLive,
+                                validator: controller.validateLastnameField,
+                                cursorColor: Colorstheam.black,
+                                selectionControls: Textselect(),
+                                style: TextStyle(
+                                  fontSize: 14.sp,
+                                  fontFamily: "DMSans",
+                                  color: Colorstheam.black,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                                decoration: InputDecoration(
+                                  errorText:
+                                      controller.lastnameerror.value.isEmpty
+                                      ? null
+                                      : controller.lastnameerror.value,
+                                  suffixIcon:
+                                      controller.lastnamecontroller.text.isEmpty
+                                      ? null
+                                      : Icon(
+                                          controller.isLastnamevalid.value
+                                              ? Icons.check_circle_outline
+                                              : Icons.error_outline,
+                                          color:
+                                              controller.isLastnamevalid.value
+                                              ? Colorstheam.green
+                                              : Colorstheam.Racingred,
+                                        ),
+                                  prefixIconConstraints: BoxConstraints(
+                                    minWidth: 0,
+                                    minHeight: 0,
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color:
+                                          controller
+                                              .firstnamecontroller
+                                              .text
+                                              .isEmpty
+                                          ? Colorstheam.clusterwhite
+                                          : controller.isFirstnamevalid.value
+                                          ? Colorstheam.green
+                                          : Colorstheam.Racingred,
+                                    ),
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: controller.isFirstnamevalid.value
+                                          ? Colorstheam.green
+                                          : Colorstheam.black,
+                                    ),
+                                  ),
+                                  errorStyle: TextStyle(
+                                    fontSize: 14.sp,
+                                    fontFamily: "DMSans",
+                                    fontWeight: FontWeight.w600,
+                                    color: Colorstheam.Racingred,
+                                  ),
+                                  errorBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: Colorstheam.Racingred,
+                                    ),
+                                  ),
+                                  focusedErrorBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: Colorstheam.Racingred,
+                                    ),
+                                  ),
+                                  filled: true,
+                                  fillColor: Colorstheam.white,
+                                ),
+                              ),
+                            );
+                          }),
+                        ),
+                        SizedBox(height: screensize.height * 0.025),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: screensize.width * 0.04,
+                          ),
+                          child: Align(
+                            alignment: Alignment.topLeft,
+                            child: Text.rich(
+                              TextSpan(
+                                children: [
+                                  TextSpan(
+                                    text: 'Email',
+                                    style: TextStyle(
+                                      fontSize: 14.sp,
+                                      fontFamily: 'DMSans',
+                                      color: Colorstheam.black,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                  TextSpan(
+                                    text: '*',
+                                    style: TextStyle(
+                                      fontSize: 14.sp,
+                                      fontFamily: 'DMSans',
+                                      color: Colorstheam.black,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: screensize.width * 0.04,
+                            top: screensize.height * 0.01,
+                            right: screensize.width * 0.04,
+                          ),
+                          child: Obx(() {
+                            return Theme(
+                              data: Theme.of(context).copyWith(
+                                textSelectionTheme: TextSelectionThemeData(
+                                  cursorColor: Colorstheam.black,
+                                  selectionColor: Colorstheam.black.withValues(
+                                    alpha: 0.3,
+                                  ),
+                                  selectionHandleColor: Colorstheam.black,
+                                ),
+                              ),
+                              child: TextFormField(
+                                controller: controller.emailcontroller,
+                                onChanged: controller.validateemailLive,
+                                validator: controller.validateemailField,
+                                cursorColor: Colorstheam.black,
+                                selectionControls: Textselect(),
+                                style: TextStyle(
+                                  fontSize: 14.sp,
+                                  fontFamily: "DMSans",
+                                  color: Colorstheam.black,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                                decoration: InputDecoration(
+                                  hintText: "Enter your email",
+                                  hintStyle: TextStyle(
+                                    fontSize: 14.sp,
+                                    fontFamily: "DMSans",
+                                    fontWeight: FontWeight.w500,
+                                    color: Colorstheam.lightgrey,
+                                  ),
+                                  errorText: controller.emailerror.value.isEmpty
+                                      ? null
+                                      : controller.emailerror.value,
+                                  suffixIcon:
+                                      controller.emailcontroller.text.isEmpty
+                                      ? null
+                                      : Icon(
+                                          controller.isemailvalid.value
+                                              ? Icons.check_circle_outline
+                                              : Icons.error_outline,
+                                          color: controller.isemailvalid.value
+                                              ? Colorstheam.green
+                                              : Colorstheam.Racingred,
+                                        ),
+                                  prefixIconConstraints: BoxConstraints(
+                                    minWidth: 0,
+                                    minHeight: 0,
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color:
+                                          controller
+                                              .firstnamecontroller
+                                              .text
+                                              .isEmpty
+                                          ? Colorstheam.clusterwhite
+                                          : controller.isFirstnamevalid.value
+                                          ? Colorstheam.green
+                                          : Colorstheam.Racingred,
+                                    ),
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: controller.isFirstnamevalid.value
+                                          ? Colorstheam.green
+                                          : Colorstheam.black,
+                                    ),
+                                  ),
+                                  errorStyle: TextStyle(
+                                    fontSize: 14.sp,
+                                    fontFamily: "DMSans",
+                                    fontWeight: FontWeight.w600,
+                                    color: Colorstheam.Racingred,
+                                  ),
+                                  errorBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: Colorstheam.Racingred,
+                                    ),
+                                  ),
+                                  focusedErrorBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: Colorstheam.Racingred,
+                                    ),
+                                  ),
+                                  filled: true,
+                                  fillColor: Colorstheam.white,
+                                ),
+                              ),
+                            );
+                          }),
+                        ),
+                        SizedBox(height: screensize.height * 0.025),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: screensize.width * 0.04,
+                          ),
+                          child: Align(
+                            alignment: Alignment.topLeft,
+                            child: Text.rich(
+                              TextSpan(
+                                children: [
+                                  TextSpan(
+                                    text: 'Phone Number',
+                                    style: TextStyle(
+                                      fontSize: 14.sp,
+                                      fontFamily: 'DMSans',
+                                      color: Colorstheam.black,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                  TextSpan(
+                                    text: '*',
+                                    style: TextStyle(
+                                      fontSize: 14.sp,
+                                      fontFamily: 'DMSans',
+                                      color: Colorstheam.black,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: screensize.width * 0.04,
+                            top: screensize.height * 0.01,
+                            right: screensize.width * 0.04,
+                          ),
+                          child: Obx(() {
+                            return Theme(
+                              data: Theme.of(context).copyWith(
+                                textSelectionTheme: TextSelectionThemeData(
+                                  cursorColor: Colorstheam.black,
+                                  selectionColor: Colorstheam.black.withValues(
+                                    alpha: 0.3,
+                                  ),
+                                  selectionHandleColor: Colorstheam.black,
+                                ),
+                              ),
+                              child: TextFormField(
+                                controller: controller.phonecontroller,
+                                onChanged: controller.validatephoneLive,
+                                validator: controller.validatephoneField,
+                                cursorColor: Colorstheam.black,
+                                selectionControls: Textselect(),
+                                keyboardType: TextInputType.phone,
+                                inputFormatters: [USPhoneNumberFormatter()],
+                                style: TextStyle(
+                                  fontSize: 14.sp,
+                                  fontFamily: "DMSans",
+                                  color: Colorstheam.black,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                                decoration: InputDecoration(
+                                  hintText: "(123) 456-7890",
+                                  hintStyle: TextStyle(
+                                    fontSize: 14.sp,
+                                    fontFamily: "DMSans",
+                                    fontWeight: FontWeight.w500,
+                                    color: Colorstheam.lightgrey,
+                                  ),
+                                  errorText: controller.phoneerror.value.isEmpty
+                                      ? null
+                                      : controller.phoneerror.value,
+                                  suffixIcon:
+                                      controller.phonecontroller.text.isEmpty
+                                      ? null
+                                      : Icon(
+                                          controller.isphonevalid.value
+                                              ? Icons.check_circle_outline
+                                              : Icons.error_outline,
+                                          color: controller.isphonevalid.value
+                                              ? Colorstheam.green
+                                              : Colorstheam.Racingred,
+                                        ),
+                                  prefixIconConstraints: BoxConstraints(
+                                    minWidth: 0,
+                                    minHeight: 0,
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color:
+                                          controller
+                                              .firstnamecontroller
+                                              .text
+                                              .isEmpty
+                                          ? Colorstheam.clusterwhite
+                                          : controller.isFirstnamevalid.value
+                                          ? Colorstheam.green
+                                          : Colorstheam.Racingred,
+                                    ),
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: controller.isFirstnamevalid.value
+                                          ? Colorstheam.green
+                                          : Colorstheam.black,
+                                    ),
+                                  ),
+                                  errorStyle: TextStyle(
+                                    fontSize: 14.sp,
+                                    fontFamily: "DMSans",
+                                    fontWeight: FontWeight.w600,
+                                    color: Colorstheam.Racingred,
+                                  ),
+                                  errorBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: Colorstheam.Racingred,
+                                    ),
+                                  ),
+                                  focusedErrorBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: Colorstheam.Racingred,
+                                    ),
+                                  ),
+                                  filled: true,
+                                  fillColor: Colorstheam.white,
+                                ),
+                              ),
+                            );
+                          }),
+                        ),
+                        SizedBox(height: screensize.height * 0.025),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: screensize.width * 0.04,
+                          ),
+                          child: Align(
+                            alignment: Alignment.topLeft,
+                            child: Text.rich(
+                              TextSpan(
+                                children: [
+                                  TextSpan(
+                                    text: 'Address',
+                                    style: TextStyle(
+                                      fontSize: 14.sp,
+                                      fontFamily: 'DMSans',
+                                      color: Colorstheam.black,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                  TextSpan(
+                                    text: '*',
+                                    style: TextStyle(
+                                      fontSize: 14.sp,
+                                      fontFamily: 'DMSans',
+                                      color: Colorstheam.black,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: screensize.width * 0.04,
+                            top: screensize.height * 0.01,
+                            right: screensize.width * 0.04,
+                          ),
+                          child: Obx(() {
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: <Widget>[
+                                TextFormField(
+                                  controller: controller.addresscontroller,
+                                  onChanged: controller.onAddressChanged,
+                                  validator: controller.validateaddressField,
+                                  cursorColor: Colorstheam.black,
+                                  keyboardType: TextInputType.streetAddress,
+                                  textCapitalization: TextCapitalization.words,
+                                  textInputAction: TextInputAction.next,
                                   selectionControls: Textselect(),
                                   style: TextStyle(
                                     fontSize: 14.sp,
@@ -717,993 +693,1202 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                     fontWeight: FontWeight.w500,
                                   ),
                                   decoration: InputDecoration(
-                                    hintText: "City",
+                                    hintText: "Enter your address",
                                     hintStyle: TextStyle(
                                       fontSize: 14.sp,
                                       fontFamily: "DMSans",
                                       fontWeight: FontWeight.w500,
                                       color: Colorstheam.lightgrey,
                                     ),
-                                    suffixIcon: controller.citycontroller.text.isEmpty ? null : Icon(
-                                      Icons.check_circle_outline,
-                                      color: Colorstheam.green,
+                                    errorText:
+                                        controller.addresserror.value.isEmpty
+                                        ? null
+                                        : controller.addresserror.value,
+                                    suffixIcon:
+                                        controller
+                                            .addresscontroller
+                                            .text
+                                            .isEmpty
+                                        ? null
+                                        : Icon(
+                                            controller.isaddressvalid.value
+                                                ? Icons.check_circle_outline
+                                                : Icons.error_outline,
+                                            color:
+                                                controller.isaddressvalid.value
+                                                ? Colorstheam.green
+                                                : Colorstheam.Racingred,
+                                          ),
+                                    prefixIconConstraints: BoxConstraints(
+                                      minWidth: 0,
+                                      minHeight: 0,
+                                    ),
+                                    enabledBorder: OutlineInputBorder(
+                                      borderSide: BorderSide(
+                                        color:
+                                            controller
+                                                .firstnamecontroller
+                                                .text
+                                                .isEmpty
+                                            ? Colorstheam.clusterwhite
+                                            : controller.isFirstnamevalid.value
+                                            ? Colorstheam.green
+                                            : Colorstheam.Racingred,
+                                      ),
+                                    ),
+                                    focusedBorder: OutlineInputBorder(
+                                      borderSide: BorderSide(
+                                        color: controller.isFirstnamevalid.value
+                                            ? Colorstheam.green
+                                            : Colorstheam.black,
+                                      ),
                                     ),
                                     errorStyle: TextStyle(
                                       fontSize: 14.sp,
                                       fontFamily: "DMSans",
-                                      fontWeight: FontWeight.w500,
+                                      fontWeight: FontWeight.w600,
                                       color: Colorstheam.Racingred,
                                     ),
-                                    enabledBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(7),
-                                      borderSide: BorderSide(
-                                        color: controller.citycontroller.text.isEmpty ? Colorstheam.clusterwhite : Colorstheam.green,
-                                      ),
-                                    ),
-                                    focusedBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(7),
-                                      borderSide: BorderSide(
-                                        color: Colorstheam.green,
-                                      ),
-                                    ),
-                                    filled: true,
-                                    fillColor: Colorstheam.white,
-                                  ),
-                                ),
-                              )
-                            ),
-                            SizedBox(height: screensize.height * 0.025),
-                            Padding(
-                                padding: EdgeInsets.only(left: screensize.width * 0.04),
-                                child: Align(
-                                  alignment: Alignment.topLeft,
-                                  child:  Text.rich(
-                                    TextSpan(
-                                      children: [
-                                        TextSpan(
-                                          text: 'State',
-                                          style: TextStyle(
-                                            fontSize: 14.sp,
-                                            fontFamily: 'DMSans',
-                                            color: Colorstheam.black,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                        TextSpan(
-                                          text: '*',
-                                          style: TextStyle(
-                                            fontSize: 14.sp,
-                                            fontFamily: 'DMSans',
-                                            color: Colorstheam.black,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                )
-                            ),
-                            Padding(
-                              padding: EdgeInsets.only(left: screensize.width * 0.04, top: screensize.height * 0.01, right: screensize.width * 0.04),
-                              child: Obx(() {
-                                if (controller.isStateDropdown.value) {
-                                  return Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: <Widget>[
-                                      InkWell(
-                                        onTap: () {
-                                          controller.isStateMenuOpen.toggle();
-                                        },
-                                        borderRadius: BorderRadius.circular(7),
-                                        child: Container(
-                                          height: 55.h,
-                                          width: double.infinity,
-                                          padding: EdgeInsets.symmetric(horizontal: 14.w),
-                                          decoration: BoxDecoration(
-                                            color: Colorstheam.white,
-                                            borderRadius: BorderRadius.circular(7),
-                                            border: Border.all(
-                                              color: controller.selectedState.value.isEmpty ? Colorstheam.clusterwhite : Colorstheam.green,
-                                            ),
-                                          ),
-                                          child: Row(
-                                            children: <Widget>[
-                                              Expanded(
-                                                child: Text(
-                                                  controller.selectedState.value.isEmpty ? "Select ${controller.stateFieldTitle.value}" : controller.selectedState.value,
-                                                  overflow: TextOverflow.ellipsis,
-                                                  style: TextStyle(
-                                                    fontSize: 14.sp,
-                                                    fontFamily: "DMSans",
-                                                    fontWeight: FontWeight.w600,
-                                                    color: controller.selectedState.value.isEmpty ? Colorstheam.lightgrey : Colorstheam.black,
-                                                  ),
-                                                ),
-                                              ),
-                                              AnimatedRotation(
-                                                turns: controller.isStateMenuOpen.value ? 0.5 : 0,
-                                                duration: const Duration(milliseconds: 200,),
-                                                child: Icon(
-                                                  Icons.keyboard_arrow_down_rounded,
-                                                  color: Colorstheam.black,
-                                                  size: 24.sp,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                      if (controller.isStateMenuOpen.value)
-                                        Container(
-                                          width: double.infinity,
-                                          constraints: BoxConstraints(maxHeight: 300.h,),
-                                          margin: EdgeInsets.only(top: 4.h),
-                                          decoration: BoxDecoration(
-                                            color: Colorstheam.white,
-                                            borderRadius: BorderRadius.circular(7),
-                                            border: Border.all(
-                                              color: Colorstheam.clusterwhite,
-                                            ),
-                                            boxShadow: [
-                                              BoxShadow(
-                                                color: Colors.black.withValues(
-                                                  alpha: 0.08,
-                                                ),
-                                                blurRadius: 8,
-                                                offset: const Offset(0, 3),
-                                              ),
-                                            ],
-                                          ),
-                                          child: ListView.builder(
-                                            shrinkWrap: true,
-                                            padding: EdgeInsets.zero,
-                                            itemCount: controller.states.length,
-                                            itemBuilder: (context, index) {
-                                              final state = controller.states[index];
-                                              final bool isSelected = controller.selectedState.value == state;
-                                              return InkWell(
-                                                onTap: () {
-                                                  controller.selectState(state);
-                                                  controller.isStateMenuOpen.value = false;
-                                                },
-                                                child: Container(
-                                                  width: double.infinity,
-                                                  padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h,),
-                                                  decoration: BoxDecoration(
-                                                    color: isSelected ? Colorstheam.clusterwhite : Colorstheam.white,
-                                                  ),
-                                                  child: Text(
-                                                    state,
-                                                    style: TextStyle(
-                                                      fontSize: 14.sp,
-                                                      fontFamily: "DMSans",
-                                                      color: Colorstheam.black,
-                                                      fontWeight: FontWeight.w600,
-                                                    ),
-                                                  ),
-                                                ),
-                                              );
-                                            },
-                                          ),
-                                        ),
-                                    ],
-                                  );
-                                }
-                                return TextFormField(
-                                  controller: controller.statecontroller,
-                                  onChanged: (value) {controller.selectedState.value = value;},
-                                  selectionControls: Textselect(),
-                                  style: TextStyle(
-                                    fontSize: 14.sp,
-                                    fontFamily: "DMSans",
-                                    color: Colorstheam.black,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                  decoration: InputDecoration(
-                                    hintText: "Enter ${controller.stateFieldTitle.value}",
-                                    hintStyle: TextStyle(
-                                      fontSize: 14.sp,
-                                      fontFamily: "DMSans",
-                                      fontWeight: FontWeight.w500,
-                                      color: Colorstheam.lightgrey,
-                                    ),
-                                    filled: true,
-                                    fillColor: Colorstheam.white,
-                                    enabledBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(7),
-                                      borderSide: BorderSide(
-                                        color: controller.statecontroller.text.isEmpty ? Colorstheam.clusterwhite : Colorstheam.green,
-                                      ),
-                                    ),
-                                    focusedBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(7),
-                                      borderSide: BorderSide(
-                                        color: Colorstheam.black,
-                                      ),
-                                    ),
-                                  ),
-                                  validator: (value) {
-                                    if (value == null || value.trim().isEmpty) {
-                                      return "${controller.stateFieldTitle.value} is required";
-                                    }
-                                    return null;
-                                  },
-                                );
-                              }),
-                            ),
-                            SizedBox(height: screensize.height * 0.025),
-                            Padding(
-                                padding: EdgeInsets.only(left: screensize.width * 0.04),
-                                child: Align(
-                                  alignment: Alignment.topLeft,
-                                  child:  Text.rich(
-                                    TextSpan(
-                                      children: [
-                                        TextSpan(
-                                          text: 'Zip Code',
-                                          style: TextStyle(
-                                            fontSize: 14.sp,
-                                            fontFamily: 'DMSans',
-                                            color: Colorstheam.black,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                        TextSpan(
-                                          text: '*',
-                                          style: TextStyle(
-                                            fontSize: 14.sp,
-                                            fontFamily: 'DMSans',
-                                            color: Colorstheam.black,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                )
-                            ),
-                            Padding(
-                              padding: EdgeInsets.only(left: screensize.width * 0.04, top: screensize.height * 0.01, right: screensize.width * 0.04),
-                              child: Theme(
-                                data: Theme.of(context).copyWith(
-                                  textSelectionTheme: TextSelectionThemeData(
-                                    cursorColor: Colorstheam.black,
-                                    selectionColor: Colorstheam.black.withValues(alpha: 0.3),
-                                    selectionHandleColor: Colorstheam.black,
-                                  ),
-                                ),
-                                child: TextFormField(
-                                  controller: controller.zipcodecontroller,
-                                  keyboardType: TextInputType.number,
-                                  inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(5),],
-                                  cursorColor: Colorstheam.black,
-                                  selectionControls: Textselect(),
-                                  style: TextStyle(
-                                    fontSize: 14.sp,
-                                    fontFamily: "DMSans",
-                                    color: Colorstheam.black,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                  decoration: InputDecoration(
-                                    hintText: "ZIP Code",
-                                    hintStyle: TextStyle(
-                                      fontSize: 14.sp,
-                                      fontFamily: "DMSans",
-                                      fontWeight: FontWeight.w500,
-                                      color: Colorstheam.lightgrey,
-                                    ),
-                                    suffixIcon: controller.zipcodecontroller.text.isEmpty ? null : Icon(
-                                      Icons.check_circle_outline,
-                                      color: Colorstheam.green,
-                                    ),
-                                    enabledBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(7),
-                                      borderSide: BorderSide(
-                                        color: controller.zipcodecontroller.text.isEmpty ? Colorstheam.clusterwhite : Colorstheam.green,
-                                      ),
-                                    ),
-                                    focusedBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(7),
-                                      borderSide: BorderSide(
-                                        color: Colorstheam.black,
-                                      ),
-                                    ),
                                     errorBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(7),
                                       borderSide: BorderSide(
                                         color: Colorstheam.Racingred,
                                       ),
                                     ),
                                     focusedErrorBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(7),
                                       borderSide: BorderSide(
                                         color: Colorstheam.Racingred,
                                       ),
                                     ),
-                                    errorStyle: TextStyle(
-                                      fontSize: 14.sp,
-                                      fontFamily: "DMSans",
-                                      color: Colorstheam.Racingred,
-                                      fontWeight: FontWeight.w500,
-                                    ),
                                     filled: true,
                                     fillColor: Colorstheam.white,
                                   ),
-                                  validator: controller.validateZipcodeField,
                                 ),
-                              )
-                            ),
-                            SizedBox(height: screensize.height * 0.025),
-                            Padding(
-                                padding: EdgeInsets.only(left: screensize.width * 0.04),
-                                child: Align(
-                                  alignment: Alignment.topLeft,
-                                  child:  Text.rich(
-                                    TextSpan(
-                                      children: [
-                                        TextSpan(
-                                          text: 'Country',
-                                          style: TextStyle(
-                                            fontSize: 14.sp,
-                                            fontFamily: 'DMSans',
-                                            color: Colorstheam.black,
-                                            fontWeight: FontWeight.w600,
+                                if (controller.addressSuggestions.isNotEmpty)
+                                  Container(
+                                    margin: EdgeInsets.only(top: 4.h),
+                                    decoration: BoxDecoration(
+                                      color: Colorstheam.white,
+                                      borderRadius: BorderRadius.circular(7),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.black.withValues(
+                                            alpha: 0.08,
                                           ),
-                                        ),
-                                        TextSpan(
-                                          text: '*',
-                                          style: TextStyle(
-                                            fontSize: 14.sp,
-                                            fontFamily: 'DMSans',
-                                            color: Colorstheam.black,
-                                            fontWeight: FontWeight.w600,
-                                          ),
+                                          blurRadius: 8,
+                                          offset: const Offset(0, 3),
                                         ),
                                       ],
                                     ),
-                                  ),
-                                )
-                            ),
-                            Padding(
-                              padding: EdgeInsets.only(left: screensize.width * 0.04, top: screensize.height * 0.01, right: screensize.width * 0.04),
-                              child: Obx(() {
-                                return Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: <Widget>[
-                                    InkWell(
-                                      onTap: () {
-                                        controller.isCountryMenuOpen.toggle();
-                                      },
-                                      borderRadius: BorderRadius.circular(7),
-                                      child: Container(
-                                        height: 55.h,
-                                        width: double.infinity,
-                                        padding: EdgeInsets.symmetric(horizontal: 14.w,),
-                                        decoration: BoxDecoration(
-                                          color: Colorstheam.white,
-                                          borderRadius: BorderRadius.circular(7),
-                                          border: Border.all(
-                                            color: controller.selectedCountry.value.isEmpty ? Colorstheam.clusterwhite : Colorstheam.green,
-                                          ),
-                                        ),
-                                        child: Row(
-                                          children: <Widget>[
-                                            Expanded(
-                                              child: Text(
-                                                controller.selectedCountry.value.isEmpty ? "Select Country" : controller.selectedCountry.value,
-                                                overflow: TextOverflow.ellipsis,
-                                                style: TextStyle(
-                                                  fontSize: 14.sp,
-                                                  fontFamily: "DMSans",
-                                                  fontWeight: FontWeight.w500,
-                                                  color: controller.selectedCountry.value.isEmpty ? Colorstheam.lightgrey : Colorstheam.black,
-                                                ),
-                                              ),
-                                            ),
-                                            AnimatedRotation(
-                                              turns: controller.isCountryMenuOpen.value ? 0.5 : 0,
-                                              duration: const Duration(
-                                                milliseconds: 200,
-                                              ),
-                                              child: Icon(
-                                                Icons.keyboard_arrow_down_rounded,
-                                                color: Colorstheam.black,
-                                                size: 24.sp,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                    if (controller.isCountryMenuOpen.value)
-                                      Container(
-                                        width: double.infinity,
-                                        constraints: BoxConstraints(maxHeight: 300.h),
-                                        margin: EdgeInsets.only(top: 4.h),
-                                        decoration: BoxDecoration(
-                                          color: Colorstheam.white,
-                                          borderRadius: BorderRadius.circular(7),
-                                          border: Border.all(
-                                            color: Colorstheam.clusterwhite,
-                                          ),
-                                          boxShadow: [
-                                            BoxShadow(
-                                              color: Colors.black.withValues(
-                                                alpha: 0.08,
-                                              ),
-                                              blurRadius: 8,
-                                              offset: const Offset(0, 3),
-                                            ),
-                                          ],
-                                        ),
-                                        child: ListView.builder(
-                                          shrinkWrap: true,
-                                          padding: EdgeInsets.zero,
-                                          itemCount: controller.countryList.length,
-                                          itemBuilder: (context, index) {
-                                            final country = controller.countryList[index];
-                                            final bool isSelected = controller.selectedCountry.value == country;
-                                            return InkWell(
-                                              onTap: () {
-                                                controller.selectCountry(country);
-                                                controller.isCountryMenuOpen.value = false;
-                                              },
-                                              child: Container(
-                                                width: double.infinity,
-                                                padding: EdgeInsets.symmetric(
-                                                  horizontal: 14.w,
-                                                  vertical: 14.h,
-                                                ),
-                                                decoration: BoxDecoration(
-                                                  color: isSelected ? Colorstheam.clusterwhite : Colorstheam.white,
-                                                ),
-                                                child: Text(
-                                                  country,
-                                                  overflow: TextOverflow.ellipsis,
-                                                  style: TextStyle(
-                                                    fontSize: 14.sp,
-                                                    fontFamily: "DMSans",
-                                                    color: Colorstheam.black,
-                                                    fontWeight: FontWeight.w500,
-                                                  ),
-                                                ),
-                                              ),
+                                    child: ListView.builder(
+                                      shrinkWrap: true,
+                                      physics:
+                                          const NeverScrollableScrollPhysics(),
+                                      itemCount:
+                                          controller.addressSuggestions.length,
+                                      itemBuilder: (context, index) {
+                                        final suggestion = controller
+                                            .addressSuggestions[index];
+                                        return InkWell(
+                                          onTap: () {
+                                            controller.selectAddress(
+                                              suggestion,
                                             );
                                           },
-                                        ),
-                                      ),
-                                  ],
-                                );
-                              }),
-                            ),
-                            SizedBox(height: screensize.height * 0.025),
-                            Padding(
-                                padding: EdgeInsets.only(left: screensize.width * 0.04),
-                                child: Align(
-                                  alignment: Alignment.topLeft,
-                                  child:  Text.rich(
-                                    TextSpan(
-                                      children: [
-                                        TextSpan(
-                                          text: 'Cosmetology License Number',
-                                          style: TextStyle(
-                                            fontSize: 14.sp,
-                                            fontFamily: 'DMSans',
-                                            color: Colorstheam.black,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                        TextSpan(
-                                          text: '*',
-                                          style: TextStyle(
-                                            fontSize: 14.sp,
-                                            fontFamily: 'DMSans',
-                                            color: Colorstheam.black,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                )
-                            ),
-                            Padding(
-                                padding: EdgeInsets.only(left: screensize.width * 0.04,top: screensize.height * 0.01,right: screensize.width * 0.04),
-                                child: Obx((){
-                                  return Theme(
-                                    data: Theme.of(context).copyWith(
-                                      textSelectionTheme: TextSelectionThemeData(
-                                        cursorColor: Colorstheam.black,
-                                        selectionColor: Colorstheam.black.withValues(alpha: 0.3),
-                                        selectionHandleColor: Colorstheam.black,
-                                      ),
-                                    ),
-                                    child: TextFormField(
-                                      controller: controller.cosmetologylicensenumbercontroller,
-                                      onChanged: controller.validatecosmetologyLive,
-                                      validator: controller.validateCosmetologyField,
-                                      cursorColor: Colorstheam.black,
-                                      selectionControls: Textselect(),
-                                      style: TextStyle(
-                                          fontSize: 14.sp,
-                                          fontFamily: "DMSans",
-                                          color: Colorstheam.black,
-                                          fontWeight: FontWeight.w600,
-                                      ),
-                                      decoration: InputDecoration(
-                                          errorText: controller.cosmetologyerror.value.isEmpty ? null : controller.cosmetologyerror.value,
-                                          suffixIcon: controller.cosmetologylicensenumbercontroller.text.isEmpty ? null : Icon(
-                                            controller.iscosmetologyvalid.value ? Icons.check_circle_outline : Icons.error_outline,
-                                            color: controller.iscosmetologyvalid.value ? Colorstheam.green : Colorstheam.Racingred,
-                                          ),
-                                          prefixIconConstraints: BoxConstraints(minWidth: 0, minHeight: 0),
-                                          enabledBorder: OutlineInputBorder(
-                                            borderSide: BorderSide(
-                                              color: controller.cosmetologylicensenumbercontroller.text.isEmpty ? Colorstheam.clusterwhite : controller.iscosmetologyvalid.value ? Colorstheam.green : Colorstheam.Racingred,
+                                          child: Padding(
+                                            padding: EdgeInsets.symmetric(
+                                              horizontal: 14.w,
+                                              vertical: 12.h,
                                             ),
-                                          ),
-                                          focusedBorder: OutlineInputBorder(
-                                            borderSide: BorderSide(
-                                              color: controller.iscosmetologyvalid.value ? Colorstheam.green : Colorstheam.black,
-                                            ),
-                                          ),
-                                          errorStyle: TextStyle(
-                                              fontSize: 14.sp,
-                                              fontFamily: "DMSans",
-                                              fontWeight: FontWeight.w600,
-                                              color: Colorstheam.Racingred
-                                          ),
-                                          errorBorder: OutlineInputBorder(
-                                            borderSide: BorderSide(color: Colorstheam.Racingred),
-                                          ),
-                                          focusedErrorBorder: OutlineInputBorder(
-                                            borderSide: BorderSide(color: Colorstheam.Racingred),
-                                          ),
-                                          filled: true,
-                                          fillColor: Colorstheam.white
-                                      ),
-                                    ),
-                                  );
-                                })
-                            ),
-                            SizedBox(height: screensize.height * 0.025),
-                            Padding(
-                                padding: EdgeInsets.only(left: screensize.width * 0.04),
-                                child: Align(
-                                  alignment: Alignment.topLeft,
-                                  child:  Text.rich(
-                                    TextSpan(
-                                      children: [
-                                        TextSpan(
-                                          text: 'State',
-                                          style: TextStyle(
-                                            fontSize: 14.sp,
-                                            fontFamily: 'DMSans',
-                                            color: Colorstheam.black,
-                                            fontWeight: FontWeight.w500,
-                                          ),
-                                        ),
-                                        TextSpan(
-                                          text: '*',
-                                          style: TextStyle(
-                                            fontSize: 14.sp,
-                                            fontFamily: 'DMSans',
-                                            color: Colorstheam.black,
-                                            fontWeight: FontWeight.w500,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                )
-                            ),
-                            Padding(
-                              padding: EdgeInsets.only(left: screensize.width * 0.04, top: screensize.height * 0.01, right: screensize.width * 0.04,),
-                              child: Obx(() {
-                                if (controller.isStateDropdown.value) {
-                                  return Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: <Widget>[
-                                      InkWell(
-                                        onTap: () {
-                                          controller.isStateMenuOpen.toggle();
-                                        },
-                                        borderRadius: BorderRadius.circular(7),
-                                        child: Container(
-                                          height: 55.h,
-                                          width: double.infinity,
-                                          padding: EdgeInsets.symmetric(horizontal: 14.w,),
-                                          decoration: BoxDecoration(
-                                            color: Colorstheam.white,
-                                            borderRadius: BorderRadius.circular(7),
-                                            border: Border.all(
-                                              color: controller.selectedState.value.isEmpty ? Colorstheam.clusterwhite : Colorstheam.green,
-                                            ),
-                                          ),
-                                          child: Row(
-                                            children: <Widget>[
-                                              Expanded(
-                                                child: Text(
-                                                  controller.selectedState.value.isEmpty ? "Select ${controller.stateFieldTitle.value}" : controller.selectedState.value,
-                                                  overflow: TextOverflow.ellipsis,
-                                                  style: TextStyle(
-                                                    fontSize: 14.sp,
-                                                    fontFamily: "DMSans",
-                                                    fontWeight: FontWeight.w500,
-                                                    color: controller.selectedState.value.isEmpty ? Colorstheam.lightgrey : Colorstheam.black,
-                                                  ),
-                                                ),
-                                              ),
-                                              AnimatedRotation(
-                                                turns: controller.isStateMenuOpen.value ? 0.5 : 0,
-                                                duration: const Duration(milliseconds: 200,),
-                                                child: Icon(
-                                                  Icons.keyboard_arrow_down_rounded,
+                                            child: Row(
+                                              children: <Widget>[
+                                                Icon(
+                                                  Icons.location_on_outlined,
+                                                  size: 20.sp,
                                                   color: Colorstheam.black,
-                                                  size: 24.sp,
                                                 ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                      if (controller.isStateMenuOpen.value)
-                                        Container(
-                                          width: double.infinity,
-                                          constraints: BoxConstraints(maxHeight: 300.h),
-                                          margin: EdgeInsets.only(top: 4.h,),
-                                          decoration: BoxDecoration(
-                                            color: Colorstheam.white,
-                                            borderRadius: BorderRadius.circular(7),
-                                            border: Border.all(
-                                              color: Colorstheam.clusterwhite,
+                                                SizedBox(width: 10.w),
+                                                Expanded(
+                                                  child: Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    children: <Widget>[
+                                                      Text(
+                                                        suggestion.address,
+                                                        style: TextStyle(
+                                                          fontSize: 14.sp,
+                                                          fontFamily:
+                                                              "Urbanist",
+                                                          color:
+                                                              Colorstheam.black,
+                                                          fontWeight:
+                                                              FontWeight.w600,
+                                                        ),
+                                                      ),
+                                                      SizedBox(height: 3.h),
+                                                      Text(
+                                                        suggestion
+                                                                .secondaryText
+                                                                .isNotEmpty
+                                                            ? suggestion
+                                                                  .secondaryText
+                                                            : "${suggestion.city}, ${suggestion.state} ${suggestion.zipCode}",
+                                                        style: TextStyle(
+                                                          fontSize: 12.sp,
+                                                          fontFamily:
+                                                              "Urbanist",
+                                                          fontWeight:
+                                                              FontWeight.w400,
+                                                          color: Colorstheam
+                                                              .lightgrey,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ],
                                             ),
-                                            boxShadow: [
-                                              BoxShadow(
-                                                color: Colors.black.withValues(alpha: 0.08,),
-                                                blurRadius: 8,
-                                                offset: const Offset(0, 3),
-                                              ),
-                                            ],
                                           ),
-                                          child: ListView.builder(
-                                            shrinkWrap: true,
-                                            padding: EdgeInsets.zero,
-                                            itemCount: controller.states.length,
-                                            itemBuilder: (context, index) {
-                                              final state = controller.states[index];
-                                              final bool isSelected = controller.selectedState.value == state;
-                                              return InkWell(
-                                                onTap: () {
-                                                  controller.selectState(state);
-                                                  controller.isStateMenuOpen.value = false;
-                                                },
-                                                child: Container(
-                                                  width: double.infinity,
-                                                  padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h,),
-                                                  decoration: BoxDecoration(
-                                                    color: isSelected ? Colorstheam.clusterwhite : Colorstheam.white,
-                                                  ),
-                                                  child: Text(
-                                                    state,
-                                                    style: TextStyle(
-                                                      fontSize: 14.sp,
-                                                      fontFamily: "DMSans",
-                                                      color: Colorstheam.black,
-                                                      fontWeight: FontWeight.w500,
-                                                    ),
-                                                  ),
-                                                ),
-                                              );
-                                            },
-                                          ),
-                                        ),
-                                    ],
-                                  );
-                                }
-                                return TextFormField(
-                                  controller: controller.statecontroller,
-                                  onChanged: (value) {controller.selectedState.value = value;},
-                                  selectionControls: Textselect(),
-                                  style: TextStyle(
-                                    fontSize: 14.sp,
-                                    fontWeight: FontWeight.w500,
-                                    fontFamily: "Roboto",
-                                    color: Colorstheam.black,
+                                        );
+                                      },
+                                    ),
                                   ),
-                                  decoration: InputDecoration(
-                                    hintText: "Enter ${controller.stateFieldTitle.value}",
-                                    hintStyle: TextStyle(
+                              ],
+                            );
+                          }),
+                        ),
+                        SizedBox(height: screensize.height * 0.025),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: screensize.width * 0.04,
+                          ),
+                          child: Align(
+                            alignment: Alignment.topLeft,
+                            child: Text.rich(
+                              TextSpan(
+                                children: [
+                                  TextSpan(
+                                    text: 'City',
+                                    style: TextStyle(
                                       fontSize: 14.sp,
-                                      fontFamily: "DMSans",
-                                      color: Colorstheam.lightgrey,
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                    filled: true,
-                                    fillColor: Colorstheam.white,
-                                    enabledBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(7),
-                                      borderSide: BorderSide(
-                                        color: controller.statecontroller.text.isEmpty ? Colorstheam.clusterwhite : Colorstheam.green,
-                                      ),
-                                    ),
-                                    focusedBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(7),
-                                      borderSide: BorderSide(
-                                        color: Colorstheam.black,
-                                      ),
+                                      fontFamily: 'DMSans',
+                                      color: Colorstheam.black,
+                                      fontWeight: FontWeight.w600,
                                     ),
                                   ),
-                                  validator: (value) {
-                                    if (value == null || value.trim().isEmpty) {
-                                      return "${controller.stateFieldTitle.value} is required";
-                                    }
-                                    return null;
-                                  },
-                                );
-                              }),
-                            ),
-                            SizedBox(height: screensize.height * 0.025),
-                            Padding(
-                                padding: EdgeInsets.only(left: screensize.width * 0.04),
-                                child: Align(
-                                  alignment: Alignment.topLeft,
-                                  child:  Text.rich(
-                                    TextSpan(
-                                      children: [
-                                        TextSpan(
-                                          text: 'Upload Cosmetology License',
-                                          style: TextStyle(
-                                            fontSize: 14.sp,
-                                            fontFamily: 'DMSans',
-                                            color: Colorstheam.black,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                        TextSpan(
-                                          text: '*',
-                                          style: TextStyle(
-                                            fontSize: 14.sp,
-                                            fontFamily: 'DMSans',
-                                            color: Colorstheam.black,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                      ],
+                                  TextSpan(
+                                    text: '*',
+                                    style: TextStyle(
+                                      fontSize: 14.sp,
+                                      fontFamily: 'DMSans',
+                                      color: Colorstheam.black,
+                                      fontWeight: FontWeight.w600,
                                     ),
                                   ),
-                                )
-                            ),
-                            Padding(
-                              padding: EdgeInsets.only(left: screensize.width * 0.04, top: screensize.height * 0.01, right: screensize.width * 0.04,),
-                              child: Obx(() {
-                                final file = controller.cosmetologyLicenseFile.value;
-                                return Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: <Widget>[
-                                    GestureDetector(
-                                      onTap: controller.pickCosmetologyLicense,
-                                      child: DottedBorder(
-                                        options: RectDottedBorderOptions(
-                                          color: controller.cosmetologyLicenseError.value.isEmpty ? Colorstheam.nobelblack : Colorstheam.Racingred,
-                                          strokeWidth: 1.5,
-                                          dashPattern: const [6, 4],
-                                        ),
-                                        child: Container(
-                                          width: double.infinity,
-                                          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 28.h,),
-                                          decoration: BoxDecoration(
-                                            color: Colorstheam.white,
-                                            borderRadius: BorderRadius.circular(8),
-                                          ),
-                                          child: Column(
-                                            children: <Widget>[
-                                              SvgPicture.asset(
-                                                  "asset/svg/arrowshape.svg",
-                                                  height: screensize.height * 0.035,
-                                                  width: screensize.width * 0.035,
-                                              ),
-                                              SizedBox(height: 12.h),
-                                              Text(
-                                                file == null ? "Drag and drop your license image here,\nor click to browse" : file.path!.split('/').last,
-                                                textAlign: TextAlign.center,
-                                                style: TextStyle(
-                                                  fontSize: 14.sp,
-                                                  fontFamily: "DMSans",
-                                                  color: Colorstheam.black,
-                                                  fontWeight: FontWeight.w600,
-                                                ),
-                                              ),
-                                              SizedBox(height: 8.h),
-                                              Text(
-                                                "JPG, PNG or PDF — Max 10 MB",
-                                                textAlign: TextAlign.center,
-                                                style: TextStyle(
-                                                  fontSize: 12.sp,
-                                                  fontFamily: "DMSans",
-                                                  fontWeight: FontWeight.w400,
-                                                  color: Colorstheam.lightgrey,
-                                                ),
-                                              ),
-                                              SizedBox(height: 16.h),
-                                              Container(
-                                                padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
-                                                decoration: BoxDecoration(
-                                                  color: Colorstheam.black,
-                                                  borderRadius: BorderRadius.circular(6),
-                                                ),
-                                                child: Text(
-                                                  file == null ? "Browse Files" : "Change File",
-                                                  style: TextStyle(
-                                                    fontSize: 14.sp,
-                                                    fontFamily: "DMSans",
-                                                    color: Colorstheam.white,
-                                                    fontWeight: FontWeight.w600,
-                                                  ),
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                    if (controller.cosmetologyLicenseError.value.isNotEmpty)
-                                      Padding(
-                                        padding: EdgeInsets.only(top: 6.h, left: 4.w,),
-                                        child: Text(
-                                          controller.cosmetologyLicenseError.value,
-                                          style: TextStyle(
-                                            fontSize: 12.sp,
-                                            fontFamily: "DMSans",
-                                            fontWeight: FontWeight.w500,
-                                            color: Colorstheam.Racingred,
-                                          ),
-                                        ),
-                                      ),
-                                  ],
-                                );
-                              })
-                            ),
-                            SizedBox(height: screensize.height * 0.025),
-                            Padding(
-                              padding: EdgeInsets.only(left: screensize.width * 0.04, top: screensize.height * 0.01, right: screensize.width * 0.04,),
-                              child: Container(
-                                decoration: BoxDecoration(color: Colorstheam.clusterwhite,),
-                                child: Padding(
-                                  padding: EdgeInsets.only(left: screensize.width * 0.04, top: screensize.height * 0.01, right: screensize.width * 0.04, bottom: screensize.height * 0.01),
-                                  child: Row(
-                                    crossAxisAlignment: CrossAxisAlignment.center,
-                                    children: <Widget>[
-                                      Icon(
-                                        Icons.error_outline,
-                                        size: 18.sp,
-                                        color: Colorstheam.nobelblack,
-                                      ),
-                                      SizedBox(width: screensize.width * 0.02),
-                                      Expanded(
-                                        child: Text(
-                                          "We verify all accounts manually — approval usually happens within 24 hours.",
-                                          style: TextStyle(
-                                            fontSize: 12.sp,
-                                            fontFamily: "DMSans",
-                                            fontWeight: FontWeight.w400,
-                                            color: Colorstheam.nobelblack,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
+                                ],
                               ),
                             ),
-                            SizedBox(height: screensize.height * 0.025),
-                            Padding(
-                              padding: EdgeInsets.only(left: screensize.width * 0.04, top: screensize.height * 0.01, right: screensize.width * 0.04,),
-                              child: Obx(() {
-                                return GestureDetector(
-                                  onTap: () {
-                                    HapticFeedback.lightImpact();
-                                    controller.isAccepted.toggle();
-                                  },
-                                  child: Row(
-                                    children: <Widget>[
-                                      AnimatedContainer(
-                                        duration: const Duration(milliseconds: 150),
-                                        width: 22.w,
-                                        height: 22.w,
-                                        decoration: BoxDecoration(
-                                          color: controller.isAccepted.value ? Colorstheam.nobelblack : Colorstheam.clusterwhite,
-                                          borderRadius: BorderRadius.circular(4),
-                                          border: Border.all(
-                                            color: controller.isAccepted.value ? Colorstheam.nobelblack : Colorstheam.clusterwhite,
-                                            width: 1.5,
-                                          ),
-                                        ),
-                                        child: controller.isAccepted.value ? Icon(
-                                          Icons.check,
-                                          size: 16.sp,
-                                          color: Colorstheam.clusterwhite,
-                                        ) : null,
-                                      ),
-                                      SizedBox(width: 10.w),
-                                      Expanded(
-                                        child: Text(
-                                          "I agree to receive SMS marketing messages. Message and data rates may apply.",
-                                          style: TextStyle(
-                                            fontSize: 14.sp,
-                                            fontFamily: "DMSans",
-                                            color: Colorstheam.black,
-                                            fontWeight: FontWeight.w400,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                );
-                              }),
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: screensize.width * 0.04,
+                            top: screensize.height * 0.01,
+                            right: screensize.width * 0.04,
+                          ),
+                          child: Theme(
+                            data: Theme.of(context).copyWith(
+                              textSelectionTheme: TextSelectionThemeData(
+                                cursorColor: Colorstheam.black,
+                                selectionColor: Colorstheam.black.withValues(
+                                  alpha: 0.3,
+                                ),
+                                selectionHandleColor: Colorstheam.black,
+                              ),
                             ),
-                            SizedBox(height: screensize.height * 0.001),
-                            Padding(
-                              padding: EdgeInsets.only(left: screensize.width * 0.04, top: screensize.height * 0.01, right: screensize.width * 0.04),
-                              child: Obx(() {
-                                return GestureDetector(
-                                  onTap: () {
-                                    HapticFeedback.lightImpact();
-                                    controller.isAccepted1.toggle();
-                                  },
-                                  child: Row(
-                                    children: <Widget>[
-                                      AnimatedContainer(
-                                        duration: const Duration(milliseconds: 150),
-                                        width: 22.w,
-                                        height: 22.w,
-                                        decoration: BoxDecoration(
-                                          color: controller.isAccepted1.value ? Colorstheam.nobelblack : Colorstheam.clusterwhite,
-                                          borderRadius: BorderRadius.circular(4),
-                                          border: Border.all(
-                                            color: controller.isAccepted1.value ? Colorstheam.nobelblack : Colorstheam.clusterwhite,
-                                            width: 1.5,
-                                          ),
-                                        ),
-                                        child: controller.isAccepted1.value ? Icon(
-                                          Icons.check,
-                                          size: 16.sp,
-                                          color: Colorstheam.clusterwhite,
-                                        ) : null,
+                            child: TextFormField(
+                              controller: controller.citycontroller,
+                              readOnly: true,
+                              validator: (value) {
+                                if (value == null || value.trim().isEmpty) {
+                                  controller.cityerror.value =
+                                      'Please select your city.';
+                                  controller.iscityvalid.value = false;
+                                  return 'Please select your city.';
+                                }
+
+                                controller.cityerror.value = '';
+                                controller.iscityvalid.value = true;
+                                return null;
+                              },
+                              cursorColor: Colorstheam.black,
+                              selectionControls: Textselect(),
+                              style: TextStyle(
+                                fontSize: 14.sp,
+                                fontFamily: "DMSans",
+                                color: Colorstheam.black,
+                                fontWeight: FontWeight.w500,
+                              ),
+                              decoration: InputDecoration(
+                                hintText: "City",
+                                hintStyle: TextStyle(
+                                  fontSize: 14.sp,
+                                  fontFamily: "DMSans",
+                                  fontWeight: FontWeight.w500,
+                                  color: Colorstheam.lightgrey,
+                                ),
+                                suffixIcon:
+                                    controller.citycontroller.text.isEmpty
+                                    ? null
+                                    : Icon(
+                                        Icons.check_circle_outline,
+                                        color: Colorstheam.green,
                                       ),
-                                      SizedBox(width: 10.w),
-                                      Expanded(
-                                        child: Text(
-                                          "I agree to receive email marketing communications.",
-                                          style: TextStyle(
-                                            fontSize: 14.sp,
-                                            fontFamily: "DMSans",
-                                            color: Colorstheam.black,
-                                            fontWeight: FontWeight.w400,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
+                                errorText: controller.cityerror.value.isEmpty
+                                    ? null
+                                    : controller.cityerror.value,
+                                prefixIconConstraints: BoxConstraints(
+                                  minWidth: 0,
+                                  minHeight: 0,
+                                ),
+                                enabledBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                    color:
+                                        controller
+                                            .firstnamecontroller
+                                            .text
+                                            .isEmpty
+                                        ? Colorstheam.clusterwhite
+                                        : controller.isFirstnamevalid.value
+                                        ? Colorstheam.green
+                                        : Colorstheam.Racingred,
                                   ),
-                                );
-                              }),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                    color: controller.isFirstnamevalid.value
+                                        ? Colorstheam.green
+                                        : Colorstheam.black,
+                                  ),
+                                ),
+                                errorStyle: TextStyle(
+                                  fontSize: 14.sp,
+                                  fontFamily: "DMSans",
+                                  fontWeight: FontWeight.w600,
+                                  color: Colorstheam.Racingred,
+                                ),
+                                errorBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                    color: Colorstheam.Racingred,
+                                  ),
+                                ),
+                                focusedErrorBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                    color: Colorstheam.Racingred,
+                                  ),
+                                ),
+                                filled: true,
+                                fillColor: Colorstheam.white,
+                              ),
                             ),
-                            SizedBox(height: screensize.height * 0.035),
-                            Padding(
-                                padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
-                                child: Obx((){
-                                  return AnimatedButton(
-                                    onTap: () {
-                                      if (controller.isLoading.value) return;
-                                      HapticFeedback.lightImpact();
-                                    },
+                          ),
+                        ),
+                        SizedBox(height: screensize.height * 0.025),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: screensize.width * 0.04,
+                          ),
+                          child: Align(
+                            alignment: Alignment.topLeft,
+                            child: Text.rich(
+                              TextSpan(
+                                children: [
+                                  TextSpan(
+                                    text: 'State',
+                                    style: TextStyle(
+                                      fontSize: 14.sp,
+                                      fontFamily: 'DMSans',
+                                      color: Colorstheam.black,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                  TextSpan(
+                                    text: '*',
+                                    style: TextStyle(
+                                      fontSize: 14.sp,
+                                      fontFamily: 'DMSans',
+                                      color: Colorstheam.black,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: screensize.width * 0.04,
+                            top: screensize.height * 0.01,
+                            right: screensize.width * 0.04,
+                          ),
+                          child: TextFormField(
+                            controller: controller.statecontroller,
+                            readOnly: true,
+                            selectionControls: Textselect(),
+                            style: TextStyle(
+                              fontSize: 14.sp,
+                              fontFamily: "DMSans",
+                              color: Colorstheam.black,
+                              fontWeight: FontWeight.w500,
+                            ),
+                            decoration: InputDecoration(
+                              hintText: "State / Province / Region",
+                              hintStyle: TextStyle(
+                                fontSize: 14.sp,
+                                fontFamily: "DMSans",
+                                fontWeight: FontWeight.w500,
+                                color: Colorstheam.lightgrey,
+                              ),
+                              suffixIcon:
+                                  controller.statecontroller.text.isEmpty
+                                  ? null
+                                  : Icon(
+                                      Icons.check_circle_outline,
+                                      color: Colorstheam.green,
+                                    ),
+                              prefixIconConstraints: BoxConstraints(
+                                minWidth: 0,
+                                minHeight: 0,
+                              ),
+                              enabledBorder: OutlineInputBorder(
+                                borderSide: BorderSide(
+                                  color:
+                                      controller
+                                          .firstnamecontroller
+                                          .text
+                                          .isEmpty
+                                      ? Colorstheam.clusterwhite
+                                      : controller.isFirstnamevalid.value
+                                      ? Colorstheam.green
+                                      : Colorstheam.Racingred,
+                                ),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderSide: BorderSide(
+                                  color: controller.isFirstnamevalid.value
+                                      ? Colorstheam.green
+                                      : Colorstheam.black,
+                                ),
+                              ),
+                              errorStyle: TextStyle(
+                                fontSize: 14.sp,
+                                fontFamily: "DMSans",
+                                fontWeight: FontWeight.w600,
+                                color: Colorstheam.Racingred,
+                              ),
+                              errorBorder: OutlineInputBorder(
+                                borderSide: BorderSide(
+                                  color: Colorstheam.Racingred,
+                                ),
+                              ),
+                              focusedErrorBorder: OutlineInputBorder(
+                                borderSide: BorderSide(
+                                  color: Colorstheam.Racingred,
+                                ),
+                              ),
+                              filled: true,
+                              fillColor: Colorstheam.white,
+                            ),
+                            validator: (value) {
+                              if (value == null || value.trim().isEmpty) {
+                                return "State / Province / Region is required";
+                              }
+                              return null;
+                            },
+                          ),
+                        ),
+                        SizedBox(height: screensize.height * 0.025),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: screensize.width * 0.04,
+                          ),
+                          child: Align(
+                            alignment: Alignment.topLeft,
+                            child: Text.rich(
+                              TextSpan(
+                                children: [
+                                  TextSpan(
+                                    text: 'Zip Code',
+                                    style: TextStyle(
+                                      fontSize: 14.sp,
+                                      fontFamily: 'DMSans',
+                                      color: Colorstheam.black,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                  TextSpan(
+                                    text: '*',
+                                    style: TextStyle(
+                                      fontSize: 14.sp,
+                                      fontFamily: 'DMSans',
+                                      color: Colorstheam.black,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: screensize.width * 0.04,
+                            top: screensize.height * 0.01,
+                            right: screensize.width * 0.04,
+                          ),
+                          child: Obx(
+                            () => Theme(
+                              data: Theme.of(context).copyWith(
+                                textSelectionTheme: TextSelectionThemeData(
+                                  cursorColor: Colorstheam.black,
+                                  selectionColor: Colorstheam.black.withValues(
+                                    alpha: 0.3,
+                                  ),
+                                  selectionHandleColor: Colorstheam.black,
+                                ),
+                              ),
+                              child: TextFormField(
+                                controller: controller.zipcodecontroller,
+                                keyboardType: TextInputType.number,
+                                inputFormatters: [
+                                  FilteringTextInputFormatter.digitsOnly,
+                                  LengthLimitingTextInputFormatter(9),
+                                ],
+                                cursorColor: Colorstheam.black,
+                                selectionControls: Textselect(),
+                                style: TextStyle(
+                                  fontSize: 14.sp,
+                                  fontFamily: "DMSans",
+                                  color: Colorstheam.black,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                                decoration: InputDecoration(
+                                  hintText: "ZIP Code",
+                                  hintStyle: TextStyle(
+                                    fontSize: 14.sp,
+                                    fontFamily: "DMSans",
+                                    fontWeight: FontWeight.w500,
+                                    color: Colorstheam.lightgrey,
+                                  ),
+                                  suffixIcon:
+                                      controller.zipcodecontroller.text.isEmpty
+                                      ? null
+                                      : Icon(
+                                          Icons.check_circle_outline,
+                                          color: controller.iszipcodevalid.value
+                                              ? Colorstheam.green
+                                              : Colorstheam.Racingred,
+                                        ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: controller.iszipcodevalid.value
+                                          ? Colorstheam.green
+                                          : Colorstheam.clusterwhite,
+                                    ),
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: controller.iszipcodevalid.value
+                                          ? Colorstheam.green
+                                          : Colorstheam.black,
+                                    ),
+                                  ),
+                                  errorStyle: TextStyle(
+                                    fontSize: 14.sp,
+                                    fontFamily: "DMSans",
+                                    fontWeight: FontWeight.w600,
+                                    color: Colorstheam.Racingred,
+                                  ),
+                                  errorBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: Colorstheam.Racingred,
+                                    ),
+                                  ),
+                                  focusedErrorBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: Colorstheam.Racingred,
+                                    ),
+                                  ),
+                                  filled: true,
+                                  fillColor: Colorstheam.white,
+                                ),
+                                validator: controller.validateZipcodeField,
+                                onChanged: controller.validateZipcodeLive,
+                              ),
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: screensize.height * 0.025),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: screensize.width * 0.04,
+                          ),
+                          child: Align(
+                            alignment: Alignment.topLeft,
+                            child: Text.rich(
+                              TextSpan(
+                                children: [
+                                  TextSpan(
+                                    text: 'Country',
+                                    style: TextStyle(
+                                      fontSize: 14.sp,
+                                      fontFamily: 'DMSans',
+                                      color: Colorstheam.black,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                  TextSpan(
+                                    text: '*',
+                                    style: TextStyle(
+                                      fontSize: 14.sp,
+                                      fontFamily: 'DMSans',
+                                      color: Colorstheam.black,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: screensize.width * 0.04,
+                            top: screensize.height * 0.01,
+                            right: screensize.width * 0.04,
+                          ),
+                          child: TextFormField(
+                            controller: controller.countrycontroller,
+                            readOnly: true,
+                            selectionControls: Textselect(),
+                            style: TextStyle(
+                              fontSize: 14.sp,
+                              fontFamily: "DMSans",
+                              color: Colorstheam.black,
+                              fontWeight: FontWeight.w500,
+                            ),
+                            decoration: InputDecoration(
+                              hintText: "Country",
+                              hintStyle: TextStyle(
+                                fontSize: 14.sp,
+                                fontFamily: "DMSans",
+                                fontWeight: FontWeight.w500,
+                                color: Colorstheam.lightgrey,
+                              ),
+                              suffixIcon:
+                                  controller.countrycontroller.text.isEmpty
+                                  ? null
+                                  : Icon(
+                                      Icons.check_circle_outline,
+                                      color: Colorstheam.green,
+                                    ),
+                              prefixIconConstraints: BoxConstraints(
+                                minWidth: 0,
+                                minHeight: 0,
+                              ),
+                              enabledBorder: OutlineInputBorder(
+                                borderSide: BorderSide(
+                                  color:
+                                      controller
+                                          .firstnamecontroller
+                                          .text
+                                          .isEmpty
+                                      ? Colorstheam.clusterwhite
+                                      : controller.isFirstnamevalid.value
+                                      ? Colorstheam.green
+                                      : Colorstheam.Racingred,
+                                ),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderSide: BorderSide(
+                                  color: controller.isFirstnamevalid.value
+                                      ? Colorstheam.green
+                                      : Colorstheam.black,
+                                ),
+                              ),
+                              errorStyle: TextStyle(
+                                fontSize: 14.sp,
+                                fontFamily: "DMSans",
+                                fontWeight: FontWeight.w600,
+                                color: Colorstheam.Racingred,
+                              ),
+                              errorBorder: OutlineInputBorder(
+                                borderSide: BorderSide(
+                                  color: Colorstheam.Racingred,
+                                ),
+                              ),
+                              focusedErrorBorder: OutlineInputBorder(
+                                borderSide: BorderSide(
+                                  color: Colorstheam.Racingred,
+                                ),
+                              ),
+                              filled: true,
+                              fillColor: Colorstheam.white,
+                            ),
+                            validator: (value) {
+                              if (value == null || value.trim().isEmpty) {
+                                return "Country is required";
+                              }
+                              return null;
+                            },
+                          ),
+                        ),
+                        SizedBox(height: screensize.height * 0.025),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: screensize.width * 0.04,
+                          ),
+                          child: Align(
+                            alignment: Alignment.topLeft,
+                            child: Text.rich(
+                              TextSpan(
+                                children: [
+                                  TextSpan(
+                                    text: 'Cosmetology License Number',
+                                    style: TextStyle(
+                                      fontSize: 14.sp,
+                                      fontFamily: 'DMSans',
+                                      color: Colorstheam.black,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                  TextSpan(
+                                    text: '*',
+                                    style: TextStyle(
+                                      fontSize: 14.sp,
+                                      fontFamily: 'DMSans',
+                                      color: Colorstheam.black,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: screensize.width * 0.04,
+                            top: screensize.height * 0.01,
+                            right: screensize.width * 0.04,
+                          ),
+                          child: Obx(() {
+                            return Theme(
+                              data: Theme.of(context).copyWith(
+                                textSelectionTheme: TextSelectionThemeData(
+                                  cursorColor: Colorstheam.black,
+                                  selectionColor: Colorstheam.black.withValues(
+                                    alpha: 0.3,
+                                  ),
+                                  selectionHandleColor: Colorstheam.black,
+                                ),
+                              ),
+                              child: TextFormField(
+                                controller: controller
+                                    .cosmetologylicensenumbercontroller,
+                                onChanged: controller.validatecosmetologyLive,
+                                validator: controller.validateCosmetologyField,
+                                cursorColor: Colorstheam.black,
+                                selectionControls: Textselect(),
+                                style: TextStyle(
+                                  fontSize: 14.sp,
+                                  fontFamily: "DMSans",
+                                  color: Colorstheam.black,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                                decoration: InputDecoration(
+                                  errorText:
+                                      controller.cosmetologyerror.value.isEmpty
+                                      ? null
+                                      : controller.cosmetologyerror.value,
+                                  suffixIcon:
+                                      controller
+                                          .cosmetologylicensenumbercontroller
+                                          .text
+                                          .isEmpty
+                                      ? null
+                                      : Icon(
+                                          controller.iscosmetologyvalid.value
+                                              ? Icons.check_circle_outline
+                                              : Icons.error_outline,
+                                          color:
+                                              controller
+                                                  .iscosmetologyvalid
+                                                  .value
+                                              ? Colorstheam.green
+                                              : Colorstheam.Racingred,
+                                        ),
+                                  prefixIconConstraints: BoxConstraints(
+                                    minWidth: 0,
+                                    minHeight: 0,
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color:
+                                          controller
+                                              .firstnamecontroller
+                                              .text
+                                              .isEmpty
+                                          ? Colorstheam.clusterwhite
+                                          : controller.isFirstnamevalid.value
+                                          ? Colorstheam.green
+                                          : Colorstheam.Racingred,
+                                    ),
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: controller.isFirstnamevalid.value
+                                          ? Colorstheam.green
+                                          : Colorstheam.black,
+                                    ),
+                                  ),
+                                  errorStyle: TextStyle(
+                                    fontSize: 14.sp,
+                                    fontFamily: "DMSans",
+                                    fontWeight: FontWeight.w600,
+                                    color: Colorstheam.Racingred,
+                                  ),
+                                  errorBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: Colorstheam.Racingred,
+                                    ),
+                                  ),
+                                  focusedErrorBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: Colorstheam.Racingred,
+                                    ),
+                                  ),
+                                  filled: true,
+                                  fillColor: Colorstheam.white,
+                                ),
+                              ),
+                            );
+                          }),
+                        ),
+                        SizedBox(height: screensize.height * 0.025),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: screensize.width * 0.04,
+                          ),
+                          child: Align(
+                            alignment: Alignment.topLeft,
+                            child: Text.rich(
+                              TextSpan(
+                                children: [
+                                  TextSpan(
+                                    text: 'Upload Cosmetology License',
+                                    style: TextStyle(
+                                      fontSize: 14.sp,
+                                      fontFamily: 'DMSans',
+                                      color: Colorstheam.black,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                  TextSpan(
+                                    text: '*',
+                                    style: TextStyle(
+                                      fontSize: 14.sp,
+                                      fontFamily: 'DMSans',
+                                      color: Colorstheam.black,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: screensize.width * 0.04,
+                            top: screensize.height * 0.01,
+                            right: screensize.width * 0.04,
+                          ),
+                          child: Obx(() {
+                            final file =
+                                controller.cosmetologyLicenseFile.value;
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: <Widget>[
+                                GestureDetector(
+                                  onTap: () {
+                                    debugPrint(
+                                      '[PRO STYLIST VIEW] License upload button tapped.',
+                                    );
+                                    controller.pickCosmetologyLicense();
+                                  },
+                                  child: DottedBorder(
+                                    options: RectDottedBorderOptions(
+                                      color:
+                                          controller
+                                              .cosmetologyLicenseError
+                                              .value
+                                              .isEmpty
+                                          ? Colorstheam.nobelblack
+                                          : Colorstheam.Racingred,
+                                      strokeWidth: 1.5,
+                                      dashPattern: const [6, 4],
+                                    ),
                                     child: Container(
-                                      height: 44.h,
-                                      decoration: BoxDecoration(color: Colorstheam.black,),
-                                      child: Center(
-                                        child: AnimatedSwitcher(
-                                          duration: const Duration(milliseconds: 250),
-                                          child: controller.isLoading.value ? Row(
+                                      width: double.infinity,
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 20.w,
+                                        vertical: 28.h,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: Colorstheam.white,
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: Column(
+                                        children: <Widget>[
+                                          SvgPicture.asset(
+                                            "asset/svg/arrowshape.svg",
+                                            height: screensize.height * 0.035,
+                                            width: screensize.width * 0.035,
+                                          ),
+                                          SizedBox(height: 12.h),
+                                          Text(
+                                            file == null
+                                                ? "Drag and drop your license image here,\nor click to browse"
+                                                : file.path!.split('/').last,
+                                            textAlign: TextAlign.center,
+                                            style: TextStyle(
+                                              fontSize: 14.sp,
+                                              fontFamily: "DMSans",
+                                              color: Colorstheam.black,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
+                                          SizedBox(height: 8.h),
+                                          Text(
+                                            "JPG, PNG or PDF — Max 10 MB",
+                                            textAlign: TextAlign.center,
+                                            style: TextStyle(
+                                              fontSize: 12.sp,
+                                              fontFamily: "DMSans",
+                                              fontWeight: FontWeight.w400,
+                                              color: Colorstheam.lightgrey,
+                                            ),
+                                          ),
+                                          SizedBox(height: 16.h),
+                                          Container(
+                                            padding: EdgeInsets.symmetric(
+                                              horizontal: 20.w,
+                                              vertical: 10.h,
+                                            ),
+                                            decoration: BoxDecoration(
+                                              color: Colorstheam.black,
+                                              borderRadius:
+                                                  BorderRadius.circular(6),
+                                            ),
+                                            child: Text(
+                                              file == null
+                                                  ? "Browse Files"
+                                                  : "Change File",
+                                              style: TextStyle(
+                                                fontSize: 14.sp,
+                                                fontFamily: "DMSans",
+                                                color: Colorstheam.white,
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                if (controller
+                                    .cosmetologyLicenseError
+                                    .value
+                                    .isNotEmpty)
+                                  Padding(
+                                    padding: EdgeInsets.only(
+                                      top: 6.h,
+                                      left: 4.w,
+                                    ),
+                                    child: Text(
+                                      controller.cosmetologyLicenseError.value,
+                                      style: TextStyle(
+                                        fontSize: 14.sp,
+                                        fontFamily: "DMSans",
+                                        fontWeight: FontWeight.w600,
+                                        color: Colorstheam.Racingred,
+                                      ),
+                                    ),
+                                  ),
+                              ],
+                            );
+                          }),
+                        ),
+                        SizedBox(height: screensize.height * 0.025),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: screensize.width * 0.04,
+                            top: screensize.height * 0.01,
+                            right: screensize.width * 0.04,
+                          ),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: Colorstheam.clusterwhite,
+                            ),
+                            child: Padding(
+                              padding: EdgeInsets.only(
+                                left: screensize.width * 0.04,
+                                top: screensize.height * 0.01,
+                                right: screensize.width * 0.04,
+                                bottom: screensize.height * 0.01,
+                              ),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: <Widget>[
+                                  Icon(
+                                    Icons.error_outline,
+                                    size: 18.sp,
+                                    color: Colorstheam.nobelblack,
+                                  ),
+                                  SizedBox(width: screensize.width * 0.02),
+                                  Expanded(
+                                    child: Text(
+                                      "We verify all accounts manually — approval usually happens within 24 hours.",
+                                      style: TextStyle(
+                                        fontSize: 12.sp,
+                                        fontFamily: "DMSans",
+                                        fontWeight: FontWeight.w400,
+                                        color: Colorstheam.nobelblack,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: screensize.height * 0.025),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: screensize.width * 0.04,
+                            top: screensize.height * 0.01,
+                            right: screensize.width * 0.04,
+                          ),
+                          child: Obx(() {
+                            return GestureDetector(
+                              onTap: () {
+                                HapticFeedback.lightImpact();
+                                controller.isAccepted.toggle();
+                              },
+                              child: Row(
+                                children: <Widget>[
+                                  AnimatedContainer(
+                                    duration: const Duration(milliseconds: 150),
+                                    width: 22.w,
+                                    height: 22.w,
+                                    decoration: BoxDecoration(
+                                      color: controller.isAccepted.value
+                                          ? Colorstheam.nobelblack
+                                          : Colorstheam.clusterwhite,
+                                      borderRadius: BorderRadius.circular(4),
+                                      border: Border.all(
+                                        color: controller.isAccepted.value
+                                            ? Colorstheam.nobelblack
+                                            : Colorstheam.clusterwhite,
+                                        width: 1.5,
+                                      ),
+                                    ),
+                                    child: controller.isAccepted.value
+                                        ? Icon(
+                                            Icons.check,
+                                            size: 16.sp,
+                                            color: Colorstheam.clusterwhite,
+                                          )
+                                        : null,
+                                  ),
+                                  SizedBox(width: 10.w),
+                                  Expanded(
+                                    child: Text(
+                                      "I agree to receive SMS marketing messages. Message and data rates may apply.",
+                                      style: TextStyle(
+                                        fontSize: 14.sp,
+                                        fontFamily: "DMSans",
+                                        color: Colorstheam.black,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          }),
+                        ),
+                        SizedBox(height: screensize.height * 0.001),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: screensize.width * 0.04,
+                            top: screensize.height * 0.01,
+                            right: screensize.width * 0.04,
+                          ),
+                          child: Obx(() {
+                            return GestureDetector(
+                              onTap: () {
+                                HapticFeedback.lightImpact();
+                                controller.isAccepted1.toggle();
+                              },
+                              child: Row(
+                                children: <Widget>[
+                                  AnimatedContainer(
+                                    duration: const Duration(milliseconds: 150),
+                                    width: 22.w,
+                                    height: 22.w,
+                                    decoration: BoxDecoration(
+                                      color: controller.isAccepted1.value
+                                          ? Colorstheam.nobelblack
+                                          : Colorstheam.clusterwhite,
+                                      borderRadius: BorderRadius.circular(4),
+                                      border: Border.all(
+                                        color: controller.isAccepted1.value
+                                            ? Colorstheam.nobelblack
+                                            : Colorstheam.clusterwhite,
+                                        width: 1.5,
+                                      ),
+                                    ),
+                                    child: controller.isAccepted1.value
+                                        ? Icon(
+                                            Icons.check,
+                                            size: 16.sp,
+                                            color: Colorstheam.clusterwhite,
+                                          )
+                                        : null,
+                                  ),
+                                  SizedBox(width: 10.w),
+                                  Expanded(
+                                    child: Text(
+                                      "I agree to receive email marketing communications.",
+                                      style: TextStyle(
+                                        fontSize: 14.sp,
+                                        fontFamily: "DMSans",
+                                        color: Colorstheam.black,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          }),
+                        ),
+                        SizedBox(height: screensize.height * 0.035),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: screensize.width * 0.04,
+                            right: screensize.width * 0.04,
+                          ),
+                          child: Obx(() {
+                            return AnimatedButton(
+                              onTap: () async {
+                                debugPrint(
+                                  '[PRO STYLIST VIEW] Submit button tapped.',
+                                );
+
+                                if (controller.isSubmitting.value) {
+                                  debugPrint(
+                                    '[PRO STYLIST VIEW] Submission already in progress. Ignoring tap.',
+                                  );
+                                  return;
+                                }
+
+                                HapticFeedback.lightImpact();
+
+                                debugPrint(
+                                  '[PRO STYLIST VIEW] Running form validation.',
+                                );
+
+                                // 1. Validate cosmetology license upload.
+                                final selectedLicense =
+                                    controller.cosmetologyLicenseFile.value;
+
+                                if (selectedLicense == null ||
+                                    selectedLicense.path == null ||
+                                    selectedLicense.path!.isEmpty) {
+                                  controller.cosmetologyLicenseError.value =
+                                      'Please upload your cosmetology license.';
+
+                                  debugPrint(
+                                    '[PRO STYLIST VIEW] Validation failed: '
+                                    'Cosmetology license not uploaded.',
+                                  );
+                                } else {
+                                  controller.cosmetologyLicenseError.value = '';
+                                }
+
+                                // 2. Validate all form fields.
+                                final isValid =
+                                    controller.formKey.currentState
+                                        ?.validate() ??
+                                    false;
+
+                                // 3. Stop submission only after checking both validations.
+                                if (!isValid ||
+                                    controller
+                                        .cosmetologyLicenseError
+                                        .value
+                                        .isNotEmpty) {
+                                  debugPrint(
+                                    '[PRO STYLIST VIEW] Form validation failed.',
+                                  );
+                                  return;
+                                }
+
+                                debugPrint(
+                                  '[PRO STYLIST VIEW] Form validation passed.',
+                                );
+                                debugPrint(
+                                  '[PRO STYLIST VIEW] Starting Firebase registration.',
+                                );
+
+                                try {
+                                  final result = await controller
+                                      .createFirebaseAccountAndUploadLicense();
+
+                                  if (result != null) {
+                                    debugPrint(
+                                      '[PRO STYLIST VIEW] Registration returned successfully.',
+                                    );
+                                  } else {
+                                    debugPrint(
+                                      '[PRO STYLIST VIEW] Registration returned null.',
+                                    );
+                                  }
+                                } catch (error, stackTrace) {
+                                  debugPrint(
+                                    '[PRO STYLIST VIEW] Registration UI error: $error',
+                                  );
+                                  debugPrintStack(stackTrace: stackTrace);
+                                }
+                              },
+                              child: Container(
+                                height: 44.h,
+                                decoration: BoxDecoration(
+                                  color: Colorstheam.black,
+                                ),
+                                child: Center(
+                                  child: AnimatedSwitcher(
+                                    duration: const Duration(milliseconds: 250),
+                                    child: controller.isLoading.value
+                                        ? Row(
                                             key: const ValueKey("loading"),
                                             mainAxisSize: MainAxisSize.min,
                                             children: <Widget>[
@@ -1712,79 +1897,156 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                                                 height: 18,
                                                 child: CircularProgressIndicator(
                                                   strokeWidth: 2.5,
-                                                  valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                                                  valueColor:
+                                                      AlwaysStoppedAnimation<
+                                                        Color
+                                                      >(Colors.white),
                                                 ),
                                               ),
                                               const SizedBox(width: 12),
                                               Text(
                                                 "Submit Application...",
                                                 style: TextStyle(
-                                                    fontSize: 16.sp,
-                                                    fontFamily: "DMSans",
-                                                    color: Colorstheam.white,
-                                                    fontWeight: FontWeight.bold,
+                                                  fontSize: 16.sp,
+                                                  fontFamily: "DMSans",
+                                                  color: Colorstheam.white,
+                                                  fontWeight: FontWeight.bold,
                                                 ),
                                               ),
                                             ],
-                                          ) : Text(
+                                          )
+                                        : Text(
                                             Apptext.submit,
                                             key: const ValueKey("submit"),
                                             style: TextStyle(
-                                                fontSize: 16.sp,
-                                                fontFamily: "DMSans",
-                                                color: Colorstheam.white,
-                                                fontWeight: FontWeight.bold,
+                                              fontSize: 16.sp,
+                                              fontFamily: "DMSans",
+                                              color: Colorstheam.white,
+                                              fontWeight: FontWeight.bold,
                                             ),
                                           ),
-                                        ),
-                                      ),
-                                    ),
-                                  );
-                                })
-                            ),
-                            SizedBox(height: screensize.height * 0.035),
-                            Padding(
-                              padding: EdgeInsets.only(top: 0,left: 0),
-                              child: Align(
-                                alignment: Alignment.center,
-                                child: RichText(
-                                  text: TextSpan(
-                                    text: "Have an account?",
-                                    style: TextStyle(
-                                        fontSize: 16.sp,
-                                        fontFamily: "DMSans",
-                                        color: Colorstheam.black,
-                                        fontWeight: FontWeight.w400,
-                                    ),
-                                    children: [
-                                      TextSpan(
-                                        text: " Sign in",
-                                        style: TextStyle(
-                                            fontSize: 16.sp,
-                                            fontFamily: "DMSans",
-                                            color: Colorstheam.black,
-                                            fontWeight: FontWeight.bold,
-                                        ),
-                                        recognizer: TapGestureRecognizer()
-                                          ..onTap = () {
-                                            Get.offAllNamed(Routes.LOGIN);
-                                          },
-                                      ),
-                                    ],
                                   ),
                                 ),
                               ),
+                            );
+                          }),
+                        ),
+                        SizedBox(height: screensize.height * 0.02),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: screensize.width * 0.04,
+                            right: screensize.width * 0.04,
+                          ),
+                          child: Row(
+                            children: <Widget>[
+                              Expanded(
+                                child: Divider(
+                                  color: Colorstheam.lightgrey,
+                                  thickness: 1,
+                                ),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                ),
+                                child: Text(
+                                  "Or Continue With",
+                                  style: TextStyle(
+                                    fontFamily: "DMSans",
+                                    fontWeight: FontWeight.w500,
+                                    color: Colorstheam.nobelblack,
+                                    fontSize: 14.sp,
+                                  ),
+                                ),
+                              ),
+                              Expanded(
+                                child: Divider(
+                                  color: Colorstheam.lightgrey,
+                                  thickness: 1,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(height: screensize.height * 0.02),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: <Widget>[
+                            GestureDetector(
+                              onTap: () {
+                                // if (loading || controller.isLoading.value) return;
+                                //
+                                // HapticFeedback.lightImpact();
+                                // controller.signUpWithGoogle();
+                              },
+                              child: SvgPicture.asset(
+                                "asset/svg/google.svg",
+                                height: 48.h,
+                                width: 48.w,
+                              ),
                             ),
-                            SizedBox(height: screensize.height * 0.035),
+
+                            if (Platform.isIOS) ...[
+                              SizedBox(width: 12.w),
+                              GestureDetector(
+                                onTap: () {
+                                  // if (loading || controller.isLoading.value) return;
+                                  //
+                                  // HapticFeedback.lightImpact();
+                                  // controller.signUpWithApple();
+                                },
+                                child: SvgPicture.asset(
+                                  "asset/svg/apple.svg",
+                                  height: 48.h,
+                                  width: 48.w,
+                                ),
+                              ),
+                            ],
                           ],
                         ),
-                      )
-                    ],
+                        SizedBox(height: screensize.height * 0.02),
+                        Padding(
+                          padding: EdgeInsets.only(top: 0, left: 0),
+                          child: Align(
+                            alignment: Alignment.center,
+                            child: RichText(
+                              text: TextSpan(
+                                text: "Have an account?",
+                                style: TextStyle(
+                                  fontSize: 16.sp,
+                                  fontFamily: "DMSans",
+                                  color: Colorstheam.black,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                                children: [
+                                  TextSpan(
+                                    text: " Sign in",
+                                    style: TextStyle(
+                                      fontSize: 16.sp,
+                                      fontFamily: "DMSans",
+                                      color: Colorstheam.black,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                    recognizer: TapGestureRecognizer()
+                                      ..onTap = () {
+                                        Get.offAllNamed(Routes.LOGIN);
+                                      },
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: screensize.height * 0.035),
+                      ],
+                    ),
                   ),
-                ),
+                ],
               ),
-            )
-        )
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

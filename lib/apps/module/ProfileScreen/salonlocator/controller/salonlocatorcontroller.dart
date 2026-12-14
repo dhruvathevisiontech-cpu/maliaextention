@@ -8,21 +8,23 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:maliaextention/color/colorstheam.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:flutter_cluster_manager_2/src/cluster.dart' as custom_cluster;
-import 'package:flutter_cluster_manager_2/src/cluster_item.dart' as custom_cluster;
-import 'package:flutter_cluster_manager_2/src/cluster_manager.dart' as custom_cluster;
+import 'package:flutter_cluster_manager_2/src/cluster_item.dart'
+    as custom_cluster;
+import 'package:flutter_cluster_manager_2/src/cluster_manager.dart'
+    as custom_cluster;
+
 class SalonClusterItem with custom_cluster.ClusterItem {
   final Map<String, dynamic> salon;
   final LatLng latLng;
-  SalonClusterItem({
-    required this.salon,
-    required this.latLng,
-  });
+  SalonClusterItem({required this.salon, required this.latLng});
   @override
   LatLng get location => latLng;
 }
+
 class Salonlocatorcontroller extends GetxController {
   final RxList<Map<String, dynamic>> salons = <Map<String, dynamic>>[].obs;
-  final RxList<Map<String, dynamic>> filteredSalons = <Map<String, dynamic>>[].obs;
+  final RxList<Map<String, dynamic>> filteredSalons =
+      <Map<String, dynamic>>[].obs;
   final RxSet<Marker> markers = <Marker>{}.obs;
   final RxBool hasLocationPermission = false.obs;
   final RxBool isGettingLocation = false.obs;
@@ -32,15 +34,20 @@ class Salonlocatorcontroller extends GetxController {
   final RxString searchQuery = ''.obs;
   GoogleMapController? mapController;
   custom_cluster.ClusterManager<SalonClusterItem>? clusterManager;
-  static const CameraPosition initialCameraPosition = CameraPosition(target: LatLng(39.8283, -98.5795), zoom: 4);
+  static const CameraPosition initialCameraPosition = CameraPosition(
+    target: LatLng(39.8283, -98.5795),
+    zoom: 4,
+  );
   @override
   void onInit() {
     super.onInit();
     loadSalons();
   }
+
   bool isSalonVisible(Map<String, dynamic> salon) {
     return salon['visible']?.toString().trim().toLowerCase() == 'yes';
   }
+
   Future<void> openSalonDirections(Map<String, dynamic> salon) async {
     try {
       final dynamic latitude = salon['latitude'] ?? salon['lat'];
@@ -63,18 +70,15 @@ class Salonlocatorcontroller extends GetxController {
       }
       final Uri googleMapsUrl = Uri.parse(
         'https://www.google.com/maps/dir/?api=1'
-            '&destination=$lat,$lng'
-            '&travelmode=driving',
+        '&destination=$lat,$lng'
+        '&travelmode=driving',
       );
       final bool launched = await launchUrl(
         googleMapsUrl,
         mode: LaunchMode.externalApplication,
       );
       if (!launched) {
-        Get.snackbar(
-          'Unable to Open Maps',
-          'Please try again.',
-        );
+        Get.snackbar('Unable to Open Maps', 'Please try again.');
       }
     } catch (e) {
       Get.snackbar(
@@ -83,6 +87,7 @@ class Salonlocatorcontroller extends GetxController {
       );
     }
   }
+
   Future<void> getCurrentLocation() async {
     if (isGettingLocation.value) return;
     try {
@@ -128,10 +133,7 @@ class Salonlocatorcontroller extends GetxController {
         await map.animateCamera(
           CameraUpdate.newCameraPosition(
             CameraPosition(
-              target: LatLng(
-                position.latitude,
-                position.longitude,
-              ),
+              target: LatLng(position.latitude, position.longitude),
               zoom: 11,
             ),
           ),
@@ -146,9 +148,10 @@ class Salonlocatorcontroller extends GetxController {
       isGettingLocation.value = false;
     }
   }
+
   bool hasValidCoordinates(Map<String, dynamic> salon) {
-    final double? lat = double.tryParse(salon['latitude']?.toString() ?? '',);
-    final double? lng = double.tryParse(salon['longitude']?.toString() ?? '',);
+    final double? lat = double.tryParse(salon['latitude']?.toString() ?? '');
+    final double? lng = double.tryParse(salon['longitude']?.toString() ?? '');
     return salon['geocoding_status'] == 'OK' &&
         lat != null &&
         lng != null &&
@@ -157,20 +160,26 @@ class Salonlocatorcontroller extends GetxController {
         lng >= -180 &&
         lng <= 180;
   }
+
   Future<void> loadSalons() async {
     try {
       isLoading.value = true;
-      final response = await rootBundle.loadString('asset/data/stockist-locations-geocoded.json',);
+      final response = await rootBundle.loadString(
+        'asset/data/stockist-locations-geocoded.json',
+      );
       final Map<String, dynamic> jsonData = jsonDecode(response);
       final List<dynamic> locations = jsonData['locations'] ?? [];
-      salons.assignAll(locations.map((item) => Map<String, dynamic>.from(item)).toList());
-      filteredSalons.assignAll(salons.where(isSalonVisible).toList(),);
+      salons.assignAll(
+        locations.map((item) => Map<String, dynamic>.from(item)).toList(),
+      );
+      filteredSalons.assignAll(salons.where(isSalonVisible).toList());
       initializeClusterManager();
     } catch (e, stackTrace) {
     } finally {
       isLoading.value = false;
     }
   }
+
   void initializeClusterManager() {
     final items = filteredSalons.where(hasValidCoordinates).map((salon) {
       return SalonClusterItem(
@@ -185,17 +194,7 @@ class Salonlocatorcontroller extends GetxController {
       items,
       updateClusterMarkers,
       markerBuilder: buildClusterMarker,
-      levels: const [
-        1,
-        4.25,
-        6.75,
-        8.25,
-        11.5,
-        14.5,
-        16,
-        16.5,
-        20,
-      ],
+      levels: const [1, 4.25, 6.75, 8.25, 11.5, 14.5, 16, 16.5, 20],
       extraPercent: 0.2,
       stopClusteringZoom: 17,
     );
@@ -203,13 +202,20 @@ class Salonlocatorcontroller extends GetxController {
       clusterManager?.updateMap();
     }
   }
+
   void updateClusterMarkers(Set<Marker> newMarkers) {
     markers.assignAll(newMarkers);
   }
-  Future<Marker> buildClusterMarker(custom_cluster.Cluster<SalonClusterItem> cluster) async {
+
+  Future<Marker> buildClusterMarker(
+    custom_cluster.Cluster<SalonClusterItem> cluster,
+  ) async {
     final bool isMultiple = cluster.isMultiple;
     final SalonClusterItem? item = isMultiple ? null : cluster.items.first;
-    final bool isSelected = item != null && selectedSalon.value?['stockist_id']?.toString() == item.salon['stockist_id']?.toString();
+    final bool isSelected =
+        item != null &&
+        selectedSalon.value?['stockist_id']?.toString() ==
+            item.salon['stockist_id']?.toString();
     return Marker(
       markerId: MarkerId(cluster.getId()),
       position: cluster.location,
@@ -224,10 +230,7 @@ class Salonlocatorcontroller extends GetxController {
           if (map != null) {
             map.animateCamera(
               CameraUpdate.newCameraPosition(
-                CameraPosition(
-                  target: cluster.location,
-                  zoom: 9,
-                ),
+                CameraPosition(target: cluster.location, zoom: 9),
               ),
             );
           }
@@ -235,19 +238,20 @@ class Salonlocatorcontroller extends GetxController {
           selectSalon(item.salon);
         }
       },
-      infoWindow: isMultiple ? InfoWindow(
-        title: '${cluster.count} salons',
-      ) : InfoWindow(
-        title: item?.salon['name']?.toString() ?? 'Salon',
-        snippet: [
-          item?.salon['city'],
-          item?.salon['state_province'],
-        ].where((value) =>
-          value != null && value.toString().trim().isNotEmpty,
-        ).join(', '),
-      ),
+      infoWindow: isMultiple
+          ? InfoWindow(title: '${cluster.count} salons')
+          : InfoWindow(
+              title: item?.salon['name']?.toString() ?? 'Salon',
+              snippet: [item?.salon['city'], item?.salon['state_province']]
+                  .where(
+                    (value) =>
+                        value != null && value.toString().trim().isNotEmpty,
+                  )
+                  .join(', '),
+            ),
     );
   }
+
   Future<BitmapDescriptor> createClusterIcon({
     required int count,
     required bool isCluster,
@@ -257,15 +261,9 @@ class Salonlocatorcontroller extends GetxController {
     final recorder = ui.PictureRecorder();
     final canvas = Canvas(recorder);
     final Paint circlePaint = Paint()
-      ..color = isSelected
-          ? Colorstheam.Racingred
-          : Colorstheam.nobelblack
+      ..color = isSelected ? Colorstheam.Racingred : Colorstheam.nobelblack
       ..style = PaintingStyle.fill;
-    canvas.drawCircle(
-      const Offset(size / 2, size / 2),
-      size / 2,
-      circlePaint,
-    );
+    canvas.drawCircle(const Offset(size / 2, size / 2), size / 2, circlePaint);
     if (isCluster) {
       final textPainter = TextPainter(
         text: TextSpan(
@@ -281,10 +279,7 @@ class Salonlocatorcontroller extends GetxController {
       textPainter.layout(maxWidth: size - 10);
       textPainter.paint(
         canvas,
-        Offset(
-          (size - textPainter.width) / 2,
-          (size - textPainter.height) / 2,
-        ),
+        Offset((size - textPainter.width) / 2, (size - textPainter.height) / 2),
       );
     } else {
       final textPainter = TextPainter(
@@ -301,27 +296,18 @@ class Salonlocatorcontroller extends GetxController {
       textPainter.layout();
       textPainter.paint(
         canvas,
-        Offset(
-          (size - textPainter.width) / 2,
-          (size - textPainter.height) / 2,
-        ),
+        Offset((size - textPainter.width) / 2, (size - textPainter.height) / 2),
       );
     }
     final picture = recorder.endRecording();
-    final image = await picture.toImage(
-      size.toInt(),
-      size.toInt(),
-    );
-    final bytes = await image.toByteData(
-      format: ui.ImageByteFormat.png,
-    );
+    final image = await picture.toImage(size.toInt(), size.toInt());
+    final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
     if (bytes == null) {
       return BitmapDescriptor.defaultMarker;
     }
-    return BitmapDescriptor.fromBytes(
-      bytes.buffer.asUint8List(),
-    );
+    return BitmapDescriptor.fromBytes(bytes.buffer.asUint8List());
   }
+
   Future<void> onMapCreated(GoogleMapController map) async {
     mapController = map;
     await clusterManager?.setMapId(map.mapId);
@@ -330,17 +316,21 @@ class Salonlocatorcontroller extends GetxController {
       focusSalon(salon);
     }
   }
+
   void onCameraMove(CameraPosition position) {
     clusterManager?.onCameraMove(position);
   }
+
   void onCameraIdle() {
     clusterManager?.updateMap();
   }
+
   void selectSalon(Map<String, dynamic> salon) {
     selectedSalon.value = salon;
     clusterManager?.updateMap();
     focusSalon(salon);
   }
+
   Future<void> focusSalon(Map<String, dynamic> salon) async {
     if (!hasValidCoordinates(salon)) return;
     final map = mapController;
@@ -349,17 +339,16 @@ class Salonlocatorcontroller extends GetxController {
     final lng = double.parse(salon['longitude'].toString());
     await map.animateCamera(
       CameraUpdate.newCameraPosition(
-        CameraPosition(
-          target: LatLng(lat, lng),
-          zoom: 14,
-        ),
+        CameraPosition(target: LatLng(lat, lng), zoom: 14),
       ),
     );
   }
+
   void clearSelectedSalon() {
     selectedSalon.value = null;
     clusterManager?.updateMap();
   }
+
   void searchSalons(String query) {
     searchQuery.value = query;
     String normalize(String value) {
@@ -369,6 +358,7 @@ class Salonlocatorcontroller extends GetxController {
           .trim()
           .replaceAll(RegExp(r'\s+'), ' ');
     }
+
     final search = normalize(query);
     final searchWords = search
         .split(' ')
@@ -377,19 +367,21 @@ class Salonlocatorcontroller extends GetxController {
     final results = salons.where((salon) {
       if (!isSalonVisible(salon)) return false;
       if (search.isEmpty) return true;
-      final searchableText = normalize([
-        salon['name'],
-        salon['address_line_1'],
-        salon['address_line_2'],
-        salon['city'],
-        salon['state_province'],
-        salon['postal_code'],
-        salon['country'],
-        salon['phone'],
-        salon['website'],
-        salon['website_url'],
-        salon['url'],
-      ].where((value) => value != null).join(' '));
+      final searchableText = normalize(
+        [
+          salon['name'],
+          salon['address_line_1'],
+          salon['address_line_2'],
+          salon['city'],
+          salon['state_province'],
+          salon['postal_code'],
+          salon['country'],
+          salon['phone'],
+          salon['website'],
+          salon['website_url'],
+          salon['url'],
+        ].where((value) => value != null).join(' '),
+      );
       return searchWords.every((word) => searchableText.contains(word));
     }).toList();
     filteredSalons.assignAll(results);
@@ -411,6 +403,7 @@ class Salonlocatorcontroller extends GetxController {
       focusSalon(matchingSalon);
     }
   }
+
   @override
   void onClose() {
     mapController = null;

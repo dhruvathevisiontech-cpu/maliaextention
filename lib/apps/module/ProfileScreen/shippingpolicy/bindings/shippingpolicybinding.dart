@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/ProfileScreen/shippingpolicy/controll
 class Shippingpolicybinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Shippingpolicycontroller>(
-      Shippingpolicycontroller(),
-    );
+    Get.put<Shippingpolicycontroller>(Shippingpolicycontroller());
   }
 }

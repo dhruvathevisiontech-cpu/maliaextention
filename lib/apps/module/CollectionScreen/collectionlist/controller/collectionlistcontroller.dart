@@ -6,10 +6,13 @@ import 'package:maliaextention/typo/appsnackbar.dart';
 import 'package:maliaextention/color/colorstheam.dart';
 import 'package:maliaextention/apps/module/shopify_collection_service.dart';
 import 'package:maliaextention/apps/module/WishlistScreen/wishlist/controller/wishlistcontroller.dart';
+
 class Collectionlistcontroller extends GetxController {
   final RxInt selectedSubCollection = 0.obs;
-  final RxList<Map<String, dynamic>> metaobjectCollections = <Map<String, dynamic>>[].obs;
-  final RxList<Map<String, dynamic>> subCollections = <Map<String, dynamic>>[].obs;
+  final RxList<Map<String, dynamic>> metaobjectCollections =
+      <Map<String, dynamic>>[].obs;
+  final RxList<Map<String, dynamic>> subCollections =
+      <Map<String, dynamic>>[].obs;
   final RxList<Map<String, String>> products = <Map<String, String>>[].obs;
   final RxList<Map<String, String>> allProducts = <Map<String, String>>[].obs;
   final RxBool isLoadingCollections = false.obs;
@@ -129,7 +132,9 @@ class Collectionlistcontroller extends GetxController {
     }
   }
 ''';
-  Future<List<Map<String, dynamic>>> _loadCollectionsByIds(List<String> ids,) async {
+  Future<List<Map<String, dynamic>>> _loadCollectionsByIds(
+    List<String> ids,
+  ) async {
     if (ids.isEmpty) return [];
     final data = await _shopifyRequest(
       _collectionsByIdsQuery,
@@ -145,18 +150,24 @@ class Collectionlistcontroller extends GetxController {
     }
     return result;
   }
+
   Future<Map<String, dynamic>> _shopifyRequest(
-      String query, {
-        Map<String, dynamic> variables = const {},
-      }) async {
-    return await ShopifyCollectionService.query(
+    String query, {
+    Map<String, dynamic> variables = const {},
+  }) async {
+    return await ShopifyCollectionService.query(query, variables: variables);
+  }
+
+  Future<Map<String, dynamic>> _shopifyTokenlessRequest(
+    String query, {
+    Map<String, dynamic> variables = const {},
+  }) async {
+    return await ShopifyCollectionService.queryTokenless(
       query,
       variables: variables,
     );
   }
-  Future<Map<String, dynamic>> _shopifyTokenlessRequest(String query, {Map<String, dynamic> variables = const {}}) async {
-    return await ShopifyCollectionService.queryTokenless(query, variables: variables);
-  }
+
   Map<String, dynamic> _fieldsByKey(dynamic rawFields) {
     final result = <String, dynamic>{};
     if (rawFields is! List) return result;
@@ -167,6 +178,7 @@ class Collectionlistcontroller extends GetxController {
     }
     return result;
   }
+
   Map<String, dynamic>? _collectionFromReference(dynamic reference) {
     if (reference is! Map<String, dynamic>) return null;
     final id = reference['id']?.toString() ?? '';
@@ -181,6 +193,7 @@ class Collectionlistcontroller extends GetxController {
           : '',
     };
   }
+
   Future<void> loadMetaobjectCollections() async {
     isLoadingCollections.value = true;
     errorMessage.value = '';
@@ -196,10 +209,16 @@ class Collectionlistcontroller extends GetxController {
         final sortField = fields['sort_order'];
         final collectionField = fields['collection'];
         final imageField = fields['image'];
-        final subcollectionsField = fields['subcollections'] ?? fields['Subcollections'];
-        final activeValue = activeField?['value']?.toString().toLowerCase().trim();
+        final subcollectionsField =
+            fields['subcollections'] ?? fields['Subcollections'];
+        final activeValue = activeField?['value']
+            ?.toString()
+            .toLowerCase()
+            .trim();
         if (activeValue == 'false') continue;
-        final linkedCollection = _collectionFromReference(collectionField?['reference']);
+        final linkedCollection = _collectionFromReference(
+          collectionField?['reference'],
+        );
         final imageReference = imageField?['reference'];
         String imageUrl = '';
         if (imageReference is Map<String, dynamic>) {
@@ -210,7 +229,8 @@ class Collectionlistcontroller extends GetxController {
             imageUrl = imageReference['url']?.toString() ?? '';
           }
         }
-        final referenceNodes = subcollectionsField?['references']?['nodes'] as List? ?? [];
+        final referenceNodes =
+            subcollectionsField?['references']?['nodes'] as List? ?? [];
         final children = <Map<String, dynamic>>[];
         for (final child in referenceNodes) {
           final parsed = _collectionFromReference(child);
@@ -219,7 +239,8 @@ class Collectionlistcontroller extends GetxController {
           }
         }
         if (children.isEmpty) {
-          final rawValue = subcollectionsField?['value']?.toString().trim() ?? '';
+          final rawValue =
+              subcollectionsField?['value']?.toString().trim() ?? '';
           if (rawValue.isNotEmpty) {
             try {
               final decoded = jsonDecode(rawValue);
@@ -230,8 +251,7 @@ class Collectionlistcontroller extends GetxController {
                     .toList();
                 children.addAll(await _loadCollectionsByIds(ids));
               }
-            } catch (e) {
-            }
+            } catch (e) {}
           }
         }
         loaded.add({
@@ -241,7 +261,7 @@ class Collectionlistcontroller extends GetxController {
               ? titleField!['value'].toString().trim()
               : linkedCollection?['title'] ?? '',
           'sort_order':
-          int.tryParse(sortField?['value']?.toString() ?? '') ?? 9999,
+              int.tryParse(sortField?['value']?.toString() ?? '') ?? 9999,
           'collection': linkedCollection,
           'image': imageUrl.isNotEmpty
               ? imageUrl
@@ -250,9 +270,7 @@ class Collectionlistcontroller extends GetxController {
         });
       }
       loaded.sort(
-            (a, b) => (a['sort_order'] as int).compareTo(
-          b['sort_order'] as int,
-        ),
+        (a, b) => (a['sort_order'] as int).compareTo(b['sort_order'] as int),
       );
       metaobjectCollections.assignAll(loaded);
     } catch (e, stackTrace) {
@@ -261,8 +279,12 @@ class Collectionlistcontroller extends GetxController {
       isLoadingCollections.value = false;
     }
   }
+
   Future<void> loadSubCollectionsForParent(String parentTitle) async {
-    final parent = metaobjectCollections.firstWhereOrNull((item) => item['title'].toString().trim().toLowerCase() == parentTitle.trim().toLowerCase(),
+    final parent = metaobjectCollections.firstWhereOrNull(
+      (item) =>
+          item['title'].toString().trim().toLowerCase() ==
+          parentTitle.trim().toLowerCase(),
     );
     if (parent == null) {
       allProducts.clear();
@@ -271,7 +293,8 @@ class Collectionlistcontroller extends GetxController {
       return;
     }
     final parentId = parent['id']?.toString() ?? '';
-    if (_loadedParentId == parentId && (_isLoadingParentProducts || _hasLoadedParentProducts)) {
+    if (_loadedParentId == parentId &&
+        (_isLoadingParentProducts || _hasLoadedParentProducts)) {
       return;
     }
     _loadedParentId = parentId;
@@ -283,7 +306,9 @@ class Collectionlistcontroller extends GetxController {
     errorMessage.value = '';
     try {
       final collection = parent['collection'];
-      final handle = collection is Map ? collection['handle']?.toString() ?? '' : '';
+      final handle = collection is Map
+          ? collection['handle']?.toString() ?? ''
+          : '';
       if (handle.isEmpty) {
         errorMessage.value = 'Shopify collection handle is missing.';
         return;
@@ -326,7 +351,12 @@ class Collectionlistcontroller extends GetxController {
           }
         }
         final collectionNodes = node['collections']?['nodes'] as List? ?? [];
-        final collectionHandles = collectionNodes.whereType<Map>().map((item) => item['handle']?.toString() ?? '').where((handle) => handle.isNotEmpty).toSet().toList();
+        final collectionHandles = collectionNodes
+            .whereType<Map>()
+            .map((item) => item['handle']?.toString() ?? '')
+            .where((handle) => handle.isNotEmpty)
+            .toSet()
+            .toList();
         loadedProducts.add({
           'id': node['id']?.toString() ?? '',
           'name': node['title']?.toString() ?? '',
@@ -334,8 +364,9 @@ class Collectionlistcontroller extends GetxController {
           'image': imageUrl,
           'rating': '',
           'price': price,
-          '_availableForSale':
-          node['availableForSale'] == true ? 'true' : 'false',
+          '_availableForSale': node['availableForSale'] == true
+              ? 'true'
+              : 'false',
           '_collectionHandles': jsonEncode(collectionHandles),
           '_lengthOptions': jsonEncode(lengthValues.toSet().toList()),
           '_variantAvailability': jsonEncode(variantAvailability),
@@ -353,11 +384,13 @@ class Collectionlistcontroller extends GetxController {
       isLoadingProducts.value = false;
     }
   }
+
   Future<void> selectSubCollection(int index) async {
     if (index < 0 || index >= subCollections.length) return;
     selectedSubCollection.value = index;
     await loadProductsForSelectedSubCollection(index);
   }
+
   Future<void> loadProductsForSelectedSubCollection(int index) async {
     if (index < 0 || index >= subCollections.length) {
       allProducts.clear();
@@ -370,8 +403,7 @@ class Collectionlistcontroller extends GetxController {
     if (handle.isEmpty) {
       allProducts.clear();
       products.clear();
-      errorMessage.value =
-      'The selected Shopify collection has no handle.';
+      errorMessage.value = 'The selected Shopify collection has no handle.';
       return;
     }
     if (_loadedSubCollectionId == selectedId && allProducts.isNotEmpty) {
@@ -397,7 +429,11 @@ class Collectionlistcontroller extends GetxController {
       final loadedProducts = <Map<String, String>>[];
       for (final node in nodes) {
         if (node is! Map<String, dynamic>) continue;
-        final imageUrl = node['featuredImage']?['url']?.toString() ?? ((node['images']?['nodes'] as List?)?.isNotEmpty == true ? node['images']['nodes'][0]['url']?.toString() ?? '' : '');
+        final imageUrl =
+            node['featuredImage']?['url']?.toString() ??
+            ((node['images']?['nodes'] as List?)?.isNotEmpty == true
+                ? node['images']['nodes'][0]['url']?.toString() ?? ''
+                : '');
         final variants = node['variants']?['nodes'] as List? ?? [];
         String price = '';
         final lengthValues = <String>[];
@@ -408,20 +444,26 @@ class Collectionlistcontroller extends GetxController {
           if (price.isEmpty && priceData is Map<String, dynamic>) {
             price = priceData['amount']?.toString() ?? '';
           }
-          variantAvailability.add(variant['availableForSale'] == true ? 'true' : 'false',);
+          variantAvailability.add(
+            variant['availableForSale'] == true ? 'true' : 'false',
+          );
           final options = variant['selectedOptions'] as List? ?? [];
           for (final option in options) {
             if (option is! Map<String, dynamic>) continue;
             final optionName = option['name']?.toString().toLowerCase() ?? '';
             final optionValue = option['value']?.toString() ?? '';
-            if (optionName.contains('length') &&
-                optionValue.isNotEmpty) {
+            if (optionName.contains('length') && optionValue.isNotEmpty) {
               lengthValues.add(optionValue);
             }
           }
         }
         final collectionNodes = node['collections']?['nodes'] as List? ?? [];
-        final collectionHandles = collectionNodes.whereType<Map>().map((item) => item['handle']?.toString() ?? '').where((handle) => handle.isNotEmpty).toSet().toList();
+        final collectionHandles = collectionNodes
+            .whereType<Map>()
+            .map((item) => item['handle']?.toString() ?? '')
+            .where((handle) => handle.isNotEmpty)
+            .toSet()
+            .toList();
         loadedProducts.add({
           'id': node['id']?.toString() ?? '',
           'name': node['title']?.toString() ?? '',
@@ -429,7 +471,9 @@ class Collectionlistcontroller extends GetxController {
           'image': imageUrl,
           'rating': '',
           'price': price,
-          '_availableForSale': node['availableForSale'] == true ? 'true' : 'false',
+          '_availableForSale': node['availableForSale'] == true
+              ? 'true'
+              : 'false',
           '_collectionHandles': jsonEncode(collectionHandles),
           '_lengthOptions': jsonEncode(lengthValues.toSet().toList()),
           '_variantAvailability': jsonEncode(variantAvailability),
@@ -444,12 +488,11 @@ class Collectionlistcontroller extends GetxController {
       isLoadingProducts.value = false;
     }
   }
+
   String _normalizeFilterValue(String value) {
-    return value
-        .toLowerCase()
-        .trim()
-        .replaceAll(RegExp(r'[^a-z0-9]'), '');
+    return value.toLowerCase().trim().replaceAll(RegExp(r'[^a-z0-9]'), '');
   }
+
   bool _matchesLength(String selected, List<dynamic> productLengths) {
     final selectedNormalized = _normalizeFilterValue(selected);
     for (final rawLength in productLengths) {
@@ -460,14 +503,19 @@ class Collectionlistcontroller extends GetxController {
       }
       final selectedNumber = RegExp(r'^\d+').firstMatch(selected)?.group(0);
       final productNumber = RegExp(r'^\d+').firstMatch(value)?.group(0);
-      if (selectedNumber != null && productNumber != null && selectedNumber == productNumber) {
+      if (selectedNumber != null &&
+          productNumber != null &&
+          selectedNumber == productNumber) {
         return true;
       }
     }
     return false;
   }
+
   void applyProductFilters() {
-    List<Map<String, String>> result = List<Map<String, String>>.from(allProducts);
+    List<Map<String, String>> result = List<Map<String, String>>.from(
+      allProducts,
+    );
     final availability = appliedAvailability.toSet();
     if (availability.contains('in_stock') &&
         !availability.contains('out_of_stock')) {
@@ -490,7 +538,8 @@ class Collectionlistcontroller extends GetxController {
         return appliedCollections.any((selected) {
           final selectedNormalized = _normalizeFilterValue(selected);
           return handles.any((handle) {
-            return _normalizeFilterValue(handle.toString()) == selectedNormalized;
+            return _normalizeFilterValue(handle.toString()) ==
+                selectedNormalized;
           });
         });
       }).toList();
@@ -499,44 +548,53 @@ class Collectionlistcontroller extends GetxController {
       result = result.where((product) {
         List<dynamic> lengths = [];
         try {
-          final decoded = jsonDecode(product['_lengthOptions'] ?? '[]',);
+          final decoded = jsonDecode(product['_lengthOptions'] ?? '[]');
           if (decoded is List) lengths = decoded;
         } catch (_) {}
-        return appliedLength.any((selected) => _matchesLength(selected, lengths),
+        return appliedLength.any(
+          (selected) => _matchesLength(selected, lengths),
         );
       }).toList();
     }
     final sortBy = appliedSortBy.isNotEmpty ? appliedSortBy.first : 'featured';
     switch (sortBy) {
       case 'alpha_asc':
-        result.sort((a, b) =>
-            (a['name'] ?? '').toLowerCase().compareTo(
-              (b['name'] ?? '').toLowerCase(),
-            ));
+        result.sort(
+          (a, b) => (a['name'] ?? '').toLowerCase().compareTo(
+            (b['name'] ?? '').toLowerCase(),
+          ),
+        );
         break;
       case 'alpha_desc':
-        result.sort((a, b) =>
-            (b['name'] ?? '').toLowerCase().compareTo(
-              (a['name'] ?? '').toLowerCase(),
-            ));
+        result.sort(
+          (a, b) => (b['name'] ?? '').toLowerCase().compareTo(
+            (a['name'] ?? '').toLowerCase(),
+          ),
+        );
         break;
       case 'price_asc':
-        result.sort((a, b) =>
-            (double.tryParse(a['price'] ?? '') ?? 0)
-                .compareTo(double.tryParse(b['price'] ?? '') ?? 0));
+        result.sort(
+          (a, b) => (double.tryParse(a['price'] ?? '') ?? 0).compareTo(
+            double.tryParse(b['price'] ?? '') ?? 0,
+          ),
+        );
         break;
       case 'price_desc':
-        result.sort((a, b) =>
-            (double.tryParse(b['price'] ?? '') ?? 0)
-                .compareTo(double.tryParse(a['price'] ?? '') ?? 0));
+        result.sort(
+          (a, b) => (double.tryParse(b['price'] ?? '') ?? 0).compareTo(
+            double.tryParse(a['price'] ?? '') ?? 0,
+          ),
+        );
         break;
       case 'date_old_new':
-        result.sort((a, b) =>
-            (a['_createdAt'] ?? '').compareTo(b['_createdAt'] ?? ''));
+        result.sort(
+          (a, b) => (a['_createdAt'] ?? '').compareTo(b['_createdAt'] ?? ''),
+        );
         break;
       case 'date_new_old':
-        result.sort((a, b) =>
-            (b['_createdAt'] ?? '').compareTo(a['_createdAt'] ?? ''));
+        result.sort(
+          (a, b) => (b['_createdAt'] ?? '').compareTo(a['_createdAt'] ?? ''),
+        );
         break;
       case 'featured':
       case 'relevant':
@@ -546,27 +604,28 @@ class Collectionlistcontroller extends GetxController {
     }
     products.assignAll(result);
   }
+
   bool isWishlisted(Map<String, String> product) {
     final id = product['id'] ?? '';
     if (id.isEmpty) return false;
     return wishlistController.isWishlisted(id);
   }
+
   void toggleWishlist(Map<String, String> product) {
     final productId = product['id'] ?? '';
     if (productId.isEmpty) {
-      AppSnackbar.error('Product ID is missing.',);
+      AppSnackbar.error('Product ID is missing.');
       return;
     }
     _showWishlistPicker(product);
   }
+
   void _showWishlistPicker(Map<String, String> product) {
     final productId = product['id'] ?? '';
     Get.bottomSheet(
       Container(
         padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
-        decoration: BoxDecoration(
-          color: Colorstheam.white,
-        ),
+        decoration: BoxDecoration(color: Colorstheam.white),
         child: SafeArea(
           child: Obx(() {
             final wishlists = wishlistController.wishlists.toList();
@@ -610,20 +669,23 @@ class Collectionlistcontroller extends GetxController {
                     child: ListView.separated(
                       shrinkWrap: true,
                       itemCount: wishlists.length,
-                      separatorBuilder: (_, __) =>
-                      const SizedBox(height: 4),
+                      separatorBuilder: (_, __) => const SizedBox(height: 4),
                       itemBuilder: (context, index) {
                         final wishlist = wishlists[index];
                         final id = wishlist['id']?.toString() ?? '';
                         final name = wishlist['name']?.toString() ?? 'Wishlist';
                         final rawProducts = wishlist['products'];
-                        final count = rawProducts is List ? rawProducts.length : 0;
-                        final alreadyAdded = wishlistController.isProductInWishlist(id, productId);
+                        final count = rawProducts is List
+                            ? rawProducts.length
+                            : 0;
+                        final alreadyAdded = wishlistController
+                            .isProductInWishlist(id, productId);
                         return Material(
                           color: Colorstheam.white,
                           child: ListTile(
-                            contentPadding:
-                            const EdgeInsets.symmetric(horizontal: 4),
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 4,
+                            ),
                             title: Text(
                               name,
                               style: TextStyle(
@@ -642,18 +704,25 @@ class Collectionlistcontroller extends GetxController {
                               ),
                             ),
                             trailing: Icon(
-                              alreadyAdded ? Icons.check_circle : Icons.add_circle_outline,
+                              alreadyAdded
+                                  ? Icons.check_circle
+                                  : Icons.add_circle_outline,
                               color: Colorstheam.nobelblack,
                             ),
                             onTap: () {
                               if (alreadyAdded) {
                                 Get.back();
-                                AppSnackbar.error('This product is already in "$name".',);
+                                AppSnackbar.error(
+                                  'This product is already in "$name".',
+                                );
                                 return;
                               }
-                              wishlistController.addProductToWishlist(id, Map<String, dynamic>.from(product));
+                              wishlistController.addProductToWishlist(
+                                id,
+                                Map<String, dynamic>.from(product),
+                              );
                               Get.back();
-                              AppSnackbar.success('Added to "$name".',);
+                              AppSnackbar.success('Added to "$name".');
                             },
                           ),
                         );
@@ -669,6 +738,7 @@ class Collectionlistcontroller extends GetxController {
       backgroundColor: Colors.transparent,
     );
   }
+
   @override
   void onInit() {
     super.onInit();

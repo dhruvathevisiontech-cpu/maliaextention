@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/ProfileScreen/faqlist/controller/faql
 class Faqlistbinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Faqlistcontroller>(
-      Faqlistcontroller(),
-    );
+    Get.put<Faqlistcontroller>(Faqlistcontroller());
   }
 }

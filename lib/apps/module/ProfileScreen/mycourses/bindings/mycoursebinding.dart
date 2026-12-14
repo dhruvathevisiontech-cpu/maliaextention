@@ -5,8 +5,6 @@ import 'package:maliaextention/apps/module/ProfileScreen/profile/controller/prof
 class Mycoursebinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Mycoursecontroller>(
-      Mycoursecontroller(),
-    );
+    Get.put<Mycoursecontroller>(Mycoursecontroller());
   }
 }

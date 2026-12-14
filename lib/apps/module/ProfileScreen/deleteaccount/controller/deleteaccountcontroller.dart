@@ -1,17 +1,13 @@
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class Deleteaccountcontroller extends GetxController {
-
   Future<void> openEmail() async {
     final Uri emailUri = Uri(
       scheme: 'mailto',
       path: 'info@maliaextensions.com',
-      queryParameters: {
-        'subject': 'Delete My Account',
-      },
+      queryParameters: {'subject': 'Delete My Account'},
     );
 
     try {

@@ -77,15 +77,58 @@ import 'package:maliaextention/apps/module/ProfileScreen/vieworder/controller/vi
 import 'package:maliaextention/apps/module/ProfileScreen/vieworder/view/vieworder.dart';
 import 'package:maliaextention/apps/module/WishlistScreen/wishlist/view/wishlistview.dart';
 
-enum PageType {home, list, search, collection, collectionlist,productdetails,education,inperson,viewclass,onlinetraing,onlinetrainingviewclass,hostclass,profile,wishlist,viewcart,addresslist,saveaddress,orderplace,orderhistory,vieworder,salonlocator,filter,contactus,faqlist,educationfaq,policy,privacypolicy,shippingpolicy,returnandrefundpolicy,termsandservice,educationbundle,profiledetails,gallary,blog,aboutus,deleteaccount,editaddress,mycourse,mycoursedetails,mylesson}
+enum PageType {
+  home,
+  list,
+  search,
+  collection,
+  collectionlist,
+  productdetails,
+  education,
+  inperson,
+  viewclass,
+  onlinetraing,
+  onlinetrainingviewclass,
+  hostclass,
+  profile,
+  wishlist,
+  viewcart,
+  addresslist,
+  saveaddress,
+  orderplace,
+  orderhistory,
+  vieworder,
+  salonlocator,
+  filter,
+  contactus,
+  faqlist,
+  educationfaq,
+  policy,
+  privacypolicy,
+  shippingpolicy,
+  returnandrefundpolicy,
+  termsandservice,
+  educationbundle,
+  profiledetails,
+  gallary,
+  blog,
+  aboutus,
+  deleteaccount,
+  editaddress,
+  mycourse,
+  mycoursedetails,
+  mylesson,
+}
+
 enum NavigationSource {
   productList,
   settings,
   education,
   home,
   profile,
-  unknown
+  unknown,
 }
+
 class Bottomnavigationcontroller extends GetxController {
   var selectedIndex = 0.obs;
   var currentPage = PageType.list.obs;
@@ -111,12 +154,11 @@ class Bottomnavigationcontroller extends GetxController {
       Get.delete<Mylessoncontroller>(force: true);
     }
 
-    Get.put<Mylessoncontroller>(
-      Mylessoncontroller(lesson: lesson),
-    );
+    Get.put<Mylessoncontroller>(Mylessoncontroller(lesson: lesson));
 
     currentPage.value = PageType.mylesson;
   }
+
   void openCourseDetails(String courseId) {
     if (courseId.isEmpty) {
       debugPrint('Course ID is empty. Cannot open course details.');
@@ -132,13 +174,12 @@ class Bottomnavigationcontroller extends GetxController {
 
     // Create a fresh controller for the selected course.
     Get.put<Mycoursesdetailscontroller>(
-      Mycoursesdetailscontroller(
-        courseId: courseId,
-      ),
+      Mycoursesdetailscontroller(courseId: courseId),
     );
 
     currentPage.value = PageType.mycoursedetails;
   }
+
   void openProductDetails(Map<String, String> product) {
     selectedProduct.value = product;
     if (!Get.isRegistered<Productdetailscontroller>()) {
@@ -148,25 +189,30 @@ class Bottomnavigationcontroller extends GetxController {
     productDetailsController.setProduct(product);
     currentPage.value = PageType.productdetails;
   }
+
   void changeIndex(int index) {
-    NavigationDebug.log('changeIndex START | old=${selectedIndex.value} | new=$index',);
+    NavigationDebug.log(
+      'changeIndex START | old=${selectedIndex.value} | new=$index',
+    );
     if (index < 0 || index > 4) {
       NavigationDebug.log('INVALID TAB INDEX: $index');
       return;
     }
     selectedIndex.value = index;
-    NavigationDebug.log('changeIndex END | selected=${selectedIndex.value}',);
+    NavigationDebug.log('changeIndex END | selected=${selectedIndex.value}');
     visitedTabs.add(index);
   }
+
   @override
   void onInit() {
     super.onInit();
     NavigationDebug.log('Bottomnavigationcontroller onInit START');
     ever<int>(selectedIndex, (index) {
-      NavigationDebug.log('selectedIndex OBSERVER: $index',);
+      NavigationDebug.log('selectedIndex OBSERVER: $index');
     });
     NavigationDebug.log('Bottomnavigationcontroller onInit END');
   }
+
   Widget get currentCollectionPage {
     switch (currentPage.value) {
       case PageType.collectionlist:
@@ -192,6 +238,7 @@ class Bottomnavigationcontroller extends GetxController {
         return Collectionview();
     }
   }
+
   Widget get currentEducationPage {
     switch (currentPage.value) {
       case PageType.inperson:
@@ -214,11 +261,6 @@ class Bottomnavigationcontroller extends GetxController {
           Get.put(Onlinetrainingviewclasscontroller());
         }
         return Onlinetrainingviewclass();
-      case PageType.hostclass:
-        if (!Get.isRegistered<Hostclasscontroller>()) {
-          Get.put(Hostclasscontroller());
-        }
-        return Hostclassview();
       case PageType.education:
       default:
         if (!Get.isRegistered<Educationcontroller>()) {
@@ -227,6 +269,7 @@ class Bottomnavigationcontroller extends GetxController {
         return Educationview();
     }
   }
+
   Widget get currentPofile {
     switch (currentPage.value) {
       case PageType.addresslist:
@@ -249,6 +292,11 @@ class Bottomnavigationcontroller extends GetxController {
           Get.put(Salonlocatorcontroller());
         }
         return Salonlocatorview();
+      case PageType.hostclass:
+        if (!Get.isRegistered<Hostclasscontroller>()) {
+          Get.put(Hostclasscontroller());
+        }
+        return Hostclassview();
       case PageType.faqlist:
         if (!Get.isRegistered<Faqlistcontroller>()) {
           Get.put(Faqlistcontroller());
@@ -292,9 +340,7 @@ class Bottomnavigationcontroller extends GetxController {
       case PageType.mycoursedetails:
         if (!Get.isRegistered<Mycoursesdetailscontroller>()) {
           Get.put<Mycoursesdetailscontroller>(
-            Mycoursesdetailscontroller(
-              courseId: selectedCourseId.value,
-            ),
+            Mycoursesdetailscontroller(courseId: selectedCourseId.value),
           );
         }
         return const Mycoursedetailsview();
@@ -307,9 +353,7 @@ class Bottomnavigationcontroller extends GetxController {
             return const Mycoursedetailsview();
           }
 
-          Get.put<Mylessoncontroller>(
-            Mylessoncontroller(lesson: lesson),
-          );
+          Get.put<Mylessoncontroller>(Mylessoncontroller(lesson: lesson));
         }
 
         return const Mylessonview();
@@ -362,6 +406,7 @@ class Bottomnavigationcontroller extends GetxController {
         return Profileview();
     }
   }
+
   Widget get currentWishlist {
     switch (currentPage.value) {
       case PageType.wishlist:
@@ -369,6 +414,7 @@ class Bottomnavigationcontroller extends GetxController {
         return Wishlistview();
     }
   }
+
   Widget get currentHomePage {
     switch (currentPage.value) {
       case PageType.viewcart:
@@ -392,11 +438,10 @@ class Bottomnavigationcontroller extends GetxController {
     }
   }
 }
+
 class NavigationDebug {
   static final Stopwatch _watch = Stopwatch()..start();
   static void log(String message) {
-    debugPrint(
-      '[NAV ${_watch.elapsedMilliseconds}ms] $message',
-    );
+    debugPrint('[NAV ${_watch.elapsedMilliseconds}ms] $message');
   }
 }

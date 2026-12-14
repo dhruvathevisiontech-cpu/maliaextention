@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/ProfileScreen/deleteaccount/controlle
 class Deleteaccountbinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Deleteaccountcontroller>(
-      Deleteaccountcontroller(),
-    );
+    Get.put<Deleteaccountcontroller>(Deleteaccountcontroller());
   }
 }

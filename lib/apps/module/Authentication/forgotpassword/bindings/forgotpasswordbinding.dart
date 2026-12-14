@@ -10,8 +10,6 @@ import 'package:maliaextention/apps/module/Authentication/forgotpassword/control
 class Forgotpasswordbinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Forgotpasswordcontroller>(
-      Forgotpasswordcontroller(),
-    );
+    Get.put<Forgotpasswordcontroller>(Forgotpasswordcontroller());
   }
 }

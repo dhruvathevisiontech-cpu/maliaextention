@@ -30,9 +30,7 @@ class Onboardingview extends GetView<Onboardingcontroller> {
               width: contentWidth,
               height: screenSize.height,
               child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: horizontalPadding,
-                ),
+                padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
@@ -57,18 +55,23 @@ class Onboardingview extends GetView<Onboardingcontroller> {
                       ),
                     ),
                     const Spacer(),
-                    Obx(() => AnimatedButton(
+                    Obx(
+                      () => AnimatedButton(
                         onTap: () async {
                           HapticFeedback.lightImpact();
                           controller.selectButton(0);
-                          await Future.delayed(const Duration(milliseconds: 200));
+                          await Future.delayed(
+                            const Duration(milliseconds: 200),
+                          );
                           Get.offAllNamed(Routes.LOGIN);
                         },
                         child: Container(
                           height: isTablet ? 54 : 44.h,
                           width: double.infinity,
                           decoration: BoxDecoration(
-                            color: controller.selectedButton.value == 0 ? Colorstheam.nobelblack : Colorstheam.white,
+                            color: controller.selectedButton.value == 0
+                                ? Colorstheam.nobelblack
+                                : Colorstheam.white,
                             border: Border.all(
                               color: Colorstheam.nobelblack,
                               width: 1,
@@ -81,7 +84,9 @@ class Onboardingview extends GetView<Onboardingcontroller> {
                                 fontSize: isTablet ? 17 : 16.sp,
                                 fontFamily: 'Urbanist',
                                 fontWeight: FontWeight.bold,
-                                color: controller.selectedButton.value == 0 ? Colorstheam.white : Colorstheam.nobelblack,
+                                color: controller.selectedButton.value == 0
+                                    ? Colorstheam.white
+                                    : Colorstheam.nobelblack,
                               ),
                             ),
                           ),
@@ -89,18 +94,23 @@ class Onboardingview extends GetView<Onboardingcontroller> {
                       ),
                     ),
                     SizedBox(height: isTablet ? 12 : 8.h),
-                    Obx(() => AnimatedButton(
+                    Obx(
+                      () => AnimatedButton(
                         onTap: () async {
                           HapticFeedback.lightImpact();
                           controller.selectButton(1);
-                          await Future.delayed(const Duration(milliseconds: 200));
+                          await Future.delayed(
+                            const Duration(milliseconds: 200),
+                          );
                           Get.offAllNamed(Routes.ACCOUNTOPTION);
                         },
                         child: Container(
                           height: isTablet ? 54 : 44.h,
                           width: double.infinity,
                           decoration: BoxDecoration(
-                            color: controller.selectedButton.value == 1 ? Colorstheam.nobelblack : Colorstheam.white,
+                            color: controller.selectedButton.value == 1
+                                ? Colorstheam.nobelblack
+                                : Colorstheam.white,
                             border: Border.all(
                               color: Colorstheam.nobelblack,
                               width: 1,
@@ -113,7 +123,9 @@ class Onboardingview extends GetView<Onboardingcontroller> {
                                 fontSize: isTablet ? 17 : 16.sp,
                                 fontFamily: 'Urbanist',
                                 fontWeight: FontWeight.bold,
-                                color: controller.selectedButton.value == 1 ? Colorstheam.white : Colorstheam.nobelblack,
+                                color: controller.selectedButton.value == 1
+                                    ? Colorstheam.white
+                                    : Colorstheam.nobelblack,
                               ),
                             ),
                           ),

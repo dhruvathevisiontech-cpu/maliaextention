@@ -8,29 +8,17 @@ class FilterCategory {
   final String title;
   final FilterType type;
 
-  FilterCategory({
-    required this.title,
-    required this.type,
-  });
+  FilterCategory({required this.title, required this.type});
 }
 
-enum FilterType {
-  sortBy,
-  availability,
-  collections,
-  length,
-}
+enum FilterType { sortBy, availability, collections, length }
 
 class FilterOption {
   final String id;
   final String label;
   final int? count;
 
-  FilterOption({
-    required this.id,
-    required this.label,
-    this.count,
-  });
+  FilterOption({required this.id, required this.label, this.count});
 }
 
 class Filtercontroller extends GetxController {
@@ -62,18 +50,10 @@ class Filtercontroller extends GetxController {
         FilterType.collections: [],
         FilterType.length: [],
       }.obs;
-  final RxSet<String> selectedSortBy = <String>{
-    'featured',
-  }.obs;
-  final RxSet<String> selectedAvailability = <String>{
-    'in_stock',
-  }.obs;
-  final RxSet<String> selectedCollections = <String>{
-    'skinny_butterfly',
-  }.obs;
-  final RxSet<String> selectedLength = <String>{
-    '16_inch',
-  }.obs;
+  final RxSet<String> selectedSortBy = <String>{'featured'}.obs;
+  final RxSet<String> selectedAvailability = <String>{'in_stock'}.obs;
+  final RxSet<String> selectedCollections = <String>{'skinny_butterfly'}.obs;
+  final RxSet<String> selectedLength = <String>{'16_inch'}.obs;
   RxSet<String> getSelectedSet(FilterType type) {
     switch (type) {
       case FilterType.sortBy:
@@ -88,6 +68,7 @@ class Filtercontroller extends GetxController {
         return selectedLength;
     }
   }
+
   static const String _filterQuery = r'''
   query GetDynamicFilters {
   collections(first: 50) {
@@ -134,7 +115,8 @@ class Filtercontroller extends GetxController {
       final Map<String, Set<String>> collectionProductIds = {};
       for (final product in productNodes) {
         final productId = product['id']?.toString() ?? '';
-        final productCollections = product['collections']?['nodes'] as List? ?? [];
+        final productCollections =
+            product['collections']?['nodes'] as List? ?? [];
         for (final collection in productCollections) {
           final handle = collection['handle']?.toString() ?? '';
           if (handle.isEmpty || productId.isEmpty) continue;
@@ -143,17 +125,20 @@ class Filtercontroller extends GetxController {
               .add(productId);
         }
       }
-      final collectionOptions = collectionNodes.map((item) {
-        final handle = item['handle']?.toString() ?? '';
-        final title = item['title']?.toString() ?? '';
-        return FilterOption(
-          id: handle,
-          label: title,
-          count: collectionProductIds[handle]?.length ?? 0,
-        );
-      }).where((option) {
-        return option.id.isNotEmpty && option.label.isNotEmpty;
-      }).toList();
+      final collectionOptions = collectionNodes
+          .map((item) {
+            final handle = item['handle']?.toString() ?? '';
+            final title = item['title']?.toString() ?? '';
+            return FilterOption(
+              id: handle,
+              label: title,
+              count: collectionProductIds[handle]?.length ?? 0,
+            );
+          })
+          .where((option) {
+            return option.id.isNotEmpty && option.label.isNotEmpty;
+          })
+          .toList();
       filterOptions[FilterType.collections] = collectionOptions;
       var inStockCount = 0;
       var outOfStockCount = 0;
@@ -188,19 +173,14 @@ class Filtercontroller extends GetxController {
             length.toUpperCase(),
             if (weight.isNotEmpty) weight,
           ].join(' ');
-          lengths.putIfAbsent(id, () => {
-            'label': label,
-            'count': <String>{},
-          });
-          (lengths[id]!['count'] as Set<String>).add(product['id']?.toString() ?? '');
+          lengths.putIfAbsent(id, () => {'label': label, 'count': <String>{}});
+          (lengths[id]!['count'] as Set<String>).add(
+            product['id']?.toString() ?? '',
+          );
         }
       }
       filterOptions[FilterType.availability] = [
-        FilterOption(
-          id: 'in_stock',
-          label: 'In Stock',
-          count: inStockCount,
-        ),
+        FilterOption(id: 'in_stock', label: 'In Stock', count: inStockCount),
         FilterOption(
           id: 'out_of_stock',
           label: 'Out Of Stock',
@@ -214,9 +194,9 @@ class Filtercontroller extends GetxController {
           count: (entry.value['count'] as Set<String>).length,
         );
       }).toList();
-    } catch (error, stackTrace) {
-    }
+    } catch (error, stackTrace) {}
   }
+
   void toggleOption(FilterType type, String id) {
     final selectedSet = getSelectedSet(type);
     if (type == FilterType.sortBy) {
@@ -232,12 +212,11 @@ class Filtercontroller extends GetxController {
     }
     selectedSet.refresh();
   }
-  bool isOptionSelected(
-      FilterType type,
-      String id,
-      ) {
+
+  bool isOptionSelected(FilterType type, String id) {
     return getSelectedSet(type).contains(id);
   }
+
   void resetFilters() {
     selectedSortBy.clear();
     selectedAvailability.clear();
@@ -245,6 +224,7 @@ class Filtercontroller extends GetxController {
     selectedLength.clear();
     selectedButton.value = 0;
   }
+
   void applyFilters() {
     final collectionController = Get.find<Collectionlistcontroller>();
     collectionController.appliedSortBy.assignAll(selectedSortBy);
@@ -252,8 +232,7 @@ class Filtercontroller extends GetxController {
     collectionController.appliedCollections.assignAll(selectedCollections);
     collectionController.appliedLength.assignAll(selectedLength);
     collectionController.applyProductFilters();
-    Get.find<Bottomnavigationcontroller>()
-        .currentPage
-        .value = PageType.collectionlist;
+    Get.find<Bottomnavigationcontroller>().currentPage.value =
+        PageType.collectionlist;
   }
 }

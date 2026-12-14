@@ -91,12 +91,13 @@ class Orderplaceview extends GetView<Orderplacecontroller> {
                   color: Colorstheam.nobelblack,
                 ),
               ),
-            )
+            ),
           ],
         ),
       ),
     );
   }
+
   Widget _backButton() {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,

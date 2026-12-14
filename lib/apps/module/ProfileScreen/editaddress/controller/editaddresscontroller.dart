@@ -37,6 +37,7 @@ class Editaddresscontroller extends GetxController {
     selectedCountry.value = address['country'] ?? 'United States';
     addressSuggestions.clear();
   }
+
   final RxBool isSaving = false.obs;
 
   final RxList<Map<String, dynamic>> availableCountries =
@@ -59,10 +60,7 @@ class Editaddresscontroller extends GetxController {
     // Load countries locally. No Shopify API call.
     availableCountries.assignAll(
       countries.map((country) {
-        return {
-          'name': country.name,
-          'isoCode': country.code,
-        };
+        return {'name': country.name, 'isoCode': country.code};
       }).toList(),
     );
   }
@@ -107,8 +105,7 @@ class Editaddresscontroller extends GetxController {
     },
   ];
 
-  RxList<Map<String, String>> addressSuggestions =
-      <Map<String, String>>[].obs;
+  RxList<Map<String, String>> addressSuggestions = <Map<String, String>>[].obs;
 
   void searchAddress(String query) {
     if (query.trim().isEmpty) {
@@ -120,8 +117,8 @@ class Editaddresscontroller extends GetxController {
 
     addressSuggestions.assignAll(
       dummyAddresses.where((address) {
-        final fullAddress =
-        "${address["address"]} ${address["location"]}".toLowerCase();
+        final fullAddress = "${address["address"]} ${address["location"]}"
+            .toLowerCase();
 
         return fullAddress.contains(searchQuery);
       }).toList(),
@@ -143,7 +140,7 @@ class Editaddresscontroller extends GetxController {
 
   String get selectedDialCode {
     final country = countries.firstWhere(
-          (country) => country.name == selectedCountry.value,
+      (country) => country.name == selectedCountry.value,
       orElse: () => countries.first,
     );
 
@@ -167,17 +164,15 @@ class Editaddresscontroller extends GetxController {
       final List<dynamic> savedData =
           storage.read<List<dynamic>>(addressStorageKey) ?? [];
 
-      final List<Map<String, dynamic>> addresses =
-      savedData.map((item) {
+      final List<Map<String, dynamic>> addresses = savedData.map((item) {
         return Map<String, dynamic>.from(item);
       }).toList();
 
       // Find the existing address when editing.
       final int existingIndex = isEditing
           ? addresses.indexWhere(
-            (address) =>
-        address['id'].toString() == editingAddressId,
-      )
+              (address) => address['id'].toString() == editingAddressId,
+            )
           : -1;
 
       if (isEditing && existingIndex == -1) {
@@ -200,7 +195,7 @@ class Editaddresscontroller extends GetxController {
         'lastName': lastNameController.text.trim(),
 
         'name':
-        '${firstNameController.text.trim()} ${lastNameController.text.trim()}',
+            '${firstNameController.text.trim()} ${lastNameController.text.trim()}',
 
         'company': companyController.text.trim(),
         'address': addressController.text.trim(),
@@ -250,7 +245,6 @@ class Editaddresscontroller extends GetxController {
       isSaving.value = false;
     }
   }
-
 
   @override
   void onClose() {

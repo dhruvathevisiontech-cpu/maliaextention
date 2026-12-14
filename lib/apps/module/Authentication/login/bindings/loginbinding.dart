@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/Authentication/login/controller/login
 class Loginbinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Logincontroller>(
-      Logincontroller(),
-    );
+    Get.put<Logincontroller>(Logincontroller());
   }
 }

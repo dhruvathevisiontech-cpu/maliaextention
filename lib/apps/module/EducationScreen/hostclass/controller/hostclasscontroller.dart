@@ -20,7 +20,6 @@ class Hostclasscontroller extends GetxController {
   final educationError = ''.obs;
   final previouslyError = ''.obs;
   final selectedSalonRoles = <String>[].obs;
-  
   final salonRoles = [
     "Salon Owner",
     "Salon Manager",
@@ -29,37 +28,21 @@ class Hostclasscontroller extends GetxController {
     "Educator",
   ];
   final selecthowmanystylist = <String>[].obs;
-  final howmanystylistwork = [
-    "1-5",
-    "6-10",
-    "11-20",
-    "21+",
-  ];
+  final howmanystylistwork = ["1-5", "6-10", "11-20", "21+"];
   final selecthowmanystylist1 = <String>[].obs;
-  final howmanystylistwork1 = [
-    "One",
-    "A Few",
-    "All",
-  ];
+  final howmanystylistwork1 = ["One", "A Few", "All"];
   final selectextentionmethod = <String>[].obs;
   final extentionmenthod = [
     "Sew-Ins",
     "Tape/Tape Wefts",
     "K-Tips/I-Tips",
     "None",
-    "Other:"
+    "Other:",
   ];
   final selecteducation = <String>[].obs;
-  final education = [
-    "Yes",
-    "Possibly",
-    "No (Have an off-site option)",
-  ];
+  final education = ["Yes", "Possibly", "No (Have an off-site option)"];
   final selectpreviously = <String>[].obs;
-  final previously = [
-    "Yes",
-    "No",
-  ];
+  final previously = ["Yes", "No"];
   @override
   void dispose() {
     nameController.dispose();
@@ -73,6 +56,7 @@ class Hostclasscontroller extends GetxController {
     salonandcomunitycontroller.dispose();
     super.dispose();
   }
+
   void submitForm() {
     final isFormValid = formKey.currentState?.validate() ?? false;
     salonRoleError.value = '';
@@ -109,5 +93,4 @@ class Hostclasscontroller extends GetxController {
       return;
     }
   }
-
 }

@@ -19,78 +19,97 @@ class Educationfaqview extends GetView<Educationfaqcontroller> {
   final List<Map<String, String>> faqList = [
     {
       'question': "How do I access my online course?",
-      'answer': "Go to the login page and enter your account information. Once you’re logged in, select “My Courses” under your profile.",
-    },
-    {
-      'question': "Do I need to complete an online certification to purchase Maliá hair?",
-      'answer': "No, certification is not required to purchase our hair. However, our online education gives you continued access to training that you can reference anytime. You’ll also receive access to our stylist community and",
-    },
-    {
-      'question': "What are the benefits of completing the online Butterfly Method Certification?",
       'answer':
-      "You’ll learn the full Butterfly Method at your own pace, gain the confidence to begin offering the method, and receive 5% off all Butterfly Wefts for life.",
+          "Go to the login page and enter your account information. Once you’re logged in, select “My Courses” under your profile.",
+    },
+    {
+      'question':
+          "Do I need to complete an online certification to purchase Maliá hair?",
+      'answer':
+          "No, certification is not required to purchase our hair. However, our online education gives you continued access to training that you can reference anytime. You’ll also receive access to our stylist community and",
+    },
+    {
+      'question':
+          "What are the benefits of completing the online Butterfly Method Certification?",
+      'answer':
+          "You’ll learn the full Butterfly Method at your own pace, gain the confidence to begin offering the method, and receive 5% off all Butterfly Wefts for life.",
     },
   ];
   final List<Map<String, String>> faqList1 = [
     {
       'question': "Do I need to be a licensed cosmetologist to attend?",
-      'answer': "Yes. Attendees must be licensed cosmetologists or currently enrolled cosmetology students. Proof may be required before the class.",
+      'answer':
+          "Yes. Attendees must be licensed cosmetologists or currently enrolled cosmetology students. Proof may be required before the class.",
     },
     {
       'question': "What is included with my in-person certification?",
-      'answer': "Each attendee receives a Maliá certification kit, including a Butterfly practice weft, multi-method tool kit, training manual, educational materials, tote bag, and hairbrush.",
+      'answer':
+          "Each attendee receives a Maliá certification kit, including a Butterfly practice weft, multi-method tool kit, training manual, educational materials, tote bag, and hairbrush.",
     },
     {
       'question': "How long is the class?",
-      'answer': "Our in-person Butterfly Method Certification typically runs from 10 AM to 3 PM. Exact times may vary by class.",
+      'answer':
+          "Our in-person Butterfly Method Certification typically runs from 10 AM to 3 PM. Exact times may vary by class.",
     },
     {
       'question': "Is the class hands-on?",
-      'answer': "Yes. This is an interactive, hands-on certification. You’ll practice the Butterfly Method with guidance from a Maliá pro educator.",
+      'answer':
+          "Yes. This is an interactive, hands-on certification. You’ll practice the Butterfly Method with guidance from a Maliá pro educator.",
     },
     {
       'question': "Do I need to bring a model?",
-      'answer': "No. A live model is not required. You’ll practice the method on a mannequin during the class.",
+      'answer':
+          "No. A live model is not required. You’ll practice the method on a mannequin during the class.",
     },
     {
       'question': "Do I need to bring anything with me?",
-      'answer': "We provide the main tools and materials needed for the class. Please bring any personal styling tools requested in your class confirmation email.",
+      'answer':
+          "We provide the main tools and materials needed for the class. Please bring any personal styling tools requested in your class confirmation email.",
     },
     {
       'question': "Will I receive a certificate?",
-      'answer': "Yes. After successfully completing the class, you’ll receive a physical Butterfly Method certification.",
+      'answer':
+          "Yes. After successfully completing the class, you’ll receive a physical Butterfly Method certification.",
     },
     {
       'question': "What are the benefits of becoming Butterfly certified?",
-      'answer': "You’ll receive 5% off Butterfly Wefts for life, access to our stylist community and educational resources, and the knowledge and confidence to begin offering the method to your clients.",
+      'answer':
+          "You’ll receive 5% off Butterfly Wefts for life, access to our stylist community and educational resources, and the knowledge and confidence to begin offering the method to your clients.",
     },
     {
       'question': "Can I purchase hair or products during the class?",
-      'answer': "Product availability varies by location. Any class-exclusive offers or purchasing options will be shared with attendees before or during the class.",
+      'answer':
+          "Product availability varies by location. Any class-exclusive offers or purchasing options will be shared with attendees before or during the class.",
     },
     {
       'question': "What is the cancellation or transfer policy?",
-      'answer': "Tickets are nonrefundable. If you cannot attend, please contact us as soon as possible to find out whether your ticket can be transferred to a future class.",
+      'answer':
+          "Tickets are nonrefundable. If you cannot attend, please contact us as soon as possible to find out whether your ticket can be transferred to a future class.",
     },
     {
       'question': "What happens if Maliá cancels or reschedules the class?",
-      'answer': "If a class is canceled or rescheduled by Maliá, registered attendees will be contacted directly with their available options.",
+      'answer':
+          "If a class is canceled or rescheduled by Maliá, registered attendees will be contacted directly with their available options.",
     },
     {
       'question': "Do you offer private certifications for salons?",
-      'answer': "Yes. Private classes may be available for salon teams that meet the minimum attendance requirement. Contact our education team for pricing, availability, and location details.",
+      'answer':
+          "Yes. Private classes may be available for salon teams that meet the minimum attendance requirement. Contact our education team for pricing, availability, and location details.",
     },
     {
       'question': "Can Maliá host a certification at my salon?",
-      'answer': "Depending on your location, team size, and educator availability, we may be able to bring the certification to your salon. Travel or additional fees may apply.",
+      'answer':
+          "Depending on your location, team size, and educator availability, we may be able to bring the certification to your salon. Travel or additional fees may apply.",
     },
     {
       'question': "When is payment due for a private class?",
-      'answer': "A 50% deposit is typically required to secure the date. The remaining balance is due by the agreed-upon deadline or on the day of the class.",
+      'answer':
+          "A 50% deposit is typically required to secure the date. The remaining balance is due by the agreed-upon deadline or on the day of the class.",
     },
     {
       'question': "Who can I contact with questions about my class?",
-      'answer': "Please contact us info@maliaextensions.com for any class related questions.",
+      'answer':
+          "Please contact us info@maliaextensions.com for any class related questions.",
     },
   ];
 
@@ -115,9 +134,7 @@ class Educationfaqview extends GetView<Educationfaqcontroller> {
           titleSpacing: 0,
           toolbarHeight: 60.h,
           title: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: screensize.width * 0.045,
-            ),
+            padding: EdgeInsets.symmetric(horizontal: screensize.width * 0.045),
             child: Row(
               children: [
                 _backButton(),
@@ -139,21 +156,16 @@ class Educationfaqview extends GetView<Educationfaqcontroller> {
           ),
           bottom: PreferredSize(
             preferredSize: Size.fromHeight(1.h),
-            child: Container(
-              height: 1.h,
-              color: Colorstheam.clusterwhite,
-            ),
+            child: Container(height: 1.h, color: Colorstheam.clusterwhite),
           ),
         ),
         body: SafeArea(
           top: false,
-          child: Obx((){
+          child: Obx(() {
             if (controller.isLoading.value &&
                 controller.faqList.isEmpty &&
                 controller.faqList1.isEmpty) {
-              return const Center(
-                child: CircularProgressIndicator(),
-              );
+              return const Center(child: CircularProgressIndicator());
             }
             if (controller.errorMessage.value.isNotEmpty &&
                 controller.faqList.isEmpty &&
@@ -196,12 +208,7 @@ class Educationfaqview extends GetView<Educationfaqcontroller> {
             return RefreshIndicator(
               onRefresh: controller.refreshFaqs,
               child: ListView(
-                padding: EdgeInsets.fromLTRB(
-                  20.w,
-                  26.h,
-                  20.w,
-                  28.h,
-                ),
+                padding: EdgeInsets.fromLTRB(20.w, 26.h, 20.w, 28.h),
                 children: <Widget>[
                   Text(
                     'WE’RE HERE TO HELP',
@@ -238,25 +245,16 @@ class Educationfaqview extends GetView<Educationfaqcontroller> {
                     ),
                   ),
                   SizedBox(height: 25.h),
-                  _sectionHeader(
-                    title: 'Online Education',
-                    isInPerson: false,
-                  ),
+                  _sectionHeader(title: 'Online Education', isInPerson: false),
                   SizedBox(height: 15.h),
-                  _faqList(
-                    context: context,
-                    isInPerson: false,
-                  ),
+                  _faqList(context: context, isInPerson: false),
                   SizedBox(height: 18.h),
                   _sectionHeader(
                     title: 'In-Person Education',
                     isInPerson: true,
                   ),
                   SizedBox(height: 15.h),
-                  _faqList(
-                    context: context,
-                    isInPerson: true,
-                  ),
+                  _faqList(context: context, isInPerson: true),
                   Container(
                     padding: EdgeInsets.all(20.w),
                     decoration: BoxDecoration(
@@ -293,7 +291,8 @@ class Educationfaqview extends GetView<Educationfaqcontroller> {
                           child: AnimatedButton(
                             onTap: () {
                               HapticFeedback.lightImpact();
-                              final bottomNav = Get.find<Bottomnavigationcontroller>();
+                              final bottomNav =
+                                  Get.find<Bottomnavigationcontroller>();
                               bottomNav.selectedIndex.value = 4;
                               bottomNav.currentPage.value = PageType.contactus;
                             },
@@ -315,25 +314,23 @@ class Educationfaqview extends GetView<Educationfaqcontroller> {
                                     fontWeight: FontWeight.w800,
                                   ),
                                 ),
-                              )
-                            )
+                              ),
+                            ),
                           ),
-                        )
+                        ),
                       ],
                     ),
-                  )
+                  ),
                 ],
-              )
+              ),
             );
-          })
+          }),
         ),
       ),
     );
   }
-  Widget _sectionHeader({
-    required String title,
-    required bool isInPerson,
-  }) {
+
+  Widget _sectionHeader({required String title, required bool isInPerson}) {
     return Row(
       children: [
         Text(
@@ -368,10 +365,7 @@ class Educationfaqview extends GetView<Educationfaqcontroller> {
     );
   }
 
-  Widget _faqList({
-    required BuildContext context,
-    required bool isInPerson,
-  }) {
+  Widget _faqList({required BuildContext context, required bool isInPerson}) {
     return Obx(() {
       final filteredFaqs = isInPerson
           ? controller.filteredInPersonFaqs
@@ -457,11 +451,13 @@ class Educationfaqview extends GetView<Educationfaqcontroller> {
                         HapticFeedback.lightImpact();
 
                         if (isInPerson) {
-                          controller.inPersonExpandedIndex.value =
-                          isExpanded ? -1 : index;
+                          controller.inPersonExpandedIndex.value = isExpanded
+                              ? -1
+                              : index;
                         } else {
-                          controller.onlineExpandedIndex.value =
-                          isExpanded ? -1 : index;
+                          controller.onlineExpandedIndex.value = isExpanded
+                              ? -1
+                              : index;
                         }
                       },
                       child: Padding(
@@ -484,9 +480,7 @@ class Educationfaqview extends GetView<Educationfaqcontroller> {
                                   height: 1.4,
                                   color: Colorstheam.nobelblack,
                                 ),
-                                child: Text(
-                                  faq['question'] ?? '',
-                                ),
+                                child: Text(faq['question'] ?? ''),
                               ),
                             ),
 
@@ -531,15 +525,16 @@ class Educationfaqview extends GetView<Educationfaqcontroller> {
                       switchInCurve: Curves.easeOutCubic,
                       switchOutCurve: Curves.easeInCubic,
                       transitionBuilder: (child, animation) {
-                        final slideAnimation = Tween<Offset>(
-                          begin: const Offset(0, -0.08),
-                          end: Offset.zero,
-                        ).animate(
-                          CurvedAnimation(
-                            parent: animation,
-                            curve: Curves.easeOutCubic,
-                          ),
-                        );
+                        final slideAnimation =
+                            Tween<Offset>(
+                              begin: const Offset(0, -0.08),
+                              end: Offset.zero,
+                            ).animate(
+                              CurvedAnimation(
+                                parent: animation,
+                                curve: Curves.easeOutCubic,
+                              ),
+                            );
 
                         return ClipRect(
                           child: SizeTransition(
@@ -557,41 +552,36 @@ class Educationfaqview extends GetView<Educationfaqcontroller> {
                       },
                       child: isExpanded
                           ? Container(
-                        key: ValueKey('answer_$index'),
-                        width: double.infinity,
-                        padding: EdgeInsets.fromLTRB(
-                          16.w,
-                          0,
-                          16.w,
-                          19.h,
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Container(
-                              width: 34.w,
-                              height: 1.5.h,
-                              margin: EdgeInsets.only(bottom: 13.h),
-                              color: Colorstheam.Racingred.withValues(
-                                alpha: 0.75,
+                              key: ValueKey('answer_$index'),
+                              width: double.infinity,
+                              padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 19.h),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Container(
+                                    width: 34.w,
+                                    height: 1.5.h,
+                                    margin: EdgeInsets.only(bottom: 13.h),
+                                    color: Colorstheam.Racingred.withValues(
+                                      alpha: 0.75,
+                                    ),
+                                  ),
+                                  Text(
+                                    faq['answer'] ?? '',
+                                    style: TextStyle(
+                                      fontFamily: 'Urbanist',
+                                      fontSize: 13.sp,
+                                      height: 1.8,
+                                      fontWeight: FontWeight.w400,
+                                      color: Colors.black54,
+                                    ),
+                                  ),
+                                ],
                               ),
-                            ),
-                            Text(
-                              faq['answer'] ?? '',
-                              style: TextStyle(
-                                fontFamily: 'Urbanist',
-                                fontSize: 13.sp,
-                                height: 1.8,
-                                fontWeight: FontWeight.w400,
-                                color: Colors.black54,
-                              ),
-                            ),
-                          ],
-                        ),
-                      )
+                            )
                           : const SizedBox.shrink(
-                        key: ValueKey('empty_answer'),
-                      ),
+                              key: ValueKey('empty_answer'),
+                            ),
                     ),
                   ],
                 ),
@@ -602,7 +592,6 @@ class Educationfaqview extends GetView<Educationfaqcontroller> {
       );
     });
   }
-
 
   Widget _backButton() {
     return GestureDetector(
@@ -625,10 +614,7 @@ class Educationfaqview extends GetView<Educationfaqcontroller> {
             'asset/svg/arrowleft.svg',
             width: 11.w,
             height: 11.h,
-            colorFilter: const ColorFilter.mode(
-              Colors.white,
-              BlendMode.srcIn,
-            ),
+            colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
           ),
         ),
       ),

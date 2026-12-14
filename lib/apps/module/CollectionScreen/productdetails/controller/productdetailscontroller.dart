@@ -10,8 +10,10 @@ import 'package:maliaextention/typo/appsnackbar.dart';
 import 'package:maliaextention/apps/module/shopify_collection_service.dart';
 import 'package:maliaextention/apps/module/Authentication/auth_session_helper.dart';
 import 'package:maliaextention/apps/module/WishlistScreen/wishlist/controller/wishlistcontroller.dart';
+
 class Productdetailscontroller extends GetxController {
-  final CarouselSliderController carouselController = CarouselSliderController();
+  final CarouselSliderController carouselController =
+      CarouselSliderController();
   late Wishlistcontroller wishlistController;
   late Map<String, dynamic> product;
   final RxInt currentIndex = 0.obs;
@@ -27,7 +29,8 @@ class Productdetailscontroller extends GetxController {
   final RxList<Map<String, dynamic>> variants = <Map<String, dynamic>>[].obs;
   final Rxn<Map<String, dynamic>> selectedVariant = Rxn<Map<String, dynamic>>();
   final RxMap<String, String> selectedOptions = <String, String>{}.obs;
-  final RxList<Map<String, dynamic>> recommendedProducts = <Map<String, dynamic>>[].obs;
+  final RxList<Map<String, dynamic>> recommendedProducts =
+      <Map<String, dynamic>>[].obs;
   bool _isAddingToCart = false;
   final RxList<ProductReviewModel> customerReviews = <ProductReviewModel>[].obs;
   final RxDouble productRating = 0.0.obs;
@@ -58,7 +61,9 @@ class Productdetailscontroller extends GetxController {
   Future<void> fetchShippingInfo() async {
     try {
       isLoadingShipping.value = true;
-      final response = await ShopifyCollectionService.query(shippingPolicyQuery,);
+      final response = await ShopifyCollectionService.query(
+        shippingPolicyQuery,
+      );
       final shop = response['shop'] ?? response['data']?['shop'];
       final policy = shop?['shippingPolicy'];
       if (policy != null) {
@@ -77,23 +82,16 @@ class Productdetailscontroller extends GetxController {
       isLoadingShipping.value = false;
     }
   }
+
   String formatProductDescription(String description) {
     String text = description.trim();
     if (text.isEmpty) return '';
-    text = text.replaceAll(
-      'Each pack contains',
-      '\n\nEach pack contains',
-    );
-    text = text.replaceAll(
-      '18” is',
-      '\n18” is',
-    );
-    text = text.replaceAll(
-      '22” is',
-      '\n22” is',
-    );
+    text = text.replaceAll('Each pack contains', '\n\nEach pack contains');
+    text = text.replaceAll('18” is', '\n18” is');
+    text = text.replaceAll('22” is', '\n22” is');
     return text;
   }
+
   static const String _productDetailsQuery = r'''
   query GetProductDetails($handle: String!) {
     product(handle: $handle) {
@@ -193,6 +191,7 @@ class Productdetailscontroller extends GetxController {
     }
     return '';
   }
+
   List<ProductReviewModel> _parseJudgeMeReviews(String html) {
     if (html.trim().isEmpty) return [];
     final document = html_parser.parse(html);
@@ -202,34 +201,47 @@ class Productdetailscontroller extends GetxController {
       String getText(String selector) {
         return review.querySelector(selector)?.text.trim() ?? '';
       }
+
       final author = getText('.jdgm-rev__author');
       final ratingElement = review.querySelector('.jdgm-rev__rating');
-      final ratingValue = ratingElement?.attributes['data-score'] ?? ratingElement?.attributes['aria-label'] ?? '';
+      final ratingValue =
+          ratingElement?.attributes['data-score'] ??
+          ratingElement?.attributes['aria-label'] ??
+          '';
       final ratingMatch = RegExp(r'(\d+(?:\.\d+)?)').firstMatch(ratingValue);
-      final rating = double.tryParse(ratingMatch?.group(1) ?? '',) ?? 0.0;
+      final rating = double.tryParse(ratingMatch?.group(1) ?? '') ?? 0.0;
       final reviewImages = <String>[];
       final pictureContainer = review.querySelector('.jdgm-rev__pics');
       if (pictureContainer != null) {
-        for (final image
-        in pictureContainer.querySelectorAll('img')) {
-          final url = image.attributes['data-src'] ?? image.attributes['src'] ?? '';
+        for (final image in pictureContainer.querySelectorAll('img')) {
+          final url =
+              image.attributes['data-src'] ?? image.attributes['src'] ?? '';
           if (url.startsWith('http') && !reviewImages.contains(url)) {
             reviewImages.add(url);
           }
         }
       }
-      final initials = author.trim().split(RegExp(r'\s+')).where((part) => part.isNotEmpty).take(2).map((part) => part[0].toUpperCase()).join();
-      final authorImage = review.querySelector('.jdgm-rev__author-avatar img') ?? review.querySelector('.jdgm-rev__avatar img');
+      final initials = author
+          .trim()
+          .split(RegExp(r'\s+'))
+          .where((part) => part.isNotEmpty)
+          .take(2)
+          .map((part) => part[0].toUpperCase())
+          .join();
+      final authorImage =
+          review.querySelector('.jdgm-rev__author-avatar img') ??
+          review.querySelector('.jdgm-rev__avatar img');
       final verified = review.querySelector('.jdgm-rev__buyer-badge') != null;
       final title = getText('.jdgm-rev__title');
       final body = getText('.jdgm-rev__body');
-      if (title.isEmpty && body.isEmpty) {continue;}
+      if (title.isEmpty && body.isEmpty) {
+        continue;
+      }
       parsedReviews.add(
         ProductReviewModel(
           reviewerName: author.isEmpty ? 'Customer' : author,
           reviewerInitials: initials.isEmpty ? 'C' : initials,
-          profileImage:
-          authorImage?.attributes['src'] ?? '',
+          profileImage: authorImage?.attributes['src'] ?? '',
           rating: rating,
           title: title,
           body: body,
@@ -241,11 +253,17 @@ class Productdetailscontroller extends GetxController {
     }
     final Map<String, ProductReviewModel> uniqueReviews = {};
     for (final review in parsedReviews) {
-      final key = [review.reviewerName, review.title, review.body, review.date,].join('|').toLowerCase();
+      final key = [
+        review.reviewerName,
+        review.title,
+        review.body,
+        review.date,
+      ].join('|').toLowerCase();
       uniqueReviews[key] = review;
     }
     return uniqueReviews.values.toList();
   }
+
   Map<String, String> get _judgeMeHeaders => {
     'X-Api-Token': _judgeMePublicToken,
     'Accept': 'application/json',
@@ -264,13 +282,15 @@ class Productdetailscontroller extends GetxController {
       final ratingUri = Uri.https(
         'api.judge.me',
         '/api/v1/widgets/preview_badge',
-        {
-          'shop_domain': _judgeMeShopDomain,
-          'handle': handle,
-        },
+        {'shop_domain': _judgeMeShopDomain, 'handle': handle},
       );
-      final ratingResponse = await http.get(ratingUri, headers: _judgeMeHeaders,);
-      if (productDetails['handle']?.toString() != handle) {return;}
+      final ratingResponse = await http.get(
+        ratingUri,
+        headers: _judgeMeHeaders,
+      );
+      if (productDetails['handle']?.toString() != handle) {
+        return;
+      }
       if (ratingResponse.statusCode == 200) {
         final dynamic ratingData = jsonDecode(ratingResponse.body);
         final badgeHtml = _extractJudgeMeHtml(ratingData);
@@ -280,12 +300,14 @@ class Productdetailscontroller extends GetxController {
         final countMatch = RegExp(
           r'''data-number-of-reviews=["']([^"']+)["']''',
         ).firstMatch(badgeHtml);
-        productRating.value = double.tryParse(ratingMatch?.group(1) ?? '',) ?? 0.0;
-        productReviewCount.value = int.tryParse(countMatch?.group(1) ?? '',) ?? 0;
-        debugPrint('Judge.me rating: ${productRating.value}',);
-        debugPrint('Judge.me total reported: ${productReviewCount.value}',);
+        productRating.value =
+            double.tryParse(ratingMatch?.group(1) ?? '') ?? 0.0;
+        productReviewCount.value =
+            int.tryParse(countMatch?.group(1) ?? '') ?? 0;
+        debugPrint('Judge.me rating: ${productRating.value}');
+        debugPrint('Judge.me total reported: ${productReviewCount.value}');
       } else {
-        debugPrint('Judge.me rating status: ${ratingResponse.statusCode}',);
+        debugPrint('Judge.me rating status: ${ratingResponse.statusCode}');
       }
       isLoadingRating.value = false;
       final totalReviews = productReviewCount.value;
@@ -293,36 +315,37 @@ class Productdetailscontroller extends GetxController {
         reviewsError.value = 'No customer reviews available.';
         return;
       }
-      final reviewsUri = Uri.https(
-        'api.judge.me',
-        '/api/v1/widgets/product_review',
-        {
-          'shop_domain': _judgeMeShopDomain,
-          'handle': handle,
-          'page': '1',
-          'per_page': totalReviews.toString(),
-        },
-      );
+      final reviewsUri =
+          Uri.https('api.judge.me', '/api/v1/widgets/product_review', {
+            'shop_domain': _judgeMeShopDomain,
+            'handle': handle,
+            'page': '1',
+            'per_page': totalReviews.toString(),
+          });
       final reviewsResponse = await http.get(
         reviewsUri,
         headers: _judgeMeHeaders,
       );
-      if (productDetails['handle']?.toString() != handle) {return;}
-      if (reviewsResponse.statusCode != 200) {
-        reviewsError.value = 'Unable to load customer reviews.';
-        debugPrint('Judge.me reviews status: ${reviewsResponse.statusCode}',);
-        debugPrint('Judge.me reviews response: ${reviewsResponse.body}',);
+      if (productDetails['handle']?.toString() != handle) {
         return;
       }
-      debugPrint('JUDGE.ME REVIEWS RESPONSE:\n${reviewsResponse.body}',);
+      if (reviewsResponse.statusCode != 200) {
+        reviewsError.value = 'Unable to load customer reviews.';
+        debugPrint('Judge.me reviews status: ${reviewsResponse.statusCode}');
+        debugPrint('Judge.me reviews response: ${reviewsResponse.body}');
+        return;
+      }
+      debugPrint('JUDGE.ME REVIEWS RESPONSE:\n${reviewsResponse.body}');
       final dynamic reviewsData = jsonDecode(reviewsResponse.body);
       final html = _extractJudgeMeHtml(reviewsData);
       productReviewsHtml.value = html;
       final parsedReviews = _parseJudgeMeReviews(html);
-      if (productDetails['handle']?.toString() != handle) {return;}
+      if (productDetails['handle']?.toString() != handle) {
+        return;
+      }
       customerReviews.assignAll(parsedReviews);
-      debugPrint('Judge.me reviews fetched: ${customerReviews.length}',);
-      debugPrint('Judge.me total reported: $totalReviews',);
+      debugPrint('Judge.me reviews fetched: ${customerReviews.length}');
+      debugPrint('Judge.me total reported: $totalReviews');
       if (customerReviews.isEmpty) {
         reviewsError.value = 'No customer reviews available.';
       }
@@ -335,7 +358,11 @@ class Productdetailscontroller extends GetxController {
       isLoadingReviews.value = false;
     }
   }
-  void selectVariant(Map<String, dynamic> variant) {_applySelectedVariant(variant);}
+
+  void selectVariant(Map<String, dynamic> variant) {
+    _applySelectedVariant(variant);
+  }
+
   List<Map<String, dynamic>> get shadeOptionValues {
     final productOptions = productDetails['options'] as List? ?? [];
     final shadeOption = productOptions.firstWhereOrNull((option) {
@@ -345,17 +372,25 @@ class Productdetailscontroller extends GetxController {
     });
     if (shadeOption == null) return [];
     final values = shadeOption['optionValues'] as List? ?? [];
-    return values.whereType<Map>().map((value) => Map<String, dynamic>.from(value),).toList();
+    return values
+        .whereType<Map>()
+        .map((value) => Map<String, dynamic>.from(value))
+        .toList();
   }
+
   List<String> get shadeNames {
-    return shadeOptionValues.map((shade) => shade['name']?.toString() ?? '').where((name) => name.isNotEmpty).toList();
+    return shadeOptionValues
+        .map((shade) => shade['name']?.toString() ?? '')
+        .where((name) => name.isNotEmpty)
+        .toList();
   }
+
   List<String> get shades => shadeNames;
   String? getShadeImage(String shadeName) {
     final shade = shadeOptionValues.firstWhereOrNull((item) {
-        return (item['name']?.toString() ?? '').trim().toLowerCase() == shadeName.trim().toLowerCase();
-      },
-    );
+      return (item['name']?.toString() ?? '').trim().toLowerCase() ==
+          shadeName.trim().toLowerCase();
+    });
     if (shade == null) return null;
     final swatch = shade['swatch'];
     if (swatch is! Map) return null;
@@ -366,12 +401,16 @@ class Productdetailscontroller extends GetxController {
     final url = previewImage['url']?.toString() ?? '';
     return url.isEmpty ? null : url;
   }
-  String? shadeImageUrl(String optionName, String optionValue,) {
+
+  String? shadeImageUrl(String optionName, String optionValue) {
     for (final variant in variants) {
       final options = variant['selectedOptions'] as List? ?? [];
       final matches = options.any((option) {
         if (option is! Map) return false;
-        return option['name']?.toString().trim().toLowerCase() == optionName.trim().toLowerCase() && option['value']?.toString().trim().toLowerCase() == optionValue.trim().toLowerCase();
+        return option['name']?.toString().trim().toLowerCase() ==
+                optionName.trim().toLowerCase() &&
+            option['value']?.toString().trim().toLowerCase() ==
+                optionValue.trim().toLowerCase();
       });
       if (!matches) continue;
       final imageUrl = variant['image']?['url']?.toString() ?? '';
@@ -381,6 +420,7 @@ class Productdetailscontroller extends GetxController {
     }
     return null;
   }
+
   String _getSelectedOption(String optionName) {
     for (final entry in selectedOptions.entries) {
       if (entry.key.trim().toLowerCase() == optionName.trim().toLowerCase()) {
@@ -389,6 +429,7 @@ class Productdetailscontroller extends GetxController {
     }
     return '';
   }
+
   List<Map<String, dynamic>> get optionDefinitions {
     final Map<String, Set<String>> options = {};
     for (final variant in variants) {
@@ -409,20 +450,20 @@ class Productdetailscontroller extends GetxController {
       };
     }).toList();
   }
+
   List<String> optionValues(String optionName) {
     for (final option in optionDefinitions) {
-      if (option['name'].toString().toLowerCase() ==
-          optionName.toLowerCase()) {
-        return List<String>.from(
-          option['values'] as List,
-        );
+      if (option['name'].toString().toLowerCase() == optionName.toLowerCase()) {
+        return List<String>.from(option['values'] as List);
       }
     }
     return [];
   }
+
   String selectedOptionValue(String optionName) {
     return selectedOptions[optionName] ?? '';
   }
+
   void selectOption(String optionName, String value) {
     if (!optionValues(optionName).contains(value)) return;
     final updatedOptions = Map<String, String>.from(selectedOptions);
@@ -458,7 +499,11 @@ class Productdetailscontroller extends GetxController {
       _applySelectedVariant(matchingVariant);
     }
   }
-  bool _variantMatches(Map<String, dynamic> variant, Map<String, String> requestedOptions,) {
+
+  bool _variantMatches(
+    Map<String, dynamic> variant,
+    Map<String, String> requestedOptions,
+  ) {
     final variantOptions = _variantOptionsMap(variant);
     for (final entry in requestedOptions.entries) {
       if (variantOptions[entry.key] != entry.value) {
@@ -468,7 +513,7 @@ class Productdetailscontroller extends GetxController {
     return true;
   }
 
-  Map<String, String> _variantOptionsMap(Map<String, dynamic> variant,) {
+  Map<String, String> _variantOptionsMap(Map<String, dynamic> variant) {
     final result = <String, String>{};
     final rawOptions = variant['selectedOptions'] as List? ?? [];
     for (final option in rawOptions) {
@@ -481,9 +526,10 @@ class Productdetailscontroller extends GetxController {
     }
     return result;
   }
-  void _applySelectedVariant(Map<String, dynamic> variant,) {
+
+  void _applySelectedVariant(Map<String, dynamic> variant) {
     selectedVariant.value = variant;
-    selectedOptions.assignAll(_variantOptionsMap(variant),);
+    selectedOptions.assignAll(_variantOptionsMap(variant));
     final variantImage = variant['image']?['url']?.toString() ?? '';
     if (variantImage.isNotEmpty) {
       final index = productImages.indexOf(variantImage);
@@ -495,17 +541,26 @@ class Productdetailscontroller extends GetxController {
       }
     }
   }
-  String get productName => productDetails['title']?.toString() ?? product['name']?.toString() ?? 'Product';
+
+  String get productName =>
+      productDetails['title']?.toString() ??
+      product['name']?.toString() ??
+      'Product';
   String get description => productDetails['description']?.toString() ?? '';
-  String get descriptionHtml => productDetails['descriptionHtml']?.toString() ?? '';
-  String get currencyCode => selectedVariant.value?['price']?['currencyCode']?.toString() ?? 'USD';
-  String get price {final variantPrice = selectedVariant.value?['price']?['amount']?.toString();
+  String get descriptionHtml =>
+      productDetails['descriptionHtml']?.toString() ?? '';
+  String get currencyCode =>
+      selectedVariant.value?['price']?['currencyCode']?.toString() ?? 'USD';
+  String get price {
+    final variantPrice = selectedVariant.value?['price']?['amount']?.toString();
     if (variantPrice != null && variantPrice.isNotEmpty) {
       return variantPrice;
     }
     return product['price']?.toString() ?? '0.00';
   }
-  String get currentProductId => productDetails['id']?.toString() ?? product['id']?.toString() ?? '';
+
+  String get currentProductId =>
+      productDetails['id']?.toString() ?? product['id']?.toString() ?? '';
   String get currentProductImage {
     if (productImages.isNotEmpty) {
       final index = currentIndex.value;
@@ -513,26 +568,34 @@ class Productdetailscontroller extends GetxController {
         return productImages[index];
       }
     }
-    return productDetails['featuredImage']?['url']?.toString() ?? product['image']?.toString() ?? '';
+    return productDetails['featuredImage']?['url']?.toString() ??
+        product['image']?.toString() ??
+        '';
   }
+
   bool get isAvailable {
     if (selectedVariant.value != null) {
       return selectedVariant.value!['availableForSale'] == true;
     }
     return productDetails['availableForSale'] == true;
   }
+
   Map<String, dynamic> get wishlistProductData {
     return <String, dynamic>{
       ...product,
       'id': currentProductId,
       'name': productName,
       'title': productName,
-      'handle': productDetails['handle']?.toString() ?? product['handle']?.toString() ?? '',
+      'handle':
+          productDetails['handle']?.toString() ??
+          product['handle']?.toString() ??
+          '',
       'image': currentProductImage,
       'price': price,
       'currencyCode': currencyCode,
     };
   }
+
   @override
   void onInit() {
     super.onInit();
@@ -540,12 +603,14 @@ class Productdetailscontroller extends GetxController {
     checkLoginStatus();
     wishlistController = Get.find<Wishlistcontroller>();
     if (!Get.isRegistered<Cartcontroller>()) {
-      Get.put(Cartcontroller(), permanent: true,);
+      Get.put(Cartcontroller(), permanent: true);
     }
   }
+
   void checkLoginStatus() {
     isLoggedIn.value = AuthSessionHelper.isLoggedIn();
   }
+
   void setProduct(Map<String, String> newProduct) {
     product = Map<String, dynamic>.from(newProduct);
     productRating.value = 0.0;
@@ -556,7 +621,9 @@ class Productdetailscontroller extends GetxController {
     isLoadingRating.value = false;
     isLoadingReviews.value = false;
     final productId = product['id']?.toString() ?? '';
-    isWishlisted.value = productId.isNotEmpty && wishlistController.isProductInAnyWishlist(productId);
+    isWishlisted.value =
+        productId.isNotEmpty &&
+        wishlistController.isProductInAnyWishlist(productId);
     currentIndex.value = 0;
     quantity.value = 1;
     isExpanded.value = false;
@@ -569,6 +636,7 @@ class Productdetailscontroller extends GetxController {
     productError.value = '';
     fetchProductDetails();
   }
+
   Future<void> fetchProductDetails() async {
     final handle = product['handle']?.toString() ?? '';
     if (handle.isEmpty) {
@@ -578,7 +646,10 @@ class Productdetailscontroller extends GetxController {
     isLoadingProduct.value = true;
     productError.value = '';
     try {
-      final response = await ShopifyCollectionService.queryTokenless(_productDetailsQuery, variables: {'handle': handle},);
+      final response = await ShopifyCollectionService.queryTokenless(
+        _productDetailsQuery,
+        variables: {'handle': handle},
+      );
       if (product['handle']?.toString() != handle) {
         return;
       }
@@ -598,17 +669,30 @@ class Productdetailscontroller extends GetxController {
           loadedImages.add(url);
         }
       }
-      final featuredImage = productData['featuredImage']?['url']?.toString() ?? '';
-      if (featuredImage.isNotEmpty && !loadedImages.contains(featuredImage)) {loadedImages.insert(0, featuredImage);}
+      final featuredImage =
+          productData['featuredImage']?['url']?.toString() ?? '';
+      if (featuredImage.isNotEmpty && !loadedImages.contains(featuredImage)) {
+        loadedImages.insert(0, featuredImage);
+      }
       productImages.assignAll(loadedImages);
       final rawVariants = productData['variants']?['nodes'] as List? ?? [];
-      variants.assignAll(rawVariants.whereType<Map>().map((item) => Map<String, dynamic>.from(item),).toList(),);
-      final firstAvailable = variants.firstWhereOrNull((variant) => variant['availableForSale'] == true,);
-      final initialVariant = firstAvailable ?? (variants.isNotEmpty ? variants.first : null);
+      variants.assignAll(
+        rawVariants
+            .whereType<Map>()
+            .map((item) => Map<String, dynamic>.from(item))
+            .toList(),
+      );
+      final firstAvailable = variants.firstWhereOrNull(
+        (variant) => variant['availableForSale'] == true,
+      );
+      final initialVariant =
+          firstAvailable ?? (variants.isNotEmpty ? variants.first : null);
       if (initialVariant != null) {
         _applySelectedVariant(initialVariant);
       }
-      isWishlisted.value = wishlistController.isProductInAnyWishlist(currentProductId,);
+      isWishlisted.value = wishlistController.isProductInAnyWishlist(
+        currentProductId,
+      );
       fetchProductRating();
       currentIndex.value = 0;
       await fetchRecommendations();
@@ -620,19 +704,29 @@ class Productdetailscontroller extends GetxController {
       isLoadingProduct.value = false;
     }
   }
+
   void selectImage(int index) {
     if (index >= 0 && index < productImages.length) {
       currentIndex.value = index;
     }
   }
+
   Future<void> fetchRecommendations() async {
     final productId = productDetails['id']?.toString() ?? '';
     if (productId.isEmpty) return;
     isLoadingRecommendations.value = true;
     try {
-      final response = await ShopifyCollectionService.queryTokenless(_recommendationsQuery, variables: {'productId': productId},);
+      final response = await ShopifyCollectionService.queryTokenless(
+        _recommendationsQuery,
+        variables: {'productId': productId},
+      );
       final rawProducts = response['productRecommendations'] as List? ?? [];
-      recommendedProducts.assignAll(rawProducts.whereType<Map>().map((item) => Map<String, dynamic>.from(item),).toList(),);
+      recommendedProducts.assignAll(
+        rawProducts
+            .whereType<Map>()
+            .map((item) => Map<String, dynamic>.from(item))
+            .toList(),
+      );
     } catch (e, stackTrace) {
       recommendedProducts.clear();
       debugPrint('Recommendations error: $e');
@@ -641,22 +735,23 @@ class Productdetailscontroller extends GetxController {
       isLoadingRecommendations.value = false;
     }
   }
+
   Future<void> addCurrentProductToCart() async {
     if (_isAddingToCart) return;
     _isAddingToCart = true;
     try {
       final variant = selectedVariant.value;
       if (variant == null) {
-        AppSnackbar.error('Please select a product variant.',);
+        AppSnackbar.error('Please select a product variant.');
         return;
       }
       if (variant['availableForSale'] != true) {
-        AppSnackbar.error('This variant is currently unavailable.',);
+        AppSnackbar.error('This variant is currently unavailable.');
         return;
       }
       final variantId = variant['id']?.toString() ?? '';
       if (variantId.isEmpty) {
-        AppSnackbar.error('Shopify variant ID is missing.',);
+        AppSnackbar.error('Shopify variant ID is missing.');
         return;
       }
       final priceData = variant['price'] as Map? ?? {};
@@ -673,10 +768,8 @@ class Productdetailscontroller extends GetxController {
         texture: texture,
         quantity: quantity.value,
         variantId: variantId,
-        variantPrice:
-        priceData['amount']?.toString() ?? '0.00',
-        currencyCode:
-        priceData['currencyCode']?.toString() ?? 'USD',
+        variantPrice: priceData['amount']?.toString() ?? '0.00',
+        currencyCode: priceData['currencyCode']?.toString() ?? 'USD',
       );
     } catch (e, stackTrace) {
       debugPrint('Add to cart error: $e');
@@ -685,27 +778,36 @@ class Productdetailscontroller extends GetxController {
       _isAddingToCart = false;
     }
   }
+
   void addCurrentProductToWishlist(String wishlistId) {
     if (currentProductId.isEmpty) {
-      AppSnackbar.error('Product details are not available yet.',);
+      AppSnackbar.error('Product details are not available yet.');
       return;
     }
     wishlistController.addProductToWishlist(wishlistId, wishlistProductData);
-    isWishlisted.value = wishlistController.isProductInAnyWishlist(currentProductId,);
+    isWishlisted.value = wishlistController.isProductInAnyWishlist(
+      currentProductId,
+    );
   }
+
   void toggleWishlist() {
     if (currentProductId.isEmpty) return;
-    wishlistController.toggleWishlist(wishlistProductData,);
-    isWishlisted.value = wishlistController.isProductInAnyWishlist(currentProductId);
+    wishlistController.toggleWishlist(wishlistProductData);
+    isWishlisted.value = wishlistController.isProductInAnyWishlist(
+      currentProductId,
+    );
   }
+
   void increaseQty() {
     quantity.value++;
   }
+
   void decreaseQty() {
     if (quantity.value > 1) {
       quantity.value--;
     }
   }
+
   void toggleExpanded() {
     isExpanded.value = !isExpanded.value;
   }

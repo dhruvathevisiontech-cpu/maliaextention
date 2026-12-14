@@ -9,6 +9,7 @@ import 'package:maliaextention/apps/module/bottomnavigation/controller/bottomnav
 import 'package:maliaextention/color/colorstheam.dart';
 import 'package:maliaextention/apps/module/ProfileScreen/mycoursesdetails/controller/mycoursesdetailscontroller.dart';
 import 'package:maliaextention/apps/module/ProfileScreen/mycoursesdetails/view/mycoursedetailsview.dart';
+
 class Mycourseview extends GetView<Mycoursecontroller> {
   const Mycourseview({super.key});
   static const Color _gold = Color(0xFFD5C19D);
@@ -36,12 +37,21 @@ class Mycourseview extends GetView<Mycoursecontroller> {
           child: LayoutBuilder(
             builder: (context, constraints) {
               final width = constraints.maxWidth;
-              final int crossAxisCount = width >= 1050 ? 3 : width >= 650 ? 2 : 1;
+              final int crossAxisCount = width >= 1050
+                  ? 3
+                  : width >= 650
+                  ? 2
+                  : 1;
               final double horizontalPadding = width >= 900 ? 32.w : 18.w;
               final double cardHeight = crossAxisCount == 1 ? 410.h : 430.h;
               return ListView(
                 physics: const AlwaysScrollableScrollPhysics(),
-                padding: EdgeInsets.fromLTRB(horizontalPadding, 22.h, horizontalPadding, 35.h),
+                padding: EdgeInsets.fromLTRB(
+                  horizontalPadding,
+                  22.h,
+                  horizontalPadding,
+                  35.h,
+                ),
                 children: [
                   Center(
                     child: ConstrainedBox(
@@ -53,17 +63,18 @@ class Mycourseview extends GetView<Mycoursecontroller> {
                           SizedBox(height: 34.h),
                           _sectionHeading(controller.courses.length),
                           SizedBox(height: 18.h),
-                          if (controller.hasError.value)_refreshErrorBanner(),
+                          if (controller.hasError.value) _refreshErrorBanner(),
                           GridView.builder(
                             shrinkWrap: true,
                             physics: const NeverScrollableScrollPhysics(),
                             itemCount: controller.courses.length,
-                            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: crossAxisCount,
-                              crossAxisSpacing: 18.w,
-                              mainAxisSpacing: 20.h,
-                              mainAxisExtent: cardHeight,
-                            ),
+                            gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: crossAxisCount,
+                                  crossAxisSpacing: 18.w,
+                                  mainAxisSpacing: 20.h,
+                                  mainAxisExtent: cardHeight,
+                                ),
                             itemBuilder: (context, index) {
                               return _courseCard(
                                 controller.courses[index],
@@ -85,6 +96,7 @@ class Mycourseview extends GetView<Mycoursecontroller> {
       }),
     );
   }
+
   PreferredSizeWidget _buildAppBar() {
     return AppBar(
       automaticallyImplyLeading: false,
@@ -113,7 +125,7 @@ class Mycourseview extends GetView<Mycoursecontroller> {
             const Spacer(),
             Container(
               padding: EdgeInsets.symmetric(horizontal: 11.w, vertical: 7.h),
-              decoration: BoxDecoration(color: Colorstheam.clusterwhite,),
+              decoration: BoxDecoration(color: Colorstheam.clusterwhite),
               child: Row(
                 children: [
                   Icon(
@@ -140,13 +152,11 @@ class Mycourseview extends GetView<Mycoursecontroller> {
       ),
       bottom: PreferredSize(
         preferredSize: Size.fromHeight(1.h),
-        child: Container(
-          height: 1.h,
-          color: _border,
-        ),
+        child: Container(height: 1.h, color: _border),
       ),
     );
   }
+
   Widget _backButton() {
     return Material(
       color: Colorstheam.nobelblack,
@@ -173,27 +183,21 @@ class Mycourseview extends GetView<Mycoursecontroller> {
       ),
     );
   }
+
   Widget _heroSection() {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.fromLTRB(25.w, 25.h, 25.w, 24.h,),
+      padding: EdgeInsets.fromLTRB(25.w, 25.h, 25.w, 24.h),
       decoration: BoxDecoration(
         color: Colorstheam.nobelblack,
-        border: Border.all(
-          color: Colorstheam.nobelblack,
-          width: 0.6,
-        ),
+        border: Border.all(color: Colorstheam.nobelblack, width: 0.6),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Container(
-                width: 23.w,
-                height: 1.2.h,
-                color: _gold,
-              ),
+              Container(width: 23.w, height: 1.2.h, color: _gold),
               SizedBox(width: 9.w),
               Text(
                 'MALIÁ EDUCATION',
@@ -234,10 +238,7 @@ class Mycourseview extends GetView<Mycoursecontroller> {
             ),
           ),
           SizedBox(height: 25.h),
-          Container(
-            height: 1,
-            color: const Color(0xFF383838),
-          ),
+          Container(height: 1, color: const Color(0xFF383838)),
           SizedBox(height: 19.h),
           Row(
             children: [
@@ -246,21 +247,16 @@ class Mycourseview extends GetView<Mycoursecontroller> {
                 'COURSES',
               ),
               _statDivider(),
-              _heroStat(
-                controller.totalModules.toString(),
-                'MODULES',
-              ),
+              _heroStat(controller.totalModules.toString(), 'MODULES'),
               _statDivider(),
-              _heroStat(
-                controller.totalLessons.toString(),
-                'LESSONS',
-              ),
+              _heroStat(controller.totalLessons.toString(), 'LESSONS'),
             ],
           ),
         ],
       ),
     );
   }
+
   Widget _heroStat(String value, String label) {
     return Expanded(
       child: Column(
@@ -290,6 +286,7 @@ class Mycourseview extends GetView<Mycoursecontroller> {
       ),
     );
   }
+
   Widget _statDivider() {
     return Container(
       width: 1,
@@ -298,6 +295,7 @@ class Mycourseview extends GetView<Mycoursecontroller> {
       color: const Color(0xFF444444),
     );
   }
+
   Widget _sectionHeading(int count) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
@@ -331,8 +329,8 @@ class Mycourseview extends GetView<Mycoursecontroller> {
           ),
         ),
         Container(
-          padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 7.h,),
-          decoration: BoxDecoration(color: const Color(0xFFF0EEE9),),
+          padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 7.h),
+          decoration: BoxDecoration(color: const Color(0xFFF0EEE9)),
           child: Text(
             '$count ${count == 1 ? 'COURSE' : 'COURSES'}',
             style: TextStyle(
@@ -347,6 +345,7 @@ class Mycourseview extends GetView<Mycoursecontroller> {
       ],
     );
   }
+
   Widget _courseCard(KajabiCourse course, int index) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -358,10 +357,7 @@ class Mycourseview extends GetView<Mycoursecontroller> {
       child: Container(
         decoration: BoxDecoration(
           color: Colors.white,
-          border: Border.all(
-            color: _border,
-            width: 0.8,
-          ),
+          border: Border.all(color: _border, width: 0.8),
           boxShadow: [
             BoxShadow(
               color: Colorstheam.nobelblack.withOpacity(0.035),
@@ -385,8 +381,13 @@ class Mycourseview extends GetView<Mycoursecontroller> {
                     left: 13.w,
                     top: 13.h,
                     child: Container(
-                      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 7.h,),
-                      decoration: BoxDecoration(color: Colorstheam.nobelblack.withOpacity(0.83)),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 10.w,
+                        vertical: 7.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colorstheam.nobelblack.withOpacity(0.83),
+                      ),
                       child: Text(
                         'COURSE ${('${index + 1}').padLeft(2, '0')}',
                         style: TextStyle(
@@ -459,7 +460,9 @@ class Mycourseview extends GetView<Mycoursecontroller> {
                     SizedBox(height: 8.h),
                     Expanded(
                       child: Text(
-                        course.description.isNotEmpty ? course.description : 'Explore this professional education course from Maliá Extensions.',
+                        course.description.isNotEmpty
+                            ? course.description
+                            : 'Explore this professional education course from Maliá Extensions.',
                         maxLines: 3,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -471,10 +474,7 @@ class Mycourseview extends GetView<Mycoursecontroller> {
                       ),
                     ),
                     SizedBox(height: 11.h),
-                    Container(
-                      height: 1,
-                      color: _border,
-                    ),
+                    Container(height: 1, color: _border),
                     SizedBox(height: 12.h),
                     Row(
                       children: [
@@ -501,6 +501,7 @@ class Mycourseview extends GetView<Mycoursecontroller> {
       ),
     );
   }
+
   Widget _courseImage(KajabiCourse course) {
     final imageUrl = course.thumbnailUrl;
     if (imageUrl == null || imageUrl.trim().isEmpty) {
@@ -531,6 +532,7 @@ class Mycourseview extends GetView<Mycoursecontroller> {
       },
     );
   }
+
   Widget _courseImageFallback() {
     return Container(
       width: double.infinity,
@@ -560,15 +562,12 @@ class Mycourseview extends GetView<Mycoursecontroller> {
       ),
     );
   }
+
   Widget _courseMeta(IconData icon, String label) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(
-          icon,
-          size: 14.sp,
-          color: const Color(0xFF777777),
-        ),
+        Icon(icon, size: 14.sp, color: const Color(0xFF777777)),
         SizedBox(width: 5.w),
         Flexible(
           child: Text(
@@ -586,29 +585,24 @@ class Mycourseview extends GetView<Mycoursecontroller> {
       ],
     );
   }
+
   Widget _educationFooter() {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 17.w, vertical: 17.h,),
+      padding: EdgeInsets.symmetric(horizontal: 17.w, vertical: 17.h),
       decoration: BoxDecoration(
         color: const Color(0xFFF0EEE9),
-        border: Border.all(
-          color: const Color(0xFFE8E5DF),
-        ),
+        border: Border.all(color: const Color(0xFFE8E5DF)),
       ),
       child: Row(
         children: [
           Container(
             width: 38.w,
             height: 38.w,
-            decoration:  BoxDecoration(
+            decoration: BoxDecoration(
               color: Colorstheam.nobelblack,
               shape: BoxShape.circle,
             ),
-            child: Icon(
-              Icons.auto_awesome_outlined,
-              color: _gold,
-              size: 19.sp,
-            ),
+            child: Icon(Icons.auto_awesome_outlined, color: _gold, size: 19.sp),
           ),
           SizedBox(width: 13.w),
           Expanded(
@@ -642,6 +636,7 @@ class Mycourseview extends GetView<Mycoursecontroller> {
       ),
     );
   }
+
   Widget _loadingView() {
     return Center(
       child: Column(
@@ -668,6 +663,7 @@ class Mycourseview extends GetView<Mycoursecontroller> {
       ),
     );
   }
+
   Widget _errorView() {
     return Center(
       child: Padding(
@@ -704,6 +700,7 @@ class Mycourseview extends GetView<Mycoursecontroller> {
       ),
     );
   }
+
   Widget _emptyView() {
     return Center(
       child: Padding(
@@ -740,6 +737,7 @@ class Mycourseview extends GetView<Mycoursecontroller> {
       ),
     );
   }
+
   Widget _stateIcon(IconData icon) {
     return Container(
       width: 75.w,
@@ -748,13 +746,10 @@ class Mycourseview extends GetView<Mycoursecontroller> {
         color: Color(0xFFF0EEE9),
         shape: BoxShape.circle,
       ),
-      child: Icon(
-        icon,
-        size: 34.sp,
-        color: const Color(0xFF77716A),
-      ),
+      child: Icon(icon, size: 34.sp, color: const Color(0xFF77716A)),
     );
   }
+
   Widget _retryButton() {
     return ElevatedButton(
       onPressed: controller.refreshCourses,
@@ -762,10 +757,7 @@ class Mycourseview extends GetView<Mycoursecontroller> {
         backgroundColor: Colorstheam.nobelblack,
         foregroundColor: Colors.white,
         elevation: 0,
-        padding: EdgeInsets.symmetric(
-          horizontal: 27.w,
-          vertical: 14.h,
-        ),
+        padding: EdgeInsets.symmetric(horizontal: 27.w, vertical: 14.h),
       ),
       child: Text(
         'TRY AGAIN',
@@ -778,23 +770,18 @@ class Mycourseview extends GetView<Mycoursecontroller> {
       ),
     );
   }
+
   Widget _refreshErrorBanner() {
     return Container(
       margin: EdgeInsets.only(bottom: 16.h),
       padding: EdgeInsets.all(13.w),
       decoration: BoxDecoration(
         color: const Color(0xFFFFF7EA),
-        border: Border.all(
-          color: const Color(0xFFEEDFC4),
-        ),
+        border: Border.all(color: const Color(0xFFEEDFC4)),
       ),
       child: Row(
         children: [
-          const Icon(
-            Icons.info_outline,
-            size: 18,
-            color: Color(0xFF8A5A16),
-          ),
+          const Icon(Icons.info_outline, size: 18, color: Color(0xFF8A5A16)),
           SizedBox(width: 10.w),
           Expanded(
             child: Text(

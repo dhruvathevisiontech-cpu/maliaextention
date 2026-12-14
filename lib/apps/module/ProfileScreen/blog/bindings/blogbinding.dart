@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/ProfileScreen/blog/controller/blogcon
 class Blogbinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Blogcontroller>(
-      Blogcontroller(),
-    );
+    Get.put<Blogcontroller>(Blogcontroller());
   }
 }

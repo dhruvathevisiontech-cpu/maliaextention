@@ -1,4 +1,3 @@
-
 import 'dart:convert';
 import 'package:get/get.dart';
 import 'package:maliaextention/apps/module/shopify_collection_service.dart';
@@ -44,7 +43,9 @@ class Aboutuscontroller extends GetxController {
       ''';
       final response = await ShopifyCollectionService.query(query);
       final metaobjects = response['metaobjects'];
-      if (metaobjects == null || metaobjects['nodes'] == null || (metaobjects['nodes'] as List).isEmpty) {
+      if (metaobjects == null ||
+          metaobjects['nodes'] == null ||
+          (metaobjects['nodes'] as List).isEmpty) {
         aboutData.clear();
         errorMessage.value = 'About Us content not found.';
         return;
@@ -69,8 +70,7 @@ class Aboutuscontroller extends GetxController {
 
         if (value is String && value.trim().isNotEmpty) {
           final trimmedValue = value.trim();
-          if (trimmedValue.startsWith('[') ||
-              trimmedValue.startsWith('{')) {
+          if (trimmedValue.startsWith('[') || trimmedValue.startsWith('{')) {
             try {
               value = jsonDecode(trimmedValue);
             } catch (e) {
@@ -91,10 +91,8 @@ class Aboutuscontroller extends GetxController {
       isLoading.value = false;
     }
   }
-  String text(
-      String key, {
-        String fallback = '',
-      }) {
+
+  String text(String key, {String fallback = ''}) {
     final value = aboutData[key];
     if (value == null || value.toString().trim().isEmpty) {
       return fallback;
@@ -102,10 +100,7 @@ class Aboutuscontroller extends GetxController {
     return value.toString();
   }
 
-  List<String> stringList(
-      String key, {
-        List<String> fallback = const [],
-      }) {
+  List<String> stringList(String key, {List<String> fallback = const []}) {
     final value = aboutData[key];
     if (value is List) {
       return value.map((item) => item.toString()).toList();
@@ -114,9 +109,9 @@ class Aboutuscontroller extends GetxController {
   }
 
   List<Map<String, dynamic>> objectList(
-      String key, {
-        List<Map<String, dynamic>> fallback = const [],
-      }) {
+    String key, {
+    List<Map<String, dynamic>> fallback = const [],
+  }) {
     final value = aboutData[key];
     if (value is List) {
       return value

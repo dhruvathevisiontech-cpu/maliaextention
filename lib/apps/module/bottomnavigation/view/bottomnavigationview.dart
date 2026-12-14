@@ -11,99 +11,90 @@ class Bottomnavigationview extends GetView<Bottomnavigationcontroller> {
   @override
   Widget build(BuildContext context) {
     return PopScope(
-        canPop: false,
-        onPopInvokedWithResult: (bool didPop, Object? result) {
-        },
-        child: Scaffold(
-          backgroundColor: Colorstheam.white,
+      canPop: false,
+      onPopInvokedWithResult: (bool didPop, Object? result) {},
+      child: Scaffold(
+        backgroundColor: Colorstheam.white,
 
-          body: Obx(() {
-            NavigationDebug.log(
-              'IndexedStack BUILD START | index=${controller.selectedIndex.value}',
-            );
+        body: Obx(() {
+          NavigationDebug.log(
+            'IndexedStack BUILD START | index=${controller.selectedIndex.value}',
+          );
 
-            final stopwatch = Stopwatch()..start();
+          final stopwatch = Stopwatch()..start();
 
-            final pages = [
-              controller.visitedTabs.contains(0)
-                  ? controller.currentHomePage
-                  : const SizedBox.shrink(),
+          final pages = [
+            controller.visitedTabs.contains(0)
+                ? controller.currentHomePage
+                : const SizedBox.shrink(),
 
-              controller.visitedTabs.contains(1)
-                  ? controller.currentCollectionPage
-                  : const SizedBox.shrink(),
+            controller.visitedTabs.contains(1)
+                ? controller.currentCollectionPage
+                : const SizedBox.shrink(),
 
-              controller.visitedTabs.contains(2)
-                  ? controller.currentWishlist
-                  : const SizedBox.shrink(),
+            controller.visitedTabs.contains(2)
+                ? controller.currentWishlist
+                : const SizedBox.shrink(),
 
-              controller.visitedTabs.contains(3)
-                  ? controller.currentEducationPage
-                  : const SizedBox.shrink(),
+            controller.visitedTabs.contains(3)
+                ? controller.currentEducationPage
+                : const SizedBox.shrink(),
 
-              controller.visitedTabs.contains(4)
-                  ? controller.currentPofile
-                  : const SizedBox.shrink(),
-            ];
+            controller.visitedTabs.contains(4)
+                ? controller.currentPofile
+                : const SizedBox.shrink(),
+          ];
 
-            NavigationDebug.log(
-              'IndexedStack CHILDREN CREATED | ${stopwatch.elapsedMilliseconds}ms',
-            );
+          NavigationDebug.log(
+            'IndexedStack CHILDREN CREATED | ${stopwatch.elapsedMilliseconds}ms',
+          );
 
-            return IndexedStack(
-              index: controller.selectedIndex.value,
-              children: pages,
-            );
-          }),
+          return IndexedStack(
+            index: controller.selectedIndex.value,
+            children: pages,
+          );
+        }),
 
-          bottomNavigationBar: Obx(() {
-            return Container(
-              height: 72.h,
-              padding: EdgeInsets.symmetric(horizontal: 10.w),
-              color: Colorstheam.nobelblack,
-              child: Row(
-                children: <Widget>[
-                  _navItem(
-                    "asset/svg/bottomnavigation/home.svg",
-                    "Home",
-                    0,
-                  ),
-                  _navItem(
-                    "asset/svg/bottomnavigation/collection.svg",
-                    "Collection",
-                    1,
-                  ),
-                  _navItem(
-                    "asset/svg/bottomnavigation/wishlist.svg",
-                    "Wishlist",
-                    2,
-                  ),
-                  _navItem(
-                    "asset/svg/bottomnavigation/education.svg",
-                    "Education",
-                    3,
-                  ),
-                  _navItem(
-                    "asset/svg/bottomnavigation/profile.svg",
-                    "Profile",
-                    4,
-                  ),
-                ],
-              ),
-            );
-          }),
-        )
+        bottomNavigationBar: Obx(() {
+          return Container(
+            height: 72.h,
+            padding: EdgeInsets.symmetric(horizontal: 10.w),
+            color: Colorstheam.nobelblack,
+            child: Row(
+              children: <Widget>[
+                _navItem("asset/svg/bottomnavigation/home.svg", "Home", 0),
+                _navItem(
+                  "asset/svg/bottomnavigation/collection.svg",
+                  "Collection",
+                  1,
+                ),
+                _navItem(
+                  "asset/svg/bottomnavigation/wishlist.svg",
+                  "Wishlist",
+                  2,
+                ),
+                _navItem(
+                  "asset/svg/bottomnavigation/education.svg",
+                  "Education",
+                  3,
+                ),
+                _navItem(
+                  "asset/svg/bottomnavigation/profile.svg",
+                  "Profile",
+                  4,
+                ),
+              ],
+            ),
+          );
+        }),
+      ),
     );
   }
-  Widget _navItem(
-      String iconPath,
-      String label,
-      int index,
-      ) {
+
+  Widget _navItem(String iconPath, String label, int index) {
     final bool isSelected = controller.selectedIndex.value == index;
     return Expanded(
       child: GestureDetector(
-
         onTap: () {
           NavigationDebug.log('TAP START | $label');
 
@@ -134,9 +125,7 @@ class Bottomnavigationview extends GetView<Bottomnavigationcontroller> {
                   width: 21.w,
                   color: isSelected
                       ? Colorstheam.clusterwhite
-                      : Colorstheam.clusterwhite.withValues(
-                    alpha: 0.45,
-                  ),
+                      : Colorstheam.clusterwhite.withValues(alpha: 0.45),
                 ),
               ),
               AnimatedSize(
@@ -144,33 +133,31 @@ class Bottomnavigationview extends GetView<Bottomnavigationcontroller> {
                 curve: Curves.easeOut,
                 child: isSelected
                     ? Column(
-                  children: <Widget>[
-                    SizedBox(height: 3.h),
-                    Text(
-                      label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 12.sp,
-                        fontFamily: "Urbanist",
-                        fontWeight: FontWeight.w600,
-                        color: Colorstheam.clusterwhite,
-                      ),
-                    ),
-                    SizedBox(height: 3.h),
-                    AnimatedContainer(
-                      duration: const Duration(
-                        milliseconds: 250,
-                      ),
-                      width: 18.w,
-                      height: 2.h,
-                      decoration: BoxDecoration(
-                        color: Colorstheam.clusterwhite,
-                      ),
-                    ),
-                  ],
-                )
+                        children: <Widget>[
+                          SizedBox(height: 3.h),
+                          Text(
+                            label,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 12.sp,
+                              fontFamily: "Urbanist",
+                              fontWeight: FontWeight.w600,
+                              color: Colorstheam.clusterwhite,
+                            ),
+                          ),
+                          SizedBox(height: 3.h),
+                          AnimatedContainer(
+                            duration: const Duration(milliseconds: 250),
+                            width: 18.w,
+                            height: 2.h,
+                            decoration: BoxDecoration(
+                              color: Colorstheam.clusterwhite,
+                            ),
+                          ),
+                        ],
+                      )
                     : const SizedBox(),
               ),
             ],
@@ -180,6 +167,7 @@ class Bottomnavigationview extends GetView<Bottomnavigationcontroller> {
     );
   }
 }
+
 class NavigationService {
   static int? redirectTabIndex;
   static PageType? redirectPage;

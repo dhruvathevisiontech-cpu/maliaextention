@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/Authentication/accountoption/controll
 class Accountoptionbinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Accountoptioncontroller>(
-      Accountoptioncontroller(),
-    );
+    Get.put<Accountoptioncontroller>(Accountoptioncontroller());
   }
 }

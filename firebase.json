@@ -34,11 +34,13 @@
       "disallowLegacyRuntimeConfig": true,
       "ignore": [
         "node_modules",
+        "build",
         ".git",
         "firebase-debug.log",
         "firebase-debug.*.log",
         "*.local"
       ]
+
     }
   ],
   "firestore": {

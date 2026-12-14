@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/ProfileScreen/saveaddress/controller/
 class Saveaddressbinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Saveaddresscontroller>(
-      Saveaddresscontroller(),
-    );
+    Get.put<Saveaddresscontroller>(Saveaddresscontroller());
   }
 }

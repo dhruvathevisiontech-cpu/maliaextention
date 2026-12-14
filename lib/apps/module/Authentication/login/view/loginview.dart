@@ -50,7 +50,7 @@ class Loginview extends GetView<Logincontroller> {
               statusBarBrightness: Brightness.light,
             ),
             elevation: 0,
-            centerTitle:true,
+            centerTitle: true,
             leading: Padding(
               padding: EdgeInsets.only(left: screensize.width * 0.04),
               child: InkWell(
@@ -61,7 +61,7 @@ class Loginview extends GetView<Logincontroller> {
                 borderRadius: BorderRadius.circular(100),
                 onTap: () {
                   HapticFeedback.lightImpact();
-                  Get.offAllNamed(Routes.ACCOUNTOPTION);
+                  Get.offAllNamed(Routes.ONBOARDING);
                 },
                 child: Container(
                   width: 40,
@@ -69,10 +69,7 @@ class Loginview extends GetView<Logincontroller> {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: Colorstheam.black,
-                    border: Border.all(
-                      color: Colorstheam.black,
-                      width: 1.5,
-                    ),
+                    border: Border.all(color: Colorstheam.black, width: 1.5),
                   ),
                   child: Center(
                     child: SvgPicture.asset(
@@ -101,7 +98,7 @@ class Loginview extends GetView<Logincontroller> {
                           Expanded(
                             child: SingleChildScrollView(
                               keyboardDismissBehavior:
-                              ScrollViewKeyboardDismissBehavior.onDrag,
+                                  ScrollViewKeyboardDismissBehavior.onDrag,
                               padding: EdgeInsets.only(
                                 top: isTablet ? 24 : 16.h,
                                 bottom: 24,
@@ -132,7 +129,8 @@ class Loginview extends GetView<Logincontroller> {
                                   Form(
                                     key: controller.formKey,
                                     child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: <Widget>[
                                         Text.rich(
                                           TextSpan(
@@ -162,10 +160,12 @@ class Loginview extends GetView<Logincontroller> {
                                         Obx(() {
                                           return Container(
                                             decoration: BoxDecoration(
-                                              borderRadius: BorderRadius.circular(8),
+                                              borderRadius:
+                                                  BorderRadius.circular(8),
                                               boxShadow: [
                                                 BoxShadow(
-                                                  color: Colorstheam.black.withValues(alpha: 0.05),
+                                                  color: Colorstheam.black
+                                                      .withValues(alpha: 0.05),
                                                   blurRadius: 6,
                                                   offset: const Offset(0, 2),
                                                 ),
@@ -173,16 +173,26 @@ class Loginview extends GetView<Logincontroller> {
                                             ),
                                             child: Theme(
                                               data: Theme.of(context).copyWith(
-                                                textSelectionTheme: TextSelectionThemeData(
-                                                  cursorColor: Colorstheam.black,
-                                                  selectionColor: Colorstheam.black.withValues(alpha: 0.3),
-                                                  selectionHandleColor: Colorstheam.black,
-                                                ),
+                                                textSelectionTheme:
+                                                    TextSelectionThemeData(
+                                                      cursorColor:
+                                                          Colorstheam.black,
+                                                      selectionColor:
+                                                          Colorstheam.black
+                                                              .withValues(
+                                                                alpha: 0.3,
+                                                              ),
+                                                      selectionHandleColor:
+                                                          Colorstheam.black,
+                                                    ),
                                               ),
                                               child: TextFormField(
-                                                controller: controller.inputController,
-                                                onChanged: controller.onInputChanged,
-                                                validator: controller.validateEmailField,
+                                                controller:
+                                                    controller.inputController,
+                                                onChanged:
+                                                    controller.onInputChanged,
+                                                validator: controller
+                                                    .validateEmailField,
                                                 cursorColor: Colorstheam.black,
                                                 selectionControls: Textselect(),
                                                 style: TextStyle(
@@ -197,48 +207,116 @@ class Loginview extends GetView<Logincontroller> {
                                                     fontFamily: "DMSans",
                                                     fontSize: fieldFontSize,
                                                     fontWeight: FontWeight.w400,
-                                                    color: Colorstheam.lightgrey,
+                                                    color:
+                                                        Colorstheam.lightgrey,
                                                   ),
-                                                  contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: isTablet ? 18 : 14,),
-                                                  errorText: controller.emailError.value.isEmpty ? null : controller.emailError.value,
-                                                  suffixIcon: controller.inputController.text.isEmpty ? null : Icon(
-                                                    controller.isEmailValid.value ? Icons.check_circle_outline : Icons.error_outline,
-                                                    color: controller.isEmailValid.value ? Colorstheam.green : Colorstheam.Racingred,
-                                                  ),
-                                                  prefixIconConstraints: const BoxConstraints(
-                                                    minWidth: 0,
-                                                    minHeight: 0,
-                                                  ),
-                                                  enabledBorder: OutlineInputBorder(
-                                                    borderRadius: BorderRadius.zero,
-                                                    borderSide: BorderSide(
-                                                      color: controller.inputController.text.isEmpty ? Colorstheam.Silver : controller.isEmailValid.value ? Colorstheam.green : Colorstheam.Racingred,
-                                                    ),
-                                                  ),
-                                                  focusedBorder: OutlineInputBorder(
-                                                    borderRadius: BorderRadius.zero,
-                                                    borderSide: BorderSide(
-                                                      color: controller.isEmailValid.value ? Colorstheam.green : Colorstheam.black,
-                                                    ),
-                                                  ),
+                                                  contentPadding:
+                                                      EdgeInsets.symmetric(
+                                                        horizontal: 14,
+                                                        vertical: isTablet
+                                                            ? 18
+                                                            : 14,
+                                                      ),
+                                                  errorText:
+                                                      controller
+                                                          .emailError
+                                                          .value
+                                                          .isEmpty
+                                                      ? null
+                                                      : controller
+                                                            .emailError
+                                                            .value,
+                                                  suffixIcon:
+                                                      controller
+                                                          .inputController
+                                                          .text
+                                                          .isEmpty
+                                                      ? null
+                                                      : Icon(
+                                                          controller
+                                                                  .isEmailValid
+                                                                  .value
+                                                              ? Icons
+                                                                    .check_circle_outline
+                                                              : Icons
+                                                                    .error_outline,
+                                                          color:
+                                                              controller
+                                                                  .isEmailValid
+                                                                  .value
+                                                              ? Colorstheam
+                                                                    .green
+                                                              : Colorstheam
+                                                                    .Racingred,
+                                                        ),
+                                                  prefixIconConstraints:
+                                                      const BoxConstraints(
+                                                        minWidth: 0,
+                                                        minHeight: 0,
+                                                      ),
+                                                  enabledBorder:
+                                                      OutlineInputBorder(
+                                                        borderRadius:
+                                                            BorderRadius.zero,
+                                                        borderSide: BorderSide(
+                                                          color:
+                                                              controller
+                                                                  .inputController
+                                                                  .text
+                                                                  .isEmpty
+                                                              ? Colorstheam
+                                                                    .Silver
+                                                              : controller
+                                                                    .isEmailValid
+                                                                    .value
+                                                              ? Colorstheam
+                                                                    .green
+                                                              : Colorstheam
+                                                                    .Racingred,
+                                                        ),
+                                                      ),
+                                                  focusedBorder:
+                                                      OutlineInputBorder(
+                                                        borderRadius:
+                                                            BorderRadius.zero,
+                                                        borderSide: BorderSide(
+                                                          color:
+                                                              controller
+                                                                  .isEmailValid
+                                                                  .value
+                                                              ? Colorstheam
+                                                                    .green
+                                                              : Colorstheam
+                                                                    .black,
+                                                        ),
+                                                      ),
                                                   errorStyle: TextStyle(
                                                     fontFamily: "DMSans",
                                                     fontWeight: FontWeight.w400,
-                                                    color: Colorstheam.Racingred,
-                                                    fontSize: isTablet ? 14 : 14.sp,
+                                                    color:
+                                                        Colorstheam.Racingred,
+                                                    fontSize: isTablet
+                                                        ? 14
+                                                        : 14.sp,
                                                   ),
                                                   errorBorder:
-                                                  OutlineInputBorder(
-                                                    borderRadius: BorderRadius.zero,
-                                                    borderSide: BorderSide(
-                                                      color: Colorstheam.Racingred,
-                                                    ),
-                                                  ),
-                                                  focusedErrorBorder: OutlineInputBorder(
-                                                    borderRadius: BorderRadius.zero,
-                                                    borderSide: BorderSide(color: Colorstheam.Racingred,
-                                                    ),
-                                                  ),
+                                                      OutlineInputBorder(
+                                                        borderRadius:
+                                                            BorderRadius.zero,
+                                                        borderSide: BorderSide(
+                                                          color: Colorstheam
+                                                              .Racingred,
+                                                        ),
+                                                      ),
+                                                  focusedErrorBorder:
+                                                      OutlineInputBorder(
+                                                        borderRadius:
+                                                            BorderRadius.zero,
+                                                        borderSide: BorderSide(
+                                                          color: Colorstheam
+                                                              .Racingred,
+                                                        ),
+                                                      ),
                                                   filled: true,
                                                   fillColor: Colorstheam.white,
                                                 ),
@@ -285,42 +363,69 @@ class Loginview extends GetView<Logincontroller> {
                                               ),
                                               child: Center(
                                                 child: AnimatedSwitcher(
-                                                  duration: const Duration(milliseconds: 250,),
-                                                  child: controller.isLoading.value ? Row(
-                                                    key: const ValueKey("loading",),
-                                                    mainAxisSize: MainAxisSize.min,
-                                                    children: <Widget>[
-                                                      const SizedBox(
-                                                        width: 18,
-                                                        height: 18,
-                                                        child: CircularProgressIndicator(
-                                                          strokeWidth: 2.5,
-                                                          valueColor: AlwaysStoppedAnimation<Color>(Colors.white,),
-                                                        ),
-                                                      ),
-                                                      const SizedBox(
-                                                        width: 12,
-                                                      ),
-                                                      Text(
-                                                        "Sign In...",
-                                                        style: TextStyle(
-                                                          fontFamily: "Urbanist",
-                                                          color: Colorstheam.white,
-                                                          fontSize: buttonFontSize,
-                                                          fontWeight: FontWeight.bold,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ) : Text(
-                                                    Apptext.login,
-                                                    key: const ValueKey("login",),
-                                                    style: TextStyle(
-                                                      fontFamily: "Urbanist",
-                                                      fontSize: buttonFontSize,
-                                                      color: Colorstheam.white,
-                                                      fontWeight: FontWeight.bold,
-                                                    ),
+                                                  duration: const Duration(
+                                                    milliseconds: 250,
                                                   ),
+                                                  child:
+                                                      controller.isLoading.value
+                                                      ? Row(
+                                                          key: const ValueKey(
+                                                            "loading",
+                                                          ),
+                                                          mainAxisSize:
+                                                              MainAxisSize.min,
+                                                          children: <Widget>[
+                                                            const SizedBox(
+                                                              width: 18,
+                                                              height: 18,
+                                                              child: CircularProgressIndicator(
+                                                                strokeWidth:
+                                                                    2.5,
+                                                                valueColor:
+                                                                    AlwaysStoppedAnimation<
+                                                                      Color
+                                                                    >(
+                                                                      Colors
+                                                                          .white,
+                                                                    ),
+                                                              ),
+                                                            ),
+                                                            const SizedBox(
+                                                              width: 12,
+                                                            ),
+                                                            Text(
+                                                              "Sign In...",
+                                                              style: TextStyle(
+                                                                fontFamily:
+                                                                    "Urbanist",
+                                                                color:
+                                                                    Colorstheam
+                                                                        .white,
+                                                                fontSize:
+                                                                    buttonFontSize,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .bold,
+                                                              ),
+                                                            ),
+                                                          ],
+                                                        )
+                                                      : Text(
+                                                          Apptext.login,
+                                                          key: const ValueKey(
+                                                            "login",
+                                                          ),
+                                                          style: TextStyle(
+                                                            fontFamily:
+                                                                "Urbanist",
+                                                            fontSize:
+                                                                buttonFontSize,
+                                                            color: Colorstheam
+                                                                .white,
+                                                            fontWeight:
+                                                                FontWeight.bold,
+                                                          ),
+                                                        ),
                                                 ),
                                               ),
                                             ),
@@ -336,14 +441,19 @@ class Loginview extends GetView<Logincontroller> {
                                               ),
                                             ),
                                             Padding(
-                                              padding: const EdgeInsets.symmetric(horizontal: 12,),
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    horizontal: 12,
+                                                  ),
                                               child: Text(
                                                 "Or Continue With",
                                                 style: TextStyle(
                                                   fontFamily: "DMSans",
                                                   fontWeight: FontWeight.w500,
                                                   color: Colorstheam.nobelblack,
-                                                  fontSize: isTablet ? 15 : 14.sp,
+                                                  fontSize: isTablet
+                                                      ? 15
+                                                      : 14.sp,
                                                 ),
                                               ),
                                             ),
@@ -358,12 +468,13 @@ class Loginview extends GetView<Logincontroller> {
                                         SizedBox(height: isTablet ? 20 : 16.h),
                                         Row(
                                           mainAxisAlignment:
-                                          MainAxisAlignment.center,
+                                              MainAxisAlignment.center,
                                           children: <Widget>[
                                             GestureDetector(
                                               onTap: () async {
                                                 HapticFeedback.lightImpact();
-                                                Get.find<GoogleAuthController>().signInWithGoogle();
+                                                Get.find<GoogleAuthController>()
+                                                    .signInWithGoogle();
                                               },
                                               child: SvgPicture.asset(
                                                 "asset/svg/google.svg",
@@ -379,7 +490,10 @@ class Loginview extends GetView<Logincontroller> {
                                               GestureDetector(
                                                 onTap: () {
                                                   HapticFeedback.lightImpact();
-                                                  Get.find<GoogleAuthController>().signInWithApple();
+                                                  Get.find<
+                                                        GoogleAuthController
+                                                      >()
+                                                      .signInWithApple();
                                                 },
                                                 child: SvgPicture.asset(
                                                   "asset/svg/apple.svg",
@@ -445,6 +559,7 @@ class Loginview extends GetView<Logincontroller> {
       ),
     );
   }
+
   Widget _backButton() {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,

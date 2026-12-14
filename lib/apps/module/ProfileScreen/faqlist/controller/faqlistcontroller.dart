@@ -1,11 +1,9 @@
-
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:maliaextention/apps/module/shopify_collection_service.dart';
 
 class Faqlistcontroller extends GetxController {
-  final RxList<Map<String, String>> faqList =
-      <Map<String, String>>[].obs;
+  final RxList<Map<String, String>> faqList = <Map<String, String>>[].obs;
 
   final RxInt expandedIndex = (-1).obs;
   final RxBool isLoading = false.obs;
@@ -39,8 +37,7 @@ class Faqlistcontroller extends GetxController {
 
       final result = await ShopifyCollectionService.query(query);
 
-      final List<dynamic> nodes =
-          result['metaobjects']?['nodes'] ?? [];
+      final List<dynamic> nodes = result['metaobjects']?['nodes'] ?? [];
 
       final List<Map<String, String>> tempList = [];
 
@@ -56,8 +53,7 @@ class Faqlistcontroller extends GetxController {
 
         final question = fields['question']?.trim() ?? '';
         final answer = fields['answer']?.trim() ?? '';
-        final category =
-            fields['category']?.trim().toLowerCase() ?? '';
+        final category = fields['category']?.trim().toLowerCase() ?? '';
 
         if (category != 'general questions') continue;
         if (question.isEmpty || answer.isEmpty) continue;
@@ -77,10 +73,12 @@ class Faqlistcontroller extends GetxController {
       });
 
       faqList.assignAll(
-        tempList.map((faq) => {
-          'question': faq['question'] ?? '',
-          'answer': faq['answer'] ?? '',
-        }),
+        tempList.map(
+          (faq) => {
+            'question': faq['question'] ?? '',
+            'answer': faq['answer'] ?? '',
+          },
+        ),
       );
       expandedIndex.value = -1;
     } catch (e, stackTrace) {

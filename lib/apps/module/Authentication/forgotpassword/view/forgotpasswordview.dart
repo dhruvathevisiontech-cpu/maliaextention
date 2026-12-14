@@ -69,10 +69,7 @@ class Forgotpasswordview extends GetView<Forgotpasswordcontroller> {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: Colorstheam.black,
-                      border: Border.all(
-                        color: Colorstheam.black,
-                        width: 1.5,
-                      ),
+                      border: Border.all(color: Colorstheam.black, width: 1.5),
                     ),
                     child: Center(
                       child: SvgPicture.asset(
@@ -94,10 +91,12 @@ class Forgotpasswordview extends GetView<Forgotpasswordcontroller> {
                     width: contentWidth,
                     height: constraints.maxHeight,
                     child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: horizontalPadding,),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: horizontalPadding,
+                      ),
                       child: SingleChildScrollView(
                         keyboardDismissBehavior:
-                        ScrollViewKeyboardDismissBehavior.onDrag,
+                            ScrollViewKeyboardDismissBehavior.onDrag,
                         padding: EdgeInsets.only(
                           top: isTablet ? 32 : 24.h,
                           bottom: 32,
@@ -158,16 +157,20 @@ class Forgotpasswordview extends GetView<Forgotpasswordcontroller> {
                                   Obx(() {
                                     return Theme(
                                       data: Theme.of(context).copyWith(
-                                        textSelectionTheme: TextSelectionThemeData(
-                                          cursorColor: Colorstheam.black,
-                                          selectionColor: Colorstheam.black.withValues(alpha: 0.3),
-                                          selectionHandleColor: Colorstheam.black,
-                                        ),
+                                        textSelectionTheme:
+                                            TextSelectionThemeData(
+                                              cursorColor: Colorstheam.black,
+                                              selectionColor: Colorstheam.black
+                                                  .withValues(alpha: 0.3),
+                                              selectionHandleColor:
+                                                  Colorstheam.black,
+                                            ),
                                       ),
                                       child: TextFormField(
                                         controller: controller.inputController,
                                         onChanged: controller.onInputChanged,
-                                        validator: controller.validateEmailField,
+                                        validator:
+                                            controller.validateEmailField,
                                         cursorColor: Colorstheam.black,
                                         selectionControls: Textselect(),
                                         style: TextStyle(
@@ -188,23 +191,57 @@ class Forgotpasswordview extends GetView<Forgotpasswordcontroller> {
                                             horizontal: 14,
                                             vertical: isTablet ? 18 : 14,
                                           ),
-                                          errorText: controller.emailError.value.isEmpty ? null : controller.emailError.value,
-                                          suffixIcon: controller.inputController.text.isEmpty ? null : Icon(
-                                            controller.isEmailValid.value ? Icons.check_circle_outline : Icons.error_outline,
-                                            color: controller.isEmailValid.value ? Colorstheam.green : Colorstheam.Racingred,
-                                          ),
-                                          prefixIconConstraints: const BoxConstraints(
-                                            minWidth: 0,
-                                            minHeight: 0,
-                                          ),
+                                          errorText:
+                                              controller
+                                                  .emailError
+                                                  .value
+                                                  .isEmpty
+                                              ? null
+                                              : controller.emailError.value,
+                                          suffixIcon:
+                                              controller
+                                                  .inputController
+                                                  .text
+                                                  .isEmpty
+                                              ? null
+                                              : Icon(
+                                                  controller.isEmailValid.value
+                                                      ? Icons
+                                                            .check_circle_outline
+                                                      : Icons.error_outline,
+                                                  color:
+                                                      controller
+                                                          .isEmailValid
+                                                          .value
+                                                      ? Colorstheam.green
+                                                      : Colorstheam.Racingred,
+                                                ),
+                                          prefixIconConstraints:
+                                              const BoxConstraints(
+                                                minWidth: 0,
+                                                minHeight: 0,
+                                              ),
                                           enabledBorder: OutlineInputBorder(
                                             borderSide: BorderSide(
-                                              color: controller.inputController.text.isEmpty ? Colorstheam.Silver : controller.isEmailValid.value ? Colorstheam.green : Colorstheam.Racingred,
+                                              color:
+                                                  controller
+                                                      .inputController
+                                                      .text
+                                                      .isEmpty
+                                                  ? Colorstheam.Silver
+                                                  : controller
+                                                        .isEmailValid
+                                                        .value
+                                                  ? Colorstheam.green
+                                                  : Colorstheam.Racingred,
                                             ),
                                           ),
                                           focusedBorder: OutlineInputBorder(
                                             borderSide: BorderSide(
-                                              color: controller.isEmailValid.value ? Colorstheam.green : Colorstheam.black,
+                                              color:
+                                                  controller.isEmailValid.value
+                                                  ? Colorstheam.green
+                                                  : Colorstheam.black,
                                             ),
                                           ),
                                           errorStyle: TextStyle(
@@ -214,11 +251,16 @@ class Forgotpasswordview extends GetView<Forgotpasswordcontroller> {
                                             fontSize: isTablet ? 14 : 14.sp,
                                           ),
                                           errorBorder: OutlineInputBorder(
-                                            borderSide: BorderSide(color: Colorstheam.Racingred),
+                                            borderSide: BorderSide(
+                                              color: Colorstheam.Racingred,
+                                            ),
                                           ),
-                                          focusedErrorBorder: OutlineInputBorder(
-                                            borderSide: BorderSide(color: Colorstheam.Racingred),
-                                          ),
+                                          focusedErrorBorder:
+                                              OutlineInputBorder(
+                                                borderSide: BorderSide(
+                                                  color: Colorstheam.Racingred,
+                                                ),
+                                              ),
                                           filled: true,
                                           fillColor: Colorstheam.white,
                                         ),
@@ -233,18 +275,21 @@ class Forgotpasswordview extends GetView<Forgotpasswordcontroller> {
                                           return;
                                         }
                                         HapticFeedback.lightImpact();
-                                        if (!(controller.formKey.currentState?.validate() ?? false)) {
+                                        if (!(controller.formKey.currentState
+                                                ?.validate() ??
+                                            false)) {
                                           return;
                                         }
                                         if (!controller.isEmailValid.value) {
                                           return;
                                         }
-                                        final email = controller.inputController.text.trim();
+                                        final email = controller
+                                            .inputController
+                                            .text
+                                            .trim();
                                         Get.toNamed(
                                           Routes.FORGOTPASSWORDCODE,
-                                          arguments: {
-                                            'email': email,
-                                          },
+                                          arguments: {'email': email},
                                         );
                                       },
                                       child: Container(
@@ -258,40 +303,51 @@ class Forgotpasswordview extends GetView<Forgotpasswordcontroller> {
                                             duration: const Duration(
                                               milliseconds: 250,
                                             ),
-                                            child: controller.isLoading.value ? Row(
-                                              key: const ValueKey("loading"),
-                                              mainAxisSize: MainAxisSize.min,
-                                              children: <Widget>[
-                                                const SizedBox(
-                                                  width: 18,
-                                                  height: 18,
-                                                  child: CircularProgressIndicator(
-                                                    strokeWidth: 2.5,
-                                                    valueColor: AlwaysStoppedAnimation<Color>(
-                                                      Colors.white,
+                                            child: controller.isLoading.value
+                                                ? Row(
+                                                    key: const ValueKey(
+                                                      "loading",
+                                                    ),
+                                                    mainAxisSize:
+                                                        MainAxisSize.min,
+                                                    children: <Widget>[
+                                                      const SizedBox(
+                                                        width: 18,
+                                                        height: 18,
+                                                        child: CircularProgressIndicator(
+                                                          strokeWidth: 2.5,
+                                                          valueColor:
+                                                              AlwaysStoppedAnimation<
+                                                                Color
+                                                              >(Colors.white),
+                                                        ),
+                                                      ),
+                                                      const SizedBox(width: 12),
+                                                      Text(
+                                                        "Send...",
+                                                        style: TextStyle(
+                                                          fontFamily: "DMSans",
+                                                          fontSize:
+                                                              buttonFontSize,
+                                                          color:
+                                                              Colorstheam.white,
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  )
+                                                : Text(
+                                                    Apptext.send,
+                                                    key: const ValueKey("Send"),
+                                                    style: TextStyle(
+                                                      color: Colorstheam.white,
+                                                      fontSize: buttonFontSize,
+                                                      fontFamily: "DMSans",
+                                                      fontWeight:
+                                                          FontWeight.bold,
                                                     ),
                                                   ),
-                                                ),
-                                                const SizedBox(width: 12),
-                                                Text(
-                                                  "Send...",
-                                                  style: TextStyle(
-                                                    fontFamily: "DMSans",
-                                                    fontSize: buttonFontSize,
-                                                    color: Colorstheam.white,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
-                                                ),
-                                              ],
-                                            ) : Text(
-                                              Apptext.send,
-                                              key: const ValueKey("Send",),
-                                              style: TextStyle(
-                                                color: Colorstheam.white,
-                                                fontSize: buttonFontSize,
-                                                fontFamily: "DMSans", fontWeight: FontWeight.bold,
-                                              ),
-                                            ),
                                           ),
                                         ),
                                       ),

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:maliaextention/apps/module/shopify_collection_service.dart';
@@ -18,6 +17,7 @@ class Inpersoncontroller extends GetxController {
   void onCarouselChanged(int index) {
     currentCarouselIndex.value = index;
   }
+
   static const String getInPersonEducationQuery = r'''
   query GetInPersonEducation {
     metaobjects(type: "in_person_education", first: 1) {
@@ -54,7 +54,6 @@ class Inpersoncontroller extends GetxController {
     }
   }
 ''';
-
 
   Future<void> loadEducation() async {
     isLoadingEducation.value = true;
@@ -96,7 +95,6 @@ class Inpersoncontroller extends GetxController {
               );
             }
           }
-
           // Gallery images
           else if (key == 'gallery_images1') {
             final references = field['references'];
@@ -112,7 +110,6 @@ class Inpersoncontroller extends GetxController {
               );
             }
           }
-
           // Single image and normal text fields
           else {
             final reference = field['reference'];
@@ -142,7 +139,6 @@ class Inpersoncontroller extends GetxController {
       isLoadingEducation.value = false;
     }
   }
-
 
   @override
   void onInit() {

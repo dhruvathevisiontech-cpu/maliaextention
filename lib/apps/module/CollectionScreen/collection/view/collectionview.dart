@@ -10,6 +10,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maliaextention/apps/module/bottomnavigation/controller/bottomnavigationcontroller.dart';
 import 'package:maliaextention/apps/module/CollectionScreen/collection/controller/collectioncontroller.dart';
 import 'package:maliaextention/utils/malia_product_loader.dart';
+
 class Collectionview extends GetView<Collectioncontroller> {
   Collectionview({super.key});
   @override
@@ -38,9 +39,7 @@ class Collectionview extends GetView<Collectioncontroller> {
             ),
           ),
           title: Padding(
-            padding: EdgeInsets.only(
-              left: screensize.width * 0.04,
-            ),
+            padding: EdgeInsets.only(left: screensize.width * 0.04),
             child: Row(
               children: <Widget>[
                 _backButton(),
@@ -51,7 +50,7 @@ class Collectionview extends GetView<Collectioncontroller> {
                     fontSize: 20.sp,
                     fontFamily: "Urbanist",
                     fontWeight: FontWeight.bold,
-                    color: Colorstheam.nobelblack
+                    color: Colorstheam.nobelblack,
                   ),
                 ),
               ],
@@ -69,7 +68,7 @@ class Collectionview extends GetView<Collectioncontroller> {
             ),
             SizedBox(width: 20.w),
             Padding(
-              padding: EdgeInsets.only(right: screensize.width * 0.04,),
+              padding: EdgeInsets.only(right: screensize.width * 0.04),
               child: GestureDetector(
                 onTap: () {
                   HapticFeedback.lightImpact();
@@ -183,7 +182,8 @@ class Collectionview extends GetView<Collectioncontroller> {
                       child: Padding(
                         padding: EdgeInsets.all(24.w),
                         child: Text(
-                          'Unable to load collections.\n''${controller.errorMessage.value}',
+                          'Unable to load collections.\n'
+                          '${controller.errorMessage.value}',
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 14.sp,
@@ -209,7 +209,11 @@ class Collectionview extends GetView<Collectioncontroller> {
                   }
                   return GridView.builder(
                     physics: const BouncingScrollPhysics(),
-                    padding: EdgeInsets.only(left: 16.w, right: 16.w, bottom: 35.h,),
+                    padding: EdgeInsets.only(
+                      left: 16.w,
+                      right: 16.w,
+                      bottom: 35.h,
+                    ),
                     itemCount: categories.length,
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 2,
@@ -232,7 +236,11 @@ class Collectionview extends GetView<Collectioncontroller> {
       ),
     );
   }
-  Widget _gridCategory({required Map<String, dynamic> category, required int index,}) {
+
+  Widget _gridCategory({
+    required Map<String, dynamic> category,
+    required int index,
+  }) {
     final String title = category['title']?.toString() ?? '';
     final String imageUrl = category['imageUrl']?.toString() ?? '';
     final List<String> fallbackImages = [
@@ -250,10 +258,7 @@ class Collectionview extends GetView<Collectioncontroller> {
         builder: (context, value, child) {
           return Transform.translate(
             offset: Offset(0, 16.h * (1 - value)),
-            child: Opacity(
-              opacity: value,
-              child: child,
-            ),
+            child: Opacity(opacity: value, child: child),
           );
         },
         child: GestureDetector(
@@ -276,7 +281,9 @@ class Collectionview extends GetView<Collectioncontroller> {
             curve: Curves.easeInOut,
             decoration: BoxDecoration(
               border: Border.all(
-                color: selected ? Colorstheam.nobelblack : Colorstheam.clusterwhite,
+                color: selected
+                    ? Colorstheam.nobelblack
+                    : Colorstheam.clusterwhite,
                 width: selected ? 1.5 : 1,
               ),
             ),
@@ -366,6 +373,7 @@ class Collectionview extends GetView<Collectioncontroller> {
       );
     });
   }
+
   Widget _backButton() {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -392,21 +400,15 @@ class Collectionview extends GetView<Collectioncontroller> {
       ),
     );
   }
-  Widget _headerIcon({
-    required String icon,
-    VoidCallback? onTap,
-  }) {
+
+  Widget _headerIcon({required String icon, VoidCallback? onTap}) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: SizedBox(
         width: 22.w,
         height: 22.w,
-        child: SvgPicture.asset(
-          icon,
-          width: 22.w,
-          height: 22.w,
-        ),
+        child: SvgPicture.asset(icon, width: 22.w, height: 22.w),
       ),
     );
   }

@@ -9,10 +9,7 @@ import 'package:maliaextention/apps/module/bottomnavigation/controller/bottomnav
 
 class CheckoutWebView extends StatefulWidget {
   final String checkoutUrl;
-  const CheckoutWebView({
-    super.key,
-    required this.checkoutUrl,
-  });
+  const CheckoutWebView({super.key, required this.checkoutUrl});
   @override
   State<CheckoutWebView> createState() => _CheckoutWebViewState();
 }
@@ -137,9 +134,7 @@ class _CheckoutWebViewState extends State<CheckoutWebView> {
                 child: Stack(
                   children: [
                     Positioned.fill(
-                      child: WebViewWidget(
-                        controller: webViewController,
-                      ),
+                      child: WebViewWidget(controller: webViewController),
                     ),
 
                     if (hasError)
@@ -215,9 +210,7 @@ class _CheckoutWebViewState extends State<CheckoutWebView> {
           child: SizedBox(
             width: 30.w,
             height: 30.w,
-            child: CustomPaint(
-              painter: CheckoutClosePainter(),
-            ),
+            child: CustomPaint(painter: CheckoutClosePainter()),
           ),
         ),
       ),
@@ -246,6 +239,7 @@ class CheckoutClosePainter extends CustomPainter {
       paint,
     );
   }
+
   @override
   bool shouldRepaint(CustomPainter oldDelegate) => false;
 }

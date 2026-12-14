@@ -4,17 +4,13 @@ import 'package:maliaextention/apps/model/kajabi_course_details_model.dart';
 import 'package:maliaextention/apps/module/ProfileScreen/kajabi_course_service.dart';
 
 class KajabiCourseDetailsController extends GetxController {
-  KajabiCourseDetailsController({
-    required this.courseId,
-  });
+  KajabiCourseDetailsController({required this.courseId});
 
   final String courseId;
 
-  final KajabiCourseService _courseService =
-  KajabiCourseService();
+  final KajabiCourseService _courseService = KajabiCourseService();
 
-  final Rxn<KajabiCourseDetails> course =
-  Rxn<KajabiCourseDetails>();
+  final Rxn<KajabiCourseDetails> course = Rxn<KajabiCourseDetails>();
 
   final RxBool isLoading = false.obs;
   final RxBool hasError = false.obs;
@@ -34,12 +30,9 @@ class KajabiCourseDetailsController extends GetxController {
     errorMessage.value = '';
 
     try {
-      debugPrint(
-        'KAJABI: FETCHING DETAILS FOR COURSE: $courseId',
-      );
+      debugPrint('KAJABI: FETCHING DETAILS FOR COURSE: $courseId');
 
-      final result =
-      await _courseService.fetchCourseDetails(courseId);
+      final result = await _courseService.fetchCourseDetails(courseId);
 
       course.value = result;
 
@@ -49,8 +42,7 @@ class KajabiCourseDetailsController extends GetxController {
       debugPrint('LESSONS: ${result.lessonCount}');
     } catch (e, stackTrace) {
       hasError.value = true;
-      errorMessage.value =
-          e.toString().replaceFirst('Exception: ', '');
+      errorMessage.value = e.toString().replaceFirst('Exception: ', '');
 
       debugPrint('KAJABI DETAILS ERROR: $e');
       debugPrint('KAJABI DETAILS STACK TRACE: $stackTrace');

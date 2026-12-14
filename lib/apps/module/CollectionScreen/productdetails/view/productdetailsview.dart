@@ -7,6 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:maliaextention/apps/model/product_review_model.dart';
 import 'package:maliaextention/apps/module/CollectionScreen/premium_customer_reviews_section.dart';
+import 'package:maliaextention/apps/routes/app_pages.dart';
 import 'package:maliaextention/color/colorstheam.dart';
 import 'package:maliaextention/apps/module/cartcontroller.dart';
 import 'package:maliaextention/typo/appsnackbar.dart';
@@ -14,6 +15,7 @@ import 'package:maliaextention/animation/animated_button.dart';
 import 'package:maliaextention/utils/malia_product_loader.dart';
 import 'package:maliaextention/apps/module/bottomnavigation/controller/bottomnavigationcontroller.dart';
 import 'package:maliaextention/apps/module/CollectionScreen/productdetails/controller/productdetailscontroller.dart';
+
 class Productdetailsview extends GetView<Productdetailscontroller> {
   const Productdetailsview({super.key});
   void _selectOptionValue(String optionName, String value) {
@@ -35,7 +37,12 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
       final options = variant['selectedOptions'] as List? ?? [];
       var matches = true;
       for (final entry in currentOptions.entries) {
-        final found = options.any((option) => option is Map && option['name']?.toString() == entry.key && option['value']?.toString() == entry.value,);
+        final found = options.any(
+          (option) =>
+              option is Map &&
+              option['name']?.toString() == entry.key &&
+              option['value']?.toString() == entry.value,
+        );
         if (!found) {
           matches = false;
           break;
@@ -52,6 +59,7 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
       controller.selectVariant(matchingVariant);
     }
   }
+
   void _showWishlistPicker() {
     final wishlistController = controller.wishlistController;
     if (controller.currentProductId.isEmpty) {
@@ -61,7 +69,7 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
     Get.bottomSheet(
       Container(
         padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 28.h),
-        decoration: BoxDecoration(color: Colorstheam.white,),
+        decoration: BoxDecoration(color: Colorstheam.white),
         child: SafeArea(
           top: false,
           child: Obx(() {
@@ -101,14 +109,16 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
                   child: ListView.separated(
                     shrinkWrap: true,
                     itemCount: lists.length,
-                    separatorBuilder: (_, _) => Divider(color: Colorstheam.clusterwhite),
+                    separatorBuilder: (_, _) =>
+                        Divider(color: Colorstheam.clusterwhite),
                     itemBuilder: (context, index) {
                       final wishlist = lists[index];
                       final id = wishlist['id'].toString();
                       final name = wishlist['name']?.toString() ?? 'Wishlist';
                       final products = wishlist['products'];
                       final count = products is List ? products.length : 0;
-                      final alreadyAdded = wishlistController.isProductInWishlist(id, controller.currentProductId);
+                      final alreadyAdded = wishlistController
+                          .isProductInWishlist(id, controller.currentProductId);
                       return ListTile(
                         contentPadding: EdgeInsets.zero,
                         title: Text(
@@ -129,13 +139,17 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
                           ),
                         ),
                         trailing: Icon(
-                          alreadyAdded ? Icons.check_circle : Icons.add_circle_outline,
+                          alreadyAdded
+                              ? Icons.check_circle
+                              : Icons.add_circle_outline,
                           color: Colorstheam.nobelblack,
                         ),
                         onTap: () {
                           if (alreadyAdded) {
                             Get.back();
-                            AppSnackbar.error('This product is already in "$name".');
+                            AppSnackbar.error(
+                              'This product is already in "$name".',
+                            );
                             return;
                           }
                           controller.addCurrentProductToWishlist(id);
@@ -154,6 +168,7 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
       backgroundColor: Colors.transparent,
     );
   }
+
   @override
   Widget build(BuildContext context) {
     final screenSize = MediaQuery.of(context).size;
@@ -178,12 +193,56 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
           }
           if (controller.productDetails.isEmpty) {
             return Center(
-              child: Text(
-                'Product details not available.',
-                style: TextStyle(
-                  fontSize: 14.sp,
-                  fontFamily: 'DMSans',
-                  color: Colorstheam.nobelblack,
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 30.w, vertical: 40.h),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      height: 68.w,
+                      width: 68.w,
+                      decoration: BoxDecoration(
+                        color: Colorstheam.clusterwhite.withOpacity(0.55),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        Icons.inventory_2_outlined,
+                        size: 29.sp,
+                        color: Colorstheam.nobelblack.withOpacity(0.7),
+                      ),
+                    ),
+
+                    SizedBox(height: 22.h),
+
+                    Text(
+                      'Product Details Unavailable',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 18.sp,
+                        fontFamily: 'Urbanist',
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 0.2,
+                        color: Colorstheam.nobelblack,
+                      ),
+                    ),
+
+                    SizedBox(height: 9.h),
+
+                    ConstrainedBox(
+                      constraints: BoxConstraints(maxWidth: 270.w),
+                      child: Text(
+                        'We couldn’t find the details for this product right now. Please try again later.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 13.sp,
+                          fontFamily: 'DMSans',
+                          fontWeight: FontWeight.w400,
+                          height: 1.6,
+                          color: Colorstheam.grey,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             );
@@ -193,7 +252,9 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
             backgroundColor: Colorstheam.white,
             onRefresh: controller.fetchProductDetails,
             child: SingleChildScrollView(
-              padding: EdgeInsets.only(bottom: controller.isLoggedIn == true ? 100.h : 24.h),
+              padding: EdgeInsets.only(
+                bottom: controller.isLoggedIn == true ? 100.h : 24.h,
+              ),
               physics: const AlwaysScrollableScrollPhysics(),
               child: Center(
                 child: ConstrainedBox(
@@ -205,22 +266,25 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
                       children: <Widget>[
                         _buildProductGallery(screenSize),
                         Padding(
-                          padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
+                          padding: EdgeInsets.symmetric(
+                            horizontal: horizontalPadding,
+                          ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
                               SizedBox(height: 30.h),
                               _buildProductHeading(screenSize),
-                              SizedBox(height: 14.h),
-                              _buildPriceAndAvailability(screenSize),
-                              SizedBox(height: 28.h),
-                              _buildEditorialDivider(),
-                              SizedBox(height: 25.h),
                               if (controller.isLoggedIn == true) ...[
+                                SizedBox(height: 14.h),
+                                _buildPriceAndAvailability(screenSize),
+                                SizedBox(height: 28.h),
+                                _buildEditorialDivider(),
+                                SizedBox(height: 25.h),
                                 _buildVariantOptions(screenSize),
                                 SizedBox(height: 20.h),
                                 _buildBuyNow(screenSize),
                               ] else ...[
+                                SizedBox(height: 20.h),
                                 _buildProAccountSection(screenSize),
                               ],
                               SizedBox(height: 30.h),
@@ -237,7 +301,9 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
                                 }
                                 if (controller.customerReviews.isEmpty) {
                                   return Padding(
-                                    padding: EdgeInsets.symmetric(vertical: 25.h),
+                                    padding: EdgeInsets.symmetric(
+                                      vertical: 25.h,
+                                    ),
                                     child: Center(
                                       child: Text(
                                         controller.reviewsError.value.isNotEmpty
@@ -271,6 +337,7 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
       ),
     );
   }
+
   Widget _buildEditorialDivider() {
     return Container(
       width: double.infinity,
@@ -278,6 +345,7 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
       color: Colorstheam.clusterwhite,
     );
   }
+
   PreferredSizeWidget _buildAppBar(BuildContext context, Size screenSize) {
     return AppBar(
       automaticallyImplyLeading: false,
@@ -358,9 +426,18 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
                       right: -9.w,
                       top: -8.h,
                       child: Container(
-                        constraints: BoxConstraints(minWidth: 17.w, minHeight: 17.h,),
-                        padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 2.h,),
-                        decoration: BoxDecoration(color: Colorstheam.nobelblack, shape: BoxShape.circle),
+                        constraints: BoxConstraints(
+                          minWidth: 17.w,
+                          minHeight: 17.h,
+                        ),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 4.w,
+                          vertical: 2.h,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colorstheam.nobelblack,
+                          shape: BoxShape.circle,
+                        ),
                         alignment: Alignment.center,
                         child: Text(
                           quantity > 99 ? '99+' : quantity.toString(),
@@ -381,13 +458,11 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
       ],
       bottom: PreferredSize(
         preferredSize: Size.fromHeight(1.h),
-        child: Container(
-          height: 1.h,
-          color: Colorstheam.clusterwhite,
-        ),
+        child: Container(height: 1.h, color: Colorstheam.clusterwhite),
       ),
     );
   }
+
   Widget _buildProductGallery(Size screenSize) {
     final isTablet = screenSize.width >= 600;
     final galleryHeight = isTablet ? 540.0 : 410.h;
@@ -431,8 +506,7 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
                 viewportFraction: 1,
                 autoPlay: images.length > 1,
                 autoPlayInterval: const Duration(seconds: 4),
-                autoPlayAnimationDuration:
-                const Duration(milliseconds: 700),
+                autoPlayAnimationDuration: const Duration(milliseconds: 700),
                 onPageChanged: (index, reason) {
                   controller.currentIndex.value = index;
                 },
@@ -480,7 +554,9 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
                   ),
                   child: Center(
                     child: SvgPicture.asset(
-                      selected ? 'asset/svg/heart_filled.svg' : 'asset/svg/heart.svg',
+                      selected
+                          ? 'asset/svg/heart_filled.svg'
+                          : 'asset/svg/heart.svg',
                       width: 20.w,
                       height: 20.w,
                       colorFilter: ColorFilter.mode(
@@ -529,15 +605,16 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
                         decoration: BoxDecoration(
                           color: Colorstheam.white,
                           border: Border.all(
-                            color: selected ? Colorstheam.nobelblack : Colorstheam.white,
+                            color: selected
+                                ? Colorstheam.nobelblack
+                                : Colorstheam.white,
                             width: selected ? 1.5 : 0,
                           ),
                         ),
                         child: Image.network(
                           images[index],
                           fit: BoxFit.cover,
-                          errorBuilder: (_, _, _) =>
-                          const SizedBox.shrink(),
+                          errorBuilder: (_, _, _) => const SizedBox.shrink(),
                         ),
                       ),
                     );
@@ -550,6 +627,7 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
       ),
     );
   }
+
   Widget _buildProductHeading(Size screenSize) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -571,11 +649,7 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
           }
           return Row(
             children: <Widget>[
-              SvgPicture.asset(
-                'asset/svg/star.svg',
-                width: 13.w,
-                height: 13.w,
-              ),
+              SvgPicture.asset('asset/svg/star.svg', width: 13.w, height: 13.w),
               SizedBox(width: 5.w),
               Text(
                 controller.formattedRating,
@@ -601,6 +675,7 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
       ],
     );
   }
+
   String _formattedPrice() {
     final amount = double.tryParse(controller.price);
     if (amount == null) {
@@ -611,6 +686,7 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
     }
     return '${controller.currencyCode} ${amount.toStringAsFixed(2)}';
   }
+
   Widget _buildPriceAndAvailability(Size screenSize) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -639,10 +715,7 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
               ),
             ),
             Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: 10.w,
-                vertical: 6.h,
-              ),
+              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
               color: Colorstheam.nobelblack,
               child: Text(
                 'PRO PRICING',
@@ -672,12 +745,16 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
             ),
             SizedBox(width: 8.w),
             Text(
-              controller.isAvailable ? 'Available in stock' : 'Currently unavailable',
+              controller.isAvailable
+                  ? 'Available in stock'
+                  : 'Currently unavailable',
               style: TextStyle(
                 fontFamily: 'DMSans',
                 fontSize: 12.sp,
                 fontWeight: FontWeight.w500,
-                color: controller.isAvailable ? Colorstheam.green : Colorstheam.grey,
+                color: controller.isAvailable
+                    ? Colorstheam.green
+                    : Colorstheam.grey,
               ),
             ),
           ],
@@ -685,18 +762,22 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
       ],
     );
   }
+
   Widget _buildVariantOptions(Size screenSize) {
     return Obx(() {
       final definitions = controller.optionDefinitions.where((definition) {
         final name = definition['name']?.toString().trim().toLowerCase() ?? '';
         final values = definition['values'] as List? ?? [];
-        if (name == 'title' && values.length == 1 && values.first.toString().trim().toLowerCase() == 'default title') {
+        if (name == 'title' &&
+            values.length == 1 &&
+            values.first.toString().trim().toLowerCase() == 'default title') {
           return false;
         }
         return values.isNotEmpty;
       }).toList();
       final selectedVariant = controller.selectedVariant.value;
-      final selectedOptions = selectedVariant?['selectedOptions'] as List? ?? [];
+      final selectedOptions =
+          selectedVariant?['selectedOptions'] as List? ?? [];
       if (definitions.isEmpty) {
         return const SizedBox.shrink();
       }
@@ -707,8 +788,7 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
           final values = definition['values'] as List? ?? [];
           var selectedValue = '';
           for (final option in selectedOptions) {
-            if (option is Map &&
-                option['name']?.toString() == name) {
+            if (option is Map && option['name']?.toString() == name) {
               selectedValue = option['value']?.toString() ?? '';
               break;
             }
@@ -756,12 +836,16 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
       );
     });
   }
+
   Widget _buildShadeOptions(String name, List values, String selectedValue) {
     return Obx(() {
       final currentVariant = controller.selectedVariant.value;
       final currentOptions = currentVariant?['selectedOptions'] as List? ?? [];
-      final currentOption = currentOptions.cast<Map>().firstWhere((option) =>
-      option['name'].toString().toLowerCase() == name.toLowerCase(), orElse: () => <String, dynamic>{});
+      final currentOption = currentOptions.cast<Map>().firstWhere(
+        (option) =>
+            option['name'].toString().toLowerCase() == name.toLowerCase(),
+        orElse: () => <String, dynamic>{},
+      );
       final currentValue = currentOption['value']?.toString() ?? selectedValue;
       return Wrap(
         spacing: 10.w,
@@ -779,37 +863,42 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
               padding: EdgeInsets.all(selected ? 2.w : 0),
               decoration: BoxDecoration(
                 border: Border.all(
-                  color: selected ? Colorstheam.nobelblack : Colorstheam.clusterwhite,
+                  color: selected
+                      ? Colorstheam.nobelblack
+                      : Colorstheam.clusterwhite,
                   width: selected ? 1.5 : 1,
                 ),
               ),
-              child: imageUrl == null ? Center(
-                child: Text(
-                  value,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: 'DMSans',
-                    fontSize: 9.sp,
-                    color: Colorstheam.nobelblack,
-                  ),
-                ),
-              ) : Image.network(
-                imageUrl,
-                fit: BoxFit.cover,
-                errorBuilder: (_, _, _) => Center(
-                  child: Text(
-                    value,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 9.sp),
-                  ),
-                ),
-              ),
+              child: imageUrl == null
+                  ? Center(
+                      child: Text(
+                        value,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontFamily: 'DMSans',
+                          fontSize: 9.sp,
+                          color: Colorstheam.nobelblack,
+                        ),
+                      ),
+                    )
+                  : Image.network(
+                      imageUrl,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, _, _) => Center(
+                        child: Text(
+                          value,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(fontSize: 9.sp),
+                        ),
+                      ),
+                    ),
             ),
           );
         }).toList(),
       );
     });
   }
+
   Widget _buildStandardOptions(String name, List values, String selectedValue) {
     return Wrap(
       spacing: 9.w,
@@ -821,13 +910,10 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
           onTap: () => _selectOptionValue(name, value),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 180),
-            padding: EdgeInsets.symmetric(horizontal: 17.w, vertical: 12.h,),
+            padding: EdgeInsets.symmetric(horizontal: 17.w, vertical: 12.h),
             decoration: BoxDecoration(
               color: selected ? Colorstheam.nobelblack : Colorstheam.white,
-              border: Border.all(
-                color: Colorstheam.nobelblack,
-                width: 1,
-              ),
+              border: Border.all(color: Colorstheam.nobelblack, width: 1),
             ),
             child: Text(
               value,
@@ -835,9 +921,7 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
                 fontFamily: 'DMSans',
                 fontSize: 13.sp,
                 fontWeight: FontWeight.w600,
-                color: selected
-                    ? Colorstheam.white
-                    : Colorstheam.nobelblack,
+                color: selected ? Colorstheam.white : Colorstheam.nobelblack,
               ),
             ),
           ),
@@ -845,6 +929,7 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
       }).toList(),
     );
   }
+
   Widget _buildBuyNow(Size screenSize) {
     return Padding(
       padding: EdgeInsets.only(top: 11.h),
@@ -854,9 +939,7 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
           height: 48.h,
           decoration: BoxDecoration(
             color: Colorstheam.white,
-            border: Border.all(
-              color: Colorstheam.nobelblack,
-            ),
+            border: Border.all(color: Colorstheam.nobelblack),
           ),
           child: Center(
             child: Text(
@@ -874,6 +957,7 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
       ),
     );
   }
+
   Widget _buildProAccountSection(Size screenSize) {
     return Container(
       width: double.infinity,
@@ -918,19 +1002,22 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
             ),
           ),
           SizedBox(height: 4.h),
-          Container(
-            width: 180.w,
-            height: 1.h,
-            color: Colorstheam.nobelblack,
-          ),
+          Container(width: 180.w, height: 1.h, color: Colorstheam.nobelblack),
         ],
       ),
     );
   }
+
   Widget _proButton(String title) {
     return AnimatedButton(
       onTap: () {
         HapticFeedback.lightImpact();
+
+        if (title.toUpperCase().contains('REGISTRATION')) {
+          Get.toNamed(Routes.PROSTYLISTREGISTRATION);
+        } else if (title.toUpperCase().contains('SIGN IN')) {
+          Get.toNamed(Routes.LOGIN);
+        }
       },
       child: Container(
         width: double.infinity,
@@ -950,6 +1037,7 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
       ),
     );
   }
+
   Widget _buildProductDetails(Size screenSize) {
     return _buildInfoTile(
       title: 'Product Details',
@@ -972,6 +1060,7 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
       }),
     );
   }
+
   Widget _buildShippingInfo(Size screenSize) {
     return _buildInfoTile(
       title: 'Shipping Information',
@@ -1001,6 +1090,7 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
       }),
     );
   }
+
   Widget _buildWarrantyInfo(Size screenSize) {
     return _buildInfoTile(
       title: 'Warranty Information',
@@ -1021,11 +1111,7 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
             'If your product does not meet our quality promise, please notify us within 7 days of delivery.',
           ),
           SizedBox(height: 12.h),
-          _infoText(
-            'Exclusions:',
-            bold: true,
-            color: Colorstheam.nobelblack,
-          ),
+          _infoText('Exclusions:', bold: true, color: Colorstheam.nobelblack),
           _infoText(
             'The warranty does not cover custom coloring, lightening or perming, improper installation, or incorrect at-home care.',
           ),
@@ -1037,15 +1123,17 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
       ),
     );
   }
-  Widget _buildInfoTile({required String title, required String subtitle, required Widget child,}) {
+
+  Widget _buildInfoTile({
+    required String title,
+    required String subtitle,
+    required Widget child,
+  }) {
     return Container(
       margin: EdgeInsets.only(bottom: 2.h),
       decoration: BoxDecoration(
         border: Border(
-          top: BorderSide(
-            color: Colorstheam.clusterwhite,
-            width: 1,
-          ),
+          top: BorderSide(color: Colorstheam.clusterwhite, width: 1),
         ),
       ),
       child: Theme(
@@ -1056,9 +1144,7 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
         ),
         child: ExpansionTile(
           tilePadding: EdgeInsets.symmetric(vertical: 10.h),
-          childrenPadding: EdgeInsets.only(
-            bottom: 20.h,
-          ),
+          childrenPadding: EdgeInsets.only(bottom: 20.h),
           shape: const Border(),
           collapsedShape: const Border(),
           title: Column(
@@ -1086,21 +1172,15 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
               ),
             ],
           ),
-          trailing: Icon(
-            Icons.add,
-            size: 23.sp,
-            color: Colorstheam.nobelblack,
-          ),
+          trailing: Icon(Icons.add, size: 23.sp, color: Colorstheam.nobelblack),
           children: <Widget>[
-            Align(
-              alignment: Alignment.centerLeft,
-              child: child,
-            ),
+            Align(alignment: Alignment.centerLeft, child: child),
           ],
         ),
       ),
     );
   }
+
   Widget _infoText(String text, {bool bold = false, Color? color}) {
     return Padding(
       padding: EdgeInsets.only(bottom: 4.h),
@@ -1116,14 +1196,13 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
       ),
     );
   }
+
   Widget _buildRecommendedProducts(Size screenSize) {
     return Obx(() {
       if (controller.isLoadingRecommendations.value) {
         return Padding(
           padding: EdgeInsets.all(20.h),
-          child: const Center(
-            child: CircularProgressIndicator(),
-          ),
+          child: const Center(child: CircularProgressIndicator()),
         );
       }
       if (controller.recommendedProducts.isEmpty) {
@@ -1157,9 +1236,13 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
                       item['featuredImage']?['url']?.toString() ?? '';
                   final title = item['title']?.toString() ?? '';
                   final amount =
-                      item['priceRange']?['minVariantPrice']?['amount']?.toString() ?? '0.00';
+                      item['priceRange']?['minVariantPrice']?['amount']
+                          ?.toString() ??
+                      '0.00';
                   final currency =
-                      item['priceRange']?['minVariantPrice']?['currencyCode']?.toString() ?? 'USD';
+                      item['priceRange']?['minVariantPrice']?['currencyCode']
+                          ?.toString() ??
+                      'USD';
 
                   return GestureDetector(
                     behavior: HitTestBehavior.opaque,
@@ -1187,18 +1270,18 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
                             height: 165.w,
                             child: imageUrl.isEmpty
                                 ? Container(
-                              color: Colorstheam.clusterwhite,
-                              child: Icon(
-                                Icons.image_outlined,
-                                color: Colorstheam.grey,
-                              ),
-                            )
+                                    color: Colorstheam.clusterwhite,
+                                    child: Icon(
+                                      Icons.image_outlined,
+                                      color: Colorstheam.grey,
+                                    ),
+                                  )
                                 : Image.network(
-                              imageUrl,
-                              fit: BoxFit.cover,
-                              errorBuilder: (_, __, ___) =>
-                              const SizedBox.shrink(),
-                            ),
+                                    imageUrl,
+                                    fit: BoxFit.cover,
+                                    errorBuilder: (_, __, ___) =>
+                                        const SizedBox.shrink(),
+                                  ),
                           ),
                           SizedBox(height: 9.h),
                           Text(
@@ -1234,6 +1317,7 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
       );
     });
   }
+
   Widget _buildErrorView() {
     return Center(
       child: Padding(
@@ -1272,18 +1356,15 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
       ),
     );
   }
-  Widget _headerIcon({required String icon, VoidCallback? onTap,}) {
+
+  Widget _headerIcon({required String icon, VoidCallback? onTap}) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: SizedBox(
         width: 24.w,
         height: 24.w,
-        child: SvgPicture.asset(
-          icon,
-          width: 22.w,
-          height: 22.w,
-        ),
+        child: SvgPicture.asset(icon, width: 22.w, height: 22.w),
       ),
     );
   }

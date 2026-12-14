@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/ProfileScreen/vieworder/controller/vi
 class Vieworderbinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Viewordercontroller>(
-      Viewordercontroller(),
-    );
+    Get.put<Viewordercontroller>(Viewordercontroller());
   }
 }

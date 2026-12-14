@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/EducationScreen/education/controller/
 class Educationbinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Educationcontroller>(
-      Educationcontroller(),
-    );
+    Get.put<Educationcontroller>(Educationcontroller());
   }
 }

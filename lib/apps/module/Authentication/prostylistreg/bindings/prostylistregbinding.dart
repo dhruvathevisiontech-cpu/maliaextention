@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/Authentication/prostylistreg/controll
 class Prostylistregbinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Prostyleregcontroller>(
-      Prostyleregcontroller(),
-    );
+    Get.put<Prostyleregcontroller>(Prostyleregcontroller());
   }
 }

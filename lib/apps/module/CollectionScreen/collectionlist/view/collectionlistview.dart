@@ -8,6 +8,7 @@ import 'package:maliaextention/apps/module/bottomnavigation/controller/bottomnav
 import 'package:maliaextention/apps/module/cartcontroller.dart';
 import 'package:maliaextention/color/colorstheam.dart';
 import 'package:maliaextention/utils/malia_product_loader.dart';
+
 class Collectionlistview extends GetView<Collectionlistcontroller> {
   const Collectionlistview({super.key});
   @override
@@ -43,7 +44,8 @@ class Collectionlistview extends GetView<Collectionlistcontroller> {
                 _backButton(),
                 SizedBox(width: screenSize.width * 0.02),
                 Expanded(
-                  child: Obx(() => Text(
+                  child: Obx(
+                    () => Text(
                       bottomNav.selectedCollectionName.value,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -144,23 +146,30 @@ class Collectionlistview extends GetView<Collectionlistcontroller> {
               return const MaliaProductLoader();
             }
             if (controller.metaobjectCollections.isEmpty) {
-              return _emptyState(controller.errorMessage.value.isNotEmpty ? controller.errorMessage.value : 'No collections available.',);
+              return _emptyState(
+                controller.errorMessage.value.isNotEmpty
+                    ? controller.errorMessage.value
+                    : 'No collections available.',
+              );
             }
             final collectionName = bottomNav.selectedCollectionName.value;
-            final matchingParent = controller.metaobjectCollections.firstWhereOrNull((item) =>
-              item['title'].toString().toLowerCase() == collectionName.toLowerCase(),
-            );
+            final matchingParent = controller.metaobjectCollections
+                .firstWhereOrNull(
+                  (item) =>
+                      item['title'].toString().toLowerCase() ==
+                      collectionName.toLowerCase(),
+                );
             if (matchingParent == null) {
-              return _emptyState('No Shopify collection matches "$collectionName".',);
+              return _emptyState(
+                'No Shopify collection matches "$collectionName".',
+              );
             }
             controller.loadSubCollectionsForParent(collectionName);
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 SizedBox(height: 15.h),
-                Expanded(
-                  child: _productsSection(),
-                ),
+                Expanded(child: _productsSection()),
               ],
             );
           }),
@@ -168,6 +177,7 @@ class Collectionlistview extends GetView<Collectionlistcontroller> {
       ),
     );
   }
+
   Widget _productsSection() {
     return Obx(() {
       if (controller.isLoadingProducts.value) {
@@ -279,6 +289,7 @@ class Collectionlistview extends GetView<Collectionlistcontroller> {
       );
     });
   }
+
   Widget _productCard(Map<String, String> product, int index) {
     return GestureDetector(
       onTap: () {
@@ -296,20 +307,20 @@ class Collectionlistview extends GetView<Collectionlistcontroller> {
                 height: 190.h,
                 width: double.infinity,
                 color: Colorstheam.clusterwhite,
-                child: product['image'] != null &&
-                    product['image']!.isNotEmpty
+                child: product['image'] != null && product['image']!.isNotEmpty
                     ? Image.network(
-                  product['image']!,
-                  fit: BoxFit.cover,
-                  width: double.infinity,
-                  errorBuilder: (context, error, stackTrace) {
-                    return _imagePlaceholder();
-                  },
-                  loadingBuilder: (context, child, progress) {
-                    if (progress == null) return child;
-                    return _imagePlaceholder();
-                  },
-                ) : _imagePlaceholder(),
+                        product['image']!,
+                        fit: BoxFit.cover,
+                        width: double.infinity,
+                        errorBuilder: (context, error, stackTrace) {
+                          return _imagePlaceholder();
+                        },
+                        loadingBuilder: (context, child, progress) {
+                          if (progress == null) return child;
+                          return _imagePlaceholder();
+                        },
+                      )
+                    : _imagePlaceholder(),
               ),
               Positioned(
                 top: 10.h,
@@ -331,7 +342,9 @@ class Collectionlistview extends GetView<Collectionlistcontroller> {
                         height: 35.w,
                         child: Center(
                           child: SvgPicture.asset(
-                            isWishlisted ? 'asset/svg/heart_filled.svg' : 'asset/svg/heart.svg',
+                            isWishlisted
+                                ? 'asset/svg/heart_filled.svg'
+                                : 'asset/svg/heart.svg',
                             width: 17.w,
                             height: 17.w,
                             color: Colorstheam.nobelblack,
@@ -368,7 +381,9 @@ class Collectionlistview extends GetView<Collectionlistcontroller> {
               ),
               SizedBox(width: 5.w),
               Text(
-                (product['rating'] ?? '').isNotEmpty ? product['rating']! : 'New Arrival',
+                (product['rating'] ?? '').isNotEmpty
+                    ? product['rating']!
+                    : 'New Arrival',
                 style: TextStyle(
                   fontSize: 10.sp,
                   fontFamily: 'DMSans',
@@ -384,10 +399,7 @@ class Collectionlistview extends GetView<Collectionlistcontroller> {
             padding: EdgeInsets.only(top: 10.h),
             decoration: BoxDecoration(
               border: Border(
-                top: BorderSide(
-                  color: Colorstheam.lightgrey,
-                  width: 0.7,
-                ),
+                top: BorderSide(color: Colorstheam.lightgrey, width: 0.7),
               ),
             ),
             child: Row(
@@ -418,6 +430,7 @@ class Collectionlistview extends GetView<Collectionlistcontroller> {
       ),
     );
   }
+
   Widget _imagePlaceholder() {
     return Container(
       width: double.infinity,
@@ -427,11 +440,7 @@ class Collectionlistview extends GetView<Collectionlistcontroller> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            Icon(
-              Icons.image_outlined,
-              size: 28.sp,
-              color: Colorstheam.grey,
-            ),
+            Icon(Icons.image_outlined, size: 28.sp, color: Colorstheam.grey),
             SizedBox(height: 6.h),
             Text(
               'IMAGE UNAVAILABLE',
@@ -448,22 +457,60 @@ class Collectionlistview extends GetView<Collectionlistcontroller> {
       ),
     );
   }
+
   Widget _emptyState(String message) {
     return Center(
       child: Padding(
-        padding: EdgeInsets.all(24.w),
-        child: Text(
-          message,
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 14.sp,
-            fontFamily: 'DMSans',
-            color: Colorstheam.grey,
-          ),
+        padding: EdgeInsets.symmetric(horizontal: 32.w, vertical: 40.h),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 64.w,
+              height: 64.w,
+              decoration: BoxDecoration(
+                color: Colorstheam.clusterwhite.withOpacity(0.6),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.auto_awesome_outlined,
+                size: 27.sp,
+                color: Colorstheam.nobelblack,
+              ),
+            ),
+            SizedBox(height: 22.h),
+            Text(
+              'Nothing to show yet',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 17.sp,
+                fontFamily: 'Urbanist',
+                fontWeight: FontWeight.w700,
+                color: Colorstheam.nobelblack,
+                letterSpacing: 0.2,
+              ),
+            ),
+            SizedBox(height: 9.h),
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: 280.w),
+              child: Text(
+                message,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 13.sp,
+                  fontFamily: 'DMSans',
+                  fontWeight: FontWeight.w400,
+                  height: 1.6,
+                  color: Colorstheam.grey,
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
+
   Widget _backButton() {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -490,21 +537,15 @@ class Collectionlistview extends GetView<Collectionlistcontroller> {
       ),
     );
   }
-  Widget _headerIcon({
-    required String icon,
-    VoidCallback? onTap,
-  }) {
+
+  Widget _headerIcon({required String icon, VoidCallback? onTap}) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: SizedBox(
         width: 22.w,
         height: 22.w,
-        child: SvgPicture.asset(
-          icon,
-          width: 22.w,
-          height: 22.w,
-        ),
+        child: SvgPicture.asset(icon, width: 22.w, height: 22.w),
       ),
     );
   }

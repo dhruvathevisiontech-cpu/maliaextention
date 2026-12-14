@@ -7,6 +7,7 @@ import 'package:maliaextention/color/colorstheam.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maliaextention/apps/module/ProfileScreen/gallary/controller/gallarycontroller.dart';
 import 'package:maliaextention/apps/module/bottomnavigation/controller/bottomnavigationcontroller.dart';
+
 class Gallaryview extends GetView<Gallarycontroller> {
   const Gallaryview({super.key});
 
@@ -49,10 +50,7 @@ class Gallaryview extends GetView<Gallarycontroller> {
           ),
           bottom: PreferredSize(
             preferredSize: Size.fromHeight(1.h),
-            child: Container(
-              height: 1.h,
-              color: Colorstheam.clusterwhite,
-            ),
+            child: Container(height: 1.h, color: Colorstheam.clusterwhite),
           ),
         ),
         body: SingleChildScrollView(
@@ -189,7 +187,6 @@ class Gallaryview extends GetView<Gallarycontroller> {
     );
   }
 
-
   Widget _galleryCard({
     required String image,
     required double height,
@@ -202,10 +199,7 @@ class Gallaryview extends GetView<Gallarycontroller> {
         HapticFeedback.lightImpact();
 
         Get.to(
-              () => _GalleryPreview(
-            images: images,
-            initialIndex: index,
-          ),
+          () => _GalleryPreview(images: images, initialIndex: index),
           transition: Transition.fadeIn,
         );
       },
@@ -275,6 +269,7 @@ class Gallaryview extends GetView<Gallarycontroller> {
       ),
     );
   }
+
   Widget _backButton() {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -303,15 +298,11 @@ class Gallaryview extends GetView<Gallarycontroller> {
   }
 }
 
-
 class _GalleryPreview extends StatefulWidget {
   final List<String> images;
   final int initialIndex;
 
-  const _GalleryPreview({
-    required this.images,
-    required this.initialIndex,
-  });
+  const _GalleryPreview({required this.images, required this.initialIndex});
 
   @override
   State<_GalleryPreview> createState() => _GalleryPreviewState();
@@ -327,9 +318,7 @@ class _GalleryPreviewState extends State<_GalleryPreview> {
 
     _currentIndex = widget.initialIndex;
 
-    _pageController = PageController(
-      initialPage: widget.initialIndex,
-    );
+    _pageController = PageController(initialPage: widget.initialIndex);
   }
 
   @override
@@ -383,9 +372,7 @@ class _GalleryPreviewState extends State<_GalleryPreview> {
                 loadingBuilder: (context, child, progress) {
                   if (progress == null) return child;
                   return Center(
-                    child: CircularProgressIndicator(
-                      color: Colorstheam.white,
-                    ),
+                    child: CircularProgressIndicator(color: Colorstheam.white),
                   );
                 },
                 errorBuilder: (context, error, stackTrace) {

@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter/scheduler.dart';
+import 'package:maliaextention/apps/module/Notification/notification_service.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -21,23 +21,15 @@ Future<void> main() async {
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]);
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
-  Get.put(
-    Wishlistcontroller(),
-    permanent: true,
-  );
-  Get.put(
-    GoogleAuthController(),
-    permanent: true,
-  );
-  Get.put(
-    Nointernetcontroller(),
-    permanent: true,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  // Initialize Firebase Cloud Messaging.
+  await NotificationService.instance.initialize();
+  Get.put(Wishlistcontroller(), permanent: true);
+  Get.put(GoogleAuthController(), permanent: true);
+  Get.put(Nointernetcontroller(), permanent: true);
   runApp(const MyApp());
 }
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
   @override
@@ -53,10 +45,8 @@ class MyApp extends StatelessWidget {
           theme: ThemeData(
             pageTransitionsTheme: const PageTransitionsTheme(
               builders: {
-                TargetPlatform.iOS:
-                CupertinoPageTransitionsBuilder(),
-                TargetPlatform.android:
-                CupertinoPageTransitionsBuilder(),
+                TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+                TargetPlatform.android: CupertinoPageTransitionsBuilder(),
               },
             ),
           ),
@@ -71,9 +61,7 @@ class MyApp extends StatelessWidget {
                 child ?? const SizedBox.shrink(),
                 Obx(() {
                   if (internetController.isOffline.value) {
-                    return const Positioned.fill(
-                      child: Nointernetview(),
-                    );
+                    return const Positioned.fill(child: Nointernetview());
                   }
                   return const SizedBox.shrink();
                 }),

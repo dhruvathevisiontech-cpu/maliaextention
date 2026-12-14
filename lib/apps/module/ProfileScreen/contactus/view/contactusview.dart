@@ -24,20 +24,17 @@ class Contactusview extends GetView<Contactuscontroller> {
         statusBarBrightness: Brightness.light,
       ),
       child: Scaffold(
-        backgroundColor:Colorstheam.white,
+        backgroundColor: Colorstheam.white,
         appBar: AppBar(
           automaticallyImplyLeading: false,
-          backgroundColor:Colorstheam.white,
+          backgroundColor: Colorstheam.white,
           elevation: 0,
           scrolledUnderElevation: 0,
           titleSpacing: 0,
           toolbarHeight: 60.h,
           bottom: PreferredSize(
             preferredSize: Size.fromHeight(1.h),
-            child: Container(
-              height: 1.h,
-              color: Colorstheam.clusterwhite,
-            ),
+            child: Container(height: 1.h, color: Colorstheam.clusterwhite),
           ),
           title: Padding(
             padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -62,14 +59,8 @@ class Contactusview extends GetView<Contactuscontroller> {
         body: SafeArea(
           top: false,
           child: SingleChildScrollView(
-            keyboardDismissBehavior:
-            ScrollViewKeyboardDismissBehavior.onDrag,
-            padding: EdgeInsets.fromLTRB(
-              20.w,
-              22.h,
-              20.w,
-              32.h,
-            ),
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+            padding: EdgeInsets.fromLTRB(20.w, 22.h, 20.w, 32.h),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -103,7 +94,9 @@ class Contactusview extends GetView<Contactuscontroller> {
                             fontSize: 10.sp,
                             fontFamily: 'DMSans',
                             fontWeight: FontWeight.w700,
-                            color: Colorstheam.nobelblack.withValues(alpha: 0.6),
+                            color: Colorstheam.nobelblack.withValues(
+                              alpha: 0.6,
+                            ),
                             letterSpacing: 0.5,
                           ),
                         ),
@@ -126,15 +119,17 @@ class Contactusview extends GetView<Contactuscontroller> {
                         padding: EdgeInsets.symmetric(horizontal: 2.w),
                         child: Text(
                           'Let’s connect and find the right solution '
-                              'for you. Our team is here to make your '
-                              'experience seamless.',
+                          'for you. Our team is here to make your '
+                          'experience seamless.',
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 13.sp,
                             height: 1.7,
                             fontFamily: 'DMSans',
                             fontWeight: FontWeight.w400,
-                            color: Colorstheam.nobelblack.withValues(alpha: 0.6),
+                            color: Colorstheam.nobelblack.withValues(
+                              alpha: 0.6,
+                            ),
                           ),
                         ),
                       ),
@@ -167,8 +162,8 @@ class Contactusview extends GetView<Contactuscontroller> {
                 SizedBox(height: 9.h),
                 Text(
                   "Have a question about your order, our "
-                      "products, or certifications? Send us a message "
-                      "and we’ll be happy to assist.",
+                  "products, or certifications? Send us a message "
+                  "and we’ll be happy to assist.",
                   style: TextStyle(
                     fontSize: 13.sp,
                     height: 1.65,
@@ -230,18 +225,16 @@ class Contactusview extends GetView<Contactuscontroller> {
                 ),
                 SizedBox(height: 26.h),
                 Obx(
-                      () => AnimatedButton(
+                  () => AnimatedButton(
                     onTap: controller.isSubmitting.value
                         ? () {}
                         : () {
-                      controller.submitContactForm();
-                    },
+                            controller.submitContactForm();
+                          },
                     child: Container(
                       width: double.infinity,
                       height: 54.h,
-                      decoration: BoxDecoration(
-                        color: Colorstheam.nobelblack,
-                      ),
+                      decoration: BoxDecoration(color: Colorstheam.nobelblack),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -312,10 +305,7 @@ class Contactusview extends GetView<Contactuscontroller> {
   }
 
   // REUSABLE FIELD LABEL
-  Widget _fieldLabel(
-      String label, {
-        bool required = false,
-      }) {
+  Widget _fieldLabel(String label, {bool required = false}) {
     return Row(
       children: [
         Text(
@@ -350,8 +340,7 @@ class Contactusview extends GetView<Contactuscontroller> {
     required String hint,
     required IconData icon,
     TextInputType keyboardType = TextInputType.text,
-    TextCapitalization textCapitalization =
-        TextCapitalization.none,
+    TextCapitalization textCapitalization = TextCapitalization.none,
     TextInputAction textInputAction = TextInputAction.done,
     int minLines = 1,
     int maxLines = 1,
@@ -389,49 +378,28 @@ class Contactusview extends GetView<Contactuscontroller> {
             right: 10.w,
             bottom: maxLines > 1 ? 65.h : 0,
           ),
-          child: Icon(
-            icon,
-            size: 19.sp,
-            color: Colorstheam.arabiangrey,
-          ),
+          child: Icon(icon, size: 19.sp, color: Colorstheam.arabiangrey),
         ),
-        prefixIconConstraints: BoxConstraints(
-          minWidth: 44.w,
-          minHeight: 48.h,
-        ),
-        contentPadding: EdgeInsets.symmetric(
-          horizontal: 14.w,
-          vertical: 16.h,
-        ),
+        prefixIconConstraints: BoxConstraints(minWidth: 44.w, minHeight: 48.h),
+        contentPadding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 16.h),
         filled: true,
         fillColor: Colors.white,
         isDense: true,
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.zero,
-          borderSide: const BorderSide(
-            color: borderColor,
-            width: 1,
-          ),
+          borderSide: const BorderSide(color: borderColor, width: 1),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.zero,
-          borderSide: BorderSide(
-            color: Colorstheam.nobelblack,
-            width: 1.2,
-          ),
+          borderSide: BorderSide(color: Colorstheam.nobelblack, width: 1.2),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.zero,
-          borderSide: BorderSide(
-            color: Colorstheam.Racingred,
-          ),
+          borderSide: BorderSide(color: Colorstheam.Racingred),
         ),
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.zero,
-          borderSide: BorderSide(
-            color: Colorstheam.Racingred,
-            width: 1.2,
-          ),
+          borderSide: BorderSide(color: Colorstheam.Racingred, width: 1.2),
         ),
         errorStyle: TextStyle(
           fontSize: 11.sp,
@@ -464,10 +432,7 @@ class Contactusview extends GetView<Contactuscontroller> {
             'asset/svg/arrowleft.svg',
             width: 11.w,
             height: 11.h,
-            colorFilter: const ColorFilter.mode(
-              Colors.white,
-              BlendMode.srcIn,
-            ),
+            colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
           ),
         ),
       ),

@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/WishlistScreen/wishlist/controller/wi
 class Wishlistbinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Wishlistcontroller>(
-      Wishlistcontroller(),
-    );
+    Get.put<Wishlistcontroller>(Wishlistcontroller());
   }
 }

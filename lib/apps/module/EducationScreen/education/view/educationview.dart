@@ -11,6 +11,7 @@ import 'package:maliaextention/apps/module/bottomnavigation/controller/bottomnav
 import 'package:maliaextention/apps/module/cartcontroller.dart';
 import 'package:maliaextention/color/colorstheam.dart';
 import 'package:marquee/marquee.dart';
+
 class Educationview extends GetView<Educationcontroller> {
   const Educationview({super.key});
   @override
@@ -39,7 +40,8 @@ class Educationview extends GetView<Educationcontroller> {
               color: Colorstheam.clusterwhite,
             ),
           ),
-          title: Padding(padding: EdgeInsets.only(left: screensize.width * 0.04),
+          title: Padding(
+            padding: EdgeInsets.only(left: screensize.width * 0.04),
             child: Row(
               children: <Widget>[
                 _backButton(),
@@ -67,7 +69,7 @@ class Educationview extends GetView<Educationcontroller> {
             ),
             SizedBox(width: 20.w),
             Padding(
-              padding: EdgeInsets.only(right: screensize.width * 0.04,),
+              padding: EdgeInsets.only(right: screensize.width * 0.04),
               child: GestureDetector(
                 onTap: () {
                   HapticFeedback.lightImpact();
@@ -127,17 +129,13 @@ class Educationview extends GetView<Educationcontroller> {
         ),
         body: Obx(() {
           if (controller.isLoading.value) {
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
+            return const Center(child: CircularProgressIndicator());
           }
           if (controller.errorMessage.value.isNotEmpty) {
-            return Center(
-              child: Text(controller.errorMessage.value),
-            );
+            return Center(child: Text(controller.errorMessage.value));
           }
           return SingleChildScrollView(
-            physics:  ClampingScrollPhysics(),
+            physics: ClampingScrollPhysics(),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
@@ -146,10 +144,7 @@ class Educationview extends GetView<Educationcontroller> {
                   width: double.infinity,
                   fit: BoxFit.cover,
                 ),
-                _sectionTitle(
-                  controller.getText('method_title'),
-                  screensize,
-                ),
+                _sectionTitle(controller.getText('method_title'), screensize),
                 _bodyText(
                   controller.getText('method_subtitle'),
                   screensize,
@@ -178,8 +173,7 @@ class Educationview extends GetView<Educationcontroller> {
                           screensize: screensize,
                         ),
                       ],
-                      if (benefits.isNotEmpty)
-                        _divider(screensize),
+                      if (benefits.isNotEmpty) _divider(screensize),
                     ],
                   );
                 }),
@@ -189,16 +183,16 @@ class Educationview extends GetView<Educationcontroller> {
                   screensize: screensize,
                   onTap: () {},
                 ),
-                _sectionTitle(
-                  "Hair Extension Training",
-                  screensize,
-                ),
+                _sectionTitle("Hair Extension Training", screensize),
                 SizedBox(height: 8.h),
                 Obx(() {
                   return _educationCard(
                     image: controller.getImage('in_person_image'),
                     title: controller.getText('in_person_title'),
-                    bullets: controller.getList('in_person_bullets').map((item) => item.toString()).toList(),
+                    bullets: controller
+                        .getList('in_person_bullets')
+                        .map((item) => item.toString())
+                        .toList(),
                     buttonText: controller.getText('in_person_button_text'),
                     screensize: screensize,
                   );
@@ -208,113 +202,123 @@ class Educationview extends GetView<Educationcontroller> {
                   return _educationCard1(
                     image: controller.getImage('online_image'),
                     title: controller.getText('online_title'),
-                    bullets: controller.getList('online_bullets').map((item) => item.toString()).toList(),
+                    bullets: controller
+                        .getList('online_bullets')
+                        .map((item) => item.toString())
+                        .toList(),
                     buttonText: controller.getText('online_button_text'),
                     screensize: screensize,
                   );
                 }),
                 SizedBox(height: 15.h),
                 Container(
-                    width: double.infinity,
-                    color: Colorstheam.nobelblack,
-                    padding: EdgeInsets.symmetric(horizontal: screensize.width * 0.04, vertical: 24.h),
-                    child: Column(
-                      children: <Widget>[
-                        Align(
-                          alignment: Alignment.topLeft,
-                          child: Text(
-                            controller.getText('why_malia_title'),
-                            style: TextStyle(
-                              fontSize: 22.sp,
-                              fontFamily: "Urbanist",
-                              fontWeight: FontWeight.bold,
-                              color: Colorstheam.clusterwhite,
-                            ),
+                  width: double.infinity,
+                  color: Colorstheam.nobelblack,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: screensize.width * 0.04,
+                    vertical: 24.h,
+                  ),
+                  child: Column(
+                    children: <Widget>[
+                      Align(
+                        alignment: Alignment.topLeft,
+                        child: Text(
+                          controller.getText('why_malia_title'),
+                          style: TextStyle(
+                            fontSize: 22.sp,
+                            fontFamily: "Urbanist",
+                            fontWeight: FontWeight.bold,
+                            color: Colorstheam.clusterwhite,
                           ),
                         ),
-                        Align(
-                          alignment: Alignment.topLeft,
-                          child: Text(
-                            controller.getText('founder_description'),
-                            style: TextStyle(
-                              fontSize: 14.sp,
-                              fontFamily: "DMSans",
-                              fontWeight: FontWeight.w500,
-                              color: Colorstheam.clusterwhite,
-                            ),
+                      ),
+                      Align(
+                        alignment: Alignment.topLeft,
+                        child: Text(
+                          controller.getText('founder_description'),
+                          style: TextStyle(
+                            fontSize: 14.sp,
+                            fontFamily: "DMSans",
+                            fontWeight: FontWeight.w500,
+                            color: Colorstheam.clusterwhite,
                           ),
                         ),
-                        SizedBox(height: screensize.height * 0.005),
-                        Align(
-                          alignment: Alignment.topLeft,
-                          child: Text(
-                            controller.getText('founder_name'),
-                            style: TextStyle(
-                              fontSize: 14.sp,
-                              fontFamily: "DMSans",
-                              fontWeight: FontWeight.w500,
-                              fontStyle: FontStyle.italic,
-                              color: Colorstheam.clusterwhite,
-                            ),
+                      ),
+                      SizedBox(height: screensize.height * 0.005),
+                      Align(
+                        alignment: Alignment.topLeft,
+                        child: Text(
+                          controller.getText('founder_name'),
+                          style: TextStyle(
+                            fontSize: 14.sp,
+                            fontFamily: "DMSans",
+                            fontWeight: FontWeight.w500,
+                            fontStyle: FontStyle.italic,
+                            color: Colorstheam.clusterwhite,
                           ),
                         ),
-                        SizedBox(height: screensize.height * 0.005),
-                        Align(
-                          alignment: Alignment.topLeft,
-                          child: Text(
-                            "We don’t just sell wefts and wish you luck. We help stylists build successful hair extension businesses through:",
-                            style: TextStyle(
-                              fontSize: 14.sp,
-                              fontFamily: "DMSans",
-                              fontWeight: FontWeight.w500,
-                              color: Colorstheam.clusterwhite,
-                            ),
+                      ),
+                      SizedBox(height: screensize.height * 0.005),
+                      Align(
+                        alignment: Alignment.topLeft,
+                        child: Text(
+                          "We don’t just sell wefts and wish you luck. We help stylists build successful hair extension businesses through:",
+                          style: TextStyle(
+                            fontSize: 14.sp,
+                            fontFamily: "DMSans",
+                            fontWeight: FontWeight.w500,
+                            color: Colorstheam.clusterwhite,
                           ),
                         ),
-                        Obx(() {
-                          final founderBenefits = controller.getList('founder_benefits');
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: List.generate(
-                              founderBenefits.length, (index) {
-                                final item = founderBenefits[index];
-                                return Padding(
-                                  padding: EdgeInsets.only(top: screensize.height * 0.02),
-                                  child: Row(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: <Widget>[
-                                      SvgPicture.asset(
-                                        "asset/svg/verified.svg",
-                                        width: 30.w,
-                                        height: 30.w,
-                                        colorFilter: ColorFilter.mode(
-                                          Colorstheam.clusterwhite,
-                                          BlendMode.srcIn,
-                                        ),
-                                        fit: BoxFit.contain,
-                                      ),
-                                      SizedBox(width: 16.w),
-                                      Expanded(
-                                        child: Text(
-                                          item['title']?.toString() ?? '',
-                                          style: TextStyle(
-                                            height: 1.2,
-                                            fontSize: 18.sp,
-                                            fontFamily: "DMSans",
-                                            fontWeight: FontWeight.w600,
-                                            color: Colorstheam.clusterwhite,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
+                      ),
+                      Obx(() {
+                        final founderBenefits = controller.getList(
+                          'founder_benefits',
+                        );
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: List.generate(founderBenefits.length, (
+                            index,
+                          ) {
+                            final item = founderBenefits[index];
+                            return Padding(
+                              padding: EdgeInsets.only(
+                                top: screensize.height * 0.02,
+                              ),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: <Widget>[
+                                  SvgPicture.asset(
+                                    "asset/svg/verified.svg",
+                                    width: 30.w,
+                                    height: 30.w,
+                                    colorFilter: ColorFilter.mode(
+                                      Colorstheam.clusterwhite,
+                                      BlendMode.srcIn,
+                                    ),
+                                    fit: BoxFit.contain,
                                   ),
-                                );
-                              },
-                            ),
-                          );
-                        }),
-                      ],
-                    )
+                                  SizedBox(width: 16.w),
+                                  Expanded(
+                                    child: Text(
+                                      item['title']?.toString() ?? '',
+                                      style: TextStyle(
+                                        height: 1.2,
+                                        fontSize: 18.sp,
+                                        fontFamily: "DMSans",
+                                        fontWeight: FontWeight.w600,
+                                        color: Colorstheam.clusterwhite,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          }),
+                        );
+                      }),
+                    ],
+                  ),
                 ),
                 Container(
                   height: 45.h,
@@ -376,9 +380,13 @@ class Educationview extends GetView<Educationcontroller> {
                         SizedBox(height: 8.h),
                         ...proBenefits.map((item) {
                           final String title = item['title']?.toString() ?? '';
-                          final String description = item['description']?.toString() ?? '';
+                          final String description =
+                              item['description']?.toString() ?? '';
                           final String icon = item['icon']?.toString() ?? '';
-                          return Padding(padding: EdgeInsets.only(top: screensize.height * 0.02),
+                          return Padding(
+                            padding: EdgeInsets.only(
+                              top: screensize.height * 0.02,
+                            ),
                             child: Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: <Widget>[
@@ -400,7 +408,8 @@ class Educationview extends GetView<Educationcontroller> {
                                 SizedBox(width: 16.w),
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: <Widget>[
                                       Text(
                                         title,
@@ -430,9 +439,14 @@ class Educationview extends GetView<Educationcontroller> {
                             ),
                           );
                         }),
-                        Padding(padding: EdgeInsets.only(left: screensize.width * 0.01,right: screensize.width * 0.01,top: screensize.height * 0.02),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: screensize.width * 0.01,
+                            right: screensize.width * 0.01,
+                            top: screensize.height * 0.02,
+                          ),
                           child: AnimatedButton(
-                            onTap: (){},
+                            onTap: () {},
                             child: Container(
                               width: 362.w,
                               height: 40.h,
@@ -455,7 +469,7 @@ class Educationview extends GetView<Educationcontroller> {
                                     fontSize: 16.sp,
                                     fontFamily: "DMSans",
                                     fontWeight: FontWeight.bold,
-                                    color: Colorstheam. nobelblack,
+                                    color: Colorstheam.nobelblack,
                                   ),
                                 ),
                               ),
@@ -466,7 +480,7 @@ class Educationview extends GetView<Educationcontroller> {
                         Align(
                           alignment: Alignment.center,
                           child: Obx(
-                                () => Container(
+                            () => Container(
                               padding: EdgeInsets.only(bottom: 2),
                               decoration: BoxDecoration(
                                 border: Border(
@@ -479,7 +493,8 @@ class Educationview extends GetView<Educationcontroller> {
                               child: Text(
                                 controller.getText(
                                   'license_text',
-                                  fallback: 'Malia is only available to licensed stylist',
+                                  fallback:
+                                      'Malia is only available to licensed stylist',
                                 ),
                                 style: TextStyle(
                                   fontSize: 14.sp,
@@ -490,7 +505,7 @@ class Educationview extends GetView<Educationcontroller> {
                               ),
                             ),
                           ),
-                        )
+                        ),
                       ],
                     ),
                   );
@@ -498,16 +513,18 @@ class Educationview extends GetView<Educationcontroller> {
               ],
             ),
           );
-        })
-
+        }),
       ),
     );
   }
-  Widget _sectionTitle(
-      String title,
-      Size screensize,
-      ) {
-    return Padding(padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.02),
+
+  Widget _sectionTitle(String title, Size screensize) {
+    return Padding(
+      padding: EdgeInsets.only(
+        left: screensize.width * 0.04,
+        right: screensize.width * 0.04,
+        top: screensize.height * 0.02,
+      ),
       child: Text(
         title,
         style: TextStyle(
@@ -519,12 +536,14 @@ class Educationview extends GetView<Educationcontroller> {
       ),
     );
   }
-  Widget _bodyText(
-      String text,
-      Size screensize, {
-        int? maxLines,
-      }) {
-    return Padding(padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.015,),
+
+  Widget _bodyText(String text, Size screensize, {int? maxLines}) {
+    return Padding(
+      padding: EdgeInsets.only(
+        left: screensize.width * 0.04,
+        right: screensize.width * 0.04,
+        top: screensize.height * 0.015,
+      ),
       child: AutoSizeText(
         text,
         maxLines: maxLines,
@@ -543,19 +562,27 @@ class Educationview extends GetView<Educationcontroller> {
   }
 
   Widget _divider(Size screensize) {
-    return Padding(padding: EdgeInsets.only(left: screensize.width * 0.04, right: screensize.width * 0.04, top: 12.h,),
-      child: Divider(
-        color: Colorstheam.clusterwhite,
-        height: 1,
+    return Padding(
+      padding: EdgeInsets.only(
+        left: screensize.width * 0.04,
+        right: screensize.width * 0.04,
+        top: 12.h,
       ),
+      child: Divider(color: Colorstheam.clusterwhite, height: 1),
     );
   }
+
   Widget _benefitItem({
     required String number,
     required String text,
     required Size screensize,
   }) {
-    return Padding(padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04, top: 14.h),
+    return Padding(
+      padding: EdgeInsets.only(
+        left: screensize.width * 0.04,
+        right: screensize.width * 0.04,
+        top: 14.h,
+      ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -585,6 +612,7 @@ class Educationview extends GetView<Educationcontroller> {
       ),
     );
   }
+
   Widget _educationCard({
     required String image,
     required String title,
@@ -592,7 +620,8 @@ class Educationview extends GetView<Educationcontroller> {
     required String buttonText,
     required Size screensize,
   }) {
-    return Container(margin: EdgeInsets.symmetric(horizontal: screensize.width * 0.04),
+    return Container(
+      margin: EdgeInsets.symmetric(horizontal: screensize.width * 0.04),
       padding: EdgeInsets.only(bottom: 20.h),
       color: Colorstheam.clusterwhite,
       child: Column(
@@ -622,7 +651,7 @@ class Educationview extends GetView<Educationcontroller> {
           ),
           SizedBox(height: 8.h),
           ...bullets.map(
-                (bullet) => Padding(
+            (bullet) => Padding(
               padding: EdgeInsets.only(
                 left: screensize.width * 0.07,
                 right: screensize.width * 0.04,
@@ -693,7 +722,12 @@ class Educationview extends GetView<Educationcontroller> {
             height: 190.h,
             fit: BoxFit.cover,
           ),
-          Padding(padding: EdgeInsets.only(left: screensize.width * 0.04, right: screensize.width * 0.04, top: 16.h),
+          Padding(
+            padding: EdgeInsets.only(
+              left: screensize.width * 0.04,
+              right: screensize.width * 0.04,
+              top: 16.h,
+            ),
             child: Text(
               title,
               style: TextStyle(
@@ -706,8 +740,12 @@ class Educationview extends GetView<Educationcontroller> {
           ),
           SizedBox(height: 8.h),
           ...bullets.map(
-                (bullet) => Padding(
-              padding: EdgeInsets.only(left: screensize.width * 0.07,right: screensize.width * 0.04,top: 7.h),
+            (bullet) => Padding(
+              padding: EdgeInsets.only(
+                left: screensize.width * 0.07,
+                right: screensize.width * 0.04,
+                top: 7.h,
+              ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
@@ -752,12 +790,14 @@ class Educationview extends GetView<Educationcontroller> {
       ),
     );
   }
+
   Widget _primaryButton({
     required String title,
     required Size screensize,
     required VoidCallback onTap,
   }) {
-    return Padding(padding: EdgeInsets.symmetric(horizontal: screensize.width * 0.04),
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: screensize.width * 0.04),
       child: AnimatedButton(
         onTap: onTap,
         child: Container(
@@ -765,10 +805,7 @@ class Educationview extends GetView<Educationcontroller> {
           height: 40.h,
           decoration: BoxDecoration(
             color: Colorstheam.nobelblack,
-            border: Border.all(
-              color: Colorstheam.nobelblack,
-              width: 1,
-            ),
+            border: Border.all(color: Colorstheam.nobelblack, width: 1),
           ),
           child: Center(
             child: Text(
@@ -785,6 +822,7 @@ class Educationview extends GetView<Educationcontroller> {
       ),
     );
   }
+
   Widget _backButton() {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -811,21 +849,15 @@ class Educationview extends GetView<Educationcontroller> {
       ),
     );
   }
-  Widget _headerIcon({
-    required String icon,
-    VoidCallback? onTap,
-  }) {
+
+  Widget _headerIcon({required String icon, VoidCallback? onTap}) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: SizedBox(
         width: 22.w,
         height: 22.w,
-        child: SvgPicture.asset(
-          icon,
-          width: 22.w,
-          height: 22.w,
-        ),
+        child: SvgPicture.asset(icon, width: 22.w, height: 22.w),
       ),
     );
   }

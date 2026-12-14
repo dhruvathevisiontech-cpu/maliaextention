@@ -71,23 +71,19 @@ class Searchdatacontroller extends GetxController {
   void onInit() {
     super.onInit();
 
-    _searchWorker = debounce<String>(
-      searchText,
-          (value) {
-        if (value.trim().isEmpty) {
-          _requestId++;
-          products.clear();
-          collections.clear();
-          suggestions.clear();
-          errorMessage.value = '';
-          isLoading.value = false;
-          return;
-        }
+    _searchWorker = debounce<String>(searchText, (value) {
+      if (value.trim().isEmpty) {
+        _requestId++;
+        products.clear();
+        collections.clear();
+        suggestions.clear();
+        errorMessage.value = '';
+        isLoading.value = false;
+        return;
+      }
 
-        searchProducts(value);
-      },
-      time: const Duration(milliseconds: 450),
-    );
+      searchProducts(value);
+    }, time: const Duration(milliseconds: 450));
   }
 
   void onSearchChanged(String value) {
@@ -133,22 +129,17 @@ class Searchdatacontroller extends GetxController {
       );
       if (requestId != _requestId) return;
 
-      final productNodes =
-          data['products']?['nodes'] as List? ?? [];
+      final productNodes = data['products']?['nodes'] as List? ?? [];
 
-      final collectionNodes =
-          data['collections']?['nodes'] as List? ?? [];
+      final collectionNodes = data['collections']?['nodes'] as List? ?? [];
 
       final predictive = data['predictiveSearch'];
 
-      final predictiveProducts =
-          predictive?['products'] as List? ?? [];
+      final predictiveProducts = predictive?['products'] as List? ?? [];
 
-      final predictiveCollections =
-          predictive?['collections'] as List? ?? [];
+      final predictiveCollections = predictive?['collections'] as List? ?? [];
 
-      final queryNodes =
-          predictive?['queries'] as List? ?? [];
+      final queryNodes = predictive?['queries'] as List? ?? [];
 
       final productResults = <Map<String, String>>[];
       final seenProductIds = <String>{};
@@ -178,10 +169,7 @@ class Searchdatacontroller extends GetxController {
       final collectionResults = <Map<String, String>>[];
       final seenCollectionIds = <String>{};
 
-      for (final node in [
-        ...collectionNodes,
-        ...predictiveCollections,
-      ]) {
+      for (final node in [...collectionNodes, ...predictiveCollections]) {
         if (node is! Map) continue;
         final collection = _mapCollection(node);
         final id = collection['id'] ?? '';
@@ -194,7 +182,9 @@ class Searchdatacontroller extends GetxController {
       for (final node in queryNodes) {
         if (node is! Map) continue;
         final text = node['text']?.toString().trim() ?? '';
-        if (text.isNotEmpty && text.toLowerCase() != term.toLowerCase() && seenSuggestions.add(text.toLowerCase())) {
+        if (text.isNotEmpty &&
+            text.toLowerCase() != term.toLowerCase() &&
+            seenSuggestions.add(text.toLowerCase())) {
           suggestionResults.add(text);
         }
       }
@@ -242,7 +232,7 @@ class Searchdatacontroller extends GetxController {
     if (normalized.isEmpty) return;
 
     recentSearches.removeWhere(
-          (item) => item.toLowerCase() == normalized.toLowerCase(),
+      (item) => item.toLowerCase() == normalized.toLowerCase(),
     );
 
     recentSearches.insert(0, normalized);

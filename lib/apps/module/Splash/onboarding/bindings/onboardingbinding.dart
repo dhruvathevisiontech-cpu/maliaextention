@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/Splash/onboarding/controller/onboardi
 class Onboardingbinding extends Bindings {
   @override
   void dependencies() {
-    Get.lazyPut<Onboardingcontroller>(
-          () => Onboardingcontroller(),
-    );
+    Get.lazyPut<Onboardingcontroller>(() => Onboardingcontroller());
   }
 }

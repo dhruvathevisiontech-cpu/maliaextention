@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/CollectionScreen/filter/controller/fi
 class Filterbinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Filtercontroller>(
-      Filtercontroller(),
-    );
+    Get.put<Filtercontroller>(Filtercontroller());
   }
 }

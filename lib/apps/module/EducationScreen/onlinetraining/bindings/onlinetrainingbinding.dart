@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/EducationScreen/onlinetraining/contro
 class Onlinetrainingbinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Onlinetrainingcontroller>(
-      Onlinetrainingcontroller(),
-    );
+    Get.put<Onlinetrainingcontroller>(Onlinetrainingcontroller());
   }
 }

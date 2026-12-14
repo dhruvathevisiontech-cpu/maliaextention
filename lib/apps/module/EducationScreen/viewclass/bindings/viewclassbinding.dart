@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/EducationScreen/viewclass/controller/
 class Viewclassbinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Viewclasscontroller>(
-      Viewclasscontroller(),
-    );
+    Get.put<Viewclasscontroller>(Viewclasscontroller());
   }
 }

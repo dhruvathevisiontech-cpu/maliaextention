@@ -1,4 +1,3 @@
-
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -52,17 +51,18 @@ class Deleteaccountview extends GetView<Deleteaccountcontroller> {
           ),
           bottom: PreferredSize(
             preferredSize: Size.fromHeight(1.h),
-            child: Container(
-              height: 1.h,
-              color: Colorstheam.clusterwhite,
-            ),
+            child: Container(height: 1.h, color: Colorstheam.clusterwhite),
           ),
         ),
         body: SafeArea(
           top: false,
           child: SingleChildScrollView(
             physics: const BouncingScrollPhysics(),
-            padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.02),
+            padding: EdgeInsets.only(
+              left: screensize.width * 0.04,
+              right: screensize.width * 0.04,
+              top: screensize.height * 0.02,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
@@ -107,13 +107,13 @@ class Deleteaccountview extends GetView<Deleteaccountcontroller> {
                 SizedBox(height: 12.h),
                 Container(
                   width: double.infinity,
-                  padding: EdgeInsets.symmetric(horizontal: 17.w, vertical: 17.h,),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 17.w,
+                    vertical: 17.h,
+                  ),
                   decoration: BoxDecoration(
                     color: Colorstheam.clusterwhite,
-                    border: Border.all(
-                      color: Colorstheam.lightgrey,
-                      width: 1,
-                    ),
+                    border: Border.all(color: Colorstheam.lightgrey, width: 1),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -204,21 +204,21 @@ class Deleteaccountview extends GetView<Deleteaccountcontroller> {
                   number: '01',
                   title: 'Request verification',
                   description:
-                  'Once we receive your request, our team will verify your account ownership.',
+                      'Once we receive your request, our team will verify your account ownership.',
                 ),
                 SizedBox(height: 22.h),
                 _informationRow(
                   number: '02',
                   title: 'Deletion processing',
                   description:
-                  'Your account deletion request will be processed within 7 business days.',
+                      'Your account deletion request will be processed within 7 business days.',
                 ),
                 SizedBox(height: 22.h),
                 _informationRow(
                   number: '03',
                   title: 'Permanent deletion',
                   description:
-                  'After processing, your Malia Extensions account and associated personal data will be permanently deleted and cannot be recovered.',
+                      'After processing, your Malia Extensions account and associated personal data will be permanently deleted and cannot be recovered.',
                 ),
                 SizedBox(height: 30.h),
                 Container(
@@ -257,6 +257,7 @@ class Deleteaccountview extends GetView<Deleteaccountcontroller> {
       ),
     );
   }
+
   TextStyle _descriptionStyle() {
     return TextStyle(
       fontFamily: 'DMSans',
@@ -266,6 +267,7 @@ class Deleteaccountview extends GetView<Deleteaccountcontroller> {
       color: Colorstheam.dimgrey,
     );
   }
+
   Widget _informationRow({
     required String number,
     required String title,
@@ -303,9 +305,7 @@ class Deleteaccountview extends GetView<Deleteaccountcontroller> {
               SizedBox(height: 6.h),
               Text(
                 description,
-                style: _descriptionStyle().copyWith(
-                  fontSize: 13.sp,
-                ),
+                style: _descriptionStyle().copyWith(fontSize: 13.sp),
               ),
             ],
           ),
@@ -313,6 +313,7 @@ class Deleteaccountview extends GetView<Deleteaccountcontroller> {
       ],
     );
   }
+
   Widget _backButton() {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,

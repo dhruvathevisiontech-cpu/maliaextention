@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -75,12 +74,7 @@ class PremiumCustomerReviewsSection extends StatelessWidget {
             if (controller.isLoadingReviews.value)
               _buildLoading()
             else if (controller.customerReviews.isNotEmpty)
-              Column(
-                children: [
-                  _buildReviewList(),
-                  _buildViewAllButton(),
-                ],
-              )
+              Column(children: [_buildReviewList(), _buildViewAllButton()])
             else
               _buildEmptyState(),
           ],
@@ -126,10 +120,7 @@ class PremiumCustomerReviewsSection extends StatelessWidget {
           ),
         ),
         Container(
-          padding: EdgeInsets.symmetric(
-            horizontal: 11.w,
-            vertical: 8.h,
-          ),
+          padding: EdgeInsets.symmetric(horizontal: 11.w, vertical: 8.h),
           decoration: BoxDecoration(
             color: _ivory,
             border: Border.all(color: _border),
@@ -138,11 +129,7 @@ class PremiumCustomerReviewsSection extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(
-                Icons.star_rounded,
-                color: _gold,
-                size: 16.sp,
-              ),
+              Icon(Icons.star_rounded, color: _gold, size: 16.sp),
               SizedBox(width: 4.w),
               Text(
                 controller.productRating.value.toStringAsFixed(1),
@@ -167,10 +154,7 @@ class PremiumCustomerReviewsSection extends StatelessWidget {
   Widget _buildRatingOverview(double rating, int count) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(
-        horizontal: 18.w,
-        vertical: 19.h,
-      ),
+      padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 19.h),
       decoration: BoxDecoration(
         color: _ivory,
         borderRadius: BorderRadius.circular(7.r),
@@ -278,11 +262,7 @@ class PremiumCustomerReviewsSection extends StatelessWidget {
 
         return Padding(
           padding: EdgeInsets.only(right: 2.w),
-          child: Icon(
-            icon,
-            color: _gold,
-            size: size ?? 15.sp,
-          ),
+          child: Icon(icon, color: _gold, size: size ?? 15.sp),
         );
       }),
     );
@@ -302,12 +282,12 @@ class PremiumCustomerReviewsSection extends StatelessWidget {
         for (int i = 0; i < reviews.length; i++) ...[
           _buildReviewCard(reviews[i]),
 
-          if (i != reviews.length - 1)
-            const SizedBox(height: 18),
+          if (i != reviews.length - 1) const SizedBox(height: 18),
         ],
       ],
     );
   }
+
   Widget _buildViewAllButton() {
     return Obx(() {
       final totalReviews = controller.productReviewCount.value;
@@ -322,11 +302,7 @@ class PremiumCustomerReviewsSection extends StatelessWidget {
           width: double.infinity,
           child: OutlinedButton(
             onPressed: () {
-              Get.to(
-                    () => AllProductReviewsView(
-                  controller: controller,
-                ),
-              );
+              Get.to(() => AllProductReviewsView(controller: controller));
             },
             style: OutlinedButton.styleFrom(
               foregroundColor: Colors.black,
@@ -403,8 +379,7 @@ class PremiumCustomerReviewsSection extends StatelessWidget {
                 ),
               ),
 
-              if (review.verifiedBuyer)
-                _buildVerifiedBadge(),
+              if (review.verifiedBuyer) _buildVerifiedBadge(),
             ],
           ),
 
@@ -486,9 +461,7 @@ class PremiumCustomerReviewsSection extends StatelessWidget {
       decoration: BoxDecoration(
         color: const Color(0xFFF0EAE1),
         shape: BoxShape.circle,
-        border: Border.all(
-          color: const Color(0xFFE5D9C9),
-        ),
+        border: Border.all(color: const Color(0xFFE5D9C9)),
       ),
       child: Text(
         initials,
@@ -523,10 +496,7 @@ class PremiumCustomerReviewsSection extends StatelessWidget {
 
   Widget _buildVerifiedBadge() {
     return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: 7.w,
-        vertical: 5.h,
-      ),
+      padding: EdgeInsets.symmetric(horizontal: 7.w, vertical: 5.h),
       decoration: BoxDecoration(
         color: const Color(0xFFF0F5F0),
         borderRadius: BorderRadius.circular(3.r),
@@ -534,11 +504,7 @@ class PremiumCustomerReviewsSection extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(
-            Icons.verified_rounded,
-            color: _green,
-            size: 12.sp,
-          ),
+          Icon(Icons.verified_rounded, color: _green, size: 12.sp),
           SizedBox(width: 4.w),
           Text(
             'Verified',
@@ -660,10 +626,7 @@ class PremiumCustomerReviewsSection extends StatelessWidget {
         child: SizedBox(
           width: 23,
           height: 23,
-          child: CircularProgressIndicator(
-            strokeWidth: 2,
-            color: _gold,
-          ),
+          child: CircularProgressIndicator(strokeWidth: 2, color: _gold),
         ),
       ),
     );

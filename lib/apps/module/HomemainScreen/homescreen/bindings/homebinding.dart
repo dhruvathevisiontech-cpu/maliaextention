@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/HomemainScreen/homescreen/controller/
 class Homebinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Homecontroller>(
-      Homecontroller(),
-    );
+    Get.put<Homecontroller>(Homecontroller());
   }
 }

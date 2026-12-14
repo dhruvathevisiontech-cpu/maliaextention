@@ -66,6 +66,11 @@ dependencies:
   sign_in_with_apple: ^8.2.0
   crypto: ^3.0.8
   internet_connection_checker_plus: ^3.1.2
+  flutter_google_places_sdk: ^0.4.3
+  country_picker: ^2.0.28
+  firebase_storage: ^14.1.0
+  firebase_messaging: ^17.1.0
+  flutter_local_notifications: ^23.0.4
 dev_dependencies:
   flutter_test:
     sdk: flutter

@@ -38,12 +38,8 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
             ),
           ),
           title: Padding(
-            padding: EdgeInsets.only(left: screensize.width * 0.04,),
-            child: Row(
-              children: <Widget>[
-                _backButton(),
-              ],
-            ),
+            padding: EdgeInsets.only(left: screensize.width * 0.04),
+            child: Row(children: <Widget>[_backButton()]),
           ),
           actions: [
             _headerIcon(
@@ -57,7 +53,7 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
             ),
             SizedBox(width: 20.w),
             Padding(
-              padding: EdgeInsets.only(right: screensize.width * 0.04,),
+              padding: EdgeInsets.only(right: screensize.width * 0.04),
               child: GestureDetector(
                 onTap: () {
                   HapticFeedback.lightImpact();
@@ -129,13 +125,16 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                       fontSize: 22.sp,
                       fontFamily: "Urbanist",
                       fontWeight: FontWeight.bold,
-                      color: Colorstheam.nobelblack
+                      color: Colorstheam.nobelblack,
                     ),
                   ),
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04, right: screensize.width * 0.04),
+                padding: EdgeInsets.only(
+                  left: screensize.width * 0.04,
+                  right: screensize.width * 0.04,
+                ),
                 child: Align(
                   alignment: Alignment.topLeft,
                   child: Text(
@@ -147,20 +146,23 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                       fontWeight: FontWeight.w500,
                       color: Colorstheam.nobelblack,
                     ),
-                  )
+                  ),
                 ),
               ),
               SizedBox(height: screensize.height * 0.01),
               Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
-                child: Divider(
-                  height: 1,
-                  color: Colorstheam.arabiangrey,
+                padding: EdgeInsets.only(
+                  left: screensize.width * 0.04,
+                  right: screensize.width * 0.04,
                 ),
+                child: Divider(height: 1, color: Colorstheam.arabiangrey),
               ),
               SizedBox(height: screensize.height * 0.01),
               Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                padding: EdgeInsets.only(
+                  left: screensize.width * 0.04,
+                  right: screensize.width * 0.04,
+                ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: <Widget>[
@@ -170,25 +172,27 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                         fontSize: 22.sp,
                         fontFamily: "Urbanist",
                         fontWeight: FontWeight.bold,
-                        color: Colorstheam.nobelblack
+                        color: Colorstheam.nobelblack,
                       ),
                     ),
                     Text(
                       "Total 5 Courses",
                       style: TextStyle(
-                          fontSize: 14.sp,
-                          fontFamily: "DMSans",
-                          fontWeight: FontWeight.bold,
-                          color: Colorstheam.nobelblack.withValues(alpha: 0.6)
+                        fontSize: 14.sp,
+                        fontFamily: "DMSans",
+                        fontWeight: FontWeight.bold,
+                        color: Colorstheam.nobelblack.withValues(alpha: 0.6),
                       ),
-                    )
+                    ),
                   ],
                 ),
               ),
               SizedBox(height: screensize.height * 0.01),
               Container(
-                margin: EdgeInsets.symmetric(horizontal: screensize.width * 0.04,),
-                padding: EdgeInsets.only(bottom: 20.h,),
+                margin: EdgeInsets.symmetric(
+                  horizontal: screensize.width * 0.04,
+                ),
+                padding: EdgeInsets.only(bottom: 20.h),
                 color: Colorstheam.clusterwhite,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -214,7 +218,10 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                       ),
                     ),
                     SizedBox(height: screensize.height * 0.01),
-                    Padding(padding: EdgeInsets.symmetric(horizontal: screensize.width * 0.04),
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: screensize.width * 0.04,
+                      ),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: <Widget>[
@@ -245,7 +252,7 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                               ),
                               SizedBox(height: 4.h),
                               Container(
-                                padding: EdgeInsets.only(bottom: 2.h,),
+                                padding: EdgeInsets.only(bottom: 2.h),
                                 decoration: const BoxDecoration(
                                   border: Border(
                                     bottom: BorderSide(
@@ -271,9 +278,11 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                             child: GestureDetector(
                               onTap: () {
                                 HapticFeedback.lightImpact();
-                                final bottomNav = Get.find<Bottomnavigationcontroller>();
+                                final bottomNav =
+                                    Get.find<Bottomnavigationcontroller>();
                                 bottomNav.selectedIndex.value = 3;
-                                bottomNav.currentPage.value = PageType.onlinetrainingviewclass;
+                                bottomNav.currentPage.value =
+                                    PageType.onlinetrainingviewclass;
                               },
                               child: Container(
                                 height: 35.h,
@@ -302,8 +311,10 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
               ),
               SizedBox(height: screensize.height * 0.01),
               Container(
-                margin: EdgeInsets.symmetric(horizontal: screensize.width * 0.04,),
-                padding: EdgeInsets.only(bottom: 20.h,),
+                margin: EdgeInsets.symmetric(
+                  horizontal: screensize.width * 0.04,
+                ),
+                padding: EdgeInsets.only(bottom: 20.h),
                 color: Colorstheam.clusterwhite,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -316,7 +327,10 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                     ),
                     SizedBox(height: screensize.height * 0.01),
                     Padding(
-                      padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                      padding: EdgeInsets.only(
+                        left: screensize.width * 0.04,
+                        right: screensize.width * 0.04,
+                      ),
                       child: Align(
                         alignment: Alignment.topLeft,
                         child: Text(
@@ -333,7 +347,9 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                     ),
                     SizedBox(height: screensize.height * 0.01),
                     Padding(
-                      padding: EdgeInsets.symmetric(horizontal: screensize.width * 0.04),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: screensize.width * 0.04,
+                      ),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: <Widget>[
@@ -390,9 +406,11 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                             child: GestureDetector(
                               onTap: () {
                                 HapticFeedback.lightImpact();
-                                final bottomNav = Get.find<Bottomnavigationcontroller>();
+                                final bottomNav =
+                                    Get.find<Bottomnavigationcontroller>();
                                 bottomNav.selectedIndex.value = 3;
-                                bottomNav.currentPage.value = PageType.onlinetrainingviewclass;
+                                bottomNav.currentPage.value =
+                                    PageType.onlinetrainingviewclass;
                               },
                               child: Container(
                                 height: 35.h,
@@ -421,7 +439,9 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
               ),
               SizedBox(height: screensize.height * 0.01),
               Container(
-                margin: EdgeInsets.symmetric(horizontal: screensize.width * 0.04),
+                margin: EdgeInsets.symmetric(
+                  horizontal: screensize.width * 0.04,
+                ),
                 padding: EdgeInsets.only(bottom: 20.h),
                 color: Colorstheam.clusterwhite,
                 child: Column(
@@ -435,7 +455,10 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                     ),
                     SizedBox(height: screensize.height * 0.01),
                     Padding(
-                      padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                      padding: EdgeInsets.only(
+                        left: screensize.width * 0.04,
+                        right: screensize.width * 0.04,
+                      ),
                       child: Align(
                         alignment: Alignment.topLeft,
                         child: Text(
@@ -452,7 +475,9 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                     ),
                     SizedBox(height: screensize.height * 0.01),
                     Padding(
-                      padding: EdgeInsets.symmetric(horizontal: screensize.width * 0.04),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: screensize.width * 0.04,
+                      ),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: <Widget>[
@@ -509,9 +534,11 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                             child: GestureDetector(
                               onTap: () {
                                 HapticFeedback.lightImpact();
-                                final bottomNav = Get.find<Bottomnavigationcontroller>();
+                                final bottomNav =
+                                    Get.find<Bottomnavigationcontroller>();
                                 bottomNav.selectedIndex.value = 3;
-                                bottomNav.currentPage.value = PageType.onlinetrainingviewclass;
+                                bottomNav.currentPage.value =
+                                    PageType.onlinetrainingviewclass;
                               },
                               child: Container(
                                 height: 35.h,
@@ -543,10 +570,7 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                 padding: EdgeInsets.only(bottom: 2.h),
                 decoration: const BoxDecoration(
                   border: Border(
-                    bottom: BorderSide(
-                      color: Colors.black,
-                      width: 1,
-                    ),
+                    bottom: BorderSide(color: Colors.black, width: 1),
                   ),
                 ),
                 child: Text(
@@ -561,11 +585,11 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
               ),
               SizedBox(height: screensize.height * 0.02),
               Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
-                child: Divider(
-                  height: 1.h,
-                  color: Colorstheam.arabiangrey,
+                padding: EdgeInsets.only(
+                  left: screensize.width * 0.04,
+                  right: screensize.width * 0.04,
                 ),
+                child: Divider(height: 1.h, color: Colorstheam.arabiangrey),
               ),
               SizedBox(height: screensize.height * 0.02),
               Padding(
@@ -578,13 +602,16 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                       fontSize: 22.sp,
                       fontFamily: "Urbanist",
                       fontWeight: FontWeight.bold,
-                      color: Colorstheam.nobelblack
+                      color: Colorstheam.nobelblack,
                     ),
                   ),
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                padding: EdgeInsets.only(
+                  left: screensize.width * 0.04,
+                  right: screensize.width * 0.04,
+                ),
                 child: Align(
                   alignment: Alignment.topLeft,
                   child: Text(
@@ -593,13 +620,17 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                       fontSize: 14.sp,
                       fontFamily: "DMSans",
                       fontWeight: FontWeight.w500,
-                      color: Colorstheam.nobelblack
+                      color: Colorstheam.nobelblack,
                     ),
                   ),
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(top: screensize.height * 0.02, left: screensize.width * 0.04, right: screensize.width * 0.04),
+                padding: EdgeInsets.only(
+                  top: screensize.height * 0.02,
+                  left: screensize.width * 0.04,
+                  right: screensize.width * 0.04,
+                ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
@@ -651,7 +682,11 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(top: screensize.height * 0.02, left: screensize.width * 0.04, right: screensize.width * 0.04),
+                padding: EdgeInsets.only(
+                  top: screensize.height * 0.02,
+                  left: screensize.width * 0.04,
+                  right: screensize.width * 0.04,
+                ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
@@ -703,7 +738,11 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(top: screensize.height * 0.02, left: screensize.width * 0.04, right: screensize.width * 0.04),
+                padding: EdgeInsets.only(
+                  top: screensize.height * 0.02,
+                  left: screensize.width * 0.04,
+                  right: screensize.width * 0.04,
+                ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
@@ -755,9 +794,13 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04, right: screensize.width * 0.04, top: screensize.height * 0.02),
+                padding: EdgeInsets.only(
+                  left: screensize.width * 0.04,
+                  right: screensize.width * 0.04,
+                  top: screensize.height * 0.02,
+                ),
                 child: AnimatedButton(
-                  onTap: (){},
+                  onTap: () {},
                   child: Container(
                     width: 362.w,
                     height: 35.h,
@@ -777,7 +820,7 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                           fontSize: 14.sp,
                           fontFamily: "DMSans",
                           fontWeight: FontWeight.w600,
-                          color: Colorstheam. clusterwhite,
+                          color: Colorstheam.clusterwhite,
                         ),
                       ),
                     ),
@@ -785,31 +828,38 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.02),
-                child: Divider(
-                  height: 1,
-                  color: Colorstheam.arabiangrey,
+                padding: EdgeInsets.only(
+                  left: screensize.width * 0.04,
+                  right: screensize.width * 0.04,
+                  top: screensize.height * 0.02,
                 ),
+                child: Divider(height: 1, color: Colorstheam.arabiangrey),
               ),
               Align(
                 alignment: Alignment.topLeft,
                 child: Padding(
-                  padding: EdgeInsets.only(left: screensize.width * 0.04,top: screensize.height * 0.01,right: screensize.width * 0.04),
+                  padding: EdgeInsets.only(
+                    left: screensize.width * 0.04,
+                    top: screensize.height * 0.01,
+                    right: screensize.width * 0.04,
+                  ),
                   child: Text(
                     "Become A Malia Stylist",
                     style: TextStyle(
                       fontSize: 22.sp,
                       fontFamily: "Urbanist",
                       fontWeight: FontWeight.bold,
-                      color: Colorstheam.nobelblack
+                      color: Colorstheam.nobelblack,
                     ),
                   ),
                 ),
               ),
               SizedBox(height: screensize.height * 0.01),
               Container(
-                margin: EdgeInsets.symmetric(horizontal: screensize.width * 0.04),
-                padding: EdgeInsets.only(bottom: 20.h,),
+                margin: EdgeInsets.symmetric(
+                  horizontal: screensize.width * 0.04,
+                ),
+                padding: EdgeInsets.only(bottom: 20.h),
                 color: Colorstheam.clusterwhite,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -853,9 +903,13 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                       ),
                     ),
                     Padding(
-                      padding: EdgeInsets.only(left: screensize.width * 0.04, right: screensize.width * 0.04, top: screensize.height * 0.02),
+                      padding: EdgeInsets.only(
+                        left: screensize.width * 0.04,
+                        right: screensize.width * 0.04,
+                        top: screensize.height * 0.02,
+                      ),
                       child: AnimatedButton(
-                        onTap: (){},
+                        onTap: () {},
                         child: Container(
                           width: 362.w,
                           height: 40.h,
@@ -875,7 +929,7 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                                 fontSize: 14.sp,
                                 fontFamily: "DMSans",
                                 fontWeight: FontWeight.w600,
-                                color: Colorstheam. clusterwhite,
+                                color: Colorstheam.clusterwhite,
                               ),
                             ),
                           ),
@@ -887,7 +941,9 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
               ),
               SizedBox(height: screensize.height * 0.01),
               Container(
-                margin: EdgeInsets.symmetric(horizontal: screensize.width * 0.04),
+                margin: EdgeInsets.symmetric(
+                  horizontal: screensize.width * 0.04,
+                ),
                 padding: EdgeInsets.only(bottom: 20.h),
                 color: Colorstheam.clusterwhite,
                 child: Column(
@@ -931,9 +987,14 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                         ),
                       ),
                     ),
-                    Padding(padding: EdgeInsets.only(left: screensize.width * 0.04, right: screensize.width * 0.04, top: screensize.height * 0.02),
+                    Padding(
+                      padding: EdgeInsets.only(
+                        left: screensize.width * 0.04,
+                        right: screensize.width * 0.04,
+                        top: screensize.height * 0.02,
+                      ),
                       child: AnimatedButton(
-                        onTap: (){
+                        onTap: () {
                           HapticFeedback.lightImpact();
                           Get.offAllNamed(Routes.PROSTYLISTREGISTRATION);
                         },
@@ -956,7 +1017,7 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                                 fontSize: 14.sp,
                                 fontFamily: "DMSans",
                                 fontWeight: FontWeight.w600,
-                                color: Colorstheam. clusterwhite,
+                                color: Colorstheam.clusterwhite,
                               ),
                             ),
                           ),
@@ -973,6 +1034,7 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
       ),
     );
   }
+
   Widget _backButton() {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -999,18 +1061,15 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
       ),
     );
   }
-  Widget _headerIcon({required String icon, VoidCallback? onTap,}) {
+
+  Widget _headerIcon({required String icon, VoidCallback? onTap}) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: SizedBox(
         width: 22.w,
         height: 22.w,
-        child: SvgPicture.asset(
-          icon,
-          width: 22.w,
-          height: 22.w,
-        ),
+        child: SvgPicture.asset(icon, width: 22.w, height: 22.w),
       ),
     );
   }

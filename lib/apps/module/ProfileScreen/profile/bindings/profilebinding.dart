@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/ProfileScreen/profile/controller/prof
 class Profilebinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Profilecontroller>(
-      Profilecontroller(),
-    );
+    Get.put<Profilecontroller>(Profilecontroller());
   }
 }

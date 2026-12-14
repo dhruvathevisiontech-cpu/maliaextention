@@ -7,6 +7,8 @@ import 'package:maliaextention/typo/apptext.dart';
 import 'package:maliaextention/color/colorstheam.dart';
 import 'package:maliaextention/apps/routes/app_pages.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maliaextention/apps/module/Notification/notification_service.dart';
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:maliaextention/apps/module/Authentication/accountoption/controller/accountoptioncontroller.dart';
 
 class Accountoptionview extends GetView<Accountoptioncontroller> {
@@ -54,10 +56,7 @@ class Accountoptionview extends GetView<Accountoptioncontroller> {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: Colorstheam.black,
-                      border: Border.all(
-                        color: Colorstheam.black,
-                        width: 1.5,
-                      ),
+                      border: Border.all(color: Colorstheam.black, width: 1.5),
                     ),
                     child: Center(
                       child: SvgPicture.asset(
@@ -91,7 +90,9 @@ class Accountoptionview extends GetView<Accountoptioncontroller> {
                       maxWidth: isTablet ? 620 : double.infinity,
                     ),
                     child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: isTablet ? 28 : 16,),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: isTablet ? 28 : 16,
+                      ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
@@ -128,27 +129,29 @@ class Accountoptionview extends GetView<Accountoptioncontroller> {
                             ),
                           ),
                           SizedBox(height: isTablet ? 18 : 12.h),
-                          Obx(() => _optionCard(
+                          Obx(
+                            () => _optionCard(
                               isTablet: isTablet,
                               selected: controller.selectedOption.value == 0,
                               title: "Yes, I’m a Licensed Stylist",
-                              description: "Unlock pro pricing, exclusive education resources, and early access to new collections.",
+                              description:
+                                  "Unlock pro pricing, exclusive education resources, and early access to new collections.",
                               buttonText: "Pro Stylist Registration",
                               onTap: () {
                                 HapticFeedback.lightImpact();
                                 controller.selectOption(0);
-                                Get.offAllNamed(
-                                  Routes.PROSTYLISTREGISTRATION,
-                                );
+                                Get.offAllNamed(Routes.PROSTYLISTREGISTRATION);
                               },
                             ),
                           ),
                           SizedBox(height: isTablet ? 20 : 16.h),
-                          Obx(() => _optionCard(
+                          Obx(
+                            () => _optionCard(
                               isTablet: isTablet,
                               selected: controller.selectedOption.value == 1,
                               title: "No, I’m a Consumer",
-                              description: "Create a basic account to browse collections and purchase premium hair extensions.",
+                              description:
+                                  "Create a basic account to browse collections and purchase premium hair extensions.",
                               buttonText: "Create Your Account",
                               onTap: () {
                                 HapticFeedback.lightImpact();
@@ -188,6 +191,23 @@ class Accountoptionview extends GetView<Accountoptioncontroller> {
                             ),
                           ),
                           SizedBox(height: isTablet ? 36 : 24.h),
+                          SizedBox(height: 20.h),
+
+                          Center(
+                            child: TextButton(
+                              onPressed: _testPushNotifications,
+                              child: Text(
+                                'Test Push Notification Setup',
+                                style: TextStyle(
+                                  fontFamily: "DMSans",
+                                  fontSize: 13.sp,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colorstheam.nobelblack,
+                                  decoration: TextDecoration.underline,
+                                ),
+                              ),
+                            ),
+                          ),
                         ],
                       ),
                     ),
@@ -200,6 +220,84 @@ class Accountoptionview extends GetView<Accountoptioncontroller> {
       ),
     );
   }
+
+  Future<void> _testPushNotifications() async {
+    try {
+      debugPrint('[FCM TEST] Checking notification permission...');
+
+      final String? token = await NotificationService.instance
+          .requestPermissionAndGetToken();
+
+      if (token == null || token.isEmpty) {
+        Get.snackbar(
+          'Notifications Not Enabled',
+          'Please allow notification permission first.',
+          backgroundColor: Colorstheam.nobelblack,
+          colorText: Colorstheam.white,
+        );
+        return;
+      }
+
+      debugPrint('[FCM TEST] FCM token is available.');
+
+      Get.snackbar(
+        'Sending Test Notification',
+        'Please wait...',
+        backgroundColor: Colorstheam.nobelblack,
+        colorText: Colorstheam.white,
+      );
+
+      final callable = FirebaseFunctions.instanceFor(
+        region: 'us-central1',
+      ).httpsCallable('sendTestPushNotification');
+
+      final result = await callable.call();
+
+      final data = Map<String, dynamic>.from(result.data);
+
+      debugPrint('[FCM TEST] Function response: $data');
+
+      final successCount = data['successCount'] ?? 0;
+      final failureCount = data['failureCount'] ?? 0;
+
+      if (successCount > 0) {
+        Get.snackbar(
+          'Push Notification Sent',
+          'Successful: $successCount | Failed: $failureCount',
+          backgroundColor: Colorstheam.nobelblack,
+          colorText: Colorstheam.white,
+        );
+      } else {
+        Get.snackbar(
+          'Notification Failed',
+          'No devices received the notification.',
+          backgroundColor: Colorstheam.nobelblack,
+          colorText: Colorstheam.white,
+        );
+      }
+    } on FirebaseFunctionsException catch (error) {
+      debugPrint('[FCM TEST] Function error: ${error.code}');
+      debugPrint('[FCM TEST] Message: ${error.message}');
+
+      Get.snackbar(
+        'Push Notification Error',
+        error.message ?? error.code,
+        backgroundColor: Colorstheam.nobelblack,
+        colorText: Colorstheam.white,
+      );
+    } catch (error, stackTrace) {
+      debugPrint('[FCM TEST] Error: $error');
+      debugPrint('$stackTrace');
+
+      Get.snackbar(
+        'Notification Error',
+        error.toString(),
+        backgroundColor: Colorstheam.nobelblack,
+        colorText: Colorstheam.white,
+      );
+    }
+  }
+
   Widget _optionCard({
     required bool isTablet,
     required bool selected,
@@ -213,12 +311,13 @@ class Accountoptionview extends GetView<Accountoptioncontroller> {
       child: Container(
         width: double.infinity,
         height: isTablet ? 220 : 186.h,
-        padding: EdgeInsets.symmetric(horizontal: isTablet ? 20 : 10, vertical: isTablet ? 18 : 14.h),
+        padding: EdgeInsets.symmetric(
+          horizontal: isTablet ? 20 : 10,
+          vertical: isTablet ? 18 : 14.h,
+        ),
         decoration: BoxDecoration(
           color: selected ? Colorstheam.nobelblack : Colorstheam.white,
-          border: Border.all(
-            color: Colorstheam.nobelblack,
-          ),
+          border: Border.all(color: Colorstheam.nobelblack),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -230,7 +329,9 @@ class Accountoptionview extends GetView<Accountoptioncontroller> {
                 fontFamily: "Urbanist",
                 fontWeight: FontWeight.bold,
                 fontSize: isTablet ? 25 : 22.sp,
-                color: selected ? Colorstheam.clusterwhite : Colorstheam.nobelblack,
+                color: selected
+                    ? Colorstheam.clusterwhite
+                    : Colorstheam.nobelblack,
               ),
             ),
             Text(
@@ -240,7 +341,9 @@ class Accountoptionview extends GetView<Accountoptioncontroller> {
                 fontFamily: "Urbanist",
                 fontWeight: FontWeight.w500,
                 fontSize: isTablet ? 16 : 14.sp,
-                color: selected ? Colorstheam.clusterwhite : Colorstheam.nobelblack,
+                color: selected
+                    ? Colorstheam.clusterwhite
+                    : Colorstheam.nobelblack,
               ),
             ),
             Container(
@@ -249,7 +352,9 @@ class Accountoptionview extends GetView<Accountoptioncontroller> {
               decoration: BoxDecoration(
                 color: selected ? Colorstheam.clusterwhite : Colorstheam.white,
                 border: Border.all(
-                  color: selected ? Colorstheam.clusterwhite : Colorstheam.nobelblack,
+                  color: selected
+                      ? Colorstheam.clusterwhite
+                      : Colorstheam.nobelblack,
                   width: 1,
                 ),
               ),

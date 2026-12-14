@@ -8,6 +8,7 @@ import 'package:maliaextention/typo/apptext.dart';
 import 'package:maliaextention/color/colorstheam.dart';
 import 'package:maliaextention/apps/module/bottomnavigation/controller/bottomnavigationcontroller.dart';
 import 'package:maliaextention/apps/module/ProfileScreen/salonlocator/controller/salonlocatorcontroller.dart';
+
 class Salonlocatorview extends GetView<Salonlocatorcontroller> {
   const Salonlocatorview({super.key});
   @override
@@ -24,9 +25,7 @@ class Salonlocatorview extends GetView<Salonlocatorcontroller> {
         body: Obx(() {
           if (controller.isLoading.value) {
             return Center(
-              child: CircularProgressIndicator(
-                color: Colorstheam.nobelblack,
-              ),
+              child: CircularProgressIndicator(color: Colorstheam.nobelblack),
             );
           }
           return Column(
@@ -39,10 +38,7 @@ class Salonlocatorview extends GetView<Salonlocatorcontroller> {
                       return Row(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: <Widget>[
-                          SizedBox(
-                            width: 350,
-                            child: _sidebar(),
-                          ),
+                          SizedBox(width: 350, child: _sidebar()),
                           Expanded(
                             child: Padding(
                               padding: const EdgeInsets.fromLTRB(0, 16, 16, 16),
@@ -62,6 +58,7 @@ class Salonlocatorview extends GetView<Salonlocatorcontroller> {
       ),
     );
   }
+
   PreferredSizeWidget _appBar() {
     return AppBar(
       automaticallyImplyLeading: false,
@@ -72,10 +69,7 @@ class Salonlocatorview extends GetView<Salonlocatorcontroller> {
       toolbarHeight: 58.h,
       bottom: PreferredSize(
         preferredSize: Size.fromHeight(1.h),
-        child: Container(
-          height: 1.h,
-          color: Colorstheam.clusterwhite,
-        ),
+        child: Container(height: 1.h, color: Colorstheam.clusterwhite),
       ),
       title: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -99,6 +93,7 @@ class Salonlocatorview extends GetView<Salonlocatorcontroller> {
       ),
     );
   }
+
   Widget _heroBanner() {
     return SizedBox(
       height: 125.h,
@@ -109,9 +104,8 @@ class Salonlocatorview extends GetView<Salonlocatorcontroller> {
           Image.asset(
             'asset/image/salon-locator-banner.png',
             fit: BoxFit.cover,
-            errorBuilder: (_, __, ___) => Container(
-              color: Colorstheam.nobelblack,
-            ),
+            errorBuilder: (_, __, ___) =>
+                Container(color: Colorstheam.nobelblack),
           ),
           Container(
             decoration: BoxDecoration(
@@ -154,15 +148,11 @@ class Salonlocatorview extends GetView<Salonlocatorcontroller> {
                   ),
                 ),
                 SizedBox(height: 7.h),
-                Container(
-                  width: 32.w,
-                  height: 1.h,
-                  color: Colorstheam.white,
-                ),
+                Container(width: 32.w, height: 1.h, color: Colorstheam.white),
                 SizedBox(height: 6.h),
                 Text(
                   'Discover professional stylists and experience '
-                      'the art of beautiful Malia hair extensions.',
+                  'the art of beautiful Malia hair extensions.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 9.sp,
@@ -178,6 +168,7 @@ class Salonlocatorview extends GetView<Salonlocatorcontroller> {
       ),
     );
   }
+
   Widget _mobileLayout() {
     return Column(
       children: <Widget>[
@@ -187,27 +178,19 @@ class Salonlocatorview extends GetView<Salonlocatorcontroller> {
         ),
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
-          child: SizedBox(
-            height: 230.h,
-            child: _mapPanel(),
-          ),
+          child: SizedBox(height: 230.h, child: _mapPanel()),
         ),
         SizedBox(height: 12.h),
-        Expanded(
-          child: _salonList(),
-        ),
+        Expanded(child: _salonList()),
       ],
     );
   }
+
   Widget _sidebar() {
     return Container(
       color: Colorstheam.white,
       decoration: BoxDecoration(
-        border: Border(
-          right: BorderSide(
-            color: Colorstheam.clusterwhite,
-          ),
-        ),
+        border: Border(right: BorderSide(color: Colorstheam.clusterwhite)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -252,35 +235,24 @@ class Salonlocatorview extends GetView<Salonlocatorcontroller> {
               ],
             ),
           ),
-          Divider(
-            height: 1,
-            color: Colorstheam.clusterwhite,
-          ),
-          Expanded(
-            child: _salonList(),
-          ),
+          Divider(height: 1, color: Colorstheam.clusterwhite),
+          Expanded(child: _salonList()),
         ],
       ),
     );
   }
+
   Widget _searchField() {
     return Container(
       height: 54.h,
       decoration: BoxDecoration(
         color: Colorstheam.white,
-        border: Border.all(
-          color: Colorstheam.Silver,
-          width: 0.8,
-        ),
+        border: Border.all(color: Colorstheam.Silver, width: 0.8),
       ),
       child: Row(
         children: <Widget>[
           SizedBox(width: 15.w),
-          Icon(
-            Icons.search,
-            size: 21.sp,
-            color: Colorstheam.dimgrey,
-          ),
+          Icon(Icons.search, size: 21.sp, color: Colorstheam.dimgrey),
           SizedBox(width: 12.w),
           Expanded(
             child: TextField(
@@ -322,9 +294,7 @@ class Salonlocatorview extends GetView<Salonlocatorcontroller> {
           }),
           GestureDetector(
             onTap: () {
-              controller.searchSalons(
-                controller.searchQuery.value,
-              );
+              controller.searchSalons(controller.searchQuery.value);
             },
             child: Container(
               width: 52.w,
@@ -341,6 +311,7 @@ class Salonlocatorview extends GetView<Salonlocatorcontroller> {
       ),
     );
   }
+
   Widget _salonList() {
     return Obx(() {
       final salons = controller.filteredSalons;
@@ -364,13 +335,8 @@ class Salonlocatorview extends GetView<Salonlocatorcontroller> {
                 ),
                 const Spacer(),
                 Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 8.w,
-                    vertical: 4.h,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colorstheam.clusterwhite,
-                  ),
+                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                  decoration: BoxDecoration(color: Colorstheam.clusterwhite),
                   child: Text(
                     '${salons.length} RESULTS',
                     style: TextStyle(
@@ -387,185 +353,209 @@ class Salonlocatorview extends GetView<Salonlocatorcontroller> {
           ),
           if (selected != null) _selectedSalonDetails(selected),
           Expanded(
-            child: salons.isEmpty ? Center(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 24.w),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    Icon(
-                      Icons.location_off_outlined,
-                      size: 30.sp,
-                      color: Colorstheam.Silver,
-                    ),
-                    SizedBox(height: 12.h),
-                    Text(
-                      'No salons found',
-                      style: TextStyle(
-                        fontSize: 17.sp,
-                        fontFamily: 'Urbanist',
-                        fontWeight: FontWeight.w700,
-                        color: Colorstheam.nobelblack,
-                      ),
-                    ),
-                    SizedBox(height: 5.h),
-                    Text(
-                      'Try searching with another salon name, city or postcode.',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 11.sp,
-                        fontFamily: 'DMSans',
-                        height: 1.5,
-                        color: Colorstheam.dimgrey,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ) : ListView.separated(
-              padding: EdgeInsets.fromLTRB(18.w, 0, 18.w, 20.h),
-              itemCount: salons.length,
-              separatorBuilder: (_, __) => Divider(
-                height: 1,
-                thickness: 0.7,
-                color: Colorstheam.clusterwhite,
-              ),
-              itemBuilder: (context, index) {
-                final salon = salons[index];
-                final name = salon['name']?.toString().trim() ?? 'Salon';
-                final address = _salonAddress(salon);
-                final phone = salon['phone']?.toString().trim() ?? '';
-                final isSelected = selected?['stockist_id']?.toString() == salon['stockist_id']?.toString();
-                return Material(
-                  color: isSelected ? Colorstheam.clusterwhite : Colorstheam.white,
-                  child: InkWell(
-                    onTap: () => controller.selectSalon(salon),
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 180),
-                      padding: EdgeInsets.fromLTRB(12.w, 15.h, 10.w, 15.h,),
-                      decoration: BoxDecoration(
-                        border: Border(
-                          left: BorderSide(
-                            color: isSelected ? Colorstheam.nobelblack : Colors.transparent,
-                            width: 3,
-                          ),
-                        ),
-                      ),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+            child: salons.isEmpty
+                ? Center(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 24.w),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
                         children: <Widget>[
-                          SizedBox(
-                            width: 30.w,
-                            child: Padding(
-                              padding: EdgeInsets.only(top: 1.h),
-                              child: Text(
-                                (index + 1).toString().padLeft(2, '0'),
-                                style: TextStyle(
-                                  fontSize: 16.sp,
-                                  fontFamily: 'Urbanist',
-                                  fontWeight: FontWeight.w600,
-                                  color: isSelected ? Colorstheam.nobelblack : Colorstheam.Silver,
-                                ),
-                              ),
+                          Icon(
+                            Icons.location_off_outlined,
+                            size: 30.sp,
+                            color: Colorstheam.Silver,
+                          ),
+                          SizedBox(height: 12.h),
+                          Text(
+                            'No salons found',
+                            style: TextStyle(
+                              fontSize: 17.sp,
+                              fontFamily: 'Urbanist',
+                              fontWeight: FontWeight.w700,
+                              color: Colorstheam.nobelblack,
                             ),
                           ),
-                          SizedBox(width: 8.w),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: <Widget>[
-                                Text(
-                                  name,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontSize: 14.sp,
-                                    fontFamily: 'Urbanist',
-                                    fontWeight: FontWeight.w700,
-                                    height: 1.25,
-                                    color: Colorstheam.nobelblack,
-                                  ),
-                                ),
-                                if (address.isNotEmpty) ...[
-                                  SizedBox(height: 6.h),
-                                  Text(
-                                    address,
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      fontSize: 10.5.sp,
-                                      fontFamily: 'DMSans',
-                                      height: 1.45,
-                                      color: Colorstheam.dimgrey,
-                                    ),
-                                  ),
-                                ],
-                                if (phone.isNotEmpty) ...[
-                                  SizedBox(height: 7.h),
-                                  Row(
-                                    children: <Widget>[
-                                      Icon(
-                                        Icons.phone_outlined,
-                                        size: 12.sp,
-                                        color: Colorstheam.dimgrey,
-                                      ),
-                                      SizedBox(width: 5.w),
-                                      Expanded(
-                                        child: Text(
-                                          phone,
-                                          maxLines: 1,
-                                          overflow:
-                                          TextOverflow.ellipsis,
-                                          style: TextStyle(
-                                            fontSize: 10.sp,
-                                            fontFamily: 'DMSans',
-                                            fontWeight:
-                                            FontWeight.w500,
-                                            color: Colorstheam.nobelblack,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ],
-                            ),
-                          ),
-                          SizedBox(width: 8.w),
-                          Padding(
-                            padding: EdgeInsets.only(top: 2.h),
-                            child: Icon(
-                              isSelected ? Icons.check : Icons.arrow_outward,
-                              size: 16.sp,
-                              color: isSelected ? Colorstheam.nobelblack : Colorstheam.Silver,
+                          SizedBox(height: 5.h),
+                          Text(
+                            'Try searching with another salon name, city or postcode.',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 11.sp,
+                              fontFamily: 'DMSans',
+                              height: 1.5,
+                              color: Colorstheam.dimgrey,
                             ),
                           ),
                         ],
                       ),
                     ),
+                  )
+                : ListView.separated(
+                    padding: EdgeInsets.fromLTRB(18.w, 0, 18.w, 20.h),
+                    itemCount: salons.length,
+                    separatorBuilder: (_, __) => Divider(
+                      height: 1,
+                      thickness: 0.7,
+                      color: Colorstheam.clusterwhite,
+                    ),
+                    itemBuilder: (context, index) {
+                      final salon = salons[index];
+                      final name = salon['name']?.toString().trim() ?? 'Salon';
+                      final address = _salonAddress(salon);
+                      final phone = salon['phone']?.toString().trim() ?? '';
+                      final isSelected =
+                          selected?['stockist_id']?.toString() ==
+                          salon['stockist_id']?.toString();
+                      return Material(
+                        color: isSelected
+                            ? Colorstheam.clusterwhite
+                            : Colorstheam.white,
+                        child: InkWell(
+                          onTap: () => controller.selectSalon(salon),
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 180),
+                            padding: EdgeInsets.fromLTRB(
+                              12.w,
+                              15.h,
+                              10.w,
+                              15.h,
+                            ),
+                            decoration: BoxDecoration(
+                              border: Border(
+                                left: BorderSide(
+                                  color: isSelected
+                                      ? Colorstheam.nobelblack
+                                      : Colors.transparent,
+                                  width: 3,
+                                ),
+                              ),
+                            ),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: <Widget>[
+                                SizedBox(
+                                  width: 30.w,
+                                  child: Padding(
+                                    padding: EdgeInsets.only(top: 1.h),
+                                    child: Text(
+                                      (index + 1).toString().padLeft(2, '0'),
+                                      style: TextStyle(
+                                        fontSize: 16.sp,
+                                        fontFamily: 'Urbanist',
+                                        fontWeight: FontWeight.w600,
+                                        color: isSelected
+                                            ? Colorstheam.nobelblack
+                                            : Colorstheam.Silver,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(width: 8.w),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: <Widget>[
+                                      Text(
+                                        name,
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          fontSize: 14.sp,
+                                          fontFamily: 'Urbanist',
+                                          fontWeight: FontWeight.w700,
+                                          height: 1.25,
+                                          color: Colorstheam.nobelblack,
+                                        ),
+                                      ),
+                                      if (address.isNotEmpty) ...[
+                                        SizedBox(height: 6.h),
+                                        Text(
+                                          address,
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(
+                                            fontSize: 10.5.sp,
+                                            fontFamily: 'DMSans',
+                                            height: 1.45,
+                                            color: Colorstheam.dimgrey,
+                                          ),
+                                        ),
+                                      ],
+                                      if (phone.isNotEmpty) ...[
+                                        SizedBox(height: 7.h),
+                                        Row(
+                                          children: <Widget>[
+                                            Icon(
+                                              Icons.phone_outlined,
+                                              size: 12.sp,
+                                              color: Colorstheam.dimgrey,
+                                            ),
+                                            SizedBox(width: 5.w),
+                                            Expanded(
+                                              child: Text(
+                                                phone,
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                                style: TextStyle(
+                                                  fontSize: 10.sp,
+                                                  fontFamily: 'DMSans',
+                                                  fontWeight: FontWeight.w500,
+                                                  color: Colorstheam.nobelblack,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ],
+                                    ],
+                                  ),
+                                ),
+                                SizedBox(width: 8.w),
+                                Padding(
+                                  padding: EdgeInsets.only(top: 2.h),
+                                  child: Icon(
+                                    isSelected
+                                        ? Icons.check
+                                        : Icons.arrow_outward,
+                                    size: 16.sp,
+                                    color: isSelected
+                                        ? Colorstheam.nobelblack
+                                        : Colorstheam.Silver,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      );
+                    },
                   ),
-                );
-              },
-            ),
           ),
         ],
       );
     });
   }
+
   Widget _selectedSalonDetails(Map<String, dynamic> salon) {
     final String name = salon['name']?.toString() ?? 'Salon';
     final String address = _salonAddress(salon);
     final String phone = salon['phone']?.toString().trim() ?? '';
-    final String website = [salon['website'], salon['website_url'], salon['url'],].where((value) => value != null && value.toString().trim().isNotEmpty,).map((value) => value.toString().trim()).firstOrNull ?? '';
+    final String website =
+        [salon['website'], salon['website_url'], salon['url']]
+            .where(
+              (value) => value != null && value.toString().trim().isNotEmpty,
+            )
+            .map((value) => value.toString().trim())
+            .firstOrNull ??
+        '';
     return Container(
       margin: EdgeInsets.fromLTRB(14.w, 0, 14.w, 12.h),
       padding: EdgeInsets.all(15.w),
       decoration: BoxDecoration(
         color: Colorstheam.clusterwhite,
         borderRadius: BorderRadius.circular(9.r),
-        border: Border.all(
-          color: Colorstheam.clusterwhite,
-        ),
+        border: Border.all(color: Colorstheam.clusterwhite),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -623,10 +613,7 @@ class Salonlocatorview extends GetView<Salonlocatorcontroller> {
               onPressed: () {
                 controller.openSalonDirections(salon);
               },
-              icon: Icon(
-                Icons.directions_outlined,
-                size: 18.sp,
-              ),
+              icon: Icon(Icons.directions_outlined, size: 18.sp),
               label: Text(
                 'GET DIRECTIONS',
                 style: TextStyle(
@@ -650,15 +637,12 @@ class Salonlocatorview extends GetView<Salonlocatorcontroller> {
       ),
     );
   }
+
   Widget _detailRow(IconData icon, String value) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Icon(
-          icon,
-          size: 15.sp,
-          color: Colorstheam.dimgrey,
-        ),
+        Icon(icon, size: 15.sp, color: Colorstheam.dimgrey),
         SizedBox(width: 9.w),
         Expanded(
           child: Text(
@@ -674,20 +658,30 @@ class Salonlocatorview extends GetView<Salonlocatorcontroller> {
       ],
     );
   }
+
   String _salonAddress(Map<String, dynamic> salon) {
-    return [salon['address_line_1'], salon['address_line_2'], salon['city'], salon['state_province'], salon['postal_code'], salon['country'],
-    ].where((value) => value != null && value.toString().trim().isNotEmpty,).map((value) => value.toString().trim()).join(', ');
+    return [
+          salon['address_line_1'],
+          salon['address_line_2'],
+          salon['city'],
+          salon['state_province'],
+          salon['postal_code'],
+          salon['country'],
+        ]
+        .where((value) => value != null && value.toString().trim().isNotEmpty)
+        .map((value) => value.toString().trim())
+        .join(', ');
   }
+
   Widget _mapPanel() {
-    return Obx(() => Stack(
+    return Obx(
+      () => Stack(
         children: <Widget>[
           GoogleMap(
             key: const ValueKey('salon_locator_map'),
-            initialCameraPosition:
-            Salonlocatorcontroller.initialCameraPosition,
+            initialCameraPosition: Salonlocatorcontroller.initialCameraPosition,
             markers: controller.markers.toSet(),
-            myLocationEnabled:
-            controller.hasLocationPermission.value,
+            myLocationEnabled: controller.hasLocationPermission.value,
             myLocationButtonEnabled: false,
             onMapCreated: controller.onMapCreated,
             onCameraMove: controller.onCameraMove,
@@ -741,23 +735,27 @@ class Salonlocatorview extends GetView<Salonlocatorcontroller> {
               shape: const CircleBorder(),
               child: InkWell(
                 customBorder: const CircleBorder(),
-                onTap: controller.isGettingLocation.value ? null : controller.getCurrentLocation,
+                onTap: controller.isGettingLocation.value
+                    ? null
+                    : controller.getCurrentLocation,
                 child: SizedBox(
                   width: 46.w,
                   height: 46.w,
                   child: Center(
-                    child: controller.isGettingLocation.value ? SizedBox(
-                      width: 19.w,
-                      height: 19.w,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: Colorstheam.nobelblack,
-                      ),
-                    ): Icon(
-                      Icons.my_location,
-                      size: 21.sp,
-                      color: Colorstheam.nobelblack,
-                    ),
+                    child: controller.isGettingLocation.value
+                        ? SizedBox(
+                            width: 19.w,
+                            height: 19.w,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colorstheam.nobelblack,
+                            ),
+                          )
+                        : Icon(
+                            Icons.my_location,
+                            size: 21.sp,
+                            color: Colorstheam.nobelblack,
+                          ),
                   ),
                 ),
               ),
@@ -767,6 +765,7 @@ class Salonlocatorview extends GetView<Salonlocatorcontroller> {
       ),
     );
   }
+
   Widget _backButton() {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,

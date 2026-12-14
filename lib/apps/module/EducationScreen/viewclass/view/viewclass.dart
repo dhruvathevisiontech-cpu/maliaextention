@@ -22,8 +22,8 @@ class Viewclass extends GetView<Viewclasscontroller> {
         statusBarBrightness: Brightness.light,
       ),
       child: Scaffold(
-          backgroundColor: Colorstheam.white,
-          appBar: AppBar(
+        backgroundColor: Colorstheam.white,
+        appBar: AppBar(
           automaticallyImplyLeading: false,
           backgroundColor: Colorstheam.white,
           elevation: 0,
@@ -37,12 +37,9 @@ class Viewclass extends GetView<Viewclasscontroller> {
               color: Colorstheam.clusterwhite,
             ),
           ),
-          title: Padding(padding: EdgeInsets.only(left: screensize.width * 0.04),
-            child: Row(
-              children: <Widget>[
-                _backButton(),
-              ],
-            ),
+          title: Padding(
+            padding: EdgeInsets.only(left: screensize.width * 0.04),
+            child: Row(children: <Widget>[_backButton()]),
           ),
           actions: [
             _headerIcon(
@@ -87,7 +84,10 @@ class Viewclass extends GetView<Viewclasscontroller> {
                               minWidth: 17.w,
                               minHeight: 17.h,
                             ),
-                            padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 2.h,),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 4.w,
+                              vertical: 2.h,
+                            ),
                             decoration: BoxDecoration(
                               color: Colorstheam.nobelblack,
                               shape: BoxShape.circle,
@@ -120,9 +120,7 @@ class Viewclass extends GetView<Viewclasscontroller> {
                   Container(
                     width: double.infinity,
                     height: 402.h,
-                    decoration: BoxDecoration(
-                      color: Colorstheam.clusterwhite,
-                    ),
+                    decoration: BoxDecoration(color: Colorstheam.clusterwhite),
                     child: Image.asset(
                       "asset/image/product2.png",
                       fit: BoxFit.cover,
@@ -132,10 +130,11 @@ class Viewclass extends GetView<Viewclasscontroller> {
                     bottom: -20.h,
                     left: 20.w,
                     child: Container(
-                      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 13.h,),
-                      decoration: BoxDecoration(
-                        color: Colorstheam.burntearth,
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 20.w,
+                        vertical: 13.h,
                       ),
+                      decoration: BoxDecoration(color: Colorstheam.burntearth),
                       child: Text(
                         "9th Nov",
                         style: TextStyle(
@@ -160,7 +159,7 @@ class Viewclass extends GetView<Viewclasscontroller> {
                       fontSize: 22.sp,
                       fontFamily: "DMSans",
                       fontWeight: FontWeight.w600,
-                      color: Colorstheam.nobelblack
+                      color: Colorstheam.nobelblack,
                     ),
                   ),
                 ),
@@ -172,16 +171,19 @@ class Viewclass extends GetView<Viewclasscontroller> {
                   child: Text(
                     "Vip Ticket • 10AM-3PM",
                     style: TextStyle(
-                        fontSize: 14.sp,
-                        fontFamily: "DMSans",
-                        fontWeight: FontWeight.w600,
-                        color: Colorstheam.nobelblack
+                      fontSize: 14.sp,
+                      fontFamily: "DMSans",
+                      fontWeight: FontWeight.w600,
+                      color: Colorstheam.nobelblack,
                     ),
                   ),
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(top: screensize.height * 0.015,left: screensize.width * 0.04),
+                padding: EdgeInsets.only(
+                  top: screensize.height * 0.015,
+                  left: screensize.width * 0.04,
+                ),
                 child: Row(
                   children: <Widget>[
                     SvgPicture.asset(
@@ -205,33 +207,37 @@ class Viewclass extends GetView<Viewclasscontroller> {
                             ),
                           ),
                           SizedBox(height: 3.h),
-                          Container(
-                            height: 1.h,
-                            color: Colorstheam.nobelblack,
-                          ),
+                          Container(height: 1.h, color: Colorstheam.nobelblack),
                         ],
                       ),
-                    )
+                    ),
                   ],
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04,top: screensize.height * 0.02),
+                padding: EdgeInsets.only(
+                  left: screensize.width * 0.04,
+                  top: screensize.height * 0.02,
+                ),
                 child: Align(
                   alignment: Alignment.topLeft,
                   child: Text(
                     "\$699.00",
                     style: TextStyle(
-                        fontSize: 24.sp,
-                        fontFamily: "DMSans",
-                        fontWeight: FontWeight.w800,
-                        color: Colorstheam.nobelblack
+                      fontSize: 24.sp,
+                      fontFamily: "DMSans",
+                      fontWeight: FontWeight.w800,
+                      color: Colorstheam.nobelblack,
                     ),
                   ),
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.005),
+                padding: EdgeInsets.only(
+                  left: screensize.width * 0.04,
+                  right: screensize.width * 0.04,
+                  top: screensize.height * 0.005,
+                ),
                 child: Row(
                   children: <Widget>[
                     Container(
@@ -248,9 +254,7 @@ class Viewclass extends GetView<Viewclasscontroller> {
                         child: Container(
                           width: 10.w,
                           height: 10.w,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                          ),
+                          decoration: BoxDecoration(shape: BoxShape.circle),
                         ),
                       ),
                     ),
@@ -268,17 +272,21 @@ class Viewclass extends GetView<Viewclasscontroller> {
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.01),
+                padding: EdgeInsets.only(
+                  left: screensize.width * 0.04,
+                  right: screensize.width * 0.04,
+                  top: screensize.height * 0.01,
+                ),
                 child: AnimatedButton(
                   onTap: () {},
                   child: Container(
                     height: 40.h,
                     decoration: BoxDecoration(
                       color: Colorstheam.nobelblack,
-                        border: BoxBorder.all(
-                            color: Colorstheam.nobelblack,
-                            width: 1
-                        )
+                      border: BoxBorder.all(
+                        color: Colorstheam.nobelblack,
+                        width: 1,
+                      ),
                     ),
                     child: Center(
                       child: AnimatedSwitcher(
@@ -298,52 +306,66 @@ class Viewclass extends GetView<Viewclasscontroller> {
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04,top: screensize.height * 0.02),
+                padding: EdgeInsets.only(
+                  left: screensize.width * 0.04,
+                  top: screensize.height * 0.02,
+                ),
                 child: Align(
                   alignment: Alignment.topLeft,
                   child: Text(
                     "Class Details",
                     style: TextStyle(
-                        fontSize: 22.sp,
-                        fontFamily: "Urbanist",
-                        fontWeight: FontWeight.bold,
-                        color: Colorstheam.nobelblack
+                      fontSize: 22.sp,
+                      fontFamily: "Urbanist",
+                      fontWeight: FontWeight.bold,
+                      color: Colorstheam.nobelblack,
                     ),
                   ),
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                padding: EdgeInsets.only(
+                  left: screensize.width * 0.04,
+                  right: screensize.width * 0.04,
+                ),
                 child: Align(
                   alignment: Alignment.topLeft,
                   child: Text(
                     "Every student receives all tools and supplies needed for class, including:",
                     style: TextStyle(
-                        fontSize: 14.sp,
-                        fontFamily: "DMSans",
-                        fontWeight: FontWeight.w500,
-                        color: Colorstheam.nobelblack
+                      fontSize: 14.sp,
+                      fontFamily: "DMSans",
+                      fontWeight: FontWeight.w500,
+                      color: Colorstheam.nobelblack,
                     ),
                   ),
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.01),
+                padding: EdgeInsets.only(
+                  left: screensize.width * 0.04,
+                  right: screensize.width * 0.04,
+                  top: screensize.height * 0.01,
+                ),
                 child: Align(
                   alignment: Alignment.topLeft,
                   child: Text(
                     "Butterfly + Flutter Luxe Kit",
                     style: TextStyle(
-                        fontSize: 14.sp,
-                        fontFamily: "DMSans",
-                        fontWeight: FontWeight.w500,
-                        color: Colorstheam.nobelblack
+                      fontSize: 14.sp,
+                      fontFamily: "DMSans",
+                      fontWeight: FontWeight.w500,
+                      color: Colorstheam.nobelblack,
                     ),
                   ),
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.005),
+                padding: EdgeInsets.only(
+                  left: screensize.width * 0.04,
+                  right: screensize.width * 0.04,
+                  top: screensize.height * 0.005,
+                ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
@@ -371,7 +393,11 @@ class Viewclass extends GetView<Viewclasscontroller> {
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.001),
+                padding: EdgeInsets.only(
+                  left: screensize.width * 0.04,
+                  right: screensize.width * 0.04,
+                  top: screensize.height * 0.001,
+                ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
@@ -399,7 +425,11 @@ class Viewclass extends GetView<Viewclasscontroller> {
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.001),
+                padding: EdgeInsets.only(
+                  left: screensize.width * 0.04,
+                  right: screensize.width * 0.04,
+                  top: screensize.height * 0.001,
+                ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
@@ -427,7 +457,11 @@ class Viewclass extends GetView<Viewclasscontroller> {
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.001),
+                padding: EdgeInsets.only(
+                  left: screensize.width * 0.04,
+                  right: screensize.width * 0.04,
+                  top: screensize.height * 0.001,
+                ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
@@ -455,7 +489,11 @@ class Viewclass extends GetView<Viewclasscontroller> {
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.001),
+                padding: EdgeInsets.only(
+                  left: screensize.width * 0.04,
+                  right: screensize.width * 0.04,
+                  top: screensize.height * 0.001,
+                ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
@@ -483,22 +521,30 @@ class Viewclass extends GetView<Viewclasscontroller> {
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.01),
+                padding: EdgeInsets.only(
+                  left: screensize.width * 0.04,
+                  right: screensize.width * 0.04,
+                  top: screensize.height * 0.01,
+                ),
                 child: Align(
                   alignment: Alignment.topLeft,
                   child: Text(
                     "What Students Must Bring",
                     style: TextStyle(
-                        fontSize: 14.sp,
-                        fontFamily: "DMSans",
-                        fontWeight: FontWeight.w500,
-                        color: Colorstheam.nobelblack
+                      fontSize: 14.sp,
+                      fontFamily: "DMSans",
+                      fontWeight: FontWeight.w500,
+                      color: Colorstheam.nobelblack,
                     ),
                   ),
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.005),
+                padding: EdgeInsets.only(
+                  left: screensize.width * 0.04,
+                  right: screensize.width * 0.04,
+                  top: screensize.height * 0.005,
+                ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
@@ -526,7 +572,11 @@ class Viewclass extends GetView<Viewclasscontroller> {
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.005),
+                padding: EdgeInsets.only(
+                  left: screensize.width * 0.04,
+                  right: screensize.width * 0.04,
+                  top: screensize.height * 0.005,
+                ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
@@ -558,16 +608,16 @@ class Viewclass extends GetView<Viewclasscontroller> {
                 decoration: BoxDecoration(
                   color: Colorstheam.clusterwhite,
                   border: Border(
-                    top: BorderSide(
-                      color: Colorstheam.nobelblack,
-                      width: 1.0,
-                    ),
+                    top: BorderSide(color: Colorstheam.nobelblack, width: 1.0),
                   ),
                 ),
                 child: Column(
                   children: <Widget>[
                     Padding(
-                      padding: EdgeInsets.only(left: screensize.width * 0.04,top: screensize.height * 0.01),
+                      padding: EdgeInsets.only(
+                        left: screensize.width * 0.04,
+                        top: screensize.height * 0.01,
+                      ),
                       child: Align(
                         alignment: Alignment.topLeft,
                         child: Text(
@@ -576,24 +626,27 @@ class Viewclass extends GetView<Viewclasscontroller> {
                             fontSize: 22.sp,
                             fontFamily: "Urbanist",
                             fontWeight: FontWeight.bold,
-                            color: Colorstheam.nobelblack
+                            color: Colorstheam.nobelblack,
                           ),
                         ),
                       ),
                     ),
                     Padding(
-                      padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                      padding: EdgeInsets.only(
+                        left: screensize.width * 0.04,
+                        right: screensize.width * 0.04,
+                      ),
                       child: Text(
                         "Learn the techniques, tools, and methods to deliver flawless extension installs with confidence.",
                         style: TextStyle(
                           fontSize: 14.sp,
                           fontFamily: "DMSans",
                           fontWeight: FontWeight.w500,
-                          color: Colorstheam.nobelblack
+                          color: Colorstheam.nobelblack,
                         ),
                       ),
                     ),
-                    SizedBox(height: screensize.height * 0.01,),
+                    SizedBox(height: screensize.height * 0.01),
                     Padding(
                       padding: EdgeInsets.only(
                         left: screensize.width * 0.04,
@@ -626,10 +679,13 @@ class Viewclass extends GetView<Viewclasscontroller> {
                         ],
                       ),
                     ),
-                    SizedBox(height: screensize.height * 0.01,),
+                    SizedBox(height: screensize.height * 0.01),
                     Padding(
-                      padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
-                      child: Divider(height: 1,color: Colorstheam.arabiangrey,),
+                      padding: EdgeInsets.only(
+                        left: screensize.width * 0.04,
+                        right: screensize.width * 0.04,
+                      ),
+                      child: Divider(height: 1, color: Colorstheam.arabiangrey),
                     ),
                     SizedBox(height: screensize.height * 0.01),
                     Padding(
@@ -666,11 +722,18 @@ class Viewclass extends GetView<Viewclasscontroller> {
                     ),
                     SizedBox(height: screensize.height * 0.01),
                     Padding(
-                      padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
-                      child: Divider(height: 1,color: Colorstheam.arabiangrey,),
+                      padding: EdgeInsets.only(
+                        left: screensize.width * 0.04,
+                        right: screensize.width * 0.04,
+                      ),
+                      child: Divider(height: 1, color: Colorstheam.arabiangrey),
                     ),
                     SizedBox(height: screensize.height * 0.01),
-                    Padding(padding: EdgeInsets.only(left: screensize.width * 0.04, right: screensize.width * 0.04),
+                    Padding(
+                      padding: EdgeInsets.only(
+                        left: screensize.width * 0.04,
+                        right: screensize.width * 0.04,
+                      ),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
@@ -700,11 +763,18 @@ class Viewclass extends GetView<Viewclasscontroller> {
                     ),
                     SizedBox(height: screensize.height * 0.01),
                     Padding(
-                      padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
-                      child: Divider(height: 1,color: Colorstheam.arabiangrey,),
+                      padding: EdgeInsets.only(
+                        left: screensize.width * 0.04,
+                        right: screensize.width * 0.04,
+                      ),
+                      child: Divider(height: 1, color: Colorstheam.arabiangrey),
                     ),
                     SizedBox(height: screensize.height * 0.01),
-                    Padding(padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                    Padding(
+                      padding: EdgeInsets.only(
+                        left: screensize.width * 0.04,
+                        right: screensize.width * 0.04,
+                      ),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
@@ -734,11 +804,18 @@ class Viewclass extends GetView<Viewclasscontroller> {
                     ),
                     SizedBox(height: screensize.height * 0.01),
                     Padding(
-                      padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
-                      child: Divider(height: 1,color: Colorstheam.arabiangrey,),
+                      padding: EdgeInsets.only(
+                        left: screensize.width * 0.04,
+                        right: screensize.width * 0.04,
+                      ),
+                      child: Divider(height: 1, color: Colorstheam.arabiangrey),
                     ),
                     SizedBox(height: screensize.height * 0.01),
-                    Padding(padding: EdgeInsets.only(left: screensize.width * 0.04, right: screensize.width * 0.04),
+                    Padding(
+                      padding: EdgeInsets.only(
+                        left: screensize.width * 0.04,
+                        right: screensize.width * 0.04,
+                      ),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
@@ -768,11 +845,18 @@ class Viewclass extends GetView<Viewclasscontroller> {
                     ),
                     SizedBox(height: screensize.height * 0.01),
                     Padding(
-                      padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
-                      child: Divider(height: 1,color: Colorstheam.arabiangrey,),
+                      padding: EdgeInsets.only(
+                        left: screensize.width * 0.04,
+                        right: screensize.width * 0.04,
+                      ),
+                      child: Divider(height: 1, color: Colorstheam.arabiangrey),
                     ),
                     SizedBox(height: screensize.height * 0.01),
-                    Padding(padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                    Padding(
+                      padding: EdgeInsets.only(
+                        left: screensize.width * 0.04,
+                        right: screensize.width * 0.04,
+                      ),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
@@ -810,16 +894,19 @@ class Viewclass extends GetView<Viewclasscontroller> {
                 child: Text(
                   "Excellence in Every Session",
                   style: TextStyle(
-                      fontSize: 22.sp,
-                      fontFamily: "Urbanist",
-                      fontWeight: FontWeight.bold,
-                      color: Colorstheam.nobelblack
+                    fontSize: 22.sp,
+                    fontFamily: "Urbanist",
+                    fontWeight: FontWeight.bold,
+                    color: Colorstheam.nobelblack,
                   ),
                 ),
               ),
               SizedBox(height: screensize.height * 0.01),
               Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                padding: EdgeInsets.only(
+                  left: screensize.width * 0.04,
+                  right: screensize.width * 0.04,
+                ),
                 child: Row(
                   children: <Widget>[
                     Expanded(
@@ -844,7 +931,7 @@ class Viewclass extends GetView<Viewclasscontroller> {
                         width: 114.w,
                         height: 171.h,
                       ),
-                    )
+                    ),
                   ],
                 ),
               ),
@@ -854,10 +941,10 @@ class Viewclass extends GetView<Viewclasscontroller> {
                 child: Text(
                   "Experience the Malia Difference",
                   style: TextStyle(
-                      fontSize: 22.sp,
-                      fontFamily: "Urbanist",
-                      fontWeight: FontWeight.bold,
-                      color: Colorstheam.nobelblack
+                    fontSize: 22.sp,
+                    fontFamily: "Urbanist",
+                    fontWeight: FontWeight.bold,
+                    color: Colorstheam.nobelblack,
                   ),
                 ),
               ),
@@ -867,15 +954,19 @@ class Viewclass extends GetView<Viewclasscontroller> {
                   "More than a new hairstyle, It's a transformation that reflects the best version of you.",
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                      fontSize: 14.sp,
-                      fontFamily: "DMSans",
-                      fontWeight: FontWeight.w500,
-                      color: Colorstheam.nobelblack
+                    fontSize: 14.sp,
+                    fontFamily: "DMSans",
+                    fontWeight: FontWeight.w500,
+                    color: Colorstheam.nobelblack,
                   ),
                 ),
               ),
               SizedBox(height: screensize.height * 0.01),
-              Obx(() => Padding(padding: EdgeInsets.symmetric(horizontal: screensize.width * 0.04),
+              Obx(
+                () => Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: screensize.width * 0.04,
+                  ),
                   child: SizedBox(
                     height: 347.h,
                     width: double.infinity,
@@ -887,9 +978,7 @@ class Viewclass extends GetView<Viewclasscontroller> {
                           onPageChanged: controller.onCarouselChanged,
                           itemBuilder: (context, index) {
                             return Padding(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 4.w,
-                              ),
+                              padding: EdgeInsets.symmetric(horizontal: 4.w),
                               child: ClipRRect(
                                 child: Image.asset(
                                   controller.carouselImages[index],
@@ -909,14 +998,14 @@ class Viewclass extends GetView<Viewclasscontroller> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: List.generate(
                               controller.carouselImages.length,
-                                  (index) {
-                                final bool isActive = controller.currentCarouselIndex.value == index;
+                              (index) {
+                                final bool isActive =
+                                    controller.currentCarouselIndex.value ==
+                                    index;
                                 return AnimatedContainer(
                                   duration: const Duration(milliseconds: 250),
                                   curve: Curves.easeInOut,
-                                  margin: EdgeInsets.symmetric(
-                                    horizontal: 3.w,
-                                  ),
+                                  margin: EdgeInsets.symmetric(horizontal: 3.w),
                                   width: isActive ? 30.w : 6.w,
                                   height: 6.h,
                                   decoration: BoxDecoration(
@@ -941,6 +1030,7 @@ class Viewclass extends GetView<Viewclasscontroller> {
       ),
     );
   }
+
   Widget _backButton() {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -967,21 +1057,15 @@ class Viewclass extends GetView<Viewclasscontroller> {
       ),
     );
   }
-  Widget _headerIcon({
-    required String icon,
-    VoidCallback? onTap,
-  }) {
+
+  Widget _headerIcon({required String icon, VoidCallback? onTap}) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: SizedBox(
         width: 22.w,
         height: 22.w,
-        child: SvgPicture.asset(
-          icon,
-          width: 22.w,
-          height: 22.w,
-        ),
+        child: SvgPicture.asset(icon, width: 22.w, height: 22.w),
       ),
     );
   }

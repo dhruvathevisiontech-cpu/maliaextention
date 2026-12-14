@@ -1,16 +1,13 @@
-
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:maliaextention/apps/module/shopify_collection_service.dart';
 
 class Educationfaqcontroller extends GetxController {
   // Online Education FAQs
-  final RxList<Map<String, String>> faqList =
-      <Map<String, String>>[].obs;
+  final RxList<Map<String, String>> faqList = <Map<String, String>>[].obs;
 
   // In-Person Education FAQs
-  final RxList<Map<String, String>> faqList1 =
-      <Map<String, String>>[].obs;
+  final RxList<Map<String, String>> faqList1 = <Map<String, String>>[].obs;
 
   // Search
   final RxString searchQuery = ''.obs;
@@ -53,8 +50,7 @@ class Educationfaqcontroller extends GetxController {
       final result = await ShopifyCollectionService.query(query);
 
       // Get all entries
-      final List<dynamic> nodes =
-          result['metaobjects']?['nodes'] ?? [];
+      final List<dynamic> nodes = result['metaobjects']?['nodes'] ?? [];
 
       final List<Map<String, String>> onlineList = [];
       final List<Map<String, String>> inPersonList = [];
@@ -64,11 +60,9 @@ class Educationfaqcontroller extends GetxController {
         final Map<String, dynamic> fields = {};
 
         for (final field in node['fields'] ?? []) {
-          final String key =
-              field['key']?.toString() ?? '';
+          final String key = field['key']?.toString() ?? '';
 
-          final String value =
-              field['value']?.toString() ?? '';
+          final String value = field['value']?.toString() ?? '';
 
           if (key.isNotEmpty) {
             fields[key] = value;
@@ -76,17 +70,13 @@ class Educationfaqcontroller extends GetxController {
         }
 
         // Extract Shopify values
-        final String question =
-            fields['question']?.trim() ?? '';
+        final String question = fields['question']?.trim() ?? '';
 
-        final String answer =
-            fields['answer']?.trim() ?? '';
+        final String answer = fields['answer']?.trim() ?? '';
 
-        final String category =
-            fields['category']?.trim().toLowerCase() ?? '';
+        final String category = fields['category']?.trim().toLowerCase() ?? '';
 
-        final String sortOrder =
-            fields['sort_order'] ?? '999';
+        final String sortOrder = fields['sort_order'] ?? '999';
 
         // Ignore incomplete entries
         if (question.isEmpty || answer.isEmpty) {
@@ -109,18 +99,14 @@ class Educationfaqcontroller extends GetxController {
       }
 
       // Sort FAQ entries
-      int compareFaq(
-          Map<String, String> a,
-          Map<String, String> b,
-          ) {
-        final int aOrder =
-            int.tryParse(a['sort_order'] ?? '') ?? 999;
+      int compareFaq(Map<String, String> a, Map<String, String> b) {
+        final int aOrder = int.tryParse(a['sort_order'] ?? '') ?? 999;
 
-        final int bOrder =
-            int.tryParse(b['sort_order'] ?? '') ?? 999;
+        final int bOrder = int.tryParse(b['sort_order'] ?? '') ?? 999;
 
         return aOrder.compareTo(bOrder);
       }
+
       onlineList.sort(compareFaq);
       inPersonList.sort(compareFaq);
       faqList.assignAll(onlineList);
@@ -143,25 +129,19 @@ class Educationfaqcontroller extends GetxController {
   }
 
   // COMMON SEARCH FUNCTION
-  List<Map<String, String>> _filterFaqs(
-      List<Map<String, String>> faqs,
-      ) {
-    final String query =
-    searchQuery.value.trim().toLowerCase();
+  List<Map<String, String>> _filterFaqs(List<Map<String, String>> faqs) {
+    final String query = searchQuery.value.trim().toLowerCase();
 
     if (query.isEmpty) {
       return faqs.toList();
     }
 
     return faqs.where((faq) {
-      final String question =
-          faq['question']?.toLowerCase() ?? '';
+      final String question = faq['question']?.toLowerCase() ?? '';
 
-      final String answer =
-          faq['answer']?.toLowerCase() ?? '';
+      final String answer = faq['answer']?.toLowerCase() ?? '';
 
-      return question.contains(query) ||
-          answer.contains(query);
+      return question.contains(query) || answer.contains(query);
     }).toList();
   }
 

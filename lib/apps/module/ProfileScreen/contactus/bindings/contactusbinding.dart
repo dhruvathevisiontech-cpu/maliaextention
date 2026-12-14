@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/ProfileScreen/contactus/controller/co
 class Contactusbinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Contactuscontroller>(
-      Contactuscontroller(),
-    );
+    Get.put<Contactuscontroller>(Contactuscontroller());
   }
 }

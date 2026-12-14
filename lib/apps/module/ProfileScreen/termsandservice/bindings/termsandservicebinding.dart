@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/ProfileScreen/termsandservice/control
 class Termsandservicebinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Termsandservicecontroller>(
-      Termsandservicecontroller(),
-    );
+    Get.put<Termsandservicecontroller>(Termsandservicecontroller());
   }
 }

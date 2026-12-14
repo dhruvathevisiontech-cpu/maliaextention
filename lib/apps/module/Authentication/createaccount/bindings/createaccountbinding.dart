@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/Authentication/createaccount/controll
 class Createaccountbinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Createaccountcontroller>(
-      Createaccountcontroller(),
-    );
+    Get.put<Createaccountcontroller>(Createaccountcontroller());
   }
 }

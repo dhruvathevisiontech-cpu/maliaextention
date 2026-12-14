@@ -25,9 +25,7 @@ class Resetpasswordcontroller extends GetxController {
       isPasswordvalid.value = true;
     }
     if (confirmpasswordcontroller.text.isNotEmpty) {
-      validateConfirmPasswordLive(
-        confirmpasswordcontroller.text,
-      );
+      validateConfirmPasswordLive(confirmpasswordcontroller.text);
     }
   }
 
@@ -40,6 +38,7 @@ class Resetpasswordcontroller extends GetxController {
     }
     return null;
   }
+
   void validateConfirmPasswordLive(String value) {
     if (value.isEmpty) {
       confirmpassworderror.value = "";
@@ -54,6 +53,7 @@ class Resetpasswordcontroller extends GetxController {
     confirmpassworderror.value = "";
     isConfirmPasswordValid.value = true;
   }
+
   String? validateConfirmPasswordField(String? value) {
     if (value == null || value.isEmpty) {
       return "Confirm password is required";
@@ -63,6 +63,7 @@ class Resetpasswordcontroller extends GetxController {
     }
     return null;
   }
+
   @override
   void onClose() {
     passwordcontroller.dispose();

@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/ProfileScreen/salonlocator/controller
 class Salonlocatorbinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Salonlocatorcontroller>(
-      Salonlocatorcontroller(),
-    );
+    Get.put<Salonlocatorcontroller>(Salonlocatorcontroller());
   }
 }

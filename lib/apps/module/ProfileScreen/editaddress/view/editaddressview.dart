@@ -20,9 +20,7 @@ class Editaddressview extends GetView<Editaddresscontroller> {
     Get.bottomSheet(
       Container(
         height: 500.h,
-        decoration: BoxDecoration(
-          color: Colorstheam.white,
-        ),
+        decoration: BoxDecoration(color: Colorstheam.white),
         child: Column(
           children: <Widget>[
             SizedBox(height: 16.h),
@@ -38,10 +36,10 @@ class Editaddressview extends GetView<Editaddresscontroller> {
             Text(
               "Select Country",
               style: TextStyle(
-                  fontSize: 18.sp,
-                  fontFamily: "Urbanist",
-                  fontWeight: FontWeight.w700,
-                  color: Colorstheam.nobelblack
+                fontSize: 18.sp,
+                fontFamily: "Urbanist",
+                fontWeight: FontWeight.w700,
+                color: Colorstheam.nobelblack,
               ),
             ),
             SizedBox(height: 15.h),
@@ -61,9 +59,7 @@ class Editaddressview extends GetView<Editaddresscontroller> {
                     );
                   }
                   if (controller.availableCountries.isEmpty) {
-                    return Center(
-                      child: Text("No countries available"),
-                    );
+                    return Center(child: Text("No countries available"));
                   }
                   return ListView.builder(
                     itemCount: controller.availableCountries.length,
@@ -74,16 +70,18 @@ class Editaddressview extends GetView<Editaddresscontroller> {
                         title: Text(
                           countryName,
                           style: TextStyle(
-                              fontSize: 14.sp,
-                              fontFamily: "Urbanist",
-                              fontWeight: FontWeight.w500,
-                              color: Colorstheam.nobelblack
+                            fontSize: 14.sp,
+                            fontFamily: "Urbanist",
+                            fontWeight: FontWeight.w500,
+                            color: Colorstheam.nobelblack,
                           ),
                         ),
-                        trailing: controller.selectedCountry.value == countryName ? Icon(
-                          Icons.check_rounded,
-                          color: Colorstheam.nobelblack,
-                        )
+                        trailing:
+                            controller.selectedCountry.value == countryName
+                            ? Icon(
+                                Icons.check_rounded,
+                                color: Colorstheam.nobelblack,
+                              )
                             : null,
                         onTap: () {
                           controller.selectCountry(countryName);
@@ -127,7 +125,8 @@ class Editaddressview extends GetView<Editaddresscontroller> {
               color: Colorstheam.clusterwhite,
             ),
           ),
-          title: Padding(padding: EdgeInsets.only(left: screensize.width * 0.04),
+          title: Padding(
+            padding: EdgeInsets.only(left: screensize.width * 0.04),
             child: Row(
               children: <Widget>[
                 _backButton(),
@@ -157,9 +156,7 @@ class Editaddressview extends GetView<Editaddresscontroller> {
             SizedBox(width: 16.w),
 
             Padding(
-              padding: EdgeInsets.only(
-                right: screensize.width * 0.04,
-              ),
+              padding: EdgeInsets.only(right: screensize.width * 0.04),
               child: GestureDetector(
                 onTap: () {
                   HapticFeedback.lightImpact();
@@ -219,7 +216,6 @@ class Editaddressview extends GetView<Editaddresscontroller> {
                 }),
               ),
             ),
-
           ],
         ),
         body: SingleChildScrollView(
@@ -231,76 +227,91 @@ class Editaddressview extends GetView<Editaddresscontroller> {
                 Align(
                   alignment: Alignment.topLeft,
                   child: Padding(
-                    padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                    padding: EdgeInsets.only(
+                      left: screensize.width * 0.04,
+                      right: screensize.width * 0.04,
+                    ),
                     child: Text(
                       "Country/region",
                       style: TextStyle(
-                          fontSize: 14.sp,
-                          fontFamily: "DMSans",
-                          fontWeight: FontWeight.w600,
-                          color: Colorstheam.nobelblack
-                      ),
-                    ),
-                  ),
-                ),
-                SizedBox(height: screensize.height * 0.015),
-                Padding(padding: EdgeInsets.symmetric(horizontal: screensize.width * 0.04),
-                  child: Obx(() => GestureDetector(
-                    onTap: _showCountryPicker,
-                    child: Container(
-                      padding: EdgeInsets.symmetric(horizontal: 14.w,vertical: 13.h),
-                      decoration: BoxDecoration(
-                        border: Border.all(
-                          color: Colorstheam.clusterwhite,
-                        ),
-                      ),
-                      child: Row(
-                        children: <Widget>[
-                          Expanded(
-                            child: Text(
-                              controller.selectedCountry.value.isEmpty
-                                  ? "Select Country"
-                                  : controller.selectedCountry.value,
-                              style: TextStyle(
-                                fontSize: 15.sp,
-                                fontFamily: "DMSans",
-                                fontWeight: FontWeight.w400,
-                                color: controller.selectedCountry.value.isEmpty
-                                    ? Colorstheam.grey
-                                    : Colorstheam.nobelblack,
-                              ),
-                            ),
-                          ),
-                          SvgPicture.asset(
-                            "asset/svg/arrowdown.svg",
-                            color: Colorstheam.nobelblack,
-                            width: 20.w,
-                          )
-                        ],
-                      ),
-                    ),
-                  ),
-                  ),
-                ),
-                SizedBox(height: screensize.height * 0.01),
-                Align(
-                  alignment: Alignment.topLeft,
-                  child: Padding(
-                    padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
-                    child: Text(
-                      "FirstName",
-                      style: TextStyle(
-                          fontSize: 14.sp,
-                          fontFamily: "DMSans",
-                          fontWeight: FontWeight.w600,
-                          color: Colorstheam.nobelblack
+                        fontSize: 14.sp,
+                        fontFamily: "DMSans",
+                        fontWeight: FontWeight.w600,
+                        color: Colorstheam.nobelblack,
                       ),
                     ),
                   ),
                 ),
                 SizedBox(height: screensize.height * 0.015),
                 Padding(
-                  padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: screensize.width * 0.04,
+                  ),
+                  child: Obx(
+                    () => GestureDetector(
+                      onTap: _showCountryPicker,
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 14.w,
+                          vertical: 13.h,
+                        ),
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Colorstheam.clusterwhite),
+                        ),
+                        child: Row(
+                          children: <Widget>[
+                            Expanded(
+                              child: Text(
+                                controller.selectedCountry.value.isEmpty
+                                    ? "Select Country"
+                                    : controller.selectedCountry.value,
+                                style: TextStyle(
+                                  fontSize: 15.sp,
+                                  fontFamily: "DMSans",
+                                  fontWeight: FontWeight.w400,
+                                  color:
+                                      controller.selectedCountry.value.isEmpty
+                                      ? Colorstheam.grey
+                                      : Colorstheam.nobelblack,
+                                ),
+                              ),
+                            ),
+                            SvgPicture.asset(
+                              "asset/svg/arrowdown.svg",
+                              color: Colorstheam.nobelblack,
+                              width: 20.w,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(height: screensize.height * 0.01),
+                Align(
+                  alignment: Alignment.topLeft,
+                  child: Padding(
+                    padding: EdgeInsets.only(
+                      left: screensize.width * 0.04,
+                      right: screensize.width * 0.04,
+                    ),
+                    child: Text(
+                      "FirstName",
+                      style: TextStyle(
+                        fontSize: 14.sp,
+                        fontFamily: "DMSans",
+                        fontWeight: FontWeight.w600,
+                        color: Colorstheam.nobelblack,
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(height: screensize.height * 0.015),
+                Padding(
+                  padding: EdgeInsets.only(
+                    left: screensize.width * 0.04,
+                    right: screensize.width * 0.04,
+                  ),
                   child: TextFormField(
                     controller: controller.firstNameController,
                     textInputAction: TextInputAction.next,
@@ -344,15 +355,11 @@ class Editaddressview extends GetView<Editaddresscontroller> {
                       ),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.zero,
-                        borderSide: BorderSide(
-                          color: Colorstheam.clusterwhite,
-                        ),
+                        borderSide: BorderSide(color: Colorstheam.clusterwhite),
                       ),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.zero,
-                        borderSide: BorderSide(
-                          color: Colorstheam.clusterwhite,
-                        ),
+                        borderSide: BorderSide(color: Colorstheam.clusterwhite),
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.zero,
@@ -368,21 +375,27 @@ class Editaddressview extends GetView<Editaddresscontroller> {
                 Align(
                   alignment: Alignment.topLeft,
                   child: Padding(
-                    padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                    padding: EdgeInsets.only(
+                      left: screensize.width * 0.04,
+                      right: screensize.width * 0.04,
+                    ),
                     child: Text(
                       "LastName",
                       style: TextStyle(
-                          fontSize: 14.sp,
-                          fontFamily: "DMSans",
-                          fontWeight: FontWeight.w600,
-                          color: Colorstheam.nobelblack
+                        fontSize: 14.sp,
+                        fontFamily: "DMSans",
+                        fontWeight: FontWeight.w600,
+                        color: Colorstheam.nobelblack,
                       ),
                     ),
                   ),
                 ),
                 SizedBox(height: screensize.height * 0.015),
                 Padding(
-                  padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                  padding: EdgeInsets.only(
+                    left: screensize.width * 0.04,
+                    right: screensize.width * 0.04,
+                  ),
                   child: TextFormField(
                     controller: controller.lastNameController,
                     textInputAction: TextInputAction.next,
@@ -426,15 +439,11 @@ class Editaddressview extends GetView<Editaddresscontroller> {
                       ),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.zero,
-                        borderSide: BorderSide(
-                          color: Colorstheam.clusterwhite,
-                        ),
+                        borderSide: BorderSide(color: Colorstheam.clusterwhite),
                       ),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.zero,
-                        borderSide: BorderSide(
-                          color: Colorstheam.clusterwhite,
-                        ),
+                        borderSide: BorderSide(color: Colorstheam.clusterwhite),
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.zero,
@@ -450,21 +459,27 @@ class Editaddressview extends GetView<Editaddresscontroller> {
                 Align(
                   alignment: Alignment.topLeft,
                   child: Padding(
-                    padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                    padding: EdgeInsets.only(
+                      left: screensize.width * 0.04,
+                      right: screensize.width * 0.04,
+                    ),
                     child: Text(
                       "Company",
                       style: TextStyle(
-                          fontSize: 14.sp,
-                          fontFamily: "DMSans",
-                          fontWeight: FontWeight.w600,
-                          color: Colorstheam.nobelblack
+                        fontSize: 14.sp,
+                        fontFamily: "DMSans",
+                        fontWeight: FontWeight.w600,
+                        color: Colorstheam.nobelblack,
                       ),
                     ),
                   ),
                 ),
                 SizedBox(height: screensize.height * 0.015),
                 Padding(
-                  padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                  padding: EdgeInsets.only(
+                    left: screensize.width * 0.04,
+                    right: screensize.width * 0.04,
+                  ),
                   child: TextFormField(
                     controller: controller.companyController,
                     textInputAction: TextInputAction.next,
@@ -499,15 +514,11 @@ class Editaddressview extends GetView<Editaddresscontroller> {
                       ),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.zero,
-                        borderSide: BorderSide(
-                          color: Colorstheam.clusterwhite,
-                        ),
+                        borderSide: BorderSide(color: Colorstheam.clusterwhite),
                       ),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.zero,
-                        borderSide: BorderSide(
-                          color: Colorstheam.clusterwhite,
-                        ),
+                        borderSide: BorderSide(color: Colorstheam.clusterwhite),
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.zero,
@@ -523,21 +534,27 @@ class Editaddressview extends GetView<Editaddresscontroller> {
                 Align(
                   alignment: Alignment.topLeft,
                   child: Padding(
-                    padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                    padding: EdgeInsets.only(
+                      left: screensize.width * 0.04,
+                      right: screensize.width * 0.04,
+                    ),
                     child: Text(
                       "Address",
                       style: TextStyle(
-                          fontSize: 14.sp,
-                          fontFamily: "DMSans",
-                          fontWeight: FontWeight.w600,
-                          color: Colorstheam.nobelblack
+                        fontSize: 14.sp,
+                        fontFamily: "DMSans",
+                        fontWeight: FontWeight.w600,
+                        color: Colorstheam.nobelblack,
                       ),
                     ),
                   ),
                 ),
                 SizedBox(height: screensize.height * 0.015),
                 Padding(
-                  padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                  padding: EdgeInsets.only(
+                    left: screensize.width * 0.04,
+                    right: screensize.width * 0.04,
+                  ),
                   child: TextFormField(
                     controller: controller.addressController,
                     keyboardType: TextInputType.streetAddress,
@@ -560,10 +577,7 @@ class Editaddressview extends GetView<Editaddresscontroller> {
                         minHeight: 0,
                       ),
                       prefixIcon: Padding(
-                        padding: EdgeInsets.only(
-                          left: 14.w,
-                          right: 8.w,
-                        ),
+                        padding: EdgeInsets.only(left: 14.w, right: 8.w),
                         child: SvgPicture.asset(
                           "asset/svg/location.svg",
                           width: 17.w,
@@ -588,15 +602,11 @@ class Editaddressview extends GetView<Editaddresscontroller> {
                       ),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.zero,
-                        borderSide: BorderSide(
-                          color: Colorstheam.clusterwhite,
-                        ),
+                        borderSide: BorderSide(color: Colorstheam.clusterwhite),
                       ),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.zero,
-                        borderSide: BorderSide(
-                          color: Colorstheam.clusterwhite,
-                        ),
+                        borderSide: BorderSide(color: Colorstheam.clusterwhite),
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.zero,
@@ -620,9 +630,7 @@ class Editaddressview extends GetView<Editaddresscontroller> {
                     ),
                     decoration: BoxDecoration(
                       color: Colorstheam.white,
-                      border: Border.all(
-                        color: Colorstheam.clusterwhite,
-                      ),
+                      border: Border.all(color: Colorstheam.clusterwhite),
                     ),
                     child: ListView.separated(
                       shrinkWrap: true,
@@ -635,8 +643,7 @@ class Editaddressview extends GetView<Editaddresscontroller> {
                         );
                       },
                       itemBuilder: (context, index) {
-                        final address =
-                        controller.addressSuggestions[index];
+                        final address = controller.addressSuggestions[index];
 
                         return InkWell(
                           onTap: () {
@@ -661,7 +668,7 @@ class Editaddressview extends GetView<Editaddresscontroller> {
                                 Expanded(
                                   child: Column(
                                     crossAxisAlignment:
-                                    CrossAxisAlignment.start,
+                                        CrossAxisAlignment.start,
                                     children: <Widget>[
                                       Text(
                                         address["address"] ?? "",
@@ -691,27 +698,32 @@ class Editaddressview extends GetView<Editaddresscontroller> {
                       },
                     ),
                   );
-                },
-                ),
+                }),
                 SizedBox(height: screensize.height * 0.01),
                 Align(
                   alignment: Alignment.topLeft,
                   child: Padding(
-                    padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                    padding: EdgeInsets.only(
+                      left: screensize.width * 0.04,
+                      right: screensize.width * 0.04,
+                    ),
                     child: Text(
                       "Apartment, suite, etc",
                       style: TextStyle(
-                          fontSize: 14.sp,
-                          fontFamily: "DMSans",
-                          fontWeight: FontWeight.w600,
-                          color: Colorstheam.nobelblack
+                        fontSize: 14.sp,
+                        fontFamily: "DMSans",
+                        fontWeight: FontWeight.w600,
+                        color: Colorstheam.nobelblack,
                       ),
                     ),
                   ),
                 ),
                 SizedBox(height: screensize.height * 0.015),
                 Padding(
-                  padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                  padding: EdgeInsets.only(
+                    left: screensize.width * 0.04,
+                    right: screensize.width * 0.04,
+                  ),
                   child: TextFormField(
                     selectionControls: Textselect(),
                     keyboardType: TextInputType.name,
@@ -746,15 +758,11 @@ class Editaddressview extends GetView<Editaddresscontroller> {
                       ),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.zero,
-                        borderSide: BorderSide(
-                          color: Colorstheam.clusterwhite,
-                        ),
+                        borderSide: BorderSide(color: Colorstheam.clusterwhite),
                       ),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.zero,
-                        borderSide: BorderSide(
-                          color: Colorstheam.clusterwhite,
-                        ),
+                        borderSide: BorderSide(color: Colorstheam.clusterwhite),
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.zero,
@@ -769,7 +777,11 @@ class Editaddressview extends GetView<Editaddresscontroller> {
                 SizedBox(height: screensize.height * 0.01),
                 Align(
                   alignment: Alignment.topLeft,
-                  child: Padding(padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                  child: Padding(
+                    padding: EdgeInsets.only(
+                      left: screensize.width * 0.04,
+                      right: screensize.width * 0.04,
+                    ),
                     child: Text(
                       "City",
                       style: TextStyle(
@@ -782,7 +794,11 @@ class Editaddressview extends GetView<Editaddresscontroller> {
                   ),
                 ),
                 SizedBox(height: screensize.height * 0.015),
-                Padding(padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                Padding(
+                  padding: EdgeInsets.only(
+                    left: screensize.width * 0.04,
+                    right: screensize.width * 0.04,
+                  ),
                   child: TextFormField(
                     selectionControls: Textselect(),
                     keyboardType: TextInputType.text,
@@ -823,15 +839,11 @@ class Editaddressview extends GetView<Editaddresscontroller> {
                       ),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.zero,
-                        borderSide: BorderSide(
-                          color: Colorstheam.clusterwhite,
-                        ),
+                        borderSide: BorderSide(color: Colorstheam.clusterwhite),
                       ),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.zero,
-                        borderSide: BorderSide(
-                          color: Colorstheam.clusterwhite,
-                        ),
+                        borderSide: BorderSide(color: Colorstheam.clusterwhite),
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.zero,
@@ -863,93 +875,94 @@ class Editaddressview extends GetView<Editaddresscontroller> {
                   ),
                 ),
                 SizedBox(height: screensize.height * 0.015),
-                Obx(() => Padding(padding: EdgeInsets.only(left: screensize.width * 0.04, right: screensize.width * 0.04),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Container(
-                        height: 50.h,
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 14.w,
-                        ),
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            color: Colorstheam.clusterwhite,
+                Obx(
+                  () => Padding(
+                    padding: EdgeInsets.only(
+                      left: screensize.width * 0.04,
+                      right: screensize.width * 0.04,
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Container(
+                          height: 50.h,
+                          padding: EdgeInsets.symmetric(horizontal: 14.w),
+                          decoration: BoxDecoration(
+                            border: Border.all(color: Colorstheam.clusterwhite),
                           ),
-                        ),
-                        child: Center(
-                          child: Text(
-                            controller.selectedDialCode,
-                            style: TextStyle(
-                              fontSize: 14.sp,
-                              fontFamily: "DMSans",
-                              fontWeight: FontWeight.w400,
-                              color: Colorstheam.nobelblack,
-                            ),
-                          ),
-                        ),
-                      ),
-                      SizedBox(width: 8.w),
-                      Expanded(
-                        child: TextFormField(
-                          controller: controller.phoneController,
-                          keyboardType: TextInputType.phone,
-                          cursorColor: Colorstheam.nobelblack,
-                          cursorErrorColor: Colorstheam.red,
-                          selectionControls: Textselect(),
-                          validator: (value) {
-                            if (value == null || value.trim().isEmpty) {
-                              return "Please enter your phone number";
-                            }
-                            final phone = value.trim();
-                            if (phone.length < 7) {
-                              return "Please enter a valid phone number";
-                            }
-                            return null;
-                          },
-                          decoration: InputDecoration(
-                            hintText: "Phone Number",
-                            hintStyle: TextStyle(
-                              fontSize: 14.sp,
-                              fontFamily: "DMSans",
-                              fontWeight: FontWeight.w400,
-                              color: Colorstheam.lightgrey,
-                            ),
-                            errorStyle: TextStyle(
-                              fontSize: 13.sp,
-                              fontFamily: "DMSans",
-                              color: Colorstheam.red,
-                              fontWeight: FontWeight.w100,
-                            ),
-                            contentPadding: EdgeInsets.symmetric(
-                              horizontal: 14.w,
-                              vertical: 13.h,
-                            ),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.zero,
-                              borderSide: BorderSide(
-                                color: Colorstheam.clusterwhite,
-                              ),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.zero,
-                              borderSide: BorderSide(
-                                color: Colorstheam.clusterwhite,
-                              ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.zero,
-                              borderSide: BorderSide(
-                                color: Colorstheam.clusterwhite,
-                                width: 1.2,
+                          child: Center(
+                            child: Text(
+                              controller.selectedDialCode,
+                              style: TextStyle(
+                                fontSize: 14.sp,
+                                fontFamily: "DMSans",
+                                fontWeight: FontWeight.w400,
+                                color: Colorstheam.nobelblack,
                               ),
                             ),
                           ),
                         ),
-                      ),
-                    ],
+                        SizedBox(width: 8.w),
+                        Expanded(
+                          child: TextFormField(
+                            controller: controller.phoneController,
+                            keyboardType: TextInputType.phone,
+                            cursorColor: Colorstheam.nobelblack,
+                            cursorErrorColor: Colorstheam.red,
+                            selectionControls: Textselect(),
+                            validator: (value) {
+                              if (value == null || value.trim().isEmpty) {
+                                return "Please enter your phone number";
+                              }
+                              final phone = value.trim();
+                              if (phone.length < 7) {
+                                return "Please enter a valid phone number";
+                              }
+                              return null;
+                            },
+                            decoration: InputDecoration(
+                              hintText: "Phone Number",
+                              hintStyle: TextStyle(
+                                fontSize: 14.sp,
+                                fontFamily: "DMSans",
+                                fontWeight: FontWeight.w400,
+                                color: Colorstheam.lightgrey,
+                              ),
+                              errorStyle: TextStyle(
+                                fontSize: 13.sp,
+                                fontFamily: "DMSans",
+                                color: Colorstheam.red,
+                                fontWeight: FontWeight.w100,
+                              ),
+                              contentPadding: EdgeInsets.symmetric(
+                                horizontal: 14.w,
+                                vertical: 13.h,
+                              ),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.zero,
+                                borderSide: BorderSide(
+                                  color: Colorstheam.clusterwhite,
+                                ),
+                              ),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.zero,
+                                borderSide: BorderSide(
+                                  color: Colorstheam.clusterwhite,
+                                ),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.zero,
+                                borderSide: BorderSide(
+                                  color: Colorstheam.clusterwhite,
+                                  width: 1.2,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
                 ),
                 SizedBox(height: screensize.height * 0.01),
                 AnimatedButton(
@@ -989,7 +1002,7 @@ class Editaddressview extends GetView<Editaddresscontroller> {
                       ),
                     ),
                   ),
-                )
+                ),
               ],
             ),
           ),
@@ -997,12 +1010,14 @@ class Editaddressview extends GetView<Editaddresscontroller> {
       ),
     );
   }
+
   Widget _backButton() {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () {
         HapticFeedback.lightImpact();
-        final Bottomnavigationcontroller bottomNav = Get.find<Bottomnavigationcontroller>();
+        final Bottomnavigationcontroller bottomNav =
+            Get.find<Bottomnavigationcontroller>();
         bottomNav.selectedIndex.value = 4;
         bottomNav.currentPage.value = PageType.addresslist;
       },
@@ -1023,21 +1038,15 @@ class Editaddressview extends GetView<Editaddresscontroller> {
       ),
     );
   }
-  Widget _headerIcon({
-    required String icon,
-    VoidCallback? onTap,
-  }) {
+
+  Widget _headerIcon({required String icon, VoidCallback? onTap}) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: SizedBox(
         width: 22.w,
         height: 22.w,
-        child: SvgPicture.asset(
-          icon,
-          width: 22.w,
-          height: 22.h,
-        ),
+        child: SvgPicture.asset(icon, width: 22.w, height: 22.h),
       ),
     );
   }

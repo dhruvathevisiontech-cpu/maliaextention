@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+
 class OrderStatusStep {
   final String title;
   final String date;
@@ -9,16 +10,14 @@ class OrderStatusStep {
     required this.isCompleted,
   });
 }
+
 class OrderItem {
   final String title;
   final int quantity;
   final double price;
-  OrderItem({
-    required this.title,
-    required this.quantity,
-    required this.price,
-  });
+  OrderItem({required this.title, required this.quantity, required this.price});
 }
+
 class Viewordercontroller extends GetxController {
   final placedDate = '26 Aug 2026'.obs;
   final trackingNumber = 'NK-45454-US'.obs;
@@ -27,12 +26,17 @@ class Viewordercontroller extends GetxController {
     OrderStatusStep(title: 'Pending', date: '26 Aug', isCompleted: true),
     OrderStatusStep(title: 'Confirmed', date: '28 Aug', isCompleted: false),
     OrderStatusStep(title: 'Shipped', date: '29 Aug', isCompleted: false),
-    OrderStatusStep(title: 'Out for\ndelivery', date: '29 Aug', isCompleted: false),
+    OrderStatusStep(
+      title: 'Out for\ndelivery',
+      date: '29 Aug',
+      isCompleted: false,
+    ),
     OrderStatusStep(title: 'Delivered', date: '30 Aug', isCompleted: false),
   ].obs;
   final orderItems = <OrderItem>[
     OrderItem(title: 'The Classic Butterfly Weft', quantity: 1, price: 245.0),
     OrderItem(title: 'Genius Weft', quantity: 1, price: 245.0),
   ].obs;
-  double get totalPrice => orderItems.fold(0, (sum, item) => sum + (item.price * item.quantity));
+  double get totalPrice =>
+      orderItems.fold(0, (sum, item) => sum + (item.price * item.quantity));
 }

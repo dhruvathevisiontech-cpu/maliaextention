@@ -21,147 +21,132 @@ class Searchview extends GetView<Searchdatacontroller> {
         statusBarBrightness: Brightness.light,
       ),
       child: Scaffold(
+        backgroundColor: Colorstheam.white,
+        appBar: AppBar(
+          automaticallyImplyLeading: false,
           backgroundColor: Colorstheam.white,
-          appBar: AppBar(
-            automaticallyImplyLeading: false,
-            backgroundColor: Colorstheam.white,
-            elevation: 0,
-            scrolledUnderElevation: 0,
-            titleSpacing: 0,
-            leadingWidth: 50.w,
-            bottom: PreferredSize(
-              preferredSize: Size.fromHeight(1.h),
+          elevation: 0,
+          scrolledUnderElevation: 0,
+          titleSpacing: 0,
+          leadingWidth: 50.w,
+          bottom: PreferredSize(
+            preferredSize: Size.fromHeight(1.h),
+            child: Container(
+              height: 1.h,
+              width: double.infinity,
+              color: Colorstheam.clusterwhite,
+            ),
+          ),
+          leading: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () {
+              HapticFeedback.lightImpact();
+              final bottomNav = Get.find<Bottomnavigationcontroller>();
+              bottomNav.selectedIndex.value = 0;
+              bottomNav.currentPage.value = PageType.home;
+            },
+            child: Padding(
+              padding: EdgeInsets.only(left: screensize.width * 0.04),
               child: Container(
-                height: 1.h,
-                width: double.infinity,
-                color: Colorstheam.clusterwhite,
-              ),
-            ),
-            leading: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () {
-                HapticFeedback.lightImpact();
-                final bottomNav = Get.find<Bottomnavigationcontroller>();
-                bottomNav.selectedIndex.value = 0;
-                bottomNav.currentPage.value = PageType.home;
-              },
-              child: Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04),
-                child: Container(
-                  width: 32.w,
-                  height: 32.w,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: Colorstheam.nobelblack,
-                  ),
-                  child: Center(
-                    child: SvgPicture.asset(
-                      "asset/svg/arrowleft.svg",
-                      width: 10.w,
-                      height: 10.h,
-                    ),
-                  ),
+                width: 32.w,
+                height: 32.w,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colorstheam.nobelblack,
                 ),
-              ),
-            ),
-            title: TweenAnimationBuilder<double>(
-              tween: Tween<double>(
-                begin: 0.0,
-                end: 1.0,
-              ),
-              duration: const Duration(milliseconds: 450),
-              curve: Curves.easeOutCubic,
-              builder: (context, value, child) {
-                return Transform.translate(
-                  offset: Offset(
-                    (1 - value) * 30.w,
-                    0,
+                child: Center(
+                  child: SvgPicture.asset(
+                    "asset/svg/arrowleft.svg",
+                    width: 10.w,
+                    height: 10.h,
                   ),
-                  child: Opacity(
-                    opacity: value,
-                    child: child,
-                  ),
-                );
-              },
-              child: Padding(
-                padding: EdgeInsets.only(
-                  left: screensize.width * 0.02,
-                ),
-                child: Container(
-                  height: 46.h,
-                  margin: EdgeInsets.only(
-                    right: screensize.width * 0.04,
-                  ),
-                  decoration: BoxDecoration(
-                    border: BoxBorder.all(
-                      color: Colorstheam.clusterwhite
-                    )
-                  ),
-                  child: TextField(
-                    controller: controller.searchTextController,
-                    autofocus: true,
-                    textInputAction: TextInputAction.search,
-                    textAlignVertical: TextAlignVertical.center,
-                    onChanged: controller.onSearchChanged,
-                    onSubmitted: controller.submitSearch,
-                    style: TextStyle(
-                      fontSize: 15.sp,
-                      fontFamily: "DMSans",
-                      fontWeight: FontWeight.w500,
-                      color: Colorstheam.nobelblack,
-                    ),
-                    cursorColor: Colorstheam.nobelblack,
-                    decoration: InputDecoration(
-                      hintText: "Search hair extensions...",
-                      hintStyle: TextStyle(
-                        fontSize: 14.sp,
-                        fontFamily: "DMSans",
-                        fontWeight: FontWeight.w500,
-                        color: Colorstheam.lightgrey,
-                      ),
-                      prefixIcon: Padding(
-                        padding: EdgeInsets.only(left: 14.w, right: 10.w),
-                        child: SvgPicture.asset(
-                          "asset/svg/search.svg",
-                          width: 18.w,
-                          height: 18.h,
-                        ),
-                      ),
-                      prefixIconConstraints: BoxConstraints(
-                        minWidth: 42.w,
-                        minHeight: 46.h,
-                      ),
-                      suffixIcon: Obx(
-                            () => controller.searchText.value.isNotEmpty
-                            ? IconButton(
-                          onPressed: controller.clearSearch,
-                          icon: Icon(
-                            Icons.close,
-                            size: 19.sp,
-                            color: Colorstheam.nobelblack,
-                          ),
-                        )
-                            : Padding(
-                          padding: EdgeInsets.only(left: 14.w, right: 10.w),
-                          child: SvgPicture.asset(
-                            "asset/svg/mic.svg",
-                            width: 18.w,
-                            height: 18.h,
-                          ),
-                        ),
-                      ),
-                      suffixIconConstraints: BoxConstraints(
-                        minWidth: 45.w,
-                        minHeight: 46.h,
-                      ),
-                      border: InputBorder.none,
-                      contentPadding: EdgeInsets.zero,
-                    ),
-                  )
                 ),
               ),
             ),
           ),
+          title: TweenAnimationBuilder<double>(
+            tween: Tween<double>(begin: 0.0, end: 1.0),
+            duration: const Duration(milliseconds: 450),
+            curve: Curves.easeOutCubic,
+            builder: (context, value, child) {
+              return Transform.translate(
+                offset: Offset((1 - value) * 30.w, 0),
+                child: Opacity(opacity: value, child: child),
+              );
+            },
+            child: Padding(
+              padding: EdgeInsets.only(left: screensize.width * 0.02),
+              child: Container(
+                height: 46.h,
+                margin: EdgeInsets.only(right: screensize.width * 0.04),
+                decoration: BoxDecoration(
+                  border: BoxBorder.all(color: Colorstheam.clusterwhite),
+                ),
+                child: TextField(
+                  controller: controller.searchTextController,
+                  autofocus: true,
+                  textInputAction: TextInputAction.search,
+                  textAlignVertical: TextAlignVertical.center,
+                  onChanged: controller.onSearchChanged,
+                  onSubmitted: controller.submitSearch,
+                  style: TextStyle(
+                    fontSize: 15.sp,
+                    fontFamily: "DMSans",
+                    fontWeight: FontWeight.w500,
+                    color: Colorstheam.nobelblack,
+                  ),
+                  cursorColor: Colorstheam.nobelblack,
+                  decoration: InputDecoration(
+                    hintText: "Search hair extensions...",
+                    hintStyle: TextStyle(
+                      fontSize: 14.sp,
+                      fontFamily: "DMSans",
+                      fontWeight: FontWeight.w500,
+                      color: Colorstheam.lightgrey,
+                    ),
+                    prefixIcon: Padding(
+                      padding: EdgeInsets.only(left: 14.w, right: 10.w),
+                      child: SvgPicture.asset(
+                        "asset/svg/search.svg",
+                        width: 18.w,
+                        height: 18.h,
+                      ),
+                    ),
+                    prefixIconConstraints: BoxConstraints(
+                      minWidth: 42.w,
+                      minHeight: 46.h,
+                    ),
+                    suffixIcon: Obx(
+                      () => controller.searchText.value.isNotEmpty
+                          ? IconButton(
+                              onPressed: controller.clearSearch,
+                              icon: Icon(
+                                Icons.close,
+                                size: 19.sp,
+                                color: Colorstheam.nobelblack,
+                              ),
+                            )
+                          : Padding(
+                              padding: EdgeInsets.only(left: 14.w, right: 10.w),
+                              child: SvgPicture.asset(
+                                "asset/svg/mic.svg",
+                                width: 18.w,
+                                height: 18.h,
+                              ),
+                            ),
+                    ),
+                    suffixIconConstraints: BoxConstraints(
+                      minWidth: 45.w,
+                      minHeight: 46.h,
+                    ),
+                    border: InputBorder.none,
+                    contentPadding: EdgeInsets.zero,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
         body: Obx(() {
           final hasQuery = controller.searchText.value.trim().isNotEmpty;
           if (!hasQuery) {
@@ -233,7 +218,7 @@ class Searchview extends GetView<Searchdatacontroller> {
                 _searchSectionTitle('RELATED PRODUCTS'),
                 SizedBox(height: 12.h),
                 ...controller.products.map(
-                      (product) => _buildSearchProduct(product),
+                  (product) => _buildSearchProduct(product),
                 ),
                 SizedBox(height: 22.h),
               ],
@@ -241,7 +226,7 @@ class Searchview extends GetView<Searchdatacontroller> {
                 _searchSectionTitle('SUGGESTIONS'),
                 SizedBox(height: 10.h),
                 ...controller.suggestions.map(
-                      (term) => _buildSearchSuggestion(term),
+                  (term) => _buildSearchSuggestion(term),
                 ),
                 SizedBox(height: 22.h),
               ],
@@ -249,7 +234,7 @@ class Searchview extends GetView<Searchdatacontroller> {
                 _searchSectionTitle('COLLECTIONS'),
                 SizedBox(height: 10.h),
                 ...controller.collections.map(
-                      (collection) => _buildSearchCollection(collection),
+                  (collection) => _buildSearchCollection(collection),
                 ),
               ],
               if (controller.products.isEmpty &&
@@ -276,6 +261,7 @@ class Searchview extends GetView<Searchdatacontroller> {
       ),
     );
   }
+
   Widget _searchSectionTitle(String title) {
     return Text(
       title,
@@ -288,6 +274,7 @@ class Searchview extends GetView<Searchdatacontroller> {
       ),
     );
   }
+
   Widget _buildSearchProduct(Map<String, String> product) {
     final imageUrl = product['image'] ?? '';
     return InkWell(
@@ -306,17 +293,12 @@ class Searchview extends GetView<Searchdatacontroller> {
                 height: 112.h,
                 child: imageUrl.isNotEmpty
                     ? Image.network(
-                  imageUrl,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, _, _) => Icon(
-                    Icons.image_outlined,
-                    color: Colorstheam.grey,
-                  ),
-                )
-                    : Icon(
-                  Icons.image_outlined,
-                  color: Colorstheam.grey,
-                ),
+                        imageUrl,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, _, _) =>
+                            Icon(Icons.image_outlined, color: Colorstheam.grey),
+                      )
+                    : Icon(Icons.image_outlined, color: Colorstheam.grey),
               ),
             ),
             SizedBox(width: 14.w),
@@ -374,11 +356,7 @@ class Searchview extends GetView<Searchdatacontroller> {
         padding: EdgeInsets.symmetric(vertical: 11.h),
         child: Row(
           children: [
-            Icon(
-              Icons.search,
-              size: 18.sp,
-              color: Colorstheam.grey,
-            ),
+            Icon(Icons.search, size: 18.sp, color: Colorstheam.grey),
             SizedBox(width: 12.w),
             Expanded(
               child: Text(
@@ -391,16 +369,13 @@ class Searchview extends GetView<Searchdatacontroller> {
                 ),
               ),
             ),
-            Icon(
-              Icons.north_west,
-              size: 15.sp,
-              color: Colorstheam.grey,
-            ),
+            Icon(Icons.north_west, size: 15.sp, color: Colorstheam.grey),
           ],
         ),
       ),
     );
   }
+
   Widget _buildSearchCollection(Map<String, String> collection) {
     final imageUrl = collection['image'] ?? '';
     return InkWell(
@@ -416,17 +391,16 @@ class Searchview extends GetView<Searchdatacontroller> {
               child: SizedBox(
                 width: 54.w,
                 height: 54.h,
-                child: imageUrl.isNotEmpty ? Image.network(
-                  imageUrl,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, _, _) => Icon(
-                    Icons.collections_outlined,
-                    color: Colorstheam.grey,
-                  ),
-                ) : Icon(
-                  Icons.collections_outlined,
-                  color: Colorstheam.grey,
-                ),
+                child: imageUrl.isNotEmpty
+                    ? Image.network(
+                        imageUrl,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, _, _) => Icon(
+                          Icons.collections_outlined,
+                          color: Colorstheam.grey,
+                        ),
+                      )
+                    : Icon(Icons.collections_outlined, color: Colorstheam.grey),
               ),
             ),
             SizedBox(width: 12.w),
@@ -441,11 +415,7 @@ class Searchview extends GetView<Searchdatacontroller> {
                 ),
               ),
             ),
-            Icon(
-              Icons.arrow_forward_ios,
-              size: 13.sp,
-              color: Colorstheam.grey,
-            ),
+            Icon(Icons.arrow_forward_ios, size: 13.sp, color: Colorstheam.grey),
           ],
         ),
       ),

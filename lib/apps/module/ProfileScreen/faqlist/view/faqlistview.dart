@@ -1,4 +1,3 @@
-
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -36,9 +35,7 @@ class Faqlistview extends GetView<Faqlistcontroller> {
           titleSpacing: 0,
           toolbarHeight: 60.h,
           title: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: screensize.width * 0.045,
-            ),
+            padding: EdgeInsets.symmetric(horizontal: screensize.width * 0.045),
             child: Row(
               children: [
                 _backButton(),
@@ -60,10 +57,7 @@ class Faqlistview extends GetView<Faqlistcontroller> {
           ),
           bottom: PreferredSize(
             preferredSize: Size.fromHeight(1.h),
-            child: Container(
-              height: 1.h,
-              color: Colorstheam.clusterwhite,
-            ),
+            child: Container(height: 1.h, color: Colorstheam.clusterwhite),
           ),
         ),
 
@@ -72,11 +66,8 @@ class Faqlistview extends GetView<Faqlistcontroller> {
           top: false,
           child: Obx(() {
             // LOADING
-            if (controller.isLoading.value &&
-                controller.faqList.isEmpty) {
-              return const Center(
-                child: CircularProgressIndicator(),
-              );
+            if (controller.isLoading.value && controller.faqList.isEmpty) {
+              return const Center(child: CircularProgressIndicator());
             }
 
             // ERROR
@@ -129,14 +120,8 @@ class Faqlistview extends GetView<Faqlistcontroller> {
               onRefresh: controller.refreshFaqs,
               child: ListView(
                 physics: const AlwaysScrollableScrollPhysics(),
-                padding: EdgeInsets.fromLTRB(
-                  20.w,
-                  26.h,
-                  20.w,
-                  28.h,
-                ),
+                padding: EdgeInsets.fromLTRB(20.w, 26.h, 20.w, 28.h),
                 children: [
-
                   // INTRODUCTION
                   Text(
                     'WE’RE HERE TO HELP',
@@ -194,8 +179,7 @@ class Faqlistview extends GetView<Faqlistcontroller> {
                       const Spacer(),
 
                       Obx(() {
-                        final count =
-                            controller.filteredFaqs.length;
+                        final count = controller.filteredFaqs.length;
 
                         return Text(
                           '$count ARTICLES',
@@ -221,9 +205,7 @@ class Faqlistview extends GetView<Faqlistcontroller> {
                   // CONTACT CARD
                   Container(
                     padding: EdgeInsets.all(20.w),
-                    decoration: BoxDecoration(
-                      color: Colorstheam.clusterwhite,
-                    ),
+                    decoration: BoxDecoration(color: Colorstheam.clusterwhite),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -294,7 +276,6 @@ class Faqlistview extends GetView<Faqlistcontroller> {
     );
   }
 
-
   Widget _faqList(BuildContext context) {
     return Obx(() {
       final faqs = controller.filteredFaqs;
@@ -327,8 +308,7 @@ class Faqlistview extends GetView<Faqlistcontroller> {
       return Column(
         children: List.generate(faqs.length, (index) {
           final faq = faqs[index];
-          final bool isExpanded =
-              controller.expandedIndex.value == index;
+          final bool isExpanded = controller.expandedIndex.value == index;
 
           return _faqItem(
             question: faq['question'] ?? '',
@@ -373,15 +353,12 @@ class Faqlistview extends GetView<Faqlistcontroller> {
             children: [
               // QUESTION ROW
               InkWell(
-                splashColor: Colorstheam.nobelblack.withValues(
-                  alpha: 0.04,
-                ),
+                splashColor: Colorstheam.nobelblack.withValues(alpha: 0.04),
                 highlightColor: Colors.transparent,
                 onTap: () {
                   HapticFeedback.lightImpact();
 
-                  controller.expandedIndex.value =
-                  isExpanded ? -1 : index;
+                  controller.expandedIndex.value = isExpanded ? -1 : index;
                 },
                 child: Padding(
                   padding: EdgeInsets.symmetric(
@@ -448,15 +425,16 @@ class Faqlistview extends GetView<Faqlistcontroller> {
                 switchInCurve: Curves.easeOutCubic,
                 switchOutCurve: Curves.easeInCubic,
                 transitionBuilder: (child, animation) {
-                  final slideAnimation = Tween<Offset>(
-                    begin: const Offset(0, -0.08),
-                    end: Offset.zero,
-                  ).animate(
-                    CurvedAnimation(
-                      parent: animation,
-                      curve: Curves.easeOutCubic,
-                    ),
-                  );
+                  final slideAnimation =
+                      Tween<Offset>(
+                        begin: const Offset(0, -0.08),
+                        end: Offset.zero,
+                      ).animate(
+                        CurvedAnimation(
+                          parent: animation,
+                          curve: Curves.easeOutCubic,
+                        ),
+                      );
 
                   return ClipRect(
                     child: SizeTransition(
@@ -474,41 +452,34 @@ class Faqlistview extends GetView<Faqlistcontroller> {
                 },
                 child: isExpanded
                     ? Container(
-                  key: ValueKey('answer_$index'),
-                  width: double.infinity,
-                  padding: EdgeInsets.fromLTRB(
-                    16.w,
-                    0,
-                    16.w,
-                    19.h,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Container(
-                        width: 34.w,
-                        height: 1.5.h,
-                        margin: EdgeInsets.only(bottom: 13.h),
-                        color: Colorstheam.Racingred.withValues(
-                          alpha: 0.75,
+                        key: ValueKey('answer_$index'),
+                        width: double.infinity,
+                        padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 19.h),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              width: 34.w,
+                              height: 1.5.h,
+                              margin: EdgeInsets.only(bottom: 13.h),
+                              color: Colorstheam.Racingred.withValues(
+                                alpha: 0.75,
+                              ),
+                            ),
+                            Text(
+                              answer,
+                              style: TextStyle(
+                                fontFamily: 'Urbanist',
+                                fontSize: 13.sp,
+                                height: 1.8,
+                                fontWeight: FontWeight.w400,
+                                color: Colors.black54,
+                              ),
+                            ),
+                          ],
                         ),
-                      ),
-                      Text(
-                        answer,
-                        style: TextStyle(
-                          fontFamily: 'Urbanist',
-                          fontSize: 13.sp,
-                          height: 1.8,
-                          fontWeight: FontWeight.w400,
-                          color: Colors.black54,
-                        ),
-                      ),
-                    ],
-                  ),
-                )
-                    : const SizedBox.shrink(
-                  key: ValueKey('empty_answer'),
-                ),
+                      )
+                    : const SizedBox.shrink(key: ValueKey('empty_answer')),
               ),
             ],
           ),
@@ -524,8 +495,7 @@ class Faqlistview extends GetView<Faqlistcontroller> {
       onTap: () {
         HapticFeedback.lightImpact();
 
-        final bottomNav =
-        Get.find<Bottomnavigationcontroller>();
+        final bottomNav = Get.find<Bottomnavigationcontroller>();
 
         bottomNav.selectedIndex.value = 4;
         bottomNav.currentPage.value = PageType.profile;
@@ -542,10 +512,7 @@ class Faqlistview extends GetView<Faqlistcontroller> {
             'asset/svg/arrowleft.svg',
             width: 11.w,
             height: 11.h,
-            colorFilter: const ColorFilter.mode(
-              Colors.white,
-              BlendMode.srcIn,
-            ),
+            colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
           ),
         ),
       ),

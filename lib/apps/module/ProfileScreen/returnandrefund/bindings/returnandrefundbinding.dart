@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/ProfileScreen/returnandrefund/control
 class Returnandrefundbinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Returnandrefundcontroller>(
-      Returnandrefundcontroller(),
-    );
+    Get.put<Returnandrefundcontroller>(Returnandrefundcontroller());
   }
 }

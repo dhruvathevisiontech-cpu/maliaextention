@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/EducationScreen/hostclass/controller/
 class Hostclassbinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Hostclasscontroller>(
-      Hostclasscontroller(),
-    );
+    Get.put<Hostclasscontroller>(Hostclasscontroller());
   }
 }

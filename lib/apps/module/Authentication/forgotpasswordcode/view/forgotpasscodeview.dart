@@ -23,13 +23,13 @@ class Forgotpasscodeview extends GetView<Forgotpasscodecontroller> {
     final buttonHeight = isTablet ? 54.0 : 44.h;
     void goBack() {
       HapticFeedback.lightImpact();
-      final forgotPasswordController =
-      Get.find<Forgotpasswordcontroller>();
+      final forgotPasswordController = Get.find<Forgotpasswordcontroller>();
       forgotPasswordController.inputController.clear();
       forgotPasswordController.emailError.value = "";
       forgotPasswordController.isEmailValid.value = false;
       Get.back();
     }
+
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
@@ -73,10 +73,7 @@ class Forgotpasscodeview extends GetView<Forgotpasscodecontroller> {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: Colorstheam.black,
-                      border: Border.all(
-                        color: Colorstheam.black,
-                        width: 1.5,
-                      ),
+                      border: Border.all(color: Colorstheam.black, width: 1.5),
                     ),
                     child: Center(
                       child: SvgPicture.asset(
@@ -98,10 +95,12 @@ class Forgotpasscodeview extends GetView<Forgotpasscodecontroller> {
                     width: contentWidth,
                     height: constraints.maxHeight,
                     child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: horizontalPadding,),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: horizontalPadding,
+                      ),
                       child: SingleChildScrollView(
                         keyboardDismissBehavior:
-                        ScrollViewKeyboardDismissBehavior.onDrag,
+                            ScrollViewKeyboardDismissBehavior.onDrag,
                         padding: EdgeInsets.only(
                           top: isTablet ? 32 : 24.h,
                           bottom: 32,
@@ -122,7 +121,7 @@ class Forgotpasscodeview extends GetView<Forgotpasscodecontroller> {
                             RichText(
                               text: TextSpan(
                                 text:
-                                "Enter 6 digit code that you receive on your email",
+                                    "Enter 6 digit code that you receive on your email",
                                 style: TextStyle(
                                   fontFamily: "DMSans",
                                   fontSize: subtitleSize,
@@ -146,7 +145,10 @@ class Forgotpasscodeview extends GetView<Forgotpasscodecontroller> {
                             LayoutBuilder(
                               builder: (context, otpConstraints) {
                                 final spacing = isTablet ? 16.0 : 8.0;
-                                final pinWidth = ((otpConstraints.maxWidth - (spacing * 5)) / 6).clamp(38.0, 64.0);
+                                final pinWidth =
+                                    ((otpConstraints.maxWidth - (spacing * 5)) /
+                                            6)
+                                        .clamp(38.0, 64.0);
                                 final pinHeight = isTablet ? 60.0 : 48.h;
                                 final defaultPinTheme = PinTheme(
                                   width: pinWidth,
@@ -171,7 +173,7 @@ class Forgotpasscodeview extends GetView<Forgotpasscodecontroller> {
                                   autofocus: true,
                                   keyboardType: TextInputType.number,
                                   mainAxisAlignment:
-                                  MainAxisAlignment.spaceBetween,
+                                      MainAxisAlignment.spaceBetween,
                                   defaultPinTheme: defaultPinTheme,
                                   focusedPinTheme: defaultPinTheme.copyWith(
                                     textStyle: TextStyle(
@@ -210,58 +212,67 @@ class Forgotpasscodeview extends GetView<Forgotpasscodecontroller> {
                             ),
                             SizedBox(height: isTablet ? 16 : 12.h),
                             Obx(() {
-                              return controller.canResend.value ? Wrap(
-                                crossAxisAlignment: WrapCrossAlignment.center,
-                                children: <Widget>[
-                                  Text(
-                                    "Email not received?",
-                                    style: TextStyle(
-                                      fontFamily: "DMSans",
-                                      fontWeight: FontWeight.w400,
-                                      color: Colorstheam.nobelblack,
-                                      fontSize: isTablet ? 16 : 16.sp,
-                                    ),
-                                  ),
-                                  GestureDetector(
-                                    onTap: () {
-                                      HapticFeedback.lightImpact();
-                                    },
-                                    child: Padding(
-                                      padding: const EdgeInsets.only(left: 4),
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: <Widget>[
-                                          Text(
-                                            "Resend Code",
-                                            style: TextStyle(
-                                              fontFamily: "DMSans",
-                                              fontWeight: FontWeight.w600,
-                                              color: Colorstheam.nobelblack,
-                                              fontSize: isTablet ? 16 : 16.sp,
+                              return controller.canResend.value
+                                  ? Wrap(
+                                      crossAxisAlignment:
+                                          WrapCrossAlignment.center,
+                                      children: <Widget>[
+                                        Text(
+                                          "Email not received?",
+                                          style: TextStyle(
+                                            fontFamily: "DMSans",
+                                            fontWeight: FontWeight.w400,
+                                            color: Colorstheam.nobelblack,
+                                            fontSize: isTablet ? 16 : 16.sp,
+                                          ),
+                                        ),
+                                        GestureDetector(
+                                          onTap: () {
+                                            HapticFeedback.lightImpact();
+                                          },
+                                          child: Padding(
+                                            padding: const EdgeInsets.only(
+                                              left: 4,
+                                            ),
+                                            child: Column(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: <Widget>[
+                                                Text(
+                                                  "Resend Code",
+                                                  style: TextStyle(
+                                                    fontFamily: "DMSans",
+                                                    fontWeight: FontWeight.w600,
+                                                    color:
+                                                        Colorstheam.nobelblack,
+                                                    fontSize: isTablet
+                                                        ? 16
+                                                        : 16.sp,
+                                                  ),
+                                                ),
+                                                Container(
+                                                  height: 1.5.h,
+                                                  width: isTablet ? 100 : 100.w,
+                                                  color: Colorstheam.nobelblack,
+                                                ),
+                                              ],
                                             ),
                                           ),
-                                          Container(
-                                            height: 1.5.h,
-                                            width: isTablet ? 100 : 100.w,
-                                            color: Colorstheam.nobelblack,
-                                          ),
-                                        ],
+                                        ),
+                                      ],
+                                    )
+                                  : Text(
+                                      "Resend code in ${controller.seconds.value}s",
+                                      style: TextStyle(
+                                        fontFamily: "DMSans",
+                                        fontWeight: FontWeight.w400,
+                                        color: Colorstheam.nobelblack,
+                                        fontSize: isTablet ? 16 : 16.sp,
                                       ),
-                                    ),
-                                  ),
-                                ],
-                              ) : Text(
-                                "Resend code in ${controller.seconds.value}s",
-                                style: TextStyle(
-                                  fontFamily: "DMSans",
-                                  fontWeight: FontWeight.w400,
-                                  color: Colorstheam.nobelblack,
-                                  fontSize: isTablet ? 16 : 16.sp,
-                                ),
-                              );
+                                    );
                             }),
                             SizedBox(height: isTablet ? 36 : 32.h),
-                            Obx(() => AnimatedButton(
+                            Obx(
+                              () => AnimatedButton(
                                 onTap: () {
                                   if (controller.isLoading.value) return;
                                   HapticFeedback.lightImpact();
@@ -278,41 +289,45 @@ class Forgotpasscodeview extends GetView<Forgotpasscodecontroller> {
                                       duration: const Duration(
                                         milliseconds: 250,
                                       ),
-                                      child: controller.isLoading.value ? Row(
-                                        key: const ValueKey("loading"),
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: <Widget>[
-                                          SizedBox(
-                                            width: 18.w,
-                                            height: 18.h,
-                                            child: CircularProgressIndicator(
-                                              strokeWidth: 2.5,
-                                              valueColor: AlwaysStoppedAnimation<Color>(
-                                                Colors.white,
+                                      child: controller.isLoading.value
+                                          ? Row(
+                                              key: const ValueKey("loading"),
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: <Widget>[
+                                                SizedBox(
+                                                  width: 18.w,
+                                                  height: 18.h,
+                                                  child: CircularProgressIndicator(
+                                                    strokeWidth: 2.5,
+                                                    valueColor:
+                                                        AlwaysStoppedAnimation<
+                                                          Color
+                                                        >(Colors.white),
+                                                  ),
+                                                ),
+                                                const SizedBox(width: 12),
+                                                Text(
+                                                  "Confirm...",
+                                                  style: TextStyle(
+                                                    fontFamily: "DMSans",
+                                                    fontSize: buttonFontSize,
+                                                    fontWeight: FontWeight.bold,
+                                                    color: Colorstheam
+                                                        .clusterwhite,
+                                                  ),
+                                                ),
+                                              ],
+                                            )
+                                          : Text(
+                                              "Confirm",
+                                              key: const ValueKey("Confirm"),
+                                              style: TextStyle(
+                                                fontFamily: "DMSans",
+                                                fontSize: buttonFontSize,
+                                                fontWeight: FontWeight.bold,
+                                                color: Colorstheam.clusterwhite,
                                               ),
                                             ),
-                                          ),
-                                          const SizedBox(width: 12),
-                                          Text(
-                                            "Confirm...",
-                                            style: TextStyle(
-                                              fontFamily: "DMSans",
-                                              fontSize: buttonFontSize,
-                                              fontWeight: FontWeight.bold,
-                                              color: Colorstheam.clusterwhite,
-                                            ),
-                                          ),
-                                        ],
-                                      ) : Text(
-                                        "Confirm",
-                                        key: const ValueKey("Confirm"),
-                                        style: TextStyle(
-                                          fontFamily: "DMSans",
-                                          fontSize: buttonFontSize,
-                                          fontWeight: FontWeight.bold,
-                                          color: Colorstheam.clusterwhite,
-                                        ),
-                                      ),
                                     ),
                                   ),
                                 ),

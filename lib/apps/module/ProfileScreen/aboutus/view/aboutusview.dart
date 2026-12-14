@@ -59,20 +59,14 @@ class Aboutusview extends GetView<Aboutuscontroller> {
         body: Obx(() {
           if (controller.isLoading.value) {
             return Center(
-              child: CircularProgressIndicator(
-                color: Colorstheam.nobelblack,
-              ),
+              child: CircularProgressIndicator(color: Colorstheam.nobelblack),
             );
           }
           if (controller.errorMessage.value.isNotEmpty) {
-            return Center(
-              child: Text(controller.errorMessage.value),
-            );
+            return Center(child: Text(controller.errorMessage.value));
           }
           if (controller.aboutData.isEmpty) {
-            return const Center(
-              child: Text('No About Us content available'),
-            );
+            return const Center(child: Text('No About Us content available'));
           }
           return SafeArea(
             top: false,
@@ -120,17 +114,12 @@ class Aboutusview extends GetView<Aboutuscontroller> {
                     paragraphs: controller.stringList('story_paragraphs'),
                   ),
                   SizedBox(height: 22.h),
-                  _buildImage(
-                    controller.text('about_image'),
-                    aspectRatio: 0.9,
-                  ),
+                  _buildImage(controller.text('about_image'), aspectRatio: 0.9),
                   SizedBox(height: 36.h),
                   _buildTextSection(
                     eyebrow: '',
                     title: controller.text('vision_title'),
-                    paragraphs: [
-                      controller.text('vision_description'),
-                    ],
+                    paragraphs: [controller.text('vision_description')],
                   ),
                   SizedBox(height: 30.h),
                   _buildTextSection(
@@ -159,14 +148,14 @@ class Aboutusview extends GetView<Aboutuscontroller> {
                         aspectRatio: 0.9,
                       ),
                       SizedBox(height: 18.h),
-                      ...controller.stringList('founder_paragraphs').map((paragraph) => Padding(
-                          padding: EdgeInsets.only(bottom: 14.h),
-                          child: Text(
-                            paragraph,
-                            style: _bodyStyle(),
+                      ...controller
+                          .stringList('founder_paragraphs')
+                          .map(
+                            (paragraph) => Padding(
+                              padding: EdgeInsets.only(bottom: 14.h),
+                              child: Text(paragraph, style: _bodyStyle()),
+                            ),
                           ),
-                        ),
-                      ),
                       SizedBox(height: 6.h),
                       _buildImage(
                         controller.text('team_image'),
@@ -201,10 +190,7 @@ class Aboutusview extends GetView<Aboutuscontroller> {
                               ),
                             ],
                           ),
-                          style: TextStyle(
-                            height: 1.85,
-                            fontSize: 13.sp,
-                          ),
+                          style: TextStyle(height: 1.85, fontSize: 13.sp),
                         ),
                       ),
                     ],
@@ -218,53 +204,59 @@ class Aboutusview extends GetView<Aboutuscontroller> {
                       Wrap(
                         spacing: 8.w,
                         runSpacing: 8.h,
-                        children: controller.stringList('quality_tags').map((tag) => _qualityTag(tag)).toList(),
+                        children: controller
+                            .stringList('quality_tags')
+                            .map((tag) => _qualityTag(tag))
+                            .toList(),
                       ),
                       SizedBox(height: 24.h),
-                      ...controller.objectList('quality_features').map((feature) => Padding(
-                          padding: EdgeInsets.only(bottom: 28.h),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: <Widget>[
-                              _buildImage(
-                                feature['image']?.toString() ?? '',
-                                aspectRatio: 0.95,
+                      ...controller
+                          .objectList('quality_features')
+                          .map(
+                            (feature) => Padding(
+                              padding: EdgeInsets.only(bottom: 28.h),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: <Widget>[
+                                  _buildImage(
+                                    feature['image']?.toString() ?? '',
+                                    aspectRatio: 0.95,
+                                  ),
+                                  SizedBox(height: 15.h),
+                                  Text(
+                                    feature['number']?.toString() ?? '',
+                                    style: TextStyle(
+                                      fontSize: 14.sp,
+                                      fontFamily: 'Urbanist',
+                                      color: Colorstheam.dimgrey,
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                  SizedBox(height: 7.h),
+                                  Text(
+                                    feature['title']?.toString() ?? '',
+                                    style: TextStyle(
+                                      height: 1.3,
+                                      fontSize: 18.sp,
+                                      fontFamily: 'Urbanist',
+                                      fontWeight: FontWeight.w800,
+                                      color: Colorstheam.nobelblack,
+                                    ),
+                                  ),
+                                  SizedBox(height: 9.h),
+                                  Text(
+                                    feature['description']?.toString() ?? '',
+                                    style: _bodyStyle(),
+                                  ),
+                                  SizedBox(height: 18.h),
+                                  Container(
+                                    height: 1.h,
+                                    color: Colorstheam.clusterwhite,
+                                  ),
+                                ],
                               ),
-                              SizedBox(height: 15.h),
-                              Text(
-                                feature['number']?.toString() ?? '',
-                                style: TextStyle(
-                                  fontSize: 14.sp,
-                                  fontFamily: 'Urbanist',
-                                  color: Colorstheam.dimgrey,
-                                  fontWeight: FontWeight.w800,
-                                ),
-                              ),
-                              SizedBox(height: 7.h),
-                              Text(
-                                feature['title']?.toString() ?? '',
-                                style: TextStyle(
-                                  height: 1.3,
-                                  fontSize: 18.sp,
-                                  fontFamily: 'Urbanist',
-                                  fontWeight: FontWeight.w800,
-                                  color: Colorstheam.nobelblack,
-                                ),
-                              ),
-                              SizedBox(height: 9.h),
-                              Text(
-                                feature['description']?.toString() ?? '',
-                                style: _bodyStyle(),
-                              ),
-                              SizedBox(height: 18.h),
-                              Container(
-                                height: 1.h,
-                                color: Colorstheam.clusterwhite,
-                              ),
-                            ],
+                            ),
                           ),
-                        ),
-                      ),
                     ],
                   ),
                   SizedBox(height: 38.h),
@@ -319,10 +311,7 @@ class Aboutusview extends GetView<Aboutuscontroller> {
                     ),
                   ),
                   SizedBox(height: 24.h),
-                  _buildImage(
-                    controller.text('class_image'),
-                    aspectRatio: 0.9,
-                  ),
+                  _buildImage(controller.text('class_image'), aspectRatio: 0.9),
                   SizedBox(height: 38.h),
                   _buildChallengeSection(),
                 ],
@@ -333,14 +322,13 @@ class Aboutusview extends GetView<Aboutuscontroller> {
       ),
     );
   }
+
   Widget _buildChallengeSection() {
     final priorities = controller.stringList('challenge_priorities');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        _eyebrow(
-          controller.text('challenge_eyebrow'),
-        ),
+        _eyebrow(controller.text('challenge_eyebrow')),
         SizedBox(height: 12.h),
         Text(
           controller.text('challenge_title'),
@@ -354,11 +342,9 @@ class Aboutusview extends GetView<Aboutuscontroller> {
         SizedBox(height: 22.h),
         Container(
           width: double.infinity,
-          padding: EdgeInsets.symmetric(horizontal: 17.w, vertical: 6.h,),
+          padding: EdgeInsets.symmetric(horizontal: 17.w, vertical: 6.h),
           decoration: BoxDecoration(
-            border: Border.all(
-              color: Colorstheam.clusterwhite,
-            ),
+            border: Border.all(color: Colorstheam.clusterwhite),
             borderRadius: BorderRadius.circular(4.r),
           ),
           child: Column(
@@ -395,6 +381,7 @@ class Aboutusview extends GetView<Aboutuscontroller> {
       ],
     );
   }
+
   Widget _buildTextSection({
     required String eyebrow,
     required String title,
@@ -403,10 +390,7 @@ class Aboutusview extends GetView<Aboutuscontroller> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        if (eyebrow.isNotEmpty) ...[
-          _eyebrow(eyebrow),
-          SizedBox(height: 12.h),
-        ],
+        if (eyebrow.isNotEmpty) ...[_eyebrow(eyebrow), SizedBox(height: 12.h)],
         Text(
           title,
           style: TextStyle(
@@ -419,7 +403,7 @@ class Aboutusview extends GetView<Aboutuscontroller> {
         ),
         SizedBox(height: 15.h),
         ...paragraphs.map(
-              (paragraph) => Padding(
+          (paragraph) => Padding(
             padding: EdgeInsets.only(bottom: 13.h),
             child: Text(
               paragraph,
@@ -437,12 +421,10 @@ class Aboutusview extends GetView<Aboutuscontroller> {
       ],
     );
   }
+
   Widget _qualityTag(String title) {
     return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: 12.w,
-        vertical: 9.h,
-      ),
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 9.h),
       decoration: BoxDecoration(
         border: Border.all(color: Colorstheam.clusterwhite),
         borderRadius: BorderRadius.circular(3.r),
@@ -458,7 +440,8 @@ class Aboutusview extends GetView<Aboutuscontroller> {
       ),
     );
   }
-  Widget _buildImage(String url, {required double aspectRatio,}) {
+
+  Widget _buildImage(String url, {required double aspectRatio}) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(4.r),
       child: AspectRatio(
@@ -497,14 +480,11 @@ class Aboutusview extends GetView<Aboutuscontroller> {
       ),
     );
   }
+
   Widget _eyebrow(String title) {
     return Row(
       children: <Widget>[
-        Container(
-          width: 22.w,
-          height: 1.5.h,
-          color: Colorstheam.nobelblack,
-        ),
+        Container(width: 22.w, height: 1.5.h, color: Colorstheam.nobelblack),
         SizedBox(width: 9.w),
         Expanded(
           child: Text(
@@ -521,6 +501,7 @@ class Aboutusview extends GetView<Aboutuscontroller> {
       ],
     );
   }
+
   TextStyle _bodyStyle() {
     return TextStyle(
       fontFamily: 'DMSans',
@@ -530,6 +511,7 @@ class Aboutusview extends GetView<Aboutuscontroller> {
       color: Colorstheam.dimgrey,
     );
   }
+
   Widget _backButton() {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -551,10 +533,7 @@ class Aboutusview extends GetView<Aboutuscontroller> {
             'asset/svg/arrowleft.svg',
             width: 12.w,
             height: 12.w,
-            colorFilter: ColorFilter.mode(
-              Colorstheam.white,
-              BlendMode.srcIn,
-            ),
+            colorFilter: ColorFilter.mode(Colorstheam.white, BlendMode.srcIn),
           ),
         ),
       ),

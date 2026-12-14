@@ -35,10 +35,7 @@ class Viewcart extends GetView<Viewcartcontroller> {
           toolbarHeight: 58.h,
           bottom: PreferredSize(
             preferredSize: Size.fromHeight(1.h),
-            child: Container(
-              height: 1.h,
-              color: Colorstheam.clusterwhite,
-            ),
+            child: Container(height: 1.h, color: Colorstheam.clusterwhite),
           ),
           title: Padding(
             padding: EdgeInsets.only(left: 16.w),
@@ -93,6 +90,7 @@ class Viewcart extends GetView<Viewcartcontroller> {
       ),
     );
   }
+
   Widget _buildEmptyCartView(BuildContext context) {
     return SingleChildScrollView(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
@@ -119,7 +117,7 @@ class Viewcart extends GetView<Viewcartcontroller> {
           ),
           SizedBox(height: 16.h),
           AnimatedButton(
-            onTap: (){
+            onTap: () {
               HapticFeedback.lightImpact();
               final bottomNav = Get.find<Bottomnavigationcontroller>();
               bottomNav.selectedIndex.value = 1;
@@ -147,10 +145,9 @@ class Viewcart extends GetView<Viewcartcontroller> {
           Obx(() {
             final cartController = controller.cartController;
             final products = cartController.recommendedProducts;
-            if (cartController.isLoadingRecommendations.value && products.isEmpty) {
-              return const Center(
-                child: CircularProgressIndicator(),
-              );
+            if (cartController.isLoadingRecommendations.value &&
+                products.isEmpty) {
+              return const Center(child: CircularProgressIndicator());
             }
             if (products.isEmpty) {
               return const SizedBox.shrink();
@@ -179,7 +176,8 @@ class Viewcart extends GetView<Viewcartcontroller> {
       ),
     );
   }
-  Widget _buildCartList(List cartItems,BuildContext context) {
+
+  Widget _buildCartList(List cartItems, BuildContext context) {
     Size screensize = MediaQuery.of(context).size;
     return SingleChildScrollView(
       child: Column(
@@ -194,13 +192,16 @@ class Viewcart extends GetView<Viewcartcontroller> {
             itemCount: cartItems.length,
             separatorBuilder: (_, _) => SizedBox(height: 16.h),
             itemBuilder: (context, index) {
-              return _buildCartItemCard(cartItems[index], index,context);
+              return _buildCartItemCard(cartItems[index], index, context);
             },
           ),
           SizedBox(height: 16.h),
           AnimatedButton(
             child: Padding(
-              padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+              padding: EdgeInsets.only(
+                left: screensize.width * 0.04,
+                right: screensize.width * 0.04,
+              ),
               child: Container(
                 height: 40.h,
                 color: Colorstheam.nobelblack,
@@ -221,17 +222,20 @@ class Viewcart extends GetView<Viewcartcontroller> {
           ),
           SizedBox(height: 16.h),
           Padding(
-            padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
-            child: Divider(
-              color: Colorstheam.clusterwhite,
-              height: 1,
+            padding: EdgeInsets.only(
+              left: screensize.width * 0.04,
+              right: screensize.width * 0.04,
             ),
+            child: Divider(color: Colorstheam.clusterwhite, height: 1),
           ),
           SizedBox(height: 12.h),
           Align(
             alignment: Alignment.topLeft,
             child: Padding(
-              padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+              padding: EdgeInsets.only(
+                left: screensize.width * 0.04,
+                right: screensize.width * 0.04,
+              ),
               child: Text(
                 "Pair Well With",
                 style: TextStyle(
@@ -246,11 +250,11 @@ class Viewcart extends GetView<Viewcartcontroller> {
           SizedBox(height: 12.h),
           _buildHorizontalProductList(context),
           Padding(
-            padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
-            child: Divider(
-              height: 1,
-              color: Colorstheam.clusterwhite,
+            padding: EdgeInsets.only(
+              left: screensize.width * 0.04,
+              right: screensize.width * 0.04,
             ),
+            child: Divider(height: 1, color: Colorstheam.clusterwhite),
           ),
           SizedBox(height: 16.h),
           _buildOrderNoteSection(context),
@@ -269,12 +273,11 @@ class Viewcart extends GetView<Viewcartcontroller> {
       ),
     );
   }
+
   Widget _buildOrderNoteSection(BuildContext context) {
     Size screensize = MediaQuery.of(context).size;
     return Padding(
-      padding: EdgeInsets.symmetric(
-        horizontal: screensize.width * 0.04,
-      ),
+      padding: EdgeInsets.symmetric(horizontal: screensize.width * 0.04),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -340,10 +343,7 @@ class Viewcart extends GetView<Viewcartcontroller> {
               ),
               errorBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.zero,
-                borderSide: BorderSide(
-                  color: Colorstheam.errorColor,
-                  width: 1,
-                ),
+                borderSide: BorderSide(color: Colorstheam.errorColor, width: 1),
               ),
               focusedErrorBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.zero,
@@ -358,6 +358,7 @@ class Viewcart extends GetView<Viewcartcontroller> {
       ),
     );
   }
+
   Widget _buildDiscountCouponSection(BuildContext context) {
     Size screensize = MediaQuery.of(context).size;
     return Padding(
@@ -449,39 +450,42 @@ class Viewcart extends GetView<Viewcartcontroller> {
               ),
               SizedBox(width: 10.w),
               AnimatedButton(
-                onTap: controller.isApplyingPromoCode.value ? null : controller.applyPromoCode,
-                child: controller.isApplyingPromoCode.value ? Container(
-                  height: 46.h,
-                  width: 105.w,
-                  color: Colorstheam.grey,
-                  alignment: Alignment.center,
-                  child: Text(
-                    "Processing...",
-                    style: TextStyle(
-                      fontSize: 13.sp,
-                      letterSpacing: 0.8,
-                      fontFamily: "DMSans",
-                      fontWeight: FontWeight.w700,
-                      color: Colorstheam.clusterwhite,
-                    ),
-                  ),
-                ):
-                Container(
-                  height: 46.h,
-                  width: 105.w,
-                  color: Colorstheam.nobelblack,
-                  alignment: Alignment.center,
-                  child: Text(
-                    "APPLY",
-                    style: TextStyle(
-                      fontSize: 13.sp,
-                      letterSpacing: 0.8,
-                      fontFamily: "DMSans",
-                      fontWeight: FontWeight.w700,
-                      color: Colorstheam.clusterwhite,
-                    ),
-                  ),
-                ),
+                onTap: controller.isApplyingPromoCode.value
+                    ? null
+                    : controller.applyPromoCode,
+                child: controller.isApplyingPromoCode.value
+                    ? Container(
+                        height: 46.h,
+                        width: 105.w,
+                        color: Colorstheam.grey,
+                        alignment: Alignment.center,
+                        child: Text(
+                          "Processing...",
+                          style: TextStyle(
+                            fontSize: 13.sp,
+                            letterSpacing: 0.8,
+                            fontFamily: "DMSans",
+                            fontWeight: FontWeight.w700,
+                            color: Colorstheam.clusterwhite,
+                          ),
+                        ),
+                      )
+                    : Container(
+                        height: 46.h,
+                        width: 105.w,
+                        color: Colorstheam.nobelblack,
+                        alignment: Alignment.center,
+                        child: Text(
+                          "APPLY",
+                          style: TextStyle(
+                            fontSize: 13.sp,
+                            letterSpacing: 0.8,
+                            fontFamily: "DMSans",
+                            fontWeight: FontWeight.w700,
+                            color: Colorstheam.clusterwhite,
+                          ),
+                        ),
+                      ),
               ),
             ],
           ),
@@ -491,10 +495,7 @@ class Viewcart extends GetView<Viewcartcontroller> {
             }
             return Container(
               margin: EdgeInsets.only(top: 10.h),
-              padding: EdgeInsets.symmetric(
-                horizontal: 13.w,
-                vertical: 10.h,
-              ),
+              padding: EdgeInsets.symmetric(horizontal: 13.w, vertical: 10.h),
               color: Colorstheam.nobelblack,
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -518,7 +519,9 @@ class Viewcart extends GetView<Viewcartcontroller> {
                   ),
                   SizedBox(width: 14.w),
                   GestureDetector(
-                    onTap: controller.cartController.isApplyingPromoCode.value ? null : controller.removePromoCode,
+                    onTap: controller.cartController.isApplyingPromoCode.value
+                        ? null
+                        : controller.removePromoCode,
                     child: SvgPicture.asset(
                       "asset/svg/close1.svg",
                       height: 13.h,
@@ -534,6 +537,7 @@ class Viewcart extends GetView<Viewcartcontroller> {
       ),
     );
   }
+
   Widget _buildDeliveryAddressSection(BuildContext context) {
     final Size screensize = MediaQuery.of(context).size;
     return Padding(
@@ -543,10 +547,7 @@ class Viewcart extends GetView<Viewcartcontroller> {
         padding: EdgeInsets.all(16.w),
         decoration: BoxDecoration(
           color: Colorstheam.white,
-          border: Border.all(
-            color: Colorstheam.clusterwhite,
-            width: 1,
-          ),
+          border: Border.all(color: Colorstheam.clusterwhite, width: 1),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -609,9 +610,7 @@ class Viewcart extends GetView<Viewcartcontroller> {
                       vertical: 6.h,
                     ),
                     decoration: BoxDecoration(
-                      border: Border.all(
-                        color: Colorstheam.nobelblack,
-                      ),
+                      border: Border.all(color: Colorstheam.nobelblack),
                     ),
                     child: Text(
                       "EDIT",
@@ -630,8 +629,8 @@ class Viewcart extends GetView<Viewcartcontroller> {
             SizedBox(height: 9.h),
             Text(
               "Home Name, Street Name, Area,\n"
-                  "City, State, Country - Zip Code.\n"
-                  "+1 12345 67890",
+              "City, State, Country - Zip Code.\n"
+              "+1 12345 67890",
               style: TextStyle(
                 height: 1.6,
                 fontSize: 12.sp,
@@ -641,10 +640,7 @@ class Viewcart extends GetView<Viewcartcontroller> {
               ),
             ),
             SizedBox(height: 14.h),
-            Divider(
-              height: 1,
-              color: Colorstheam.clusterwhite,
-            ),
+            Divider(height: 1, color: Colorstheam.clusterwhite),
             SizedBox(height: 12.h),
             Obx(() {
               final selected = controller.isAddressSelected.value;
@@ -661,17 +657,21 @@ class Viewcart extends GetView<Viewcartcontroller> {
                       height: 18.w,
                       decoration: BoxDecoration(
                         border: Border.all(
-                          color: selected ? Colorstheam.nobelblack : Colorstheam.grey,
+                          color: selected
+                              ? Colorstheam.nobelblack
+                              : Colorstheam.grey,
                           width: 1.3,
                         ),
                       ),
-                      child: selected ? Center(
-                        child: Icon(
-                          Icons.check,
-                          size: 13.sp,
-                          color: Colorstheam.nobelblack,
-                        ),
-                      ) : null,
+                      child: selected
+                          ? Center(
+                              child: Icon(
+                                Icons.check,
+                                size: 13.sp,
+                                color: Colorstheam.nobelblack,
+                              ),
+                            )
+                          : null,
                     ),
                     SizedBox(width: 9.w),
                     Expanded(
@@ -717,11 +717,15 @@ class Viewcart extends GetView<Viewcartcontroller> {
       ),
     );
   }
-  Widget _buildCartItemCard(Map item, int index, BuildContext context,) {
-    final price = double.tryParse(item["price"]?.toString() ?? "0",) ?? 0.0;
+
+  Widget _buildCartItemCard(Map item, int index, BuildContext context) {
+    final price = double.tryParse(item["price"]?.toString() ?? "0") ?? 0.0;
     final currencyCode = item["currencyCode"]?.toString() ?? "USD";
-    final imageUrl = (item["image"] ?? item["featuredImage"]?["url"] ?? "").toString().trim();
-    final isValidImage = imageUrl.startsWith("https://") || imageUrl.startsWith("http://");
+    final imageUrl = (item["image"] ?? item["featuredImage"]?["url"] ?? "")
+        .toString()
+        .trim();
+    final isValidImage =
+        imageUrl.startsWith("https://") || imageUrl.startsWith("http://");
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       child: Row(
@@ -731,12 +735,15 @@ class Viewcart extends GetView<Viewcartcontroller> {
             children: <Widget>[
               ClipRRect(
                 borderRadius: BorderRadius.zero,
-                child: isValidImage ? Image.network(
-                  imageUrl,
-                  width: 112.w,
-                  height: 126.h,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, _, _) => _buildImagePlaceholder()): _buildImagePlaceholder(),
+                child: isValidImage
+                    ? Image.network(
+                        imageUrl,
+                        width: 112.w,
+                        height: 126.h,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, _, _) => _buildImagePlaceholder(),
+                      )
+                    : _buildImagePlaceholder(),
               ),
               Positioned(
                 top: 6.h,
@@ -765,7 +772,9 @@ class Viewcart extends GetView<Viewcartcontroller> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Text(
-                  item["name"]?.toString() ?? item["title"]?.toString() ?? "Product Name",
+                  item["name"]?.toString() ??
+                      item["title"]?.toString() ??
+                      "Product Name",
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -788,11 +797,17 @@ class Viewcart extends GetView<Viewcartcontroller> {
                 ),
                 SizedBox(height: 14.h),
                 Obx(() {
-                  final currentItem = controller.cartController.cartItems[index];
-                  final quantity = int.tryParse(currentItem["quantity"]?.toString() ?? "1",) ?? 1;
+                  final currentItem =
+                      controller.cartController.cartItems[index];
+                  final quantity =
+                      int.tryParse(
+                        currentItem["quantity"]?.toString() ?? "1",
+                      ) ??
+                      1;
                   final lineId = currentItem["lineId"]?.toString() ?? '';
                   final isUpdating = controller.cartController.isUpdating.value;
-                  final isThisItemAnimating = controller.animatingLineId.value == lineId;
+                  final isThisItemAnimating =
+                      controller.animatingLineId.value == lineId;
                   return AnimatedScale(
                     scale: isThisItemAnimating ? 0.94 : 1.0,
                     duration: const Duration(milliseconds: 150),
@@ -863,6 +878,7 @@ class Viewcart extends GetView<Viewcartcontroller> {
       ),
     );
   }
+
   Widget _buildQuantityAction({
     required String icon,
     required bool enabled,
@@ -874,28 +890,21 @@ class Viewcart extends GetView<Viewcartcontroller> {
         onTap: enabled ? onTap : null,
         splashColor: Colorstheam.clusterwhite,
         highlightColor: Colorstheam.clusterwhite,
-        child: SizedBox.expand(
-          child: Center(
-            child: SvgPicture.asset(
-              icon
-            )
-          ),
-        ),
+        child: SizedBox.expand(child: Center(child: SvgPicture.asset(icon))),
       ),
     );
   }
+
   Widget _buildImagePlaceholder() {
     return Container(
       width: 120.w,
       height: 120.h,
       color: Colorstheam.lightgrey,
       alignment: Alignment.center,
-      child: Icon(
-        Icons.image_outlined,
-        color: Colorstheam.grey,
-      ),
+      child: Icon(Icons.image_outlined, color: Colorstheam.grey),
     );
   }
+
   Widget _buildHorizontalProductList(BuildContext context) {
     final screensize = MediaQuery.of(context).size;
     final cartController = controller.cartController;
@@ -904,9 +913,7 @@ class Viewcart extends GetView<Viewcartcontroller> {
       if (cartController.isLoadingRecommendations.value) {
         return SizedBox(
           height: 250.h,
-          child: const Center(
-            child: CircularProgressIndicator(),
-          ),
+          child: const Center(child: CircularProgressIndicator()),
         );
       }
       if (products.isEmpty) {
@@ -923,7 +930,8 @@ class Viewcart extends GetView<Viewcartcontroller> {
             final item = products[index];
             final name = (item['name'] ?? item['title'] ?? '').toString();
             final image = (item['image'] ?? '').toString();
-            final price = double.tryParse((item['price'] ?? '0').toString(),) ?? 0.0;
+            final price =
+                double.tryParse((item['price'] ?? '0').toString()) ?? 0.0;
             return SizedBox(
               width: 170.w,
               child: Column(
@@ -935,25 +943,27 @@ class Viewcart extends GetView<Viewcartcontroller> {
                         height: 155.h,
                         width: 170.w,
                         color: Colorstheam.lightgrey,
-                        child: image.isNotEmpty ? Image.network(
-                          image,
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, _, _) {
-                            return Center(
-                              child: Icon(
-                                Icons.image_outlined,
-                                size: 32.sp,
-                                color: Colorstheam.grey,
+                        child: image.isNotEmpty
+                            ? Image.network(
+                                image,
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, _, _) {
+                                  return Center(
+                                    child: Icon(
+                                      Icons.image_outlined,
+                                      size: 32.sp,
+                                      color: Colorstheam.grey,
+                                    ),
+                                  );
+                                },
+                              )
+                            : Center(
+                                child: Icon(
+                                  Icons.image_outlined,
+                                  size: 32.sp,
+                                  color: Colorstheam.grey,
+                                ),
                               ),
-                            );
-                          },
-                        ) : Center(
-                          child: Icon(
-                            Icons.image_outlined,
-                            size: 32.sp,
-                            color: Colorstheam.grey,
-                          ),
-                        ),
                       ),
                       Positioned(
                         top: 9.h,
@@ -1011,7 +1021,9 @@ class Viewcart extends GetView<Viewcartcontroller> {
                         child: Container(
                           height: 30.h,
                           padding: EdgeInsets.symmetric(horizontal: 13.w),
-                          decoration: BoxDecoration(color: Colorstheam.nobelblack),
+                          decoration: BoxDecoration(
+                            color: Colorstheam.nobelblack,
+                          ),
                           alignment: Alignment.center,
                           child: Text(
                             "ADD",
@@ -1035,6 +1047,7 @@ class Viewcart extends GetView<Viewcartcontroller> {
       );
     });
   }
+
   Widget _buildHorizontalProductList1(BuildContext context) {
     final cartController = controller.cartController;
     return Obx(() {
@@ -1050,10 +1063,23 @@ class Viewcart extends GetView<Viewcartcontroller> {
           separatorBuilder: (_, _) => SizedBox(width: 12.w),
           itemBuilder: (context, index) {
             final product = products[index];
-            final name = product['name']?.toString() ?? product['title']?.toString() ?? 'Product';
-            final imageUrl = product['image']?.toString().isNotEmpty == true ? product['image'].toString() : product['featuredImage']?['url']?.toString() ?? '';
-            final price = product['price']?.toString() ?? product['priceRange']?['minVariantPrice']?['amount']?.toString() ?? '0.00';
-            final currencyCode = product['currencyCode']?.toString() ?? product['priceRange']?['minVariantPrice']?['currencyCode']?.toString() ??'USD';
+            final name =
+                product['name']?.toString() ??
+                product['title']?.toString() ??
+                'Product';
+            final imageUrl = product['image']?.toString().isNotEmpty == true
+                ? product['image'].toString()
+                : product['featuredImage']?['url']?.toString() ?? '';
+            final price =
+                product['price']?.toString() ??
+                product['priceRange']?['minVariantPrice']?['amount']
+                    ?.toString() ??
+                '0.00';
+            final currencyCode =
+                product['currencyCode']?.toString() ??
+                product['priceRange']?['minVariantPrice']?['currencyCode']
+                    ?.toString() ??
+                'USD';
             return SizedBox(
               width: 176.w,
               child: Column(
@@ -1065,16 +1091,14 @@ class Viewcart extends GetView<Viewcartcontroller> {
                         height: 176.h,
                         width: 176.w,
                         color: Colorstheam.clusterwhite,
-                        child: imageUrl.isNotEmpty ? Image.network(
-                          imageUrl,
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, _, _) =>
-                          const Center(
-                            child: Icon(Icons.image),
-                          ),
-                        ) : const Center(
-                          child: Icon(Icons.image),
-                        ),
+                        child: imageUrl.isNotEmpty
+                            ? Image.network(
+                                imageUrl,
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, _, _) =>
+                                    const Center(child: Icon(Icons.image)),
+                              )
+                            : const Center(child: Icon(Icons.image)),
                       ),
                       Positioned(
                         top: 6.w,
@@ -1147,6 +1171,7 @@ class Viewcart extends GetView<Viewcartcontroller> {
       );
     });
   }
+
   Widget _buildPriceDetailsSection(BuildContext context) {
     final cartController = controller.cartController;
     const double freeShippingThreshold = 500.00;
@@ -1154,8 +1179,14 @@ class Viewcart extends GetView<Viewcartcontroller> {
       final double subtotal = cartController.subtotal;
       final double total = cartController.total;
       final int quantity = cartController.totalQuantity;
-      final double remaining = (freeShippingThreshold - subtotal).clamp(0.0, freeShippingThreshold);
-      final double progress = (subtotal / freeShippingThreshold).clamp(0.0, 1.0);
+      final double remaining = (freeShippingThreshold - subtotal).clamp(
+        0.0,
+        freeShippingThreshold,
+      );
+      final double progress = (subtotal / freeShippingThreshold).clamp(
+        0.0,
+        1.0,
+      );
       final bool freeShippingUnlocked = subtotal >= freeShippingThreshold;
       double shippingCharges = 0.0;
       bool hasShippingOption = false;
@@ -1164,7 +1195,9 @@ class Viewcart extends GetView<Viewcartcontroller> {
         if (selectedOption != null) {
           final estimatedCost = selectedOption['estimatedCost'] as Map?;
           if (estimatedCost != null) {
-            shippingCharges += double.tryParse(estimatedCost['amount']?.toString() ?? '0',) ?? 0.0;
+            shippingCharges +=
+                double.tryParse(estimatedCost['amount']?.toString() ?? '0') ??
+                0.0;
             hasShippingOption = true;
           }
         }
@@ -1177,9 +1210,7 @@ class Viewcart extends GetView<Viewcartcontroller> {
             Container(
               width: double.infinity,
               padding: EdgeInsets.all(16.w),
-              decoration: BoxDecoration(
-                color: Colorstheam.clusterwhite,
-              ),
+              decoration: BoxDecoration(color: Colorstheam.clusterwhite),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
@@ -1193,7 +1224,9 @@ class Viewcart extends GetView<Viewcartcontroller> {
                       SizedBox(width: 9.w),
                       Expanded(
                         child: Text(
-                          freeShippingUnlocked ? "You've unlocked free shipping!" : "Spend \$${remaining.toStringAsFixed(2)} more to reach free shipping!",
+                          freeShippingUnlocked
+                              ? "You've unlocked free shipping!"
+                              : "Spend \$${remaining.toStringAsFixed(2)} more to reach free shipping!",
                           style: TextStyle(
                             fontSize: 13.sp,
                             fontFamily: "DMSans",
@@ -1214,9 +1247,7 @@ class Viewcart extends GetView<Viewcartcontroller> {
                       alignment: Alignment.centerLeft,
                       child: FractionallySizedBox(
                         widthFactor: progress,
-                        child: Container(
-                          color: Colorstheam.nobelblack,
-                        ),
+                        child: Container(color: Colorstheam.nobelblack),
                       ),
                     ),
                   ),
@@ -1269,7 +1300,11 @@ class Viewcart extends GetView<Viewcartcontroller> {
                   ),
                 ),
                 Text(
-                  !hasShippingOption ? "Calculated after address" : shippingCharges == 0 ? "FREE" : "\$${shippingCharges.toStringAsFixed(2)}",
+                  !hasShippingOption
+                      ? "Calculated after address"
+                      : shippingCharges == 0
+                      ? "FREE"
+                      : "\$${shippingCharges.toStringAsFixed(2)}",
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontFamily: "DMSans",
@@ -1280,10 +1315,7 @@ class Viewcart extends GetView<Viewcartcontroller> {
               ],
             ),
             SizedBox(height: 16.h),
-            Divider(
-              height: 1,
-              color: Colorstheam.clusterwhite,
-            ),
+            Divider(height: 1, color: Colorstheam.clusterwhite),
             SizedBox(height: 14.h),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1324,6 +1356,7 @@ class Viewcart extends GetView<Viewcartcontroller> {
       );
     });
   }
+
   Widget _buildCheckoutPlusSection() {
     final cartController = controller.cartController;
     return Obx(() {
@@ -1336,7 +1369,8 @@ class Viewcart extends GetView<Viewcartcontroller> {
           break;
         }
       }
-      final price = double.tryParse(checkoutItem?['price']?.toString() ?? '',) ?? 2.98;
+      final price =
+          double.tryParse(checkoutItem?['price']?.toString() ?? '') ?? 2.98;
       final currencyCode = checkoutItem?['currencyCode']?.toString() ?? 'USD';
       return Container(
         width: double.infinity,
@@ -1344,10 +1378,7 @@ class Viewcart extends GetView<Viewcartcontroller> {
         padding: EdgeInsets.all(16.w),
         decoration: BoxDecoration(
           color: Colorstheam.white,
-          border: Border.all(
-            color: Colorstheam.clusterwhite,
-            width: 1,
-          ),
+          border: Border.all(color: Colorstheam.clusterwhite, width: 1),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1409,8 +1440,8 @@ class Viewcart extends GetView<Viewcartcontroller> {
                           ),
                           content: Text(
                             "Unlock free returns with Checkout+. "
-                                "Add Checkout+ to your order to enjoy "
-                                "this benefit.",
+                            "Add Checkout+ to your order to enjoy "
+                            "this benefit.",
                             style: TextStyle(
                               height: 1.5,
                               fontSize: 13.sp,
@@ -1448,38 +1479,44 @@ class Viewcart extends GetView<Viewcartcontroller> {
                 ),
                 SizedBox(width: 12.w),
                 GestureDetector(
-                  onTap: isUpdating ? null : () async {
-                    HapticFeedback.lightImpact();
-                    if (isAdded) {
-                      await cartController.removeCheckoutPlus();
-                    } else {
-                      await cartController.addCheckoutPlus();
-                    }
-                  },
+                  onTap: isUpdating
+                      ? null
+                      : () async {
+                          HapticFeedback.lightImpact();
+                          if (isAdded) {
+                            await cartController.removeCheckoutPlus();
+                          } else {
+                            await cartController.addCheckoutPlus();
+                          }
+                        },
                   child: Container(
                     width: 94.w,
                     height: 38.h,
                     alignment: Alignment.center,
-                    color: isUpdating ? Colorstheam.grey : Colorstheam.nobelblack,
-                    child: isUpdating ? SizedBox(
-                      width: 16.w,
-                      height: 16.w,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        valueColor: AlwaysStoppedAnimation<Color>(
-                          Colorstheam.white,
-                        ),
-                      ),
-                    ) : Text(
-                      isAdded ? "REMOVE" : "ADD",
-                      style: TextStyle(
-                        fontSize: 12.sp,
-                        letterSpacing: 0.7,
-                        fontFamily: "DMSans",
-                        color: Colorstheam.white,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
+                    color: isUpdating
+                        ? Colorstheam.grey
+                        : Colorstheam.nobelblack,
+                    child: isUpdating
+                        ? SizedBox(
+                            width: 16.w,
+                            height: 16.w,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              valueColor: AlwaysStoppedAnimation<Color>(
+                                Colorstheam.white,
+                              ),
+                            ),
+                          )
+                        : Text(
+                            isAdded ? "REMOVE" : "ADD",
+                            style: TextStyle(
+                              fontSize: 12.sp,
+                              letterSpacing: 0.7,
+                              fontFamily: "DMSans",
+                              color: Colorstheam.white,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
                   ),
                 ),
               ],
@@ -1489,23 +1526,18 @@ class Viewcart extends GetView<Viewcartcontroller> {
       );
     });
   }
+
   Widget _buildBottomCheckoutBar() {
     final cartController = controller.cartController;
     return Obx(() {
       final total = cartController.total;
       return Container(
         width: double.infinity,
-        padding: EdgeInsets.symmetric(
-          horizontal: 18.w,
-          vertical: 12.h,
-        ),
+        padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 12.h),
         decoration: BoxDecoration(
           color: Colorstheam.white,
           border: Border(
-            top: BorderSide(
-              color: Colorstheam.clusterwhite,
-              width: 1,
-            ),
+            top: BorderSide(color: Colorstheam.clusterwhite, width: 1),
           ),
         ),
         child: Row(
@@ -1549,15 +1581,20 @@ class Viewcart extends GetView<Viewcartcontroller> {
                     if (cartController.cartItems.isEmpty) return;
                     controller.isCheckoutLoading.value = true;
                     try {
-                      final checkoutUrl = cartController.checkoutUrl.value.trim();
+                      final checkoutUrl = cartController.checkoutUrl.value
+                          .trim();
                       if (checkoutUrl.isEmpty) {
                         return;
                       }
                       final uri = Uri.tryParse(checkoutUrl);
-                      if (uri == null || !uri.hasScheme || !uri.hasAuthority || uri.scheme != "https") {
+                      if (uri == null ||
+                          !uri.hasScheme ||
+                          !uri.hasAuthority ||
+                          uri.scheme != "https") {
                         return;
                       }
-                      Get.to(() => CheckoutWebView(checkoutUrl: checkoutUrl),
+                      Get.to(
+                        () => CheckoutWebView(checkoutUrl: checkoutUrl),
                         transition: Transition.rightToLeft,
                         duration: const Duration(milliseconds: 300),
                       );
@@ -1574,57 +1611,57 @@ class Viewcart extends GetView<Viewcartcontroller> {
                       duration: const Duration(milliseconds: 250),
                       child: isLoading
                           ? Row(
-                        key: const ValueKey("loading"),
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        mainAxisSize: MainAxisSize.min,
-                        children: <Widget>[
-                          SizedBox(
-                            width: 15.w,
-                            height: 15.w,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              valueColor: AlwaysStoppedAnimation<Color>(
-                                Colorstheam.white,
-                              ),
-                            ),
-                          ),
-                          SizedBox(width: 7.w),
-                          Flexible(
-                            child: Text(
-                              "Preparing Checkout...",
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 13.sp,
-                                fontFamily: "Urbanist",
-                                color: Colorstheam.white,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ),
-                        ],
-                      )
+                              key: const ValueKey("loading"),
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              mainAxisSize: MainAxisSize.min,
+                              children: <Widget>[
+                                SizedBox(
+                                  width: 15.w,
+                                  height: 15.w,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    valueColor: AlwaysStoppedAnimation<Color>(
+                                      Colorstheam.white,
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(width: 7.w),
+                                Flexible(
+                                  child: Text(
+                                    "Preparing Checkout...",
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: 13.sp,
+                                      fontFamily: "Urbanist",
+                                      color: Colorstheam.white,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            )
                           : Row(
-                        key: const ValueKey("checkout"),
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: <Widget>[
-                          Text(
-                            "Proceed to Pay",
-                            style: TextStyle(
-                              fontSize: 14.sp,
-                              fontFamily: "Urbanist",
-                              color: Colorstheam.white,
-                              fontWeight: FontWeight.w700,
+                              key: const ValueKey("checkout"),
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: <Widget>[
+                                Text(
+                                  "Proceed to Pay",
+                                  style: TextStyle(
+                                    fontSize: 14.sp,
+                                    fontFamily: "Urbanist",
+                                    color: Colorstheam.white,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                SizedBox(width: 7.w),
+                                Icon(
+                                  Icons.arrow_forward,
+                                  size: 16.sp,
+                                  color: Colorstheam.white,
+                                ),
+                              ],
                             ),
-                          ),
-                          SizedBox(width: 7.w),
-                          Icon(
-                            Icons.arrow_forward,
-                            size: 16.sp,
-                            color: Colorstheam.white,
-                          ),
-                        ],
-                      ),
                     ),
                   ),
                 );
@@ -1635,6 +1672,7 @@ class Viewcart extends GetView<Viewcartcontroller> {
       );
     });
   }
+
   Widget _backButton() {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -1661,6 +1699,7 @@ class Viewcart extends GetView<Viewcartcontroller> {
       ),
     );
   }
+
   Widget _headerIcon({required String icon, VoidCallback? onTap}) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -1668,11 +1707,7 @@ class Viewcart extends GetView<Viewcartcontroller> {
       child: SizedBox(
         width: 22.w,
         height: 22.w,
-        child: SvgPicture.asset(
-          icon,
-          width: 22.w,
-          height: 22.h,
-        ),
+        child: SvgPicture.asset(icon, width: 22.w, height: 22.h),
       ),
     );
   }

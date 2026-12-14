@@ -16,7 +16,8 @@ class MaliaFlowLoader extends StatefulWidget {
   State<MaliaFlowLoader> createState() => _MaliaFlowLoaderState();
 }
 
-class _MaliaFlowLoaderState extends State<MaliaFlowLoader> with SingleTickerProviderStateMixin {
+class _MaliaFlowLoaderState extends State<MaliaFlowLoader>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
 
   @override
@@ -106,15 +107,13 @@ class _SilkStrandPainter extends CustomPainter {
         final t = step / 60;
         final x = 4 + t * (size.width - 8);
         final envelope = math.sin(t * math.pi);
-        final wave = math.sin(t * 2 * math.pi + phase + offset,);
+        final wave = math.sin(t * 2 * math.pi + phase + offset);
         final y = centerY + wave * envelope * (size.height * 0.32);
         path.lineTo(x, y);
       }
 
       final strandPaint = Paint()
-        ..color = i == 1
-            ? color
-            : secondaryColor.withValues(alpha: 0.55)
+        ..color = i == 1 ? color : secondaryColor.withValues(alpha: 0.55)
         ..style = PaintingStyle.stroke
         ..strokeWidth = i == 1 ? 2.2 : 1.2
         ..strokeCap = StrokeCap.round
@@ -125,7 +124,8 @@ class _SilkStrandPainter extends CustomPainter {
 
     final t = progress;
     final x = 4 + t * (size.width - 8);
-    final y = centerY +
+    final y =
+        centerY +
         math.sin(t * 2 * math.pi + phase) *
             math.sin(t * math.pi) *
             (size.height * 0.32);
@@ -136,11 +136,7 @@ class _SilkStrandPainter extends CustomPainter {
       Paint()..color = color.withValues(alpha: 0.22),
     );
 
-    canvas.drawCircle(
-      Offset(x, y),
-      1.5,
-      Paint()..color = color,
-    );
+    canvas.drawCircle(Offset(x, y), 1.5, Paint()..color = color);
   }
 
   @override

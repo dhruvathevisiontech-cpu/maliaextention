@@ -38,9 +38,7 @@ class Returnandrefundview extends GetView<Returnandrefundcontroller> {
             ),
           ),
           title: Padding(
-            padding: EdgeInsets.only(
-              left: screensize.width * 0.04,
-            ),
+            padding: EdgeInsets.only(left: screensize.width * 0.04),
             child: Row(
               children: <Widget>[
                 _backButton(),
@@ -48,12 +46,12 @@ class Returnandrefundview extends GetView<Returnandrefundcontroller> {
                 Text(
                   Apptext.returnpolicy,
                   style: TextStyle(
-                      fontSize: 22.sp,
-                      fontFamily: "Urbanist",
-                      fontWeight: FontWeight.bold,
-                      color: Colorstheam.nobelblack
+                    fontSize: 22.sp,
+                    fontFamily: "Urbanist",
+                    fontWeight: FontWeight.bold,
+                    color: Colorstheam.nobelblack,
                   ),
-                )
+                ),
               ],
             ),
           ),
@@ -83,7 +81,7 @@ class Returnandrefundview extends GetView<Returnandrefundcontroller> {
               SizedBox(height: 16.h),
               _paragraph(
                 'Please review our return and refund guidelines carefully before '
-                    'submitting a return or exchange request.',
+                'submitting a return or exchange request.',
               ),
               _returnRule(
                 '1',
@@ -121,9 +119,7 @@ class Returnandrefundview extends GetView<Returnandrefundcontroller> {
                 decoration: BoxDecoration(
                   color: Colorstheam.clusterwhite,
                   borderRadius: BorderRadius.circular(10.r),
-                  border: Border.all(
-                    color: Colorstheam.lightgrey,
-                  ),
+                  border: Border.all(color: Colorstheam.lightgrey),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -140,7 +136,7 @@ class Returnandrefundview extends GetView<Returnandrefundcontroller> {
                     SizedBox(height: 8.h),
                     _paragraph(
                       'Ready to get started? Use our online returns portal to '
-                          'submit your request.',
+                      'submit your request.',
                     ),
                     SizedBox(height: 4.h),
                     SizedBox(
@@ -160,7 +156,9 @@ class Returnandrefundview extends GetView<Returnandrefundcontroller> {
                           foregroundColor: Colorstheam.white,
                           elevation: 0,
                           padding: EdgeInsets.symmetric(vertical: 15.h),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(7.r)),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(7.r),
+                          ),
                         ),
                         child: Text(
                           'START A RETURN',
@@ -169,7 +167,7 @@ class Returnandrefundview extends GetView<Returnandrefundcontroller> {
                             letterSpacing: 0.8,
                             fontFamily: 'Urbanist',
                             fontWeight: FontWeight.w800,
-                            color: Colorstheam.clusterwhite
+                            color: Colorstheam.clusterwhite,
                           ),
                         ),
                       ),
@@ -198,6 +196,7 @@ class Returnandrefundview extends GetView<Returnandrefundcontroller> {
       ),
     );
   }
+
   Widget _backButton() {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -224,11 +223,8 @@ class Returnandrefundview extends GetView<Returnandrefundcontroller> {
       ),
     );
   }
-  Widget _returnRule(
-      String number,
-      String title,
-      String description,
-      ) {
+
+  Widget _returnRule(String number, String title, String description) {
     return Padding(
       padding: EdgeInsets.only(bottom: 18.h),
       child: Row(
@@ -284,6 +280,7 @@ class Returnandrefundview extends GetView<Returnandrefundcontroller> {
       ),
     );
   }
+
   Widget _paragraph(String text) {
     return Padding(
       padding: EdgeInsets.only(bottom: 12.h),
@@ -304,10 +301,7 @@ class Returnandrefundview extends GetView<Returnandrefundcontroller> {
 
 class LineHighlightedText extends StatelessWidget {
   final String text;
-  const LineHighlightedText({
-    super.key,
-    required this.text,
-  });
+  const LineHighlightedText({super.key, required this.text});
   @override
   Widget build(BuildContext context) {
     final style = TextStyle(
@@ -322,10 +316,7 @@ class LineHighlightedText extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, constraints) {
           final painter = TextPainter(
-            text: TextSpan(
-              text: text,
-              style: style,
-            ),
+            text: TextSpan(text: text, style: style),
             textDirection: Directionality.of(context),
             textAlign: TextAlign.left,
             textWidthBasis: TextWidthBasis.parent,
@@ -361,27 +352,17 @@ class _LineBackgroundPainter extends CustomPainter {
     final textLength = textPainter.text?.toPlainText().length ?? 0;
     var offset = 0;
     while (offset < textLength) {
-      final range = textPainter.getLineBoundary(
-        TextPosition(offset: offset),
-      );
+      final range = textPainter.getLineBoundary(TextPosition(offset: offset));
       final end = range.end;
       if (end <= offset) {
         break;
       }
       final boxes = textPainter.getBoxesForSelection(
-        TextSelection(
-          baseOffset: range.start,
-          extentOffset: end,
-        ),
+        TextSelection(baseOffset: range.start, extentOffset: end),
       );
       for (final box in boxes) {
         canvas.drawRect(
-          Rect.fromLTRB(
-            box.left,
-            box.top,
-            box.right,
-            box.bottom,
-          ),
+          Rect.fromLTRB(box.left, box.top, box.right, box.bottom),
           paint,
         );
       }
@@ -392,6 +373,7 @@ class _LineBackgroundPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _LineBackgroundPainter oldDelegate) {
-    return oldDelegate.textPainter != textPainter || oldDelegate.backgroundColor != backgroundColor;
+    return oldDelegate.textPainter != textPainter ||
+        oldDelegate.backgroundColor != backgroundColor;
   }
 }

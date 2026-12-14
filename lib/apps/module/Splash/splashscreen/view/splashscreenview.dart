@@ -107,7 +107,7 @@ class SplashView extends GetView<SplashController> {
                   );
                 },
                 child: Column(
-                  children: [
+                  children: <Widget>[
                     SizedBox(
                       width: 42.w,
                       child: LinearProgressIndicator(

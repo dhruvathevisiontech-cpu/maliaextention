@@ -1,4 +1,3 @@
-
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -15,10 +14,9 @@ class Profilecontroller extends GetxController {
   final RxBool isLoggingOut = false.obs;
   final RxString customerName = ''.obs;
   final RxBool isLoadingCustomerName = false.obs;
-
-  final FirebaseFunctions _functions =
-  FirebaseFunctions.instanceFor(region: 'us-central1');
-
+  final FirebaseFunctions _functions = FirebaseFunctions.instanceFor(
+    region: 'us-central1',
+  );
   @override
   void onInit() {
     super.onInit();
@@ -27,26 +25,20 @@ class Profilecontroller extends GetxController {
 
   Future<void> loadCustomerName() async {
     final user = FirebaseAuth.instance.currentUser;
-
     if (user == null || user.isAnonymous) {
       customerName.value = '';
       return;
     }
-
     isLoadingCustomerName.value = true;
-
     try {
       final callable = _functions.httpsCallable('getCustomerProfile');
       final result = await callable.call();
-
       final response = Map<String, dynamic>.from(result.data as Map);
       final customer = Map<String, dynamic>.from(
         response['customer'] as Map? ?? {},
       );
-
       final firstName = (customer['firstName'] ?? '').toString().trim();
       final lastName = (customer['lastName'] ?? '').toString().trim();
-
       customerName.value = '$firstName $lastName'.trim();
     } catch (error) {
       debugPrint('[PROFILE] Unable to load customer name: $error');
@@ -54,11 +46,10 @@ class Profilecontroller extends GetxController {
       isLoadingCustomerName.value = false;
     }
   }
+
   void showLogoutBottomSheet() {
     if (isLoggingOut.value) return;
-
     selectedLogoutButton.value = -1;
-
     Get.bottomSheet(
       Container(
         width: double.infinity,
@@ -67,7 +58,7 @@ class Profilecontroller extends GetxController {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
+          children: <Widget>[
             Text(
               'ACCOUNT',
               style: TextStyle(
@@ -108,26 +99,19 @@ class Profilecontroller extends GetxController {
             ),
             SizedBox(height: 22.h),
             Row(
-              children: [
+              children: <Widget>[
                 Expanded(
                   child: Obx(() {
-                    final isSelected =
-                        selectedLogoutButton.value == 0;
-
+                    final isSelected = selectedLogoutButton.value == 0;
                     return AnimatedButton(
                       onTap: () {
                         if (isLoggingOut.value) return;
-
                         selectedLogoutButton.value = 0;
-
-                        Future.delayed(
-                          const Duration(milliseconds: 200),
-                              () {
-                            if (Get.isBottomSheetOpen ?? false) {
-                              Get.back();
-                            }
-                          },
-                        );
+                        Future.delayed(const Duration(milliseconds: 200), () {
+                          if (Get.isBottomSheetOpen ?? false) {
+                            Get.back();
+                          }
+                        });
                       },
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 200),
@@ -159,13 +143,10 @@ class Profilecontroller extends GetxController {
                 SizedBox(width: 12.w),
                 Expanded(
                   child: Obx(() {
-                    final isSelected =
-                        selectedLogoutButton.value == 1;
-
+                    final isSelected = selectedLogoutButton.value == 1;
                     return AnimatedButton(
                       onTap: () {
                         if (isLoggingOut.value) return;
-
                         selectedLogoutButton.value = 1;
                         logout();
                       },
@@ -212,30 +193,19 @@ class Profilecontroller extends GetxController {
 
   Future<void> logout() async {
     if (isLoggingOut.value) return;
-
     isLoggingOut.value = true;
-
     try {
-      debugPrint('[PROFILE] Logout started');
-
       if (Get.isBottomSheetOpen ?? false) {
         Get.back();
       }
-
-      // Clear the app's locally stored session.
       await AuthSessionHelper.logout();
-
-      // Sign out from Firebase as well.
       await FirebaseAuth.instance.signOut();
-
       debugPrint('[PROFILE] Firebase signed out');
       debugPrint('[PROFILE] Logout completed');
-
       Get.offAllNamed(Routes.ONBOARDING);
     } catch (e, stackTrace) {
       debugPrint('[PROFILE] Logout error: $e');
       debugPrintStack(stackTrace: stackTrace);
-
       isLoggingOut.value = false;
     }
   }

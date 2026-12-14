@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/ProfileScreen/editaddress/controller/
 class Editaddressbinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Editaddresscontroller>(
-      Editaddresscontroller(),
-    );
+    Get.put<Editaddresscontroller>(Editaddresscontroller());
   }
 }

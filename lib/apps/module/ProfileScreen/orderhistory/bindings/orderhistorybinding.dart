@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/ProfileScreen/orderhistory/controller
 class Orderhistorybinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Orderhistorycontroller>(
-      Orderhistorycontroller(),
-    );
+    Get.put<Orderhistorycontroller>(Orderhistorycontroller());
   }
 }

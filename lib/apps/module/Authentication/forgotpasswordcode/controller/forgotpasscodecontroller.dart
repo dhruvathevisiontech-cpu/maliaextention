@@ -19,6 +19,7 @@ class Forgotpasscodecontroller extends GetxController {
     otpFocusNode.dispose();
     super.onClose();
   }
+
   @override
   void onInit() {
     super.onInit();
@@ -31,38 +32,36 @@ class Forgotpasscodecontroller extends GetxController {
       email = '';
     }
   }
+
   Timer? _timer;
   void startTimer() {
     _timer?.cancel();
     canResend.value = false;
     seconds.value = 30;
-    _timer = Timer.periodic(
-      const Duration(seconds: 1),
-          (timer) {
-        if (seconds.value <= 1) {
-          timer.cancel();
-          seconds.value = 0;
-          canResend.value = true;
-        } else {
-          seconds.value--;
-        }
-      },
-    );
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (seconds.value <= 1) {
+        timer.cancel();
+        seconds.value = 0;
+        canResend.value = true;
+      } else {
+        seconds.value--;
+      }
+    });
   }
 
   Future<void> verifyOtp() async {
     if (otpController.text.length != 6) {
-      AppSnackbar.error("Please enter a 6-digit OTP",);
+      AppSnackbar.error("Please enter a 6-digit OTP");
       return;
     }
     isLoading.value = true;
     await Future.delayed(const Duration(seconds: 2));
     isLoading.value = false;
     if (otpController.text == staticOtp) {
-      AppSnackbar.success("OTP Verified Successfully",);
+      AppSnackbar.success("OTP Verified Successfully");
       Get.offAllNamed(Routes.RESETPASSWORD);
     } else {
-      AppSnackbar.error("Invalid OTP",);
+      AppSnackbar.error("Invalid OTP");
     }
   }
 
@@ -71,6 +70,6 @@ class Forgotpasscodecontroller extends GetxController {
     otpController.clear();
     otpFocusNode.requestFocus();
     startTimer();
-    AppSnackbar.success("OTP resent successfully\nStatic OTP: $staticOtp",);
+    AppSnackbar.success("OTP resent successfully\nStatic OTP: $staticOtp");
   }
 }

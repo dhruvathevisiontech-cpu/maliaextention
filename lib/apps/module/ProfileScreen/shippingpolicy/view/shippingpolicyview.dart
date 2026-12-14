@@ -9,7 +9,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maliaextention/apps/module/bottomnavigation/controller/bottomnavigationcontroller.dart';
 import 'package:maliaextention/apps/module/ProfileScreen/shippingpolicy/controller/shippingpolicycontroller.dart';
 
-
 class Shippingpolicyview extends GetView<Shippingpolicycontroller> {
   const Shippingpolicyview({super.key});
 
@@ -39,9 +38,7 @@ class Shippingpolicyview extends GetView<Shippingpolicycontroller> {
             ),
           ),
           title: Padding(
-            padding: EdgeInsets.only(
-              left: screensize.width * 0.04,
-            ),
+            padding: EdgeInsets.only(left: screensize.width * 0.04),
             child: Row(
               children: [
                 _backButton(),
@@ -49,12 +46,12 @@ class Shippingpolicyview extends GetView<Shippingpolicycontroller> {
                 Text(
                   Apptext.shippingpolicy,
                   style: TextStyle(
-                      fontSize: 22.sp,
-                      fontFamily: "Urbanist",
-                      fontWeight: FontWeight.bold,
-                      color: Colorstheam.nobelblack
+                    fontSize: 22.sp,
+                    fontFamily: "Urbanist",
+                    fontWeight: FontWeight.bold,
+                    color: Colorstheam.nobelblack,
                   ),
-                )
+                ),
               ],
             ),
           ),
@@ -90,14 +87,14 @@ class Shippingpolicyview extends GetView<Shippingpolicycontroller> {
                     _sectionTitle('Shipping Schedule'),
                     _paragraph(
                       'Orders placed Monday through Friday before 3:00 PM ship the same day. '
-                          'Orders placed on Saturday or Sunday ship the following Monday.',
+                      'Orders placed on Saturday or Sunday ship the following Monday.',
                     ),
 
                     _sectionTitle('United States Shipping'),
                     _paragraph(
                       'Orders placed before 3:00 PM ship the same day. Packages ship via '
-                          'UPS Ground or Next Day Air from Massachusetts. Delivery times vary '
-                          'by destination and may take up to 10 days.',
+                      'UPS Ground or Next Day Air from Massachusetts. Delivery times vary '
+                      'by destination and may take up to 10 days.',
                     ),
 
                     _shippingRegionRow('East Coast', '2–3 days'),
@@ -110,7 +107,7 @@ class Shippingpolicyview extends GetView<Shippingpolicycontroller> {
                     _sectionTitle('International Shipping'),
                     _paragraph(
                       'International orders ship via DHL Express Worldwide, with an '
-                          'estimated delivery time of 3–5 days.',
+                      'estimated delivery time of 3–5 days.',
                     ),
                     _emailParagraph(
                       'Need help with your shipment? Contact us at ',
@@ -118,33 +115,37 @@ class Shippingpolicyview extends GetView<Shippingpolicycontroller> {
 
                     _sectionTitle('Shipping Insurance'),
                     _policyCallout(
-                        title: 'Extra peace of mind for your order',
-                        description:
-                        'Protect your Malia hair order against unexpected shipping issues '
-                        'with optional protection at checkout.',
+                      title: 'Extra peace of mind for your order',
+                      description:
+                          'Protect your Malia hair order against unexpected shipping issues '
+                          'with optional protection at checkout.',
                     ),
 
                     _policyBullet(
                       title: 'Lost packages: ',
-                      description: 'Protection for eligible shipments that never arrive.',
+                      description:
+                          'Protection for eligible shipments that never arrive.',
                     ),
                     _policyBullet(
                       title: 'Stolen packages: ',
-                      description: 'Coverage for eligible theft after delivery.',
+                      description:
+                          'Coverage for eligible theft after delivery.',
                     ),
                     _policyBullet(
                       title: 'Damaged packages: ',
-                      description: 'Assistance for eligible items damaged during transit.',
+                      description:
+                          'Assistance for eligible items damaged during transit.',
                     ),
                     _policyBullet(
                       title: 'Easy claims: ',
-                      description: 'Submit a claim for review if a covered issue occurs.',
+                      description:
+                          'Submit a claim for review if a covered issue occurs.',
                     ),
 
                     _paragraph(
                       'Shipping insurance must be purchased at checkout. It does not cover '
-                          'shipping delays or incorrect delivery addresses. Claims are subject '
-                          'to the applicable shipping protection terms.',
+                      'shipping delays or incorrect delivery addresses. Claims are subject '
+                      'to the applicable shipping protection terms.',
                     ),
 
                     _sectionTitle('Shipping Protection Policy'),
@@ -152,17 +153,20 @@ class Shippingpolicyview extends GetView<Shippingpolicycontroller> {
                     _policySubheading('Why We Offer Shipping Protection'),
                     _paragraph(
                       'We know your time is valuable and so is your order. That is why '
-                          'Malia Extensions offers optional Shipping Protection powered by '
-                          'ParcelGuard to help protect eligible purchases after they leave '
-                          'our facility.',
+                      'Malia Extensions offers optional Shipping Protection powered by '
+                      'ParcelGuard to help protect eligible purchases after they leave '
+                      'our facility.',
                     ),
 
                     _policySubheading('What Is Covered'),
-                    _paragraph('When Shipping Protection is purchased, eligible claims may include:'),
+                    _paragraph(
+                      'When Shipping Protection is purchased, eligible claims may include:',
+                    ),
 
                     _policyBullet(
                       title: 'Damaged packages: ',
-                      description: 'Packages crushed, water-damaged, or otherwise harmed in transit.',
+                      description:
+                          'Packages crushed, water-damaged, or otherwise harmed in transit.',
                     ),
                     _policyBullet(
                       title: 'Lost packages: ',
@@ -170,7 +174,8 @@ class Shippingpolicyview extends GetView<Shippingpolicycontroller> {
                     ),
                     _policyBullet(
                       title: 'Stolen packages: ',
-                      description: 'Packages stolen after delivery, including porch piracy.',
+                      description:
+                          'Packages stolen after delivery, including porch piracy.',
                     ),
 
                     _policySubheading('What Is Not Covered'),
@@ -180,17 +185,19 @@ class Shippingpolicyview extends GetView<Shippingpolicycontroller> {
                     ),
                     _policyBullet(
                       title: 'Incorrect addresses: ',
-                      description: 'Please verify your shipping details before completing checkout.',
+                      description:
+                          'Please verify your shipping details before completing checkout.',
                     ),
                     _policyBullet(
                       title: 'Unprotected orders: ',
-                      description: 'Orders without Shipping Protection are not eligible for protection claims.',
+                      description:
+                          'Orders without Shipping Protection are not eligible for protection claims.',
                     ),
 
                     _policySubheading('How to File a Claim'),
                     _paragraph(
                       'If you experience a shipping issue, contact our team and provide the '
-                          'information needed to review your claim.',
+                      'information needed to review your claim.',
                     ),
 
                     _numberedPolicyStep(
@@ -217,17 +224,19 @@ class Shippingpolicyview extends GetView<Shippingpolicycontroller> {
                     _policySubheading('Important Claim Deadlines'),
                     _policyBullet(
                       title: 'General claims: ',
-                      description: 'Submit claims within 120 days of the ship date.',
+                      description:
+                          'Submit claims within 120 days of the ship date.',
                     ),
                     _policyBullet(
                       title: 'Damage reports: ',
-                      description: 'Report damage discovered after delivery within 15 days.',
+                      description:
+                          'Report damage discovered after delivery within 15 days.',
                     ),
 
                     _policyCallout(
                       title: 'Orders without Shipping Protection',
                       description:
-                      'Malia Extensions is not responsible for lost, stolen, or damaged '
+                          'Malia Extensions is not responsible for lost, stolen, or damaged '
                           'packages when Shipping Protection has not been purchased. We will '
                           'do our best to assist, but available options may be limited to '
                           'those offered by the carrier.',
@@ -241,7 +250,7 @@ class Shippingpolicyview extends GetView<Shippingpolicycontroller> {
 
                     SizedBox(height: 24.h),
                   ],
-                )
+                ),
               ),
             ],
           ),
@@ -249,6 +258,7 @@ class Shippingpolicyview extends GetView<Shippingpolicycontroller> {
       ),
     );
   }
+
   Widget _backButton() {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -280,10 +290,7 @@ class Shippingpolicyview extends GetView<Shippingpolicycontroller> {
     return Container(
       width: double.infinity,
       margin: EdgeInsets.only(bottom: 8.h),
-      padding: EdgeInsets.symmetric(
-        horizontal: 14.w,
-        vertical: 13.h,
-      ),
+      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 13.h),
       decoration: BoxDecoration(
         color: Colorstheam.clusterwhite,
         borderRadius: BorderRadius.circular(8.r),
@@ -317,10 +324,7 @@ class Shippingpolicyview extends GetView<Shippingpolicycontroller> {
 
   Widget _policySubheading(String title) {
     return Padding(
-      padding: EdgeInsets.only(
-        top: 12.h,
-        bottom: 8.h,
-      ),
+      padding: EdgeInsets.only(top: 12.h, bottom: 8.h),
       child: Text(
         title,
         style: TextStyle(
@@ -334,10 +338,7 @@ class Shippingpolicyview extends GetView<Shippingpolicycontroller> {
     );
   }
 
-  Widget _policyCallout({
-    required String title,
-    required String description,
-  }) {
+  Widget _policyCallout({required String title, required String description}) {
     return Container(
       width: double.infinity,
       margin: EdgeInsets.only(bottom: 16.h),
@@ -345,10 +346,7 @@ class Shippingpolicyview extends GetView<Shippingpolicycontroller> {
       decoration: BoxDecoration(
         color: Colorstheam.clusterwhite,
         borderRadius: BorderRadius.circular(10.r),
-        border: Border.all(
-          color: Colorstheam.lightgrey,
-          width: 1,
-        ),
+        border: Border.all(color: Colorstheam.lightgrey, width: 1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -378,11 +376,7 @@ class Shippingpolicyview extends GetView<Shippingpolicycontroller> {
     );
   }
 
-  Widget _numberedPolicyStep(
-      String number,
-      String title,
-      String description,
-      ) {
+  Widget _numberedPolicyStep(String number, String title, String description) {
     return Padding(
       padding: EdgeInsets.only(bottom: 14.h),
       child: Row(
@@ -484,9 +478,7 @@ class Shippingpolicyview extends GetView<Shippingpolicycontroller> {
 
   Widget _sectionTitle(String title) {
     return Padding(
-      padding: EdgeInsets.only(
-        bottom: 10.h,
-      ),
+      padding: EdgeInsets.only(bottom: 10.h),
       child: Align(
         alignment: Alignment.topLeft,
         child: Text(
@@ -503,6 +495,7 @@ class Shippingpolicyview extends GetView<Shippingpolicycontroller> {
       ),
     );
   }
+
   Widget _paragraph(String text) {
     return Padding(
       padding: EdgeInsets.only(bottom: 12.h),
@@ -520,10 +513,7 @@ class Shippingpolicyview extends GetView<Shippingpolicycontroller> {
     );
   }
 
-  Widget _policyBullet({
-    required String title,
-    required String description,
-  }) {
+  Widget _policyBullet({required String title, required String description}) {
     return Padding(
       padding: EdgeInsets.only(bottom: 14.h),
       child: Row(
@@ -572,10 +562,7 @@ class Shippingpolicyview extends GetView<Shippingpolicycontroller> {
 class LineHighlightedText extends StatelessWidget {
   final String text;
 
-  const LineHighlightedText({
-    super.key,
-    required this.text,
-  });
+  const LineHighlightedText({super.key, required this.text});
 
   @override
   Widget build(BuildContext context) {
@@ -592,18 +579,13 @@ class LineHighlightedText extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, constraints) {
           final painter = TextPainter(
-            text: TextSpan(
-              text: text,
-              style: style,
-            ),
+            text: TextSpan(text: text, style: style),
             textDirection: Directionality.of(context),
             textAlign: TextAlign.left,
             textWidthBasis: TextWidthBasis.parent,
           );
 
-          painter.layout(
-            maxWidth: constraints.maxWidth,
-          );
+          painter.layout(maxWidth: constraints.maxWidth);
 
           return CustomPaint(
             painter: _LineBackgroundPainter(
@@ -638,9 +620,7 @@ class _LineBackgroundPainter extends CustomPainter {
     var offset = 0;
 
     while (offset < textLength) {
-      final range = textPainter.getLineBoundary(
-        TextPosition(offset: offset),
-      );
+      final range = textPainter.getLineBoundary(TextPosition(offset: offset));
 
       final end = range.end;
 
@@ -649,20 +629,12 @@ class _LineBackgroundPainter extends CustomPainter {
       }
 
       final boxes = textPainter.getBoxesForSelection(
-        TextSelection(
-          baseOffset: range.start,
-          extentOffset: end,
-        ),
+        TextSelection(baseOffset: range.start, extentOffset: end),
       );
 
       for (final box in boxes) {
         canvas.drawRect(
-          Rect.fromLTRB(
-            box.left,
-            box.top,
-            box.right,
-            box.bottom,
-          ),
+          Rect.fromLTRB(box.left, box.top, box.right, box.bottom),
           paint,
         );
       }
@@ -674,9 +646,7 @@ class _LineBackgroundPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(
-      covariant _LineBackgroundPainter oldDelegate,
-      ) {
+  bool shouldRepaint(covariant _LineBackgroundPainter oldDelegate) {
     return oldDelegate.textPainter != textPainter ||
         oldDelegate.backgroundColor != backgroundColor;
   }

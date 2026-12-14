@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
@@ -13,8 +12,7 @@ class Contactuscontroller extends GetxController {
   final isSubmitting = false.obs;
 
   // Your MALIÁ Shopify store
-  final String contactUrl =
-      'https://maliaextensions.com/contact';
+  final String contactUrl = 'https://maliaextensions.com/contact';
 
   Future<void> submitContactForm() async {
     if (isSubmitting.value) return;
@@ -31,8 +29,7 @@ class Contactuscontroller extends GetxController {
       return;
     }
 
-    if (email.isEmpty ||
-        !GetUtils.isEmail(email)) {
+    if (email.isEmpty || !GetUtils.isEmail(email)) {
       showMessage('Please enter a valid email address.');
       return;
     }
@@ -48,8 +45,7 @@ class Contactuscontroller extends GetxController {
       final response = await http.post(
         Uri.parse(contactUrl),
         headers: {
-          'Content-Type':
-          'application/x-www-form-urlencoded',
+          'Content-Type': 'application/x-www-form-urlencoded',
           'Accept': 'text/html',
         },
         body: {
@@ -62,8 +58,7 @@ class Contactuscontroller extends GetxController {
           'contact[body]': message,
         },
       );
-      if (response.statusCode >= 200 &&
-          response.statusCode < 300) {
+      if (response.statusCode >= 200 && response.statusCode < 300) {
         showMessage(
           'Shopify responded to your contact request. Please verify that the message reached your store email.',
           isSuccess: true,
@@ -76,23 +71,16 @@ class Contactuscontroller extends GetxController {
         ordernumberController.clear();
         yourmessageController.clear();
       } else {
-        showMessage(
-          'Unable to submit your message. Please try again.',
-        );
+        showMessage('Unable to submit your message. Please try again.');
       }
     } catch (e) {
-      showMessage(
-        'Something went wrong. Please try again.',
-      );
+      showMessage('Something went wrong. Please try again.');
     } finally {
       isSubmitting.value = false;
     }
   }
 
-  void showMessage(
-      String message, {
-        bool isSuccess = false,
-      }) {
+  void showMessage(String message, {bool isSuccess = false}) {
     Get.snackbar(
       isSuccess ? 'Success' : 'Contact Us',
       message,

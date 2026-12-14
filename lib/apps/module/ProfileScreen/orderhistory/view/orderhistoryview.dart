@@ -50,10 +50,7 @@ class Orderhistoryview extends GetView<Orderhistorycontroller> {
           ),
           bottom: PreferredSize(
             preferredSize: Size.fromHeight(1.h),
-            child: Container(
-              height: 1.h,
-              color: Colorstheam.clusterwhite,
-            ),
+            child: Container(height: 1.h, color: Colorstheam.clusterwhite),
           ),
         ),
         body: SafeArea(
@@ -142,10 +139,7 @@ class Orderhistoryview extends GetView<Orderhistorycontroller> {
                 ),
                 SizedBox(height: 8.h),
                 Expanded(
-                  child: Container(
-                    width: 1.w,
-                    color: Colorstheam.clusterwhite,
-                  ),
+                  child: Container(width: 1.w, color: Colorstheam.clusterwhite),
                 ),
               ],
             ),

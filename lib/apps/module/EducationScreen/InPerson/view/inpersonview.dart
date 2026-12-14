@@ -11,7 +11,6 @@ import 'package:maliaextention/apps/module/EducationScreen/InPerson/controller/i
 import 'package:maliaextention/apps/module/bottomnavigation/controller/bottomnavigationcontroller.dart';
 import 'package:maliaextention/utils/malia_product_loader.dart';
 
-
 class Inpersonview extends GetView<Inpersoncontroller> {
   const Inpersonview({super.key});
 
@@ -40,12 +39,9 @@ class Inpersonview extends GetView<Inpersoncontroller> {
               color: Colorstheam.clusterwhite,
             ),
           ),
-          title: Padding(padding: EdgeInsets.only(left: screensize.width * 0.04),
-            child: Row(
-              children: <Widget>[
-                _backButton(),
-              ],
-            ),
+          title: Padding(
+            padding: EdgeInsets.only(left: screensize.width * 0.04),
+            child: Row(children: <Widget>[_backButton()]),
           ),
           actions: [
             _headerIcon(
@@ -60,9 +56,7 @@ class Inpersonview extends GetView<Inpersoncontroller> {
             SizedBox(width: 20.w),
 
             Padding(
-              padding: EdgeInsets.only(
-                right: screensize.width * 0.04,
-              ),
+              padding: EdgeInsets.only(right: screensize.width * 0.04),
               child: GestureDetector(
                 onTap: () {
                   HapticFeedback.lightImpact();
@@ -120,14 +114,11 @@ class Inpersonview extends GetView<Inpersoncontroller> {
                 }),
               ),
             ),
-
           ],
         ),
         body: Obx(() {
           if (controller.isLoadingEducation.value) {
-            return Center(
-              child: MaliaProductLoader(),
-            );
+            return Center(child: MaliaProductLoader());
           }
           if (controller.education.isEmpty) {
             return Center(
@@ -135,7 +126,9 @@ class Inpersonview extends GetView<Inpersoncontroller> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
                   Text(
-                    controller.educationError.value.isNotEmpty ? controller.educationError.value : "No education data found.",
+                    controller.educationError.value.isNotEmpty
+                        ? controller.educationError.value
+                        : "No education data found.",
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 16.sp,
@@ -154,7 +147,8 @@ class Inpersonview extends GetView<Inpersoncontroller> {
               ),
             );
           }
-          final classImage = controller.education['class_image']?.toString() ?? '';
+          final classImage =
+              controller.education['class_image']?.toString() ?? '';
           return SingleChildScrollView(
             child: Column(
               children: <Widget>[
@@ -178,26 +172,35 @@ class Inpersonview extends GetView<Inpersoncontroller> {
                   ),
                 ),
                 Padding(
-                  padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.01),
+                  padding: EdgeInsets.only(
+                    left: screensize.width * 0.04,
+                    right: screensize.width * 0.04,
+                    top: screensize.height * 0.01,
+                  ),
                   child: Align(
                     alignment: Alignment.topLeft,
                     child: Text(
-                      controller.education['page_description']?.toString() ?? '',
+                      controller.education['page_description']?.toString() ??
+                          '',
                       style: TextStyle(
-                          fontSize: 14.sp,
-                          fontFamily: "DMSans",
-                          fontWeight: FontWeight.w500,
-                          color: Colorstheam.nobelblack
+                        fontSize: 14.sp,
+                        fontFamily: "DMSans",
+                        fontWeight: FontWeight.w500,
+                        color: Colorstheam.nobelblack,
                       ),
                     ),
                   ),
                 ),
-                SizedBox(height: screensize.height * 0.03,),
+                SizedBox(height: screensize.height * 0.03),
                 _classCard(
                   date: controller.education['class_date']?.toString() ?? '',
-                  location: controller.education['class_location']?.toString() ?? '',
-                  ticket: controller.education['ticket_details']?.toString() ?? '',
-                  description: controller.education['class_description']?.toString() ?? '',
+                  location:
+                      controller.education['class_location']?.toString() ?? '',
+                  ticket:
+                      controller.education['ticket_details']?.toString() ?? '',
+                  description:
+                      controller.education['class_description']?.toString() ??
+                      '',
                   price: controller.education['class_price']?.toString() ?? '',
                   context: context,
                   onTap: () {},
@@ -208,19 +211,23 @@ class Inpersonview extends GetView<Inpersoncontroller> {
                   child: Align(
                     alignment: Alignment.topLeft,
                     child: Text(
-                      controller.education['coming_soon_title']?.toString() ?? '',
+                      controller.education['coming_soon_title']?.toString() ??
+                          '',
                       style: TextStyle(
-                          fontSize: 22.sp,
-                          fontFamily: "Urbanist",
-                          fontWeight: FontWeight.bold,
-                          color: Colorstheam.nobelblack
+                        fontSize: 22.sp,
+                        fontFamily: "Urbanist",
+                        fontWeight: FontWeight.bold,
+                        color: Colorstheam.nobelblack,
                       ),
                     ),
                   ),
                 ),
                 SizedBox(height: screensize.height * 0.02),
                 Padding(
-                  padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                  padding: EdgeInsets.only(
+                    left: screensize.width * 0.04,
+                    right: screensize.width * 0.04,
+                  ),
                   child: SizedBox(
                     height: 152.h,
                     width: double.infinity,
@@ -230,22 +237,28 @@ class Inpersonview extends GetView<Inpersoncontroller> {
                           flex: 3,
                           child: Container(
                             decoration: BoxDecoration(
-                                color: Colorstheam.nobelblack.withValues(alpha: 0.4),
-                                border: Border.all(
-                                  width: 0.6,
-                                  color: Colorstheam.nobelblack.withValues(alpha: 0.4),
-                                )
+                              color: Colorstheam.nobelblack.withValues(
+                                alpha: 0.4,
+                              ),
+                              border: Border.all(
+                                width: 0.6,
+                                color: Colorstheam.nobelblack.withValues(
+                                  alpha: 0.4,
+                                ),
+                              ),
                             ),
                             child: Align(
                               alignment: Alignment.center,
                               child: Text(
-                                controller.education['coming_soon_message']?.toString() ?? '',
+                                controller.education['coming_soon_message']
+                                        ?.toString() ??
+                                    '',
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
-                                    fontSize: 14.sp,
-                                    fontFamily: "DMSans",
-                                    fontWeight: FontWeight.w600,
-                                    color: Colorstheam.clusterwhite
+                                  fontSize: 14.sp,
+                                  fontFamily: "DMSans",
+                                  fontWeight: FontWeight.w600,
+                                  color: Colorstheam.clusterwhite,
                                 ),
                               ),
                             ),
@@ -254,38 +267,47 @@ class Inpersonview extends GetView<Inpersoncontroller> {
                         Expanded(
                           flex: 5,
                           child: Container(
-                              color: Colorstheam.clusterwhite,
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: <Widget>[
-                                  Align(
-                                    alignment: Alignment.center,
-                                    child: Text(
-                                      controller.education['coming_soon_location']?.toString() ?? '',
-                                      textAlign: TextAlign.center,
-                                      style: TextStyle(
-                                          fontSize: 22.sp,
-                                          fontFamily: "Urbanist",
-                                          fontWeight: FontWeight.bold,
-                                          color: Colorstheam.nobelblack.withValues(alpha: 0.4)
+                            color: Colorstheam.clusterwhite,
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: <Widget>[
+                                Align(
+                                  alignment: Alignment.center,
+                                  child: Text(
+                                    controller.education['coming_soon_location']
+                                            ?.toString() ??
+                                        '',
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      fontSize: 22.sp,
+                                      fontFamily: "Urbanist",
+                                      fontWeight: FontWeight.bold,
+                                      color: Colorstheam.nobelblack.withValues(
+                                        alpha: 0.4,
                                       ),
                                     ),
                                   ),
-                                  Align(
-                                    alignment: Alignment.center,
-                                    child: Text(
-                                      controller.education['coming_soon_description']?.toString() ?? '',
-                                      textAlign: TextAlign.center,
-                                      style: TextStyle(
-                                          fontSize: 14.sp,
-                                          fontFamily: "DMSans",
-                                          fontWeight: FontWeight.w500,
-                                          color: Colorstheam.nobelblack.withValues(alpha: 0.4)
+                                ),
+                                Align(
+                                  alignment: Alignment.center,
+                                  child: Text(
+                                    controller
+                                            .education['coming_soon_description']
+                                            ?.toString() ??
+                                        '',
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      fontSize: 14.sp,
+                                      fontFamily: "DMSans",
+                                      fontWeight: FontWeight.w500,
+                                      color: Colorstheam.nobelblack.withValues(
+                                        alpha: 0.4,
                                       ),
                                     ),
                                   ),
-                                ],
-                              )
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ],
@@ -293,39 +315,50 @@ class Inpersonview extends GetView<Inpersoncontroller> {
                   ),
                 ),
                 Padding(
-                  padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04,top: screensize.height * 0.03),
+                  padding: EdgeInsets.only(
+                    left: screensize.width * 0.04,
+                    right: screensize.width * 0.04,
+                    top: screensize.height * 0.03,
+                  ),
                   child: Image.network(
                     controller.education['class_image']?.toString() ?? '',
                   ),
                 ),
                 SizedBox(height: screensize.height * 0.02),
                 Padding(
-                  padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                  padding: EdgeInsets.only(
+                    left: screensize.width * 0.04,
+                    right: screensize.width * 0.04,
+                  ),
                   child: Align(
                     alignment: Alignment.topLeft,
                     child: Text(
                       controller.education['host_title']?.toString() ?? '',
                       style: TextStyle(
-                          fontSize: 22.sp,
-                          fontFamily: "Urbanist",
-                          fontWeight: FontWeight.bold,
-                          color: Colorstheam.nobelblack
+                        fontSize: 22.sp,
+                        fontFamily: "Urbanist",
+                        fontWeight: FontWeight.bold,
+                        color: Colorstheam.nobelblack,
                       ),
                     ),
                   ),
                 ),
                 SizedBox(height: screensize.height * 0.01),
                 Padding(
-                  padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                  padding: EdgeInsets.only(
+                    left: screensize.width * 0.04,
+                    right: screensize.width * 0.04,
+                  ),
                   child: Align(
                     alignment: Alignment.topLeft,
                     child: Text(
-                      controller.education['host_description']?.toString() ?? '',
+                      controller.education['host_description']?.toString() ??
+                          '',
                       style: TextStyle(
-                          fontSize: 14.sp,
-                          fontFamily: "DMSans",
-                          fontWeight: FontWeight.w500,
-                          color: Colorstheam.nobelblack
+                        fontSize: 14.sp,
+                        fontFamily: "DMSans",
+                        fontWeight: FontWeight.w500,
+                        color: Colorstheam.nobelblack,
                       ),
                     ),
                   ),
@@ -336,10 +369,10 @@ class Inpersonview extends GetView<Inpersoncontroller> {
                     horizontal: screensize.width * 0.04,
                   ),
                   child: AnimatedButton(
-                    onTap: (){
+                    onTap: () {
                       HapticFeedback.lightImpact();
                       final bottomNav = Get.find<Bottomnavigationcontroller>();
-                      bottomNav.selectedIndex.value = 3;
+                      bottomNav.selectedIndex.value = 4;
                       bottomNav.currentPage.value = PageType.hostclass;
                     },
                     child: Container(
@@ -354,7 +387,9 @@ class Inpersonview extends GetView<Inpersoncontroller> {
                       ),
                       child: Center(
                         child: Text(
-                          controller.education['host_button_text']?.toString() ?? '',
+                          controller.education['host_button_text']
+                                  ?.toString() ??
+                              '',
                           style: TextStyle(
                             fontSize: 16.sp,
                             fontFamily: "DMSans",
@@ -368,11 +403,11 @@ class Inpersonview extends GetView<Inpersoncontroller> {
                 ),
                 SizedBox(height: screensize.height * 0.01),
                 Padding(
-                  padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
-                  child: Divider(
-                    height: 2,
-                    color: Colorstheam.nobelblack,
+                  padding: EdgeInsets.only(
+                    left: screensize.width * 0.04,
+                    right: screensize.width * 0.04,
                   ),
+                  child: Divider(height: 2, color: Colorstheam.nobelblack),
                 ),
                 SizedBox(height: screensize.height * 0.015),
                 Align(
@@ -380,10 +415,10 @@ class Inpersonview extends GetView<Inpersoncontroller> {
                   child: Text(
                     controller.education['gallery_title']?.toString() ?? '',
                     style: TextStyle(
-                        fontSize: 22.sp,
-                        fontFamily: "Urbanist",
-                        fontWeight: FontWeight.bold,
-                        color: Colorstheam.nobelblack
+                      fontSize: 22.sp,
+                      fontFamily: "Urbanist",
+                      fontWeight: FontWeight.bold,
+                      color: Colorstheam.nobelblack,
                     ),
                   ),
                 ),
@@ -396,8 +431,7 @@ class Inpersonview extends GetView<Inpersoncontroller> {
                   child: Row(
                     children: <Widget>[
                       for (int i = 0; i < 3; i++) ...[
-                        if (i > 0)
-                          SizedBox(width: screensize.width * 0.02),
+                        if (i > 0) SizedBox(width: screensize.width * 0.02),
                         Expanded(
                           child: Image.network(
                             controller.galleryImages[i],
@@ -416,29 +450,31 @@ class Inpersonview extends GetView<Inpersoncontroller> {
                   child: Text(
                     controller.education['experience_title']?.toString() ?? '',
                     style: TextStyle(
-                        fontSize: 22.sp,
-                        fontFamily: "Urbanist",
-                        fontWeight: FontWeight.bold,
-                        color: Colorstheam.nobelblack
+                      fontSize: 22.sp,
+                      fontFamily: "Urbanist",
+                      fontWeight: FontWeight.bold,
+                      color: Colorstheam.nobelblack,
                     ),
                   ),
                 ),
                 Align(
                   alignment: Alignment.center,
                   child: Text(
-                    controller.education['experience_description']?.toString() ?? '',
+                    controller.education['experience_description']
+                            ?.toString() ??
+                        '',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                        fontSize: 14.sp,
-                        fontFamily: "DMSans",
-                        fontWeight: FontWeight.w500,
-                        color: Colorstheam.nobelblack
+                      fontSize: 14.sp,
+                      fontFamily: "DMSans",
+                      fontWeight: FontWeight.w500,
+                      color: Colorstheam.nobelblack,
                     ),
                   ),
                 ),
                 SizedBox(height: screensize.height * 0.01),
                 Obx(
-                      () => Padding(
+                  () => Padding(
                     padding: EdgeInsets.symmetric(
                       horizontal: screensize.width * 0.04,
                     ),
@@ -446,75 +482,82 @@ class Inpersonview extends GetView<Inpersoncontroller> {
                       height: 347.h,
                       width: double.infinity,
                       child: controller.carouselImages.isEmpty
-                          ? const Center(
-                        child: MaliaProductLoader(),
-                      )
+                          ? const Center(child: MaliaProductLoader())
                           : Stack(
-                        children: <Widget>[
-                          PageView.builder(
-                            controller: controller.carouselController,
-                            itemCount: controller.carouselImages.length,
-                            onPageChanged: controller.onCarouselChanged,
-                            itemBuilder: (context, index) {
-                              return Padding(
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: 4.w,
+                              children: <Widget>[
+                                PageView.builder(
+                                  controller: controller.carouselController,
+                                  itemCount: controller.carouselImages.length,
+                                  onPageChanged: controller.onCarouselChanged,
+                                  itemBuilder: (context, index) {
+                                    return Padding(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 4.w,
+                                      ),
+                                      child: ClipRRect(
+                                        child: Image.network(
+                                          controller.carouselImages[index],
+                                          width: double.infinity,
+                                          height: 300.h,
+                                          fit: BoxFit.cover,
+                                          errorBuilder:
+                                              (context, error, stackTrace) {
+                                                return const Center(
+                                                  child: Icon(
+                                                    Icons.broken_image,
+                                                  ),
+                                                );
+                                              },
+                                        ),
+                                      ),
+                                    );
+                                  },
                                 ),
-                                child: ClipRRect(
-                                  child: Image.network(
-                                    controller.carouselImages[index],
-                                    width: double.infinity,
-                                    height: 300.h,
-                                    fit: BoxFit.cover,
-                                    errorBuilder: (context, error, stackTrace) {
-                                      return const Center(
-                                        child: Icon(Icons.broken_image),
-                                      );
-                                    },
+                                Positioned(
+                                  bottom: 12.h,
+                                  left: 0,
+                                  right: 0,
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: List.generate(
+                                      controller.carouselImages.length,
+                                      (index) {
+                                        final bool isActive =
+                                            controller
+                                                .currentCarouselIndex
+                                                .value ==
+                                            index;
+
+                                        return AnimatedContainer(
+                                          duration: const Duration(
+                                            milliseconds: 250,
+                                          ),
+                                          curve: Curves.easeInOut,
+                                          margin: EdgeInsets.symmetric(
+                                            horizontal: 3.w,
+                                          ),
+                                          width: isActive ? 30.w : 6.w,
+                                          height: 6.h,
+                                          decoration: BoxDecoration(
+                                            color: isActive
+                                                ? Colorstheam.clusterwhite
+                                                : Colorstheam.grey,
+                                            borderRadius: BorderRadius.circular(
+                                              10.r,
+                                            ),
+                                          ),
+                                        );
+                                      },
+                                    ),
                                   ),
                                 ),
-                              );
-                            },
-                          ),
-                          Positioned(
-                            bottom: 12.h,
-                            left: 0,
-                            right: 0,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: List.generate(
-                                controller.carouselImages.length,
-                                    (index) {
-                                  final bool isActive =
-                                      controller.currentCarouselIndex.value == index;
-
-                                  return AnimatedContainer(
-                                    duration: const Duration(milliseconds: 250),
-                                    curve: Curves.easeInOut,
-                                    margin: EdgeInsets.symmetric(
-                                      horizontal: 3.w,
-                                    ),
-                                    width: isActive ? 30.w : 6.w,
-                                    height: 6.h,
-                                    decoration: BoxDecoration(
-                                      color: isActive
-                                          ? Colorstheam.clusterwhite
-                                          : Colorstheam.grey,
-                                      borderRadius: BorderRadius.circular(10.r),
-                                    ),
-                                  );
-                                },
-                              ),
+                              ],
                             ),
-                          ),
-                        ],
-                      ),
                     ),
                   ),
                 ),
 
                 SizedBox(height: screensize.height * 0.03),
-
               ],
             ),
           );
@@ -522,6 +565,7 @@ class Inpersonview extends GetView<Inpersoncontroller> {
       ),
     );
   }
+
   Widget _backButton() {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -548,6 +592,7 @@ class Inpersonview extends GetView<Inpersoncontroller> {
       ),
     );
   }
+
   Widget _classCard({
     required String date,
     required String location,
@@ -559,7 +604,10 @@ class Inpersonview extends GetView<Inpersoncontroller> {
   }) {
     Size screensize = MediaQuery.of(context).size;
     return Padding(
-      padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+      padding: EdgeInsets.only(
+        left: screensize.width * 0.04,
+        right: screensize.width * 0.04,
+      ),
       child: Stack(
         clipBehavior: Clip.none,
         children: <Widget>[
@@ -569,28 +617,32 @@ class Inpersonview extends GetView<Inpersoncontroller> {
           Container(
             margin: EdgeInsets.only(top: 25.h),
             width: double.infinity,
-            decoration: BoxDecoration(
-              color: const Color(0xFFF3F0EA),
-            ),
+            decoration: BoxDecoration(color: const Color(0xFFF3F0EA)),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 SizedBox(height: screensize.height * 0.055),
                 Padding(
-                  padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                  padding: EdgeInsets.only(
+                    left: screensize.width * 0.04,
+                    right: screensize.width * 0.04,
+                  ),
                   child: Text(
                     location,
                     style: TextStyle(
                       fontSize: 22.sp,
                       fontFamily: "DMSans",
                       fontWeight: FontWeight.bold,
-                      color: Colorstheam.nobelblack
+                      color: Colorstheam.nobelblack,
                     ),
                   ),
                 ),
                 SizedBox(height: screensize.height * 0.005),
                 Padding(
-                  padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                  padding: EdgeInsets.only(
+                    left: screensize.width * 0.04,
+                    right: screensize.width * 0.04,
+                  ),
                   child: Text(
                     ticket,
                     style: TextStyle(
@@ -603,7 +655,10 @@ class Inpersonview extends GetView<Inpersoncontroller> {
                 ),
                 SizedBox(height: screensize.height * 0.005),
                 Padding(
-                  padding: EdgeInsets.only(left: screensize.width * 0.04,right: screensize.width * 0.04),
+                  padding: EdgeInsets.only(
+                    left: screensize.width * 0.04,
+                    right: screensize.width * 0.04,
+                  ),
                   child: Text(
                     description,
                     style: TextStyle(
@@ -620,14 +675,17 @@ class Inpersonview extends GetView<Inpersoncontroller> {
                   children: <Widget>[
                     Expanded(
                       child: GestureDetector(
-                        onTap: (){
+                        onTap: () {
                           HapticFeedback.lightImpact();
-                          final bottomNav = Get.find<Bottomnavigationcontroller>();
+                          final bottomNav =
+                              Get.find<Bottomnavigationcontroller>();
                           bottomNav.selectedIndex.value = 3;
                           bottomNav.currentPage.value = PageType.viewclass;
                         },
                         child: Padding(
-                          padding: EdgeInsets.only(left: screensize.width * 0.04),
+                          padding: EdgeInsets.only(
+                            left: screensize.width * 0.04,
+                          ),
                           child: Container(
                             height: 40.h,
                             width: 175.w,
@@ -655,13 +713,10 @@ class Inpersonview extends GetView<Inpersoncontroller> {
                         padding: const EdgeInsets.only(bottom: 2),
                         decoration: const BoxDecoration(
                           border: Border(
-                            bottom: BorderSide(
-                              color: Colors.black,
-                              width: 1,
-                            ),
+                            bottom: BorderSide(color: Colors.black, width: 1),
                           ),
                         ),
-                        child:  Text(
+                        child: Text(
                           price,
                           style: TextStyle(
                             fontSize: 14.sp,
@@ -671,7 +726,7 @@ class Inpersonview extends GetView<Inpersoncontroller> {
                           ),
                         ),
                       ),
-                    )
+                    ),
                   ],
                 ),
                 SizedBox(height: screensize.height * 0.02),
@@ -682,13 +737,8 @@ class Inpersonview extends GetView<Inpersoncontroller> {
             top: 0,
             left: 20.w,
             child: Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: 20.w,
-                vertical: 13.h,
-              ),
-              decoration:  BoxDecoration(
-                color: Colorstheam.burntearth,
-              ),
+              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 13.h),
+              decoration: BoxDecoration(color: Colorstheam.burntearth),
               child: Text(
                 date,
                 style: TextStyle(
@@ -704,10 +754,8 @@ class Inpersonview extends GetView<Inpersoncontroller> {
       ),
     );
   }
-  Widget _headerIcon({
-    required String icon,
-    VoidCallback? onTap,
-  }) {
+
+  Widget _headerIcon({required String icon, VoidCallback? onTap}) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
 
@@ -717,11 +765,7 @@ class Inpersonview extends GetView<Inpersoncontroller> {
         width: 22.w,
         height: 22.w,
 
-        child: SvgPicture.asset(
-          icon,
-          width: 22.w,
-          height: 22.w,
-        ),
+        child: SvgPicture.asset(icon, width: 22.w, height: 22.w),
       ),
     );
   }

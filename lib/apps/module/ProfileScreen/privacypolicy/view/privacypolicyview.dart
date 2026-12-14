@@ -39,9 +39,7 @@ class Privacypolicyview extends GetView<Privacypolicycontroller> {
             ),
           ),
           title: Padding(
-            padding: EdgeInsets.only(
-              left: screensize.width * 0.04,
-            ),
+            padding: EdgeInsets.only(left: screensize.width * 0.04),
             child: Row(
               children: [
                 _backButton(),
@@ -49,12 +47,12 @@ class Privacypolicyview extends GetView<Privacypolicycontroller> {
                 Text(
                   Apptext.privacypolicy,
                   style: TextStyle(
-                      fontSize: 22.sp,
-                      fontFamily: "Urbanist",
-                      fontWeight: FontWeight.bold,
-                      color: Colorstheam.nobelblack
+                    fontSize: 22.sp,
+                    fontFamily: "Urbanist",
+                    fontWeight: FontWeight.bold,
+                    color: Colorstheam.nobelblack,
                   ),
-                )
+                ),
               ],
             ),
           ),
@@ -120,15 +118,11 @@ class Privacypolicyview extends GetView<Privacypolicycontroller> {
               ),
               Obx(() {
                 if (controller.isLoading.value) {
-                  return const Center(
-                    child: CircularProgressIndicator(),
-                  );
+                  return const Center(child: CircularProgressIndicator());
                 }
 
                 if (controller.errorMessage.value.isNotEmpty) {
-                  return Center(
-                    child: Text(controller.errorMessage.value),
-                  );
+                  return Center(child: Text(controller.errorMessage.value));
                 }
 
                 if (controller.policyBody.value.isEmpty) {
@@ -144,13 +138,14 @@ class Privacypolicyview extends GetView<Privacypolicycontroller> {
                     color: Colorstheam.black,
                   ),
                 );
-              })
+              }),
             ],
           ),
         ),
       ),
     );
   }
+
   Widget _backButton() {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -178,5 +173,3 @@ class Privacypolicyview extends GetView<Privacypolicycontroller> {
     );
   }
 }
-
-

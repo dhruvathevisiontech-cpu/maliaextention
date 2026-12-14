@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/ProfileScreen/gallary/controller/gall
 class Gallarybinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Gallarycontroller>(
-      Gallarycontroller(),
-    );
+    Get.put<Gallarycontroller>(Gallarycontroller());
   }
 }

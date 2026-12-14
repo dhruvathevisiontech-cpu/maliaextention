@@ -7,9 +7,7 @@ class Mycoursesdetailsbinding extends Bindings {
     final courseId = Get.arguments as String;
 
     Get.put<Mycoursesdetailscontroller>(
-      Mycoursesdetailscontroller(
-        courseId: courseId,
-      ),
+      Mycoursesdetailscontroller(courseId: courseId),
     );
   }
 }

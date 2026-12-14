@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/HomemainScreen/orderplace/controller/
 class Orderplacebinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Orderplacecontroller>(
-      Orderplacecontroller(),
-    );
+    Get.put<Orderplacecontroller>(Orderplacecontroller());
   }
 }

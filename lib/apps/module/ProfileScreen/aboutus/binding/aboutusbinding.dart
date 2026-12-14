@@ -4,8 +4,6 @@ import 'package:maliaextention/apps/module/ProfileScreen/aboutus/controller/abou
 class Aboutusbinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<Aboutuscontroller>(
-      Aboutuscontroller(),
-    );
+    Get.put<Aboutuscontroller>(Aboutuscontroller());
   }
 }

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:maliaextention/apps/module/Authentication/googleauthcontroller.dart';
 import 'package:maliaextention/typo/appsnackbar.dart';
 import 'package:maliaextention/apps/routes/app_pages.dart';
 import 'package:maliaextention/apps/module/Authentication/auth_session_helper.dart';
@@ -336,6 +337,64 @@ class Createaccountcontroller extends GetxController {
       isLoading.value = false;
     }
   }
+
+  // --------------------------------------------------
+  // GOOGLE AND APPLE SOCIAL SIGNUP
+  // --------------------------------------------------
+  GoogleAuthController get _googleAuthController =>
+      Get.find<GoogleAuthController>();
+
+  /// Validates the fields required for social signup.
+  /// Email is supplied by Google or Apple, not the email form field.
+  bool validateSocialSignupForm() {
+    validateFirstNameLive(firstNameController.text);
+    validateLastNameLive(lastNameController.text);
+    validatephoneLive(phoneController.text);
+
+    final firstNameError = validateFirstName(firstNameController.text);
+
+    final lastNameError = validateLastName(lastNameController.text);
+
+    final phoneError = validatephoneField(phoneController.text);
+
+    debugPrint('--- SOCIAL SIGNUP VALIDATION ---');
+    debugPrint('First name valid: ${firstNameError == null}');
+    debugPrint('Last name valid: ${lastNameError == null}');
+    debugPrint('Phone valid: ${phoneError == null}');
+    debugPrint('Phone error: $phoneError');
+
+    if (firstNameError != null || lastNameError != null || phoneError != null) {
+      AppSnackbar.error('Please check your name and phone number.');
+      return false;
+    }
+
+    return true;
+  }
+
+  Future<void> signUpWithGoogle() async {
+    if (isLoading.value || _googleAuthController.isLoading.value) {
+      return;
+    }
+
+    await _googleAuthController.signUpWithGoogle(
+      smsMarketingConsent: isAccepted.value,
+      emailMarketingConsent: isAccepted1.value,
+    );
+  }
+
+  Future<void> signUpWithApple() async {
+    if (isLoading.value || _googleAuthController.isLoading.value) {
+      return;
+    }
+
+    await _googleAuthController.signUpWithApple(
+      smsMarketingConsent: isAccepted.value,
+      emailMarketingConsent: isAccepted1.value,
+    );
+  }
+
+  /// Combined loading state for the Create Account screen.
+  bool get isSocialSignupLoading => _googleAuthController.isLoading.value;
 
   @override
   void onClose() {
