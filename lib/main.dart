@@ -22,7 +22,6 @@ Future<void> main() async {
     DeviceOrientation.portraitDown,
   ]);
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  // Initialize Firebase Cloud Messaging.
   await NotificationService.instance.initialize();
   Get.put(Wishlistcontroller(), permanent: true);
   Get.put(GoogleAuthController(), permanent: true);

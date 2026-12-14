@@ -191,23 +191,6 @@ class Accountoptionview extends GetView<Accountoptioncontroller> {
                             ),
                           ),
                           SizedBox(height: isTablet ? 36 : 24.h),
-                          SizedBox(height: 20.h),
-
-                          Center(
-                            child: TextButton(
-                              onPressed: _testPushNotifications,
-                              child: Text(
-                                'Test Push Notification Setup',
-                                style: TextStyle(
-                                  fontFamily: "DMSans",
-                                  fontSize: 13.sp,
-                                  fontWeight: FontWeight.w600,
-                                  color: Colorstheam.nobelblack,
-                                  decoration: TextDecoration.underline,
-                                ),
-                              ),
-                            ),
-                          ),
                         ],
                       ),
                     ),
@@ -220,84 +203,6 @@ class Accountoptionview extends GetView<Accountoptioncontroller> {
       ),
     );
   }
-
-  Future<void> _testPushNotifications() async {
-    try {
-      debugPrint('[FCM TEST] Checking notification permission...');
-
-      final String? token = await NotificationService.instance
-          .requestPermissionAndGetToken();
-
-      if (token == null || token.isEmpty) {
-        Get.snackbar(
-          'Notifications Not Enabled',
-          'Please allow notification permission first.',
-          backgroundColor: Colorstheam.nobelblack,
-          colorText: Colorstheam.white,
-        );
-        return;
-      }
-
-      debugPrint('[FCM TEST] FCM token is available.');
-
-      Get.snackbar(
-        'Sending Test Notification',
-        'Please wait...',
-        backgroundColor: Colorstheam.nobelblack,
-        colorText: Colorstheam.white,
-      );
-
-      final callable = FirebaseFunctions.instanceFor(
-        region: 'us-central1',
-      ).httpsCallable('sendTestPushNotification');
-
-      final result = await callable.call();
-
-      final data = Map<String, dynamic>.from(result.data);
-
-      debugPrint('[FCM TEST] Function response: $data');
-
-      final successCount = data['successCount'] ?? 0;
-      final failureCount = data['failureCount'] ?? 0;
-
-      if (successCount > 0) {
-        Get.snackbar(
-          'Push Notification Sent',
-          'Successful: $successCount | Failed: $failureCount',
-          backgroundColor: Colorstheam.nobelblack,
-          colorText: Colorstheam.white,
-        );
-      } else {
-        Get.snackbar(
-          'Notification Failed',
-          'No devices received the notification.',
-          backgroundColor: Colorstheam.nobelblack,
-          colorText: Colorstheam.white,
-        );
-      }
-    } on FirebaseFunctionsException catch (error) {
-      debugPrint('[FCM TEST] Function error: ${error.code}');
-      debugPrint('[FCM TEST] Message: ${error.message}');
-
-      Get.snackbar(
-        'Push Notification Error',
-        error.message ?? error.code,
-        backgroundColor: Colorstheam.nobelblack,
-        colorText: Colorstheam.white,
-      );
-    } catch (error, stackTrace) {
-      debugPrint('[FCM TEST] Error: $error');
-      debugPrint('$stackTrace');
-
-      Get.snackbar(
-        'Notification Error',
-        error.toString(),
-        backgroundColor: Colorstheam.nobelblack,
-        colorText: Colorstheam.white,
-      );
-    }
-  }
-
   Widget _optionCard({
     required bool isTablet,
     required bool selected,

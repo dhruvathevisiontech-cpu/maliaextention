@@ -85,7 +85,6 @@ class NotificationService {
     try {
       final token = await _messaging.getToken();
       if (token == null || token.isEmpty) {
-        debugPrint('[FCM] No registration token available to sync.');
         return;
       }
       if (_auth.currentUser?.uid != uid) return;
