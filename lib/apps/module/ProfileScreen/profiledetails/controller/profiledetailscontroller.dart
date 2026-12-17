@@ -135,32 +135,45 @@ class Profiledetailscontroller extends GetxController {
     }
   }
 
+
   Future<void> removeProfilePhoto() async {
     Get.back();
+
+    if (isUploadingPhoto.value) return;
 
     try {
       isUploadingPhoto.value = true;
 
+      debugPrint('[PROFILE PHOTO] Removal started');
+
       await _deleteSelectedPhoto();
+
+      debugPrint('[PROFILE PHOTO] Removal successful');
 
       _showMessage(
         'Photo removed',
         'Your profile photo has been removed successfully.',
       );
     } on FirebaseFunctionsException catch (error) {
+      debugPrint('[PROFILE PHOTO] Firebase error: ${error.code} - ${error.message}');
+
       _showMessage(
         'Unable to remove photo',
         error.message ?? 'Please try again.',
       );
     } catch (error) {
+      debugPrint('[PROFILE PHOTO] Unexpected error: $error');
+
       _showMessage(
         'Unable to remove photo',
         'Something went wrong. Please try again.',
       );
     } finally {
       isUploadingPhoto.value = false;
+      debugPrint('[PROFILE PHOTO] Loading stopped');
     }
   }
+
 
   void showImagePickerOptions() {
     Get.bottomSheet(
@@ -383,6 +396,7 @@ class Profiledetailscontroller extends GetxController {
   // SAVE PROFILE
   // --------------------------------------------------
 
+
   Future<void> saveProfile() async {
     if (isSaving.value) return;
 
@@ -390,6 +404,7 @@ class Profiledetailscontroller extends GetxController {
     final lastName = lastNameController.text.trim();
     final phone = phoneController.text.trim();
 
+    // First and last names are required.
     if (firstName.length < 2 || lastName.length < 2) {
       _showMessage(
         'Invalid name',
@@ -398,7 +413,10 @@ class Profiledetailscontroller extends GetxController {
       return;
     }
 
-    if (!RegExp(r'^\+[1-9]\d{7,14}$').hasMatch(phone)) {
+    // Phone number is optional.
+    // Validate only when the user has entered a number.
+    if (phone.isNotEmpty &&
+        !RegExp(r'^\+[1-9]\d{7,14}$').hasMatch(phone)) {
       _showMessage(
         'Invalid phone number',
         'Enter your phone number with country code, for example +14155552671.',
@@ -409,23 +427,32 @@ class Profiledetailscontroller extends GetxController {
     isSaving.value = true;
 
     try {
-      // Save Shopify customer fields and Firestore date of birth.
-      final updateCallable = _functions.httpsCallable('updateCustomerProfile');
-
-      await updateCallable.call({
+      // Required profile fields.
+      final Map<String, dynamic> updateData = {
         'firstName': firstName,
         'lastName': lastName,
-        'phone': phone,
         'dateOfBirth': _dateForBackend(),
-      });
+      };
 
-      // Save or remove the profile photo separately.
+      // Include phone only when the user has entered one.
+      // This prevents an empty value from overwriting existing data.
+      if (phone.isNotEmpty) {
+        updateData['phone'] = phone;
+      }
+
+      final updateCallable =
+      _functions.httpsCallable('updateCustomerProfile');
+
+      await updateCallable.call(updateData);
+
+      // Save or remove profile photo separately.
       if (profileImage.value != null) {
         await _uploadSelectedPhoto();
       } else if (removePhotoRequested) {
         await _deleteSelectedPhoto();
       }
       displayName.value = '$firstName $lastName'.trim();
+
       _showMessage(
         'Profile updated',
         'Your profile details have been saved successfully.',
@@ -436,6 +463,8 @@ class Profiledetailscontroller extends GetxController {
         error.message ?? 'Please try again.',
       );
     } catch (error) {
+      debugPrint('[PROFILE UPDATE] Error: $error');
+
       _showMessage(
         'Unable to update profile',
         'Your details may have been saved, but the photo update failed. Please reload and check your profile.',
@@ -444,6 +473,7 @@ class Profiledetailscontroller extends GetxController {
       isSaving.value = false;
     }
   }
+
 
   void _showMessage(String title, String message) {
     final isSuccess = title == 'Photo removed' || title == 'Profile updated';

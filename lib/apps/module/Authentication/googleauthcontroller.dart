@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math';
 import 'package:crypto/crypto.dart';
+import 'package:flutter/material.dart';
 import 'package:maliaextention/typo/appsnackbar.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -12,6 +13,7 @@ import 'package:maliaextention/apps/module/Authentication/auth_session_helper.da
 
 class GoogleAuthController extends GetxController {
   final RxBool isLoading = false.obs;
+  final RxBool isAppleLoading = false.obs; // Apple loader
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
   final GoogleSignIn _googleSignIn = GoogleSignIn.instance;
   final FirebaseFunctions _functions = FirebaseFunctions.instanceFor(
@@ -153,6 +155,12 @@ class GoogleAuthController extends GetxController {
       }
       final nameParts = _getSocialNameParts(user.displayName);
       final callable = _functions.httpsCallable('createSocialShopifyCustomer',);
+      debugPrint('[SOCIAL SIGNUP] =================================');
+      debugPrint('[SOCIAL SIGNUP] Starting Shopify customer creation');
+      debugPrint('[SOCIAL SIGNUP] Login type: $loginType');
+      debugPrint('[SOCIAL SIGNUP] Firebase UID: ${user.uid}');
+      debugPrint('[SOCIAL SIGNUP] Email: ${user.email}');
+      debugPrint('[SOCIAL SIGNUP] Email verified: ${user.emailVerified}');
       final result = await callable.call({
         'firstName': nameParts['firstName'] ?? '',
         'lastName': nameParts['lastName'] ?? '',
@@ -161,20 +169,20 @@ class GoogleAuthController extends GetxController {
         'emailMarketingConsent': emailMarketingConsent,
         'loginType': loginType,
       });
-      if (result.data is! Map) {
-        throw Exception('Invalid Shopify customer response.');
+      debugPrint('[SOCIAL SIGNUP] Shopify function response: ${result.data}');
+
+      final data = Map<String, dynamic>.from(result.data as Map);
+      final customerId = data['customerId']?.toString();
+
+      debugPrint('[SOCIAL SIGNUP] Shopify customer ID: $customerId');
+
+      if (data['success'] != true ||
+          customerId == null ||
+          customerId.isEmpty) {
+        throw Exception('Shopify customer creation was not successful.');
       }
-      final data = Map<String, dynamic>.from(result.data);
-      if (data['success'] != true || data['customerId'] == null) {
-        throw Exception(
-          data['message']?.toString() ??
-              'Unable to connect your account to the Malia store.',
-        );
-      }
-      final customerId = data['customerId'].toString().split('/').last;
-      if (customerId.isEmpty) {
-        throw Exception('Shopify customer ID is invalid.');
-      }
+
+      debugPrint('[SOCIAL SIGNUP] Shopify customer creation confirmed');
       final access = await _checkProStylistAccess(user);
       await AuthSessionHelper.saveGoogleSession(
         email: email,
@@ -197,7 +205,8 @@ class GoogleAuthController extends GetxController {
     bool smsMarketingConsent = false,
     bool emailMarketingConsent = false,
   }) async {
-    if (isLoading.value) return;
+    debugPrint('[GOOGLE AUTH] CREATE ACCOUNT - Google signup started');
+    if (isLoading.value || isAppleLoading.value) return;
     try {
       isLoading.value = true;
       await _initializeGoogleSignIn();
@@ -236,11 +245,16 @@ class GoogleAuthController extends GetxController {
     bool smsMarketingConsent = false,
     bool emailMarketingConsent = false,
   }) async {
-    if (isLoading.value) return;
+    debugPrint('[APPLE AUTH] CREATE ACCOUNT - Apple signup started');
+
+    if (isLoading.value || isAppleLoading.value) return;
+
     try {
-      isLoading.value = true;
+      isAppleLoading.value = true;
+
       final rawNonce = _generateNonce();
       final nonce = sha256.convert(utf8.encode(rawNonce)).toString();
+
       final appleCredential = await SignInWithApple.getAppleIDCredential(
         scopes: [
           AppleIDAuthorizationScopes.email,
@@ -248,35 +262,47 @@ class GoogleAuthController extends GetxController {
         ],
         nonce: nonce,
       );
+
       final appleIdToken = appleCredential.identityToken;
+
       if (appleIdToken == null || appleIdToken.isEmpty) {
         throw Exception('Apple identity token was not received.');
       }
+
       final oauthCredential = OAuthProvider('apple.com').credential(
         idToken: appleIdToken,
         rawNonce: rawNonce,
       );
+
       final userCredential = await _firebaseAuth.signInWithCredential(
         oauthCredential,
       );
+
       final user = userCredential.user;
+
       if (user == null) {
         throw Exception('Apple authentication failed.');
       }
+
       final firstName = appleCredential.givenName?.trim() ?? '';
       final lastName = appleCredential.familyName?.trim() ?? '';
+
       final fullName = [
         firstName,
         lastName,
       ].where((name) => name.isNotEmpty).join(' ');
+
       if (fullName.isNotEmpty) {
         await user.updateDisplayName(fullName);
         await user.reload();
       }
+
       final currentUser = _firebaseAuth.currentUser;
+
       if (currentUser == null) {
         throw Exception('Apple authentication session was not found.');
       }
+
       await _completeSocialSignup(
         firebaseUser: currentUser,
         loginType: 'apple',
@@ -285,6 +311,7 @@ class GoogleAuthController extends GetxController {
       );
     } on SignInWithAppleAuthorizationException catch (e) {
       if (e.code == AuthorizationErrorCode.canceled) return;
+
       AppSnackbar.error(e.message);
     } on FirebaseAuthException catch (e) {
       AppSnackbar.error(e.message ?? e.code);
@@ -293,15 +320,21 @@ class GoogleAuthController extends GetxController {
         e.toString().replaceFirst('Exception: ', ''),
       );
     } finally {
-      isLoading.value = false;
+      isAppleLoading.value = false;
     }
   }
   Future<void> signInWithApple() async {
-    if (isLoading.value) return;
+    debugPrint('[APPLE AUTH] LOGIN - Apple sign-in started');
+
+    if (isLoading.value || isAppleLoading.value) return;
+
     try {
-      isLoading.value = true;
+      isAppleLoading.value = true;
+      debugPrint('[APPLE AUTH] Apple loader activated');
+
       final rawNonce = _generateNonce();
       final nonce = sha256.convert(utf8.encode(rawNonce)).toString();
+
       final appleCredential = await SignInWithApple.getAppleIDCredential(
         scopes: [
           AppleIDAuthorizationScopes.email,
@@ -309,97 +342,138 @@ class GoogleAuthController extends GetxController {
         ],
         nonce: nonce,
       );
+
       final appleIdToken = appleCredential.identityToken;
+
       if (appleIdToken == null || appleIdToken.isEmpty) {
         throw Exception('Apple identity token was not received.');
       }
+
       final credential = OAuthProvider('apple.com').credential(
         idToken: appleIdToken,
         rawNonce: rawNonce,
       );
-      final userCredential = await _firebaseAuth.signInWithCredential(
-        credential,
-      );
+
+      final userCredential =
+      await _firebaseAuth.signInWithCredential(credential);
+
       final firebaseUser = userCredential.user;
+
       if (firebaseUser == null) {
         throw Exception('Firebase user was not returned.');
       }
+
       final fullName = [
         appleCredential.givenName,
         appleCredential.familyName,
       ].where((name) => name != null && name.isNotEmpty).join(' ');
-      if (fullName.isNotEmpty && (firebaseUser.displayName == null || firebaseUser.displayName!.isEmpty)) {
+
+      if (fullName.isNotEmpty &&
+          (firebaseUser.displayName == null ||
+              firebaseUser.displayName!.isEmpty)) {
         await firebaseUser.updateDisplayName(fullName);
       }
+
       await _saveAuthenticatedSession(
         firebaseUser: firebaseUser,
         loginType: 'apple',
         fallbackEmail: appleCredential.email,
       );
+
       Get.offAllNamed(Routes.BOTTOMNAV);
       AppSnackbar.success('Apple sign-in successful.');
+
     } on SignInWithAppleAuthorizationException catch (e) {
       if (e.code == AuthorizationErrorCode.canceled) {
         return;
       }
       AppSnackbar.error(e.message);
+
     } on FirebaseAuthException catch (e) {
       AppSnackbar.error(e.message ?? e.code);
+
     } on FirebaseFunctionsException catch (e) {
-      AppSnackbar.error(e.message ?? 'Unable to synchronize your Shopify account.',);
+      AppSnackbar.error(
+        e.message ?? 'Unable to synchronize your Shopify account.',
+      );
+
     } catch (e) {
-      AppSnackbar.error(e.toString().replaceFirst('Exception: ', ''),);
+      AppSnackbar.error(
+        e.toString().replaceFirst('Exception: ', ''),
+      );
+
     } finally {
-      isLoading.value = false;
+      isAppleLoading.value = false;
+      debugPrint('[APPLE AUTH] Apple loader stopped');
     }
   }
   Future<void> signInWithGoogle() async {
-    if (isLoading.value) return;
+    debugPrint('[GOOGLE AUTH] LOGIN - Google sign-in started');
+
+    if (isLoading.value || isAppleLoading.value) return;
+
     try {
       isLoading.value = true;
+      debugPrint('[GOOGLE AUTH] Google loader activated');
+
       await _initializeGoogleSignIn();
-      final GoogleSignInAccount googleUser = await _googleSignIn.authenticate();
-      final GoogleSignInAuthentication googleAuth = googleUser.authentication;
+
+      final GoogleSignInAccount googleUser =
+      await _googleSignIn.authenticate();
+
+      final GoogleSignInAuthentication googleAuth =
+          googleUser.authentication;
+
       final googleIdToken = googleAuth.idToken;
+
       if (googleIdToken == null || googleIdToken.isEmpty) {
         throw Exception('Google ID token was not received.');
       }
+
       final credential = GoogleAuthProvider.credential(
         idToken: googleIdToken,
       );
-      final userCredential = await _firebaseAuth.signInWithCredential(
-        credential,
-      );
+
+      final userCredential =
+      await _firebaseAuth.signInWithCredential(credential);
+
       final firebaseUser = userCredential.user;
+
       if (firebaseUser == null) {
         throw Exception('Firebase user was not returned.');
       }
+
       await _saveAuthenticatedSession(
         firebaseUser: firebaseUser,
         loginType: 'google',
         fallbackEmail: googleUser.email,
       );
+
       AppSnackbar.success('Google sign-in successful.');
       Get.offAllNamed(Routes.BOTTOMNAV);
+
     } on GoogleSignInException catch (e) {
       if (e.code == GoogleSignInExceptionCode.canceled) {
         return;
       }
-      AppSnackbar.error(
-        e.description ?? e.toString(),
-      );
+      AppSnackbar.error(e.description ?? e.toString());
+
     } on FirebaseAuthException catch (e) {
       AppSnackbar.error(e.message ?? e.code);
+
     } on FirebaseFunctionsException catch (e) {
       AppSnackbar.error(
         e.message ?? 'Unable to synchronize your Shopify account.',
       );
+
     } catch (e) {
       AppSnackbar.error(
         e.toString().replaceFirst('Exception: ', ''),
       );
+
     } finally {
       isLoading.value = false;
+      debugPrint('[GOOGLE AUTH] Google loader stopped');
     }
   }
 }

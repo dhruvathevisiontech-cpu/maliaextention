@@ -84,6 +84,14 @@ class SplashView extends GetView<SplashController> {
                   child: SvgPicture.asset(
                     "asset/svg/maliablacklogo.svg",
                     fit: BoxFit.contain,
+                    errorBuilder: (context, error, stackTrace) {
+                      debugPrint('[SPLASH VIEW] Logo asset loading failed: $error');
+                      return const Icon(
+                        Icons.image_not_supported_outlined,
+                        size: 48,
+                        color: Colors.black,
+                      );
+                    },
                   ),
                 ),
               ),

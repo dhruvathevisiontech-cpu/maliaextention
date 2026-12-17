@@ -6,100 +6,26 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:maliaextention/apps/module/ProfileScreen/addresslist/controller/addresslistcontroller.dart';
 import 'package:maliaextention/apps/module/ProfileScreen/editaddress/controller/editaddresscontroller.dart';
 import 'package:maliaextention/apps/module/cartcontroller.dart';
-import 'package:maliaextention/typo/apptext.dart';
+import 'package:country_picker/country_picker.dart';
 import 'package:maliaextention/color/colorstheam.dart';
 import 'package:maliaextention/animation/textselect.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maliaextention/animation/animated_button.dart';
 import 'package:maliaextention/apps/module/bottomnavigation/controller/bottomnavigationcontroller.dart';
-import 'package:maliaextention/apps/module/ProfileScreen/saveaddress/controller/saveaddresscontroller.dart';
 
 class Editaddressview extends GetView<Editaddresscontroller> {
   const Editaddressview({super.key});
   void _showCountryPicker() {
-    Get.bottomSheet(
-      Container(
-        height: 500.h,
-        decoration: BoxDecoration(color: Colorstheam.white),
-        child: Column(
-          children: <Widget>[
-            SizedBox(height: 16.h),
-            Container(
-              width: 40.w,
-              height: 4.h,
-              decoration: BoxDecoration(
-                color: Colors.grey.shade300,
-                borderRadius: BorderRadius.circular(10.r),
-              ),
-            ),
-            SizedBox(height: 20.h),
-            Text(
-              "Select Country",
-              style: TextStyle(
-                fontSize: 18.sp,
-                fontFamily: "Urbanist",
-                fontWeight: FontWeight.w700,
-                color: Colorstheam.nobelblack,
-              ),
-            ),
-            SizedBox(height: 15.h),
-            Expanded(
-              child: Material(
-                color: Colors.transparent,
-                child: Obx(() {
-                  if (controller.countryError.value.isNotEmpty) {
-                    return Center(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: <Widget>[
-                          Text(controller.countryError.value),
-                          SizedBox(height: 12.h),
-                        ],
-                      ),
-                    );
-                  }
-                  if (controller.availableCountries.isEmpty) {
-                    return Center(child: Text("No countries available"));
-                  }
-                  return ListView.builder(
-                    itemCount: controller.availableCountries.length,
-                    itemBuilder: (context, index) {
-                      final country = controller.availableCountries[index];
-                      final countryName = country['name'] as String;
-                      return ListTile(
-                        title: Text(
-                          countryName,
-                          style: TextStyle(
-                            fontSize: 14.sp,
-                            fontFamily: "Urbanist",
-                            fontWeight: FontWeight.w500,
-                            color: Colorstheam.nobelblack,
-                          ),
-                        ),
-                        trailing:
-                            controller.selectedCountry.value == countryName
-                            ? Icon(
-                                Icons.check_rounded,
-                                color: Colorstheam.nobelblack,
-                              )
-                            : null,
-                        onTap: () {
-                          controller.selectCountry(countryName);
-                          Get.back();
-                        },
-                      );
-                    },
-                  );
-                }),
-              ),
-            ),
-          ],
-        ),
-      ),
-      isScrollControlled: true,
+    if (controller.isSaving.value) return;
+    FocusManager.instance.primaryFocus?.unfocus();
+    showCountryPicker(
+      context: Get.context!,
+      showPhoneCode: false,
+      onSelect: (Country country) {
+        controller.selectCountry(country);
+      },
     );
   }
-
   @override
   Widget build(BuildContext context) {
     final Size screensize = MediaQuery.of(context).size;
@@ -132,7 +58,7 @@ class Editaddressview extends GetView<Editaddresscontroller> {
                 _backButton(),
                 SizedBox(width: 12.w),
                 Text(
-                  Apptext.addnewaddress,
+                  "Edit Address",
                   style: TextStyle(
                     fontSize: 20.sp,
                     fontFamily: "Urbanist",
@@ -262,15 +188,15 @@ class Editaddressview extends GetView<Editaddresscontroller> {
                           children: <Widget>[
                             Expanded(
                               child: Text(
-                                controller.selectedCountry.value.isEmpty
+                                controller.selectedCountryName.value.isEmpty
                                     ? "Select Country"
-                                    : controller.selectedCountry.value,
+                                    : controller.selectedCountryName.value,
                                 style: TextStyle(
                                   fontSize: 15.sp,
                                   fontFamily: "DMSans",
                                   fontWeight: FontWeight.w400,
                                   color:
-                                      controller.selectedCountry.value.isEmpty
+                                  controller.selectedCountryName.value.isEmpty
                                       ? Colorstheam.grey
                                       : Colorstheam.nobelblack,
                                 ),
@@ -565,7 +491,7 @@ class Editaddressview extends GetView<Editaddresscontroller> {
                     selectionControls: Textselect(),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return "Please select or enter your address";
+                        return "Please select your address";
                       }
 
                       return null;
@@ -619,6 +545,23 @@ class Editaddressview extends GetView<Editaddresscontroller> {
                   ),
                 ),
                 Obx(() {
+                  if (controller.isFetchingPlaceDetails.value ||
+                      controller.isSearching.value) {
+                    return Padding(
+                      padding: EdgeInsets.symmetric(vertical: 14.h),
+                      child: Center(
+                        child: SizedBox(
+                          height: 18.h,
+                          width: 18.w,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 1.5,
+                            color: Colorstheam.nobelblack,
+                          ),
+                        ),
+                      ),
+                    );
+                  }
+
                   if (controller.addressSuggestions.isEmpty) {
                     return const SizedBox.shrink();
                   }
@@ -646,8 +589,13 @@ class Editaddressview extends GetView<Editaddresscontroller> {
                         final address = controller.addressSuggestions[index];
 
                         return InkWell(
-                          onTap: () {
-                            controller.selectAddress(address);
+                          onTap: () async {
+                            HapticFeedback.lightImpact();
+                            FocusScope.of(context).unfocus();
+                            debugPrint(
+                              '[EDIT ADDRESS QA] Autocomplete suggestion tapped.',
+                            );
+                            await controller.selectAddress(address);
                           },
                           child: Padding(
                             padding: EdgeInsets.symmetric(
@@ -805,6 +753,9 @@ class Editaddressview extends GetView<Editaddresscontroller> {
                     cursorErrorColor: Colorstheam.red,
                     cursorColor: Colorstheam.nobelblack,
                     controller: controller.cityController,
+                    readOnly: true,
+                    showCursor: false,
+                    enableInteractiveSelection: false,
                     textInputAction: TextInputAction.next,
                     textCapitalization: TextCapitalization.words,
                     validator: (value) {
@@ -854,6 +805,23 @@ class Editaddressview extends GetView<Editaddresscontroller> {
                       ),
                     ),
                   ),
+                ),
+                SizedBox(height: screensize.height * 0.01),
+
+                _buildAddressReadOnlyField(
+                  screensize: screensize,
+                  label: "State / Province",
+                  hintText: "State / Province",
+                  textController: controller.stateController,
+                ),
+
+                SizedBox(height: screensize.height * 0.01),
+
+                _buildAddressReadOnlyField(
+                  screensize: screensize,
+                  label: "ZIP / PIN Code",
+                  hintText: "ZIP / PIN Code",
+                  textController: controller.zipController,
                 ),
                 SizedBox(height: screensize.height * 0.01),
                 Align(
@@ -910,16 +878,8 @@ class Editaddressview extends GetView<Editaddresscontroller> {
                             cursorColor: Colorstheam.nobelblack,
                             cursorErrorColor: Colorstheam.red,
                             selectionControls: Textselect(),
-                            validator: (value) {
-                              if (value == null || value.trim().isEmpty) {
-                                return "Please enter your phone number";
-                              }
-                              final phone = value.trim();
-                              if (phone.length < 7) {
-                                return "Please enter a valid phone number";
-                              }
-                              return null;
-                            },
+                            validator: controller.validatePhone,
+                            textInputAction: TextInputAction.done,
                             decoration: InputDecoration(
                               hintText: "Phone Number",
                               hintStyle: TextStyle(
@@ -965,38 +925,108 @@ class Editaddressview extends GetView<Editaddresscontroller> {
                   ),
                 ),
                 SizedBox(height: screensize.height * 0.01),
-                AnimatedButton(
-                  onTap: () async {
-                    final success = await controller.saveAddress();
-
-                    if (success) {
-                      if (Get.isRegistered<Addresslistcontroller>()) {
-                        await Get.find<Addresslistcontroller>().loadAddresses();
+                Obx(
+                      () => AnimatedButton(
+                    onTap: () async {
+                      if (controller.isSaving.value) {
+                        debugPrint(
+                          '[EDIT ADDRESS QA] Duplicate save tap blocked.',
+                        );
+                        return;
                       }
 
-                      final bottomNav = Get.find<Bottomnavigationcontroller>();
+                      HapticFeedback.lightImpact();
+
+                      FocusScope.of(context).unfocus();
+
+                      debugPrint(
+                        '[EDIT ADDRESS QA] Update button tapped.',
+                      );
+
+                      final success = await controller.saveAddress();
+
+                      if (!success) {
+                        debugPrint(
+                          '[EDIT ADDRESS QA] Address update failed.',
+                        );
+                        return;
+                      }
+
+                      debugPrint(
+                        '[EDIT ADDRESS QA] Address updated successfully.',
+                      );
+
+                      controller.resetForm();
+
+                      if (Get.isRegistered<Addresslistcontroller>()) {
+                        debugPrint(
+                          '[EDIT ADDRESS QA] Refreshing address list.',
+                        );
+
+                        await Get.find<Addresslistcontroller>()
+                            .loadAddresses();
+                      }
+
+                      final bottomNav =
+                      Get.find<Bottomnavigationcontroller>();
+
                       bottomNav.selectedIndex.value = 4;
-                      bottomNav.currentPage.value = PageType.addresslist;
-                    }
-                  },
-                  child: Padding(
-                    padding: EdgeInsets.only(
-                      left: screensize.width * 0.04,
-                      right: screensize.width * 0.04,
-                      bottom: screensize.height * 0.02,
-                    ),
-                    child: Container(
-                      height: 40.h,
-                      color: Colorstheam.nobelblack,
-                      child: Align(
-                        alignment: Alignment.center,
-                        child: Text(
-                          "Save",
-                          style: TextStyle(
-                            fontSize: 16.sp,
-                            fontFamily: "DMSans",
-                            fontWeight: FontWeight.w600,
-                            color: Colorstheam.clusterwhite,
+
+                      bottomNav.currentPage.value =
+                          PageType.addresslist;
+
+                      debugPrint(
+                        '[EDIT ADDRESS QA] Navigated to address list.',
+                      );
+                    },
+
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                        left: screensize.width * 0.04,
+                        right: screensize.width * 0.04,
+                        bottom: screensize.height * 0.02,
+                      ),
+
+                      child: Container(
+                        height: 40.h,
+                        color: Colorstheam.nobelblack,
+
+                        child: Center(
+                          child: controller.isSaving.value
+                              ? Row(
+                            mainAxisAlignment:
+                            MainAxisAlignment.center,
+                            children: [
+                              SizedBox(
+                                height: 15.h,
+                                width: 15.w,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 1.5,
+                                  color: Colorstheam.white,
+                                ),
+                              ),
+
+                              SizedBox(width: 10.w),
+
+                              Text(
+                                "Updating...",
+                                style: TextStyle(
+                                  fontSize: 16.sp,
+                                  fontFamily: "DMSans",
+                                  fontWeight: FontWeight.w600,
+                                  color: Colorstheam.white,
+                                ),
+                              ),
+                            ],
+                          )
+                              : Text(
+                            "Update Address",
+                            style: TextStyle(
+                              fontSize: 16.sp,
+                              fontFamily: "DMSans",
+                              fontWeight: FontWeight.w600,
+                              color: Colorstheam.white,
+                            ),
                           ),
                         ),
                       ),
@@ -1010,7 +1040,103 @@ class Editaddressview extends GetView<Editaddresscontroller> {
       ),
     );
   }
+  Widget _buildAddressReadOnlyField({
+    required Size screensize,
+    required String label,
+    required String hintText,
+    required TextEditingController textController,
+  }) {
+    return Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: screensize.width * 0.04,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 14.sp,
+              fontFamily: "DMSans",
+              fontWeight: FontWeight.w600,
+              color: Colorstheam.nobelblack,
+            ),
+          ),
 
+          SizedBox(
+            height: screensize.height * 0.015,
+          ),
+
+          TextFormField(
+            controller: textController,
+            readOnly: true,
+            showCursor: false,
+            enableInteractiveSelection: false,
+
+            validator: (value) {
+              if (value == null || value.trim().isEmpty) {
+                return "Please select a valid address";
+              }
+
+              return null;
+            },
+
+            style: TextStyle(
+              fontSize: 14.sp,
+              fontFamily: "DMSans",
+              fontWeight: FontWeight.w400,
+              color: Colorstheam.nobelblack,
+            ),
+
+            decoration: InputDecoration(
+              hintText: hintText,
+
+              hintStyle: TextStyle(
+                fontSize: 14.sp,
+                fontFamily: "DMSans",
+                fontWeight: FontWeight.w400,
+                color: Colorstheam.lightgrey,
+              ),
+
+              errorStyle: TextStyle(
+                fontSize: 13.sp,
+                fontFamily: "DMSans",
+                color: Colorstheam.red,
+                fontWeight: FontWeight.w100,
+              ),
+
+              contentPadding: EdgeInsets.symmetric(
+                horizontal: 14.w,
+                vertical: 13.h,
+              ),
+
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.zero,
+                borderSide: BorderSide(
+                  color: Colorstheam.clusterwhite,
+                ),
+              ),
+
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.zero,
+                borderSide: BorderSide(
+                  color: Colorstheam.clusterwhite,
+                ),
+              ),
+
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.zero,
+                borderSide: BorderSide(
+                  color: Colorstheam.clusterwhite,
+                  width: 1.2,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
   Widget _backButton() {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,

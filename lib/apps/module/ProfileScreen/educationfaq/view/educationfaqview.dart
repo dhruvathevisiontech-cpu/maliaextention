@@ -206,6 +206,8 @@ class Educationfaqview extends GetView<Educationfaqcontroller> {
               );
             }
             return RefreshIndicator(
+              color: Colorstheam.clusterwhite,
+              backgroundColor: Colorstheam.nobelblack,
               onRefresh: controller.refreshFaqs,
               child: ListView(
                 padding: EdgeInsets.fromLTRB(20.w, 26.h, 20.w, 28.h),

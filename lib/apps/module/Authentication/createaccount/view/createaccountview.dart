@@ -117,9 +117,7 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                       children: <Widget>[
                         SizedBox(height: screensize.height * 0.025),
                         Padding(
-                          padding: EdgeInsets.only(
-                            left: screensize.width * 0.04,
-                          ),
+                          padding: EdgeInsets.only(left: screensize.width * 0.04,),
                           child: Align(
                             alignment: Alignment.topLeft,
                             child: Text.rich(
@@ -149,11 +147,7 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                           ),
                         ),
                         Padding(
-                          padding: EdgeInsets.only(
-                            left: screensize.width * 0.04,
-                            top: screensize.height * 0.01,
-                            right: screensize.width * 0.04,
-                          ),
+                          padding: EdgeInsets.only(left: screensize.width * 0.04, top: screensize.height * 0.01, right: screensize.width * 0.04,),
                           child: Obx(() {
                             return Theme(
                               data: Theme.of(context).copyWith(
@@ -178,24 +172,13 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                   fontWeight: FontWeight.w500,
                                 ),
                                 decoration: InputDecoration(
-                                  errorText:
-                                      controller.firstNameError.value.isEmpty
-                                      ? null
-                                      : controller.firstNameError.value,
+                                  errorText: controller.firstNameError.value.isEmpty ? null : controller.firstNameError.value,
                                   suffixIcon:
-                                      controller
-                                          .firstNameController
-                                          .text
-                                          .isEmpty
+                                      controller.firstNameController.text.isEmpty
                                       ? null
                                       : Icon(
-                                          controller.isFirstNameValid.value
-                                              ? Icons.check_circle_outline
-                                              : Icons.error_outline,
-                                          color:
-                                              controller.isFirstNameValid.value
-                                              ? Colorstheam.green
-                                              : Colorstheam.Racingred,
+                                          controller.isFirstNameValid.value ? Icons.check_circle_outline : Icons.error_outline,
+                                          color: controller.isFirstNameValid.value ? Colorstheam.green : Colorstheam.Racingred,
                                         ),
                                   prefixIconConstraints: BoxConstraints(
                                     minWidth: 0,
@@ -203,22 +186,12 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                   ),
                                   enabledBorder: OutlineInputBorder(
                                     borderSide: BorderSide(
-                                      color:
-                                          controller
-                                              .firstNameController
-                                              .text
-                                              .isEmpty
-                                          ? Colorstheam.clusterwhite
-                                          : controller.isFirstNameValid.value
-                                          ? Colorstheam.green
-                                          : Colorstheam.Racingred,
+                                      color: controller.firstNameController.text.isEmpty ? Colorstheam.clusterwhite : controller.isFirstNameValid.value ? Colorstheam.green : Colorstheam.Racingred,
                                     ),
                                   ),
                                   focusedBorder: OutlineInputBorder(
                                     borderSide: BorderSide(
-                                      color: controller.isFirstNameValid.value
-                                          ? Colorstheam.green
-                                          : Colorstheam.black,
+                                      color: controller.isFirstNameValid.value ? Colorstheam.green : Colorstheam.black,
                                     ),
                                   ),
                                   errorStyle: TextStyle(
@@ -307,25 +280,15 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                   fontWeight: FontWeight.w500,
                                 ),
                                 decoration: InputDecoration(
-                                  errorText:
-                                      controller.lastNameError.value.isEmpty
-                                      ? null
-                                      : controller.lastNameError.value,
-                                  suffixIcon:
-                                      controller.lastNameController.text.isEmpty
-                                      ? null
+                                  errorText: controller.lastNameError.value.isEmpty ? null : controller.lastNameError.value,
+                                  suffixIcon: controller.lastNameController.text.isEmpty ? null
                                       : Padding(
                                           padding: const EdgeInsets.all(14),
                                           child: SvgPicture.asset(
-                                            controller.isLastNameValid.value
-                                                ? "asset/svg/checkcircle.svg"
-                                                : "asset/svg/erroroutline.svg",
+                                            controller.isLastNameValid.value ? "asset/svg/checkcircle.svg" : "asset/svg/erroroutline.svg",
                                             width: 20,
                                             height: 20,
-                                            color:
-                                                controller.isLastNameValid.value
-                                                ? Colorstheam.green
-                                                : Colorstheam.Racingred,
+                                            color: controller.isLastNameValid.value ? Colorstheam.green : Colorstheam.Racingred,
                                             fit: BoxFit.contain,
                                           ),
                                         ),
@@ -335,11 +298,7 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                   ),
                                   enabledBorder: OutlineInputBorder(
                                     borderSide: BorderSide(
-                                      color:
-                                          controller
-                                              .lastNameController
-                                              .text
-                                              .isEmpty
+                                      color: controller.lastNameController.text.isEmpty
                                           ? Colorstheam.clusterwhite
                                           : controller.isLastNameValid.value
                                           ? Colorstheam.green
@@ -378,9 +337,7 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                         ),
                         SizedBox(height: screensize.height * 0.025),
                         Padding(
-                          padding: EdgeInsets.only(
-                            left: screensize.width * 0.04,
-                          ),
+                          padding: EdgeInsets.only(left: screensize.width * 0.04,),
                           child: Align(
                             alignment: Alignment.topLeft,
                             child: Text.rich(
@@ -410,11 +367,7 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                           ),
                         ),
                         Padding(
-                          padding: EdgeInsets.only(
-                            left: screensize.width * 0.04,
-                            top: screensize.height * 0.01,
-                            right: screensize.width * 0.04,
-                          ),
+                          padding: EdgeInsets.only(left: screensize.width * 0.04, top: screensize.height * 0.01, right: screensize.width * 0.04,),
                           child: Obx(() {
                             return Theme(
                               data: Theme.of(context).copyWith(
@@ -446,19 +399,12 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                     fontWeight: FontWeight.w500,
                                     color: Colorstheam.lightgrey,
                                   ),
-                                  errorText: controller.emailError.value.isEmpty
-                                      ? null
-                                      : controller.emailError.value,
+                                  errorText: controller.emailError.value.isEmpty ? null : controller.emailError.value,
                                   suffixIcon:
-                                      controller.emailController.text.isEmpty
-                                      ? null
+                                      controller.emailController.text.isEmpty ? null
                                       : Icon(
-                                          controller.isEmailValid.value
-                                              ? Icons.check_circle_outline
-                                              : Icons.error_outline,
-                                          color: controller.isEmailValid.value
-                                              ? Colorstheam.green
-                                              : Colorstheam.Racingred,
+                                          controller.isEmailValid.value ? Icons.check_circle_outline : Icons.error_outline,
+                                          color: controller.isEmailValid.value ? Colorstheam.green : Colorstheam.Racingred,
                                         ),
                                   prefixIconConstraints: BoxConstraints(
                                     minWidth: 0,
@@ -466,11 +412,7 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                   ),
                                   enabledBorder: OutlineInputBorder(
                                     borderSide: BorderSide(
-                                      color:
-                                          controller
-                                              .emailController
-                                              .text
-                                              .isEmpty
+                                      color: controller.emailController.text.isEmpty
                                           ? Colorstheam.clusterwhite
                                           : controller.isEmailValid.value
                                           ? Colorstheam.green
@@ -639,6 +581,7 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                           }),
                         ),
                         SizedBox(height: screensize.height * 0.025),
+
                         Padding(
                           padding: EdgeInsets.only(
                             left: screensize.width * 0.04,
@@ -647,6 +590,7 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                           ),
                           child: Obx(() {
                             return GestureDetector(
+                              behavior: HitTestBehavior.opaque,
                               onTap: () {
                                 HapticFeedback.lightImpact();
                                 controller.isAccepted.toggle();
@@ -671,10 +615,10 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                     ),
                                     child: controller.isAccepted.value
                                         ? Icon(
-                                            Icons.check,
-                                            size: 16.sp,
-                                            color: Colorstheam.clusterwhite,
-                                          )
+                                      Icons.check,
+                                      size: 16.sp,
+                                      color: Colorstheam.clusterwhite,
+                                    )
                                         : null,
                                   ),
                                   SizedBox(width: 10.w),
@@ -694,6 +638,26 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                             );
                           }),
                         ),
+                        Obx(() {
+                          if (!controller.showConsentErrors.value || controller.isAccepted.value) {
+                            return const SizedBox.shrink();
+                          }
+                          return Padding(
+                            padding: EdgeInsets.only(left: screensize.width * 0.125, top: 5.h),
+                            child: Align(
+                              alignment: Alignment.topLeft,
+                              child: Text(
+                                'Please select SMS marketing consent.',
+                                style: TextStyle(
+                                  fontSize: 14.sp,
+                                  fontFamily: "DMSans",
+                                  fontWeight: FontWeight.w500,
+                                  color: Colorstheam.Racingred,
+                                ),
+                              ),
+                            ),
+                          );
+                        }),
                         SizedBox(height: screensize.height * 0.001),
                         Padding(
                           padding: EdgeInsets.only(
@@ -703,6 +667,7 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                           ),
                           child: Obx(() {
                             return GestureDetector(
+                              behavior: HitTestBehavior.opaque,
                               onTap: () {
                                 HapticFeedback.lightImpact();
                                 controller.isAccepted1.toggle();
@@ -727,10 +692,10 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                                     ),
                                     child: controller.isAccepted1.value
                                         ? Icon(
-                                            Icons.check,
-                                            size: 16.sp,
-                                            color: Colorstheam.clusterwhite,
-                                          )
+                                      Icons.check,
+                                      size: 16.sp,
+                                      color: Colorstheam.clusterwhite,
+                                    )
                                         : null,
                                   ),
                                   SizedBox(width: 10.w),
@@ -750,6 +715,26 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                             );
                           }),
                         ),
+                        Obx(() {
+                          if (!controller.showConsentErrors.value || controller.isAccepted1.value) {
+                            return const SizedBox.shrink();
+                          }
+                          return Padding(
+                            padding: EdgeInsets.only(left: screensize.width * 0.125, top: 5.h),
+                            child: Align(
+                              alignment: Alignment.topLeft,
+                              child: Text(
+                                'Please select Email marketing consent.',
+                                style: TextStyle(
+                                  fontSize: 14.sp,
+                                  fontFamily: "DMSans",
+                                  fontWeight: FontWeight.w500,
+                                  color: Colorstheam.Racingred,
+                                ),
+                              ),
+                            ),
+                          );
+                        }),
                         SizedBox(height: screensize.height * 0.025),
                         Padding(
                           padding: EdgeInsets.only(
@@ -759,9 +744,21 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                           child: Obx(() {
                             return AnimatedButton(
                               onTap: () {
-                                if (controller.isLoading.value) return;
-                                HapticFeedback.lightImpact();
-                                controller.createAccount();
+                                debugPrint('[CREATE ACCOUNT] Button tapped');
+
+                                if (controller.isLoading.value) {
+                                  debugPrint('[CREATE ACCOUNT] Already loading');
+                                  return;
+                                }
+
+                                debugPrint('[CREATE ACCOUNT] Calling controller...');
+                                try {
+                                  controller.createAccount();
+                                  debugPrint('[CREATE ACCOUNT] Method invocation completed');
+                                } catch (e, stackTrace) {
+                                  debugPrint('[CREATE ACCOUNT] Invocation error: $e');
+                                  debugPrintStack(stackTrace: stackTrace);
+                                }
                               },
                               child: Container(
                                 height: 44.h,
@@ -854,40 +851,73 @@ class Createaccountview extends GetView<Createaccountcontroller> {
                         ),
                         SizedBox(height: screensize.height * 0.02),
                         Obx(() {
-                          final bool loading = controller.isSocialSignupLoading;
+                          final bool googleLoading = controller.googleLoading.value;
+                          final bool appleLoading = controller.appleLoading.value;
+                          final bool loading = googleLoading || appleLoading;
 
                           return Row(
                             mainAxisAlignment: MainAxisAlignment.center,
-                            children: <Widget>[
+                            children: [
+                              // GOOGLE BUTTON
                               GestureDetector(
-                                onTap: () {
-                                  if (loading || controller.isLoading.value)
-                                    return;
-
+                                onTap: loading
+                                    ? null
+                                    : () {
                                   HapticFeedback.lightImpact();
                                   controller.signUpWithGoogle();
                                 },
-                                child: SvgPicture.asset(
-                                  "asset/svg/google.svg",
+                                child: SizedBox(
                                   height: 48.h,
                                   width: 48.w,
+                                  child: googleLoading
+                                      ? const Center(
+                                    child: SizedBox(
+                                      height: 22,
+                                      width: 22,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                        color: Colors.black,
+                                      ),
+                                    ),
+                                  )
+                                      : SvgPicture.asset(
+                                    "asset/svg/google.svg",
+                                    height: 48.h,
+                                    width: 48.w,
+                                  ),
                                 ),
                               ),
 
                               if (Platform.isIOS) ...[
                                 SizedBox(width: 12.w),
-                                GestureDetector(
-                                  onTap: () {
-                                    if (loading || controller.isLoading.value)
-                                      return;
 
+                                // APPLE BUTTON
+                                GestureDetector(
+                                  onTap: loading
+                                      ? null
+                                      : () {
                                     HapticFeedback.lightImpact();
                                     controller.signUpWithApple();
                                   },
-                                  child: SvgPicture.asset(
-                                    "asset/svg/apple.svg",
+                                  child: SizedBox(
                                     height: 48.h,
                                     width: 48.w,
+                                    child: appleLoading
+                                        ? const Center(
+                                      child: SizedBox(
+                                        height: 22,
+                                        width: 22,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                          color: Colors.black,
+                                        ),
+                                      ),
+                                    )
+                                        : SvgPicture.asset(
+                                      "asset/svg/apple.svg",
+                                      height: 48.h,
+                                      width: 48.w,
+                                    ),
                                   ),
                                 ),
                               ],

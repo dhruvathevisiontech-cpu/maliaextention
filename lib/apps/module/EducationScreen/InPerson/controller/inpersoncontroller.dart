@@ -1,142 +1,171 @@
-import 'package:flutter/material.dart';
+
+import 'dart:developer';
+
 import 'package:get/get.dart';
 import 'package:maliaextention/apps/module/shopify_collection_service.dart';
 
 class Inpersoncontroller extends GetxController {
-  final RxMap<String, dynamic> education = <String, dynamic>{}.obs;
+  final RxString collectionTitle = ''.obs;
+  final RxString collectionDescription = ''.obs;
+
+  final RxList<Map<String, dynamic>> classes =
+      <Map<String, dynamic>>[].obs;
 
   final RxBool isLoadingEducation = false.obs;
   final RxString educationError = ''.obs;
-  final RxList<String> galleryImages = <String>[].obs;
-  final RxList<String> carouselImages = <String>[].obs;
 
-  final PageController carouselController = PageController();
+  // Products tagged "coming-soon" are displayed separately.
+  List<Map<String, dynamic>> get upcomingClasses {
+    return classes.where((item) {
+      return !_isComingSoon(item);
+    }).toList();
+  }
 
-  final RxInt currentCarouselIndex = 0.obs;
+  List<Map<String, dynamic>> get comingSoonClasses {
+    return classes.where((item) {
+      return _isComingSoon(item);
+    }).toList();
+  }
 
-  void onCarouselChanged(int index) {
-    currentCarouselIndex.value = index;
+  bool _isComingSoon(Map<String, dynamic> item) {
+    final tags = (item['tags'] as List? ?? [])
+        .map((tag) => tag.toString().toLowerCase().trim())
+        .toList();
+
+    return tags.contains('coming-soon') ||
+        tags.contains('coming_soon');
   }
 
   static const String getInPersonEducationQuery = r'''
-  query GetInPersonEducation {
-    metaobjects(type: "in_person_education", first: 1) {
-      nodes {
-        id
-        handle
-        fields {
-          key
-          value
-
-          reference {
-            __typename
-            ... on MediaImage {
-              image {
-                url
-                altText
-              }
+    query GetInPersonEducation {
+      collection(handle: "in-person-education") {
+        title
+        description
+        products(first: 50) {
+          nodes {
+            id
+            title
+            handle
+            description
+            descriptionHtml
+            tags
+            featuredImage {
+              url
+              altText
             }
-          }
-
-          references(first: 20) {
-            nodes {
-              __typename
-              ... on MediaImage {
-                image {
-                  url
-                  altText
-                }
+            priceRange {
+              minVariantPrice {
+                amount
+                currencyCode
               }
             }
           }
         }
       }
     }
-  }
-''';
+  ''';
 
   Future<void> loadEducation() async {
+    if (isLoadingEducation.value) return;
+
     isLoadingEducation.value = true;
     educationError.value = '';
 
+    log('========== IN-PERSON COLLECTION START ==========');
+
     try {
+      log('[IN-PERSON] Fetching collection from Shopify...');
+
       final response = await ShopifyCollectionService.query(
         getInPersonEducationQuery,
       );
 
-      final nodes = response['metaobjects']?['nodes'] as List? ?? [];
+      final collection = response['collection'];
 
-      if (nodes.isNotEmpty) {
-        final fields = nodes.first['fields'] as List? ?? [];
+      if (collection == null) {
+        classes.clear();
+        educationError.value =
+        'In-Person Education collection was not found.';
 
-        education.clear();
-        galleryImages.clear();
-        carouselImages.clear();
-
-        for (final field in fields) {
-          final key = field['key']?.toString();
-
-          if (key == null) continue;
-
-          final value = field['value']?.toString() ?? '';
-
-          // Carousel images
-          if (key == 'carousel_images1') {
-            final references = field['references'];
-
-            if (references is Map) {
-              final imageNodes = references['nodes'] as List? ?? [];
-
-              carouselImages.assignAll(
-                imageNodes
-                    .where((node) => node is Map && node['image'] is Map)
-                    .map((node) => node['image']['url']?.toString() ?? '')
-                    .where((url) => url.startsWith('https://')),
-              );
-            }
-          }
-          // Gallery images
-          else if (key == 'gallery_images1') {
-            final references = field['references'];
-
-            if (references is Map) {
-              final imageNodes = references['nodes'] as List? ?? [];
-
-              galleryImages.assignAll(
-                imageNodes
-                    .where((node) => node is Map && node['image'] is Map)
-                    .map((node) => node['image']['url']?.toString() ?? '')
-                    .where((url) => url.startsWith('https://')),
-              );
-            }
-          }
-          // Single image and normal text fields
-          else {
-            final reference = field['reference'];
-
-            if (reference is Map) {
-              final image = reference['image'];
-
-              if (image is Map && image['url'] != null) {
-                education[key] = image['url'];
-              } else {
-                education[key] = value;
-              }
-            } else {
-              education[key] = value;
-            }
-          }
-        }
-      } else {
-        education.clear();
-        galleryImages.clear();
-        carouselImages.clear();
-        educationError.value = 'No education data found.';
+        log('[IN-PERSON] Collection is null.');
+        return;
       }
-    } catch (e) {
+
+      collectionTitle.value =
+          collection['title']?.toString() ?? '';
+
+      collectionDescription.value =
+          collection['description']?.toString() ?? '';
+
+      final productsData = collection['products'];
+      final productNodes = productsData?['nodes'] as List? ?? [];
+
+      log('[IN-PERSON] Collection: ${collectionTitle.value}');
+      log('[IN-PERSON] Shopify products: ${productNodes.length}');
+
+      final List<Map<String, dynamic>> loadedClasses = [];
+
+      for (final product in productNodes) {
+        if (product is! Map) continue;
+
+        final image = product['featuredImage'];
+        final imageUrl = image is Map
+            ? image['url']?.toString() ?? ''
+            : '';
+
+        final priceRange = product['priceRange'];
+        final minPrice = priceRange?['minVariantPrice'];
+
+        final handle = product['handle']?.toString() ?? '';
+
+        final classData = <String, dynamic>{
+          'id': product['id']?.toString() ?? '',
+          'title': product['title']?.toString() ?? '',
+          'handle': handle,
+          'description': product['description']?.toString() ?? '',
+          'descriptionHtml':
+          product['descriptionHtml']?.toString() ?? '',
+          'tags': product['tags'] as List? ?? [],
+          'imageUrl': imageUrl,
+          'imageAltText': image is Map
+              ? image['altText']?.toString() ?? ''
+              : '',
+          'price': minPrice?['amount']?.toString() ?? '',
+          'currencyCode':
+          minPrice?['currencyCode']?.toString() ?? 'USD',
+          'productUrl':
+          'https://maliaextensions.com/products/$handle',
+        };
+
+        loadedClasses.add(classData);
+
+        log(
+          '[IN-PERSON] ${classData['title']} | '
+              'Image: $imageUrl | '
+              'Tags: ${classData['tags']}',
+        );
+      }
+
+      classes.assignAll(loadedClasses);
+
+      log('[IN-PERSON] Total classes: ${classes.length}');
+      log('[IN-PERSON] Upcoming: ${upcomingClasses.length}');
+      log('[IN-PERSON] Coming Soon: ${comingSoonClasses.length}');
+
+      if (classes.isEmpty) {
+        educationError.value =
+        'No classes found in this collection.';
+      }
+    } catch (e, stackTrace) {
       educationError.value = e.toString();
+
+      log(
+        '[IN-PERSON] ERROR: $e',
+        stackTrace: stackTrace,
+      );
     } finally {
       isLoadingEducation.value = false;
+      log('========== IN-PERSON COLLECTION END ==========');
     }
   }
 

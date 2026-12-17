@@ -1,13 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:maliaextention/apps/model/kajabi_course_details_model.dart';
+import 'package:maliaextention/apps/module/EducationScreen/inpersondetails/controller/inpersondetailscontroller.dart';
+import 'package:maliaextention/apps/module/EducationScreen/inpersondetails/view/inpersondetailsview.dart';
+import 'package:maliaextention/apps/module/ProfileScreen/livewebinar/controller/livewebinarcontroller.dart';
+import 'package:maliaextention/apps/module/ProfileScreen/livewebinar/view/livewebinarview.dart';
+import 'package:maliaextention/apps/module/ProfileScreen/livewebinardetails/controller/livewebinardetailscontroller.dart';
+import 'package:maliaextention/apps/module/ProfileScreen/livewebinardetails/view/livewebinardetailsview.dart';
 import 'package:maliaextention/apps/module/ProfileScreen/mycourses/controller/mycoursecontroller.dart';
 import 'package:maliaextention/apps/module/ProfileScreen/mycourses/view/mycourseview.dart';
 import 'package:maliaextention/apps/module/ProfileScreen/mycoursesdetails/controller/mycoursesdetailscontroller.dart';
 import 'package:maliaextention/apps/module/ProfileScreen/mycoursesdetails/view/mycoursedetailsview.dart';
 import 'package:maliaextention/apps/module/ProfileScreen/mylesson/controller/mylessoncontroller.dart';
 import 'package:maliaextention/apps/module/ProfileScreen/mylesson/view/mylessonview.dart';
-import 'package:maliaextention/apps/module/cartcontroller.dart';
 import 'package:maliaextention/apps/module/CollectionScreen/collection/controller/collectioncontroller.dart';
 import 'package:maliaextention/apps/module/CollectionScreen/collection/view/collectionview.dart';
 import 'package:maliaextention/apps/module/CollectionScreen/collectionlist/controller/collectionlistcontroller.dart';
@@ -60,6 +65,7 @@ import 'package:maliaextention/apps/module/ProfileScreen/policy/view/policyview.
 import 'package:maliaextention/apps/module/ProfileScreen/privacypolicy/controller/privacypolicycontroller.dart';
 import 'package:maliaextention/apps/module/ProfileScreen/privacypolicy/view/privacypolicyview.dart';
 import 'package:maliaextention/apps/module/ProfileScreen/profile/controller/profilecontroller.dart';
+import 'package:maliaextention/apps/model/webinarmodel.dart';
 import 'package:maliaextention/apps/module/ProfileScreen/profile/view/profileview.dart';
 import 'package:maliaextention/apps/module/ProfileScreen/profiledetails/controller/profiledetailscontroller.dart';
 import 'package:maliaextention/apps/module/ProfileScreen/profiledetails/view/profiledetailsview.dart';
@@ -118,8 +124,14 @@ enum PageType {
   mycourse,
   mycoursedetails,
   mylesson,
+  livewebinar,
+  livewebinardetails,
+  inpersondetails
 }
-
+enum SaveAddressSource {
+  profile,
+  cart,
+}
 enum NavigationSource {
   productList,
   settings,
@@ -132,13 +144,32 @@ enum NavigationSource {
 class Bottomnavigationcontroller extends GetxController {
   var selectedIndex = 0.obs;
   var currentPage = PageType.list.obs;
+  // Save Address navigation source.
+  final Rx<SaveAddressSource> saveAddressSource =
+      SaveAddressSource.profile.obs;
+
+// Newly created address waiting to be selected in Cart.
+  final RxString pendingCartShippingAddressId = ''.obs;
   final RxString selectedCourseId = ''.obs;
   var selectedCollectionIndex = 0.obs;
   var selectedCollectionName = ''.obs;
   final RxSet<int> visitedTabs = <int>{0}.obs;
   final Rxn<Map<String, String>> selectedProduct = Rxn<Map<String, String>>();
   final Rxn<KajabiLesson> selectedLesson = Rxn<KajabiLesson>();
+    final Rxn<Webinar> selectedWebinar = Rxn<Webinar>();
+    void openWebinarDetails(Webinar webinar) {
+    selectedWebinar.value = webinar;
 
+    if (Get.isRegistered<Livewebinardetailscontroller>()) {
+      Get.delete<Livewebinardetailscontroller>(force: true);
+    }
+
+    Get.put<Livewebinardetailscontroller>(
+      Livewebinardetailscontroller(webinar: webinar),
+    );
+
+    currentPage.value = PageType.livewebinardetails;
+  }
   void openLesson(KajabiLesson lesson) {
     debugPrint('========== OPEN LESSON ==========');
     debugPrint('Lesson ID: ${lesson.id}');
@@ -189,7 +220,100 @@ class Bottomnavigationcontroller extends GetxController {
     productDetailsController.setProduct(product);
     currentPage.value = PageType.productdetails;
   }
+  void openSaveAddress({
+    SaveAddressSource source = SaveAddressSource.profile,
+  }) {
+    debugPrint(
+      '[CART ADDRESS QA] ========== OPEN SAVE ADDRESS ==========',
+    );
 
+    if (!Get.isRegistered<Saveaddresscontroller>()) {
+      Get.put(Saveaddresscontroller());
+    }
+
+    final saveController = Get.find<Saveaddresscontroller>();
+
+    if (saveController.isSaving.value) {
+      debugPrint(
+        '[CART ADDRESS QA] Navigation blocked: Address save in progress.',
+      );
+      return;
+    }
+
+    saveAddressSource.value = source;
+    pendingCartShippingAddressId.value = '';
+
+    saveController.resetForm();
+
+    debugPrint(
+      '[CART ADDRESS QA] Save address source: ${source.name}',
+    );
+
+    debugPrint(
+      '[CART ADDRESS QA] Address form reset successfully.',
+    );
+
+    selectedIndex.value = 4;
+    visitedTabs.add(4);
+    currentPage.value = PageType.saveaddress;
+
+    debugPrint(
+      '[CART ADDRESS QA] Navigated to Save Address screen.',
+    );
+  }
+  void returnFromSaveAddress({
+    String savedAddressId = '',
+  }) {
+    debugPrint(
+      '[CART ADDRESS QA] ========== RETURN FROM SAVE ADDRESS ==========',
+    );
+
+    final source = saveAddressSource.value;
+    final addressId = savedAddressId.trim();
+
+    debugPrint(
+      '[CART ADDRESS QA] Return navigation source: ${source.name}',
+    );
+
+    debugPrint(
+      '[CART ADDRESS QA] Newly saved address available: '
+          '${addressId.isNotEmpty}',
+    );
+
+    // Reset source to avoid affecting future Profile navigation.
+    saveAddressSource.value = SaveAddressSource.profile;
+
+    if (source == SaveAddressSource.cart) {
+      pendingCartShippingAddressId.value = addressId;
+
+      debugPrint(
+        '[CART ADDRESS QA] Pending cart address selection: '
+            '${addressId.isNotEmpty}',
+      );
+
+      selectedIndex.value = 0;
+      visitedTabs.add(0);
+      currentPage.value = PageType.viewcart;
+
+      debugPrint(
+        '[CART ADDRESS QA] Returned to Cart screen.',
+      );
+    } else {
+      pendingCartShippingAddressId.value = '';
+
+      selectedIndex.value = 4;
+      visitedTabs.add(4);
+      currentPage.value = PageType.addresslist;
+
+      debugPrint(
+        '[ADDRESS QA] Returned to Profile address list.',
+      );
+    }
+
+    debugPrint(
+      '[CART ADDRESS QA] ========== RETURN NAVIGATION COMPLETE ==========',
+    );
+  }
   void changeIndex(int index) {
     NavigationDebug.log(
       'changeIndex START | old=${selectedIndex.value} | new=$index',
@@ -246,6 +370,11 @@ class Bottomnavigationcontroller extends GetxController {
           Get.put(Inpersoncontroller());
         }
         return Inpersonview();
+      case PageType.inpersondetails:
+        if (!Get.isRegistered<Inpersondetailscontroller>()) {
+          Get.put(Inpersondetailscontroller());
+        }
+        return Inpersondetailsview();
       case PageType.viewclass:
         if (!Get.isRegistered<Viewclasscontroller>()) {
           Get.put(Viewclasscontroller());
@@ -307,6 +436,21 @@ class Bottomnavigationcontroller extends GetxController {
           Get.put(Editaddresscontroller());
         }
         return Editaddressview();
+      case PageType.livewebinardetails:
+        final webinar = selectedWebinar.value;
+
+        if (webinar == null) {
+          currentPage.value = PageType.livewebinar;
+          return Livewebinarview();
+        }
+
+        if (!Get.isRegistered<Livewebinardetailscontroller>()) {
+          Get.put<Livewebinardetailscontroller>(
+            Livewebinardetailscontroller(webinar: webinar),
+          );
+        }
+
+        return const Livewebinardetailsview();
       case PageType.contactus:
         if (!Get.isRegistered<Contactuscontroller>()) {
           Get.put(Contactuscontroller());
@@ -322,6 +466,11 @@ class Bottomnavigationcontroller extends GetxController {
           Get.put(Educationfaqcontroller());
         }
         return Educationfaqview();
+      case PageType.livewebinar:
+        if (!Get.isRegistered<Livewebinarcontroller>()) {
+          Get.put(Livewebinarcontroller());
+        }
+        return Livewebinarview();
       case PageType.policy:
         if (!Get.isRegistered<Policycontoller>()) {
           Get.put(Policycontoller());
@@ -417,6 +566,11 @@ class Bottomnavigationcontroller extends GetxController {
 
   Widget get currentHomePage {
     switch (currentPage.value) {
+      case PageType.productdetails:
+        if (!Get.isRegistered<Productdetailscontroller>()) {
+          Get.put(Productdetailscontroller());
+        }
+        return Productdetailsview();
       case PageType.viewcart:
         if (!Get.isRegistered<Viewcartcontroller>()) {
           Get.put(Viewcartcontroller());

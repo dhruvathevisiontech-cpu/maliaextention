@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:maliaextention/apps/module/EducationScreen/inpersondetails/bindings/inpersondetailsbinding.dart';
+import 'package:maliaextention/apps/module/EducationScreen/inpersondetails/view/inpersondetailsview.dart';
 import 'package:maliaextention/apps/module/Nointernet/bindings/nointernetbinding.dart';
 import 'package:maliaextention/apps/module/Nointernet/view/nointernetview.dart';
 import 'package:maliaextention/apps/module/ProfileScreen/blog/view/blogview.dart';
@@ -8,6 +10,10 @@ import 'package:maliaextention/apps/module/ProfileScreen/deleteaccount/bindings/
 import 'package:maliaextention/apps/module/ProfileScreen/deleteaccount/view/deleteaccountview.dart';
 import 'package:maliaextention/apps/module/ProfileScreen/editaddress/bindings/editaddressbinding.dart';
 import 'package:maliaextention/apps/module/ProfileScreen/editaddress/view/editaddressview.dart';
+import 'package:maliaextention/apps/module/ProfileScreen/livewebinar/bindings/livewebinarbinding.dart';
+import 'package:maliaextention/apps/module/ProfileScreen/livewebinar/view/livewebinarview.dart';
+import 'package:maliaextention/apps/module/ProfileScreen/livewebinardetails/bindings/livewebinardetailsbinding.dart';
+import 'package:maliaextention/apps/module/ProfileScreen/livewebinardetails/view/livewebinardetailsview.dart';
 import 'package:maliaextention/apps/module/ProfileScreen/mycourses/bindings/mycoursebinding.dart';
 import 'package:maliaextention/apps/module/ProfileScreen/mycourses/view/mycourseview.dart';
 import 'package:maliaextention/apps/module/ProfileScreen/mycoursesdetails/bindings/mycoursesdetailsbinding.dart';
@@ -444,6 +450,27 @@ class AppPages {
       name: _Paths.MYLESSON,
       page: () => Mylessonview(),
       binding: Mylessonbinding(),
+      transition: Transition.noTransition,
+      curve: Curves.elasticIn,
+    ),
+    GetPage(
+      name: _Paths.LIVEWEBINAR,
+      page: () => Livewebinarview(),
+      binding: Livewebinarbinding(),
+      transition: Transition.noTransition,
+      curve: Curves.elasticIn,
+    ),
+    GetPage(
+      name: _Paths.LIVEWEBINARDETAILS,
+      page: () => Livewebinardetailsview(),
+      binding: Livewebinardetailsbinding(),
+      transition: Transition.noTransition,
+      curve: Curves.elasticIn,
+    ),
+    GetPage(
+      name: _Paths.INPERSONDETAILS,
+      page: () => Inpersondetailsview(),
+      binding: Inpersondetailsbinding(),
       transition: Transition.noTransition,
       curve: Curves.elasticIn,
     ),

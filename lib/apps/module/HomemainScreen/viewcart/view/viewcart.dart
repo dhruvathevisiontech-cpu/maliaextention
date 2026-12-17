@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:maliaextention/apps/module/HomemainScreen/checkoutwebview.dart';
-import 'package:maliaextention/apps/module/cartcontroller.dart';
 import 'package:maliaextention/typo/apptext.dart';
 import 'package:maliaextention/color/colorstheam.dart';
 import 'package:maliaextention/animation/textselect.dart';
@@ -11,13 +10,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maliaextention/animation/animated_button.dart';
 import 'package:maliaextention/apps/module/HomemainScreen/viewcart/controller/viewcartcontroller.dart';
 import 'package:maliaextention/apps/module/bottomnavigation/controller/bottomnavigationcontroller.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class Viewcart extends GetView<Viewcartcontroller> {
   const Viewcart({super.key});
+  void _cartViewLog(String message) {
+    debugPrint('🛒 [CART VIEW] $message');
+  }
   @override
   Widget build(BuildContext context) {
-    final Size screensize = MediaQuery.of(context).size;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
@@ -82,6 +82,32 @@ class Viewcart extends GetView<Viewcartcontroller> {
         ),
         body: Obx(() {
           final cartItems = controller.cartController.cartItems;
+
+          _cartViewLog('Cart screen updated');
+          _cartViewLog('Products displayed: ${cartItems.length}');
+          _cartViewLog(
+            'Total quantity: ${controller.cartController.totalQuantity}',
+          );
+          _cartViewLog(
+            'Subtotal: ${controller.cartController.subtotal}',
+          );
+          _cartViewLog(
+            'Total: ${controller.cartController.total}',
+          );
+
+          if (cartItems.isEmpty) {
+            _cartViewLog('Cart is EMPTY');
+            return _buildEmptyCartView(context);
+          }
+
+          for (int i = 0; i < cartItems.length; i++) {
+            final item = cartItems[i];
+            _cartViewLog(
+              'Item $i: ${item["name"] ?? item["title"]}, '
+                  'Quantity: ${item["quantity"]}, '
+                  'Price: ${item["price"]}',
+            );
+          }
           if (cartItems.isEmpty) {
             return _buildEmptyCartView(context);
           }
@@ -90,7 +116,6 @@ class Viewcart extends GetView<Viewcartcontroller> {
       ),
     );
   }
-
   Widget _buildEmptyCartView(BuildContext context) {
     return SingleChildScrollView(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
@@ -118,6 +143,7 @@ class Viewcart extends GetView<Viewcartcontroller> {
           SizedBox(height: 16.h),
           AnimatedButton(
             onTap: () {
+              _cartViewLog('ADD MORE ITEMS tapped');
               HapticFeedback.lightImpact();
               final bottomNav = Get.find<Bottomnavigationcontroller>();
               bottomNav.selectedIndex.value = 1;
@@ -176,7 +202,6 @@ class Viewcart extends GetView<Viewcartcontroller> {
       ),
     );
   }
-
   Widget _buildCartList(List cartItems, BuildContext context) {
     Size screensize = MediaQuery.of(context).size;
     return SingleChildScrollView(
@@ -198,10 +223,7 @@ class Viewcart extends GetView<Viewcartcontroller> {
           SizedBox(height: 16.h),
           AnimatedButton(
             child: Padding(
-              padding: EdgeInsets.only(
-                left: screensize.width * 0.04,
-                right: screensize.width * 0.04,
-              ),
+              padding: EdgeInsets.only(left: screensize.width * 0.04, right: screensize.width * 0.04,),
               child: Container(
                 height: 40.h,
                 color: Colorstheam.nobelblack,
@@ -222,20 +244,14 @@ class Viewcart extends GetView<Viewcartcontroller> {
           ),
           SizedBox(height: 16.h),
           Padding(
-            padding: EdgeInsets.only(
-              left: screensize.width * 0.04,
-              right: screensize.width * 0.04,
-            ),
+            padding: EdgeInsets.only(left: screensize.width * 0.04, right: screensize.width * 0.04,),
             child: Divider(color: Colorstheam.clusterwhite, height: 1),
           ),
           SizedBox(height: 12.h),
           Align(
             alignment: Alignment.topLeft,
             child: Padding(
-              padding: EdgeInsets.only(
-                left: screensize.width * 0.04,
-                right: screensize.width * 0.04,
-              ),
+              padding: EdgeInsets.only(left: screensize.width * 0.04, right: screensize.width * 0.04,),
               child: Text(
                 "Pair Well With",
                 style: TextStyle(
@@ -250,10 +266,7 @@ class Viewcart extends GetView<Viewcartcontroller> {
           SizedBox(height: 12.h),
           _buildHorizontalProductList(context),
           Padding(
-            padding: EdgeInsets.only(
-              left: screensize.width * 0.04,
-              right: screensize.width * 0.04,
-            ),
+            padding: EdgeInsets.only(left: screensize.width * 0.04, right: screensize.width * 0.04,),
             child: Divider(height: 1, color: Colorstheam.clusterwhite),
           ),
           SizedBox(height: 16.h),
@@ -273,7 +286,6 @@ class Viewcart extends GetView<Viewcartcontroller> {
       ),
     );
   }
-
   Widget _buildOrderNoteSection(BuildContext context) {
     Size screensize = MediaQuery.of(context).size;
     return Padding(
@@ -358,7 +370,6 @@ class Viewcart extends GetView<Viewcartcontroller> {
       ),
     );
   }
-
   Widget _buildDiscountCouponSection(BuildContext context) {
     Size screensize = MediaQuery.of(context).size;
     return Padding(
@@ -450,9 +461,7 @@ class Viewcart extends GetView<Viewcartcontroller> {
               ),
               SizedBox(width: 10.w),
               AnimatedButton(
-                onTap: controller.isApplyingPromoCode.value
-                    ? null
-                    : controller.applyPromoCode,
+                onTap: controller.isApplyingPromoCode.value ? null : controller.applyPromoCode,
                 child: controller.isApplyingPromoCode.value
                     ? Container(
                         height: 46.h,
@@ -504,7 +513,10 @@ class Viewcart extends GetView<Viewcartcontroller> {
                     "asset/svg/offer.svg",
                     height: 15.h,
                     width: 15.w,
-                    color: Colorstheam.white,
+                    colorFilter: ColorFilter.mode(
+                      Colorstheam.white,
+                      BlendMode.srcIn,
+                    ),
                   ),
                   SizedBox(width: 9.w),
                   Text(
@@ -519,14 +531,15 @@ class Viewcart extends GetView<Viewcartcontroller> {
                   ),
                   SizedBox(width: 14.w),
                   GestureDetector(
-                    onTap: controller.cartController.isApplyingPromoCode.value
-                        ? null
-                        : controller.removePromoCode,
+                    onTap: controller.cartController.isApplyingPromoCode.value ? null : controller.removePromoCode,
                     child: SvgPicture.asset(
                       "asset/svg/close1.svg",
                       height: 13.h,
                       width: 13.w,
-                      color: Colorstheam.white,
+                      colorFilter: ColorFilter.mode(
+                        Colorstheam.white,
+                        BlendMode.srcIn,
+                      ),
                     ),
                   ),
                 ],
@@ -537,195 +550,754 @@ class Viewcart extends GetView<Viewcartcontroller> {
       ),
     );
   }
-
   Widget _buildDeliveryAddressSection(BuildContext context) {
-    final Size screensize = MediaQuery.of(context).size;
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
-      child: Container(
-        width: double.infinity,
-        padding: EdgeInsets.all(16.w),
-        decoration: BoxDecoration(
-          color: Colorstheam.white,
-          border: Border.all(color: Colorstheam.clusterwhite, width: 1),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: <Widget>[
-                Row(
-                  children: <Widget>[
-                    Icon(
-                      Icons.location_on_outlined,
-                      size: 18.sp,
-                      color: Colorstheam.nobelblack,
+    return Obx(() {
+      final isLoggedIn = controller.isLoggedIn.value;
+
+      final isLoading = controller.isLoadingAddresses.value;
+
+      final isUpdating =
+          controller.isUpdatingShippingAddress.value;
+
+      final isConfirmed =
+          controller.isAddressSelected.value;
+
+      final address =
+          controller.selectedShippingAddress.value;
+
+      final error = controller.addressError.value;
+
+      final isBusy = isLoading ||
+          isUpdating ||
+          controller.isCheckoutLoading.value ||
+          controller.cartController.isUpdating.value ||
+          controller.cartController.isLoading.value ||
+          controller.cartController.isApplyingPromoCode.value;
+
+      return Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
+        child: Container(
+          width: double.infinity,
+          padding: EdgeInsets.all(16.w),
+          decoration: BoxDecoration(
+            color: Colorstheam.white,
+            border: Border.all(
+              color: Colorstheam.clusterwhite,
+              width: 1,
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(
+                    Icons.location_on_outlined,
+                    size: 18.sp,
+                    color: Colorstheam.nobelblack,
+                  ),
+                  SizedBox(width: 7.w),
+                  Text(
+                    Apptext.deliveryto,
+                    style: TextStyle(
+                      fontSize: 13.sp,
+                      fontFamily: "DMSans",
+                      fontWeight: FontWeight.w600,
+                      color: Colorstheam.dimgrey,
                     ),
-                    SizedBox(width: 7.w),
-                    Text(
-                      Apptext.deliveryto,
-                      style: TextStyle(
-                        fontSize: 13.sp,
-                        fontFamily: "DMSans",
-                        fontWeight: FontWeight.w600,
-                        color: Colorstheam.dimgrey,
-                      ),
+                  ),
+                  const Spacer(),
+                  Text(
+                    "DELIVERY ADDRESS",
+                    style: TextStyle(
+                      fontSize: 9.sp,
+                      letterSpacing: 1,
+                      fontFamily: "DMSans",
+                      color: Colorstheam.dimgrey,
+                      fontWeight: FontWeight.w700,
                     ),
-                  ],
-                ),
+                  ),
+                ],
+              ),
+
+              SizedBox(height: 14.h),
+
+              if (!isLoggedIn)
                 Text(
-                  "DELIVERY ADDRESS",
+                  "Enter your shipping address at checkout.",
                   style: TextStyle(
-                    fontSize: 9.sp,
-                    letterSpacing: 1,
+                    fontSize: 13.sp,
+                    height: 1.5,
                     fontFamily: "DMSans",
                     color: Colorstheam.dimgrey,
-                    fontWeight: FontWeight.w700,
                   ),
-                ),
-              ],
-            ),
-            SizedBox(height: 14.h),
-            Row(
-              children: <Widget>[
-                Expanded(
-                  child: Text(
-                    "Jems",
-                    style: TextStyle(
-                      fontSize: 17.sp,
-                      fontFamily: "Urbanist",
-                      fontWeight: FontWeight.w700,
-                      color: Colorstheam.nobelblack,
-                    ),
+                )
+
+              else if (isLoading)
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    vertical: 20.h,
                   ),
-                ),
-                GestureDetector(
-                  onTap: () {
-                    HapticFeedback.lightImpact();
-                  },
-                  child: Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 13.w,
-                      vertical: 6.h,
-                    ),
-                    decoration: BoxDecoration(
-                      border: Border.all(color: Colorstheam.nobelblack),
-                    ),
-                    child: Text(
-                      "EDIT",
-                      style: TextStyle(
-                        fontSize: 10.sp,
-                        letterSpacing: 0.7,
-                        fontFamily: "DMSans",
-                        fontWeight: FontWeight.bold,
+                  child: Center(
+                    child: SizedBox(
+                      width: 22.w,
+                      height: 22.w,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 1.5,
                         color: Colorstheam.nobelblack,
                       ),
                     ),
                   ),
-                ),
-              ],
-            ),
-            SizedBox(height: 9.h),
-            Text(
-              "Home Name, Street Name, Area,\n"
-              "City, State, Country - Zip Code.\n"
-              "+1 12345 67890",
-              style: TextStyle(
-                height: 1.6,
-                fontSize: 12.sp,
-                fontFamily: "DMSans",
-                color: Colorstheam.dimgrey,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-            SizedBox(height: 14.h),
-            Divider(height: 1, color: Colorstheam.clusterwhite),
-            SizedBox(height: 12.h),
-            Obx(() {
-              final selected = controller.isAddressSelected.value;
-              return GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: () {
-                  HapticFeedback.lightImpact();
-                  controller.isAddressSelected.value = !selected;
-                },
-                child: Row(
-                  children: <Widget>[
-                    Container(
-                      width: 18.w,
-                      height: 18.w,
-                      decoration: BoxDecoration(
-                        border: Border.all(
-                          color: selected
-                              ? Colorstheam.nobelblack
-                              : Colorstheam.grey,
-                          width: 1.3,
-                        ),
+                )
+
+              else if (error.isNotEmpty) ...[
+                  Text(
+                    error,
+                    style: TextStyle(
+                      fontSize: 12.sp,
+                      fontFamily: "DMSans",
+                      color: Colorstheam.dimgrey,
+                    ),
+                  ),
+                  SizedBox(height: 10.h),
+                  _buildAddressAction(
+                    title: "RETRY",
+                    onTap: controller.loadShippingAddresses,
+                  ),
+                ]
+
+                else if (address == null) ...[
+                    Text(
+                      "You don't have any saved shipping addresses.",
+                      style: TextStyle(
+                        fontSize: 13.sp,
+                        height: 1.5,
+                        fontFamily: "DMSans",
+                        color: Colorstheam.dimgrey,
                       ),
-                      child: selected
-                          ? Center(
-                              child: Icon(
-                                Icons.check,
-                                size: 13.sp,
+                    ),
+
+                    SizedBox(height: 14.h),
+
+                    _buildAddressAction(
+                      title: "+ ADD NEW ADDRESS",
+                      onTap: isBusy
+                          ? null
+                          : _openAddNewAddress,
+                    ),
+                  ]
+
+                  else ...[
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              address['name']?.toString() ?? '',
+                              style: TextStyle(
+                                fontSize: 17.sp,
+                                fontFamily: "Urbanist",
+                                fontWeight: FontWeight.w700,
                                 color: Colorstheam.nobelblack,
                               ),
-                            )
-                          : null,
-                    ),
-                    SizedBox(width: 9.w),
-                    Expanded(
-                      child: Text(
-                        "Use this address for delivery",
+                            ),
+                          ),
+
+                          _buildAddressAction(
+                            title: "CHANGE",
+                            onTap: isBusy
+                                ? null
+                                : () => _showShippingAddressSheet(
+                              context,
+                            ),
+                          ),
+                        ],
+                      ),
+
+                      if (address['isDefault'] == true) ...[
+                        SizedBox(height: 6.h),
+                        Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 8.w,
+                            vertical: 4.h,
+                          ),
+                          color: Colorstheam.clusterwhite,
+                          child: Text(
+                            "DEFAULT ADDRESS",
+                            style: TextStyle(
+                              fontSize: 9.sp,
+                              letterSpacing: 0.6,
+                              fontFamily: "DMSans",
+                              fontWeight: FontWeight.w700,
+                              color: Colorstheam.nobelblack,
+                            ),
+                          ),
+                        ),
+                      ],
+
+                      SizedBox(height: 10.h),
+
+                      Text(
+                        _formatShippingAddress(address),
                         style: TextStyle(
-                          fontSize: 11.sp,
+                          height: 1.6,
+                          fontSize: 12.sp,
                           fontFamily: "DMSans",
                           color: Colorstheam.dimgrey,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
-                    ),
-                  ],
-                ),
-              );
-            }),
-            SizedBox(height: 14.h),
-            SizedBox(
-              width: double.infinity,
-              height: 42.h,
-              child: AnimatedButton(
-                onTap: () {
-                  HapticFeedback.lightImpact();
-                },
-                child: Container(
-                  color: Colorstheam.nobelblack,
-                  alignment: Alignment.center,
-                  child: Text(
-                    Apptext.addnewaddress,
-                    style: TextStyle(
-                      fontSize: 13.sp,
-                      fontFamily: "DMSans",
-                      color: Colorstheam.white,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ],
+
+                      SizedBox(height: 14.h),
+
+                      Divider(
+                        height: 1,
+                        color: Colorstheam.clusterwhite,
+                      ),
+
+                      SizedBox(height: 12.h),
+
+                      GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: isBusy || isConfirmed
+                            ? null
+                            : () async {
+                          HapticFeedback.lightImpact();
+
+                          _cartViewLog(
+                            'CONFIRM DELIVERY ADDRESS tapped',
+                          );
+
+                          await controller
+                              .confirmShippingAddress();
+                        },
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 18.w,
+                              height: 18.w,
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                  color: isConfirmed
+                                      ? Colorstheam.nobelblack
+                                      : Colorstheam.grey,
+                                  width: 1.3,
+                                ),
+                              ),
+                              alignment: Alignment.center,
+                              child: isUpdating
+                                  ? SizedBox(
+                                width: 11.w,
+                                height: 11.w,
+                                child:
+                                CircularProgressIndicator(
+                                  strokeWidth: 1.3,
+                                  color:
+                                  Colorstheam.nobelblack,
+                                ),
+                              )
+                                  : isConfirmed
+                                  ? Icon(
+                                Icons.check,
+                                size: 13.sp,
+                                color:
+                                Colorstheam.nobelblack,
+                              )
+                                  : null,
+                            ),
+
+                            SizedBox(width: 9.w),
+
+                            Expanded(
+                              child: Text(
+                                isUpdating
+                                    ? "Confirming delivery address..."
+                                    : isConfirmed
+                                    ? "Delivery address confirmed"
+                                    : "Use this address for delivery",
+                                style: TextStyle(
+                                  fontSize: 11.sp,
+                                  fontFamily: "DMSans",
+                                  color: Colorstheam.dimgrey,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+
+                      if (controller.cartController.shippingError
+                          .value.isNotEmpty) ...[
+                        SizedBox(height: 10.h),
+                        Text(
+                          controller.cartController
+                              .shippingError.value,
+                          style: TextStyle(
+                            fontSize: 11.sp,
+                            fontFamily: "DMSans",
+                            color: Colorstheam.dimgrey,
+                          ),
+                        ),
+                      ],
+                    ],
+            ],
+          ),
+        ),
+      );
+    });
+  }
+  String _formatShippingAddress(
+      Map<String, dynamic> address,
+      ) {
+    String read(String key) {
+      return address[key]?.toString().trim() ?? '';
+    }
+
+    final street = [
+      read('address1'),
+      read('address2'),
+    ].where((value) => value.isNotEmpty).join(', ');
+
+    final location = [
+      read('city'),
+      read('province'),
+      read('zip'),
+    ].where((value) => value.isNotEmpty).join(', ');
+
+    return [
+      read('company'),
+      street,
+      location,
+      read('country').isNotEmpty
+          ? read('country')
+          : read('countryCode'),
+      read('phone'),
+    ].where((value) => value.isNotEmpty).join('\n');
+  }Widget _buildAddressAction({
+    required String title,
+    required VoidCallback? onTap,
+  }) {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap == null
+          ? null
+          : () {
+        HapticFeedback.lightImpact();
+        onTap();
+      },
+      child: Container(
+        padding: EdgeInsets.symmetric(
+          horizontal: 13.w,
+          vertical: 7.h,
+        ),
+        decoration: BoxDecoration(
+          border: Border.all(
+            color: onTap == null
+                ? Colorstheam.grey
+                : Colorstheam.nobelblack,
+          ),
+        ),
+        child: Text(
+          title,
+          style: TextStyle(
+            fontSize: 10.sp,
+            letterSpacing: 0.7,
+            fontFamily: "DMSans",
+            fontWeight: FontWeight.bold,
+            color: onTap == null
+                ? Colorstheam.grey
+                : Colorstheam.nobelblack,
+          ),
         ),
       ),
     );
   }
+  void _openAddNewAddress() {
+    if (controller.isClosed ||
+        !controller.isLoggedIn.value ||
+        controller.isLoadingAddresses.value ||
+        controller.isUpdatingShippingAddress.value ||
+        controller.isCheckoutLoading.value ||
+        controller.cartController.isUpdating.value ||
+        controller.cartController.isLoading.value ||
+        controller.cartController.isApplyingPromoCode.value ||
+        controller.isApplyingPromoCode.value) {
+      _cartViewLog(
+        'Add New Address blocked: Operation unavailable.',
+      );
+      return;
+    }
 
+    final bottomNav =
+    Get.find<Bottomnavigationcontroller>();
+
+    if (bottomNav.currentPage.value != PageType.viewcart ||
+        bottomNav.selectedIndex.value != 0) {
+      return;
+    }
+
+    _cartViewLog(
+      '========== ADD NEW ADDRESS TAPPED ==========',
+    );
+
+    _cartViewLog('Navigation source: CART');
+
+    bottomNav.openSaveAddress(
+      source: SaveAddressSource.cart,
+    );
+  }
+  Future<void> _showShippingAddressSheet(
+      BuildContext context,
+      ) async {
+    if (controller.shippingAddresses.isEmpty ||
+        controller.isUpdatingShippingAddress.value ||
+        controller.isLoadingAddresses.value ||
+        controller.isCheckoutLoading.value) {
+      return;
+    }
+
+    _cartViewLog('CHANGE SHIPPING ADDRESS tapped');
+
+// Distinguish Add New Address from an existing Shopify address ID.
+    const addNewAddressAction = '__ADD_NEW_ADDRESS__';
+
+    String temporarySelectedId =
+        controller.selectedShippingAddressId.value;
+    final addresses = controller.shippingAddresses
+        .map((address) =>
+    Map<String, dynamic>.from(address))
+        .toList();
+
+    final selectedId = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: Colorstheam.white,
+      isScrollControlled: true,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(16.r),
+        ),
+      ),
+      builder: (sheetContext) {
+        return StatefulBuilder(
+          builder: (context, setSheetState) {
+            return SafeArea(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxHeight:
+                  MediaQuery.of(context).size.height * 0.8,
+                ),
+                child: Padding(
+                  padding: EdgeInsets.all(20.w),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment:
+                    CrossAxisAlignment.start,
+                    children: [
+                      Center(
+                        child: Container(
+                          width: 36.w,
+                          height: 4.h,
+                          decoration: BoxDecoration(
+                            color: Colorstheam.lightgrey,
+                            borderRadius:
+                            BorderRadius.circular(10.r),
+                          ),
+                        ),
+                      ),
+
+                      SizedBox(height: 20.h),
+
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              "Select Shipping Address",
+                              style: TextStyle(
+                                fontSize: 20.sp,
+                                fontFamily: "Urbanist",
+                                fontWeight: FontWeight.w700,
+                                color:
+                                Colorstheam.nobelblack,
+                              ),
+                            ),
+                          ),
+                          GestureDetector(
+                            onTap: () {
+                              Navigator.of(sheetContext).pop();
+                            },
+                            child: Icon(
+                              Icons.close,
+                              size: 22.sp,
+                              color: Colorstheam.nobelblack,
+                            ),
+                          ),
+                        ],
+                      ),
+
+                      SizedBox(height: 6.h),
+
+                      Text(
+                        "Choose an address for your current order.",
+                        style: TextStyle(
+                          fontSize: 12.sp,
+                          fontFamily: "DMSans",
+                          color: Colorstheam.dimgrey,
+                        ),
+                      ),
+
+                      SizedBox(height: 20.h),
+
+                      Flexible(
+                        child: ListView.separated(
+                          shrinkWrap: true,
+                          itemCount: addresses.length,
+                          separatorBuilder: (_, _) =>
+                              SizedBox(height: 12.h),
+                          itemBuilder: (context, index) {
+                            final address = addresses[index];
+
+                            final id =
+                                address['id']?.toString() ?? '';
+
+                            final isSelected =
+                                temporarySelectedId == id;
+
+                            return GestureDetector(
+                              behavior: HitTestBehavior.opaque,
+                              onTap: () {
+                                HapticFeedback.lightImpact();
+
+                                setSheetState(() {
+                                  temporarySelectedId = id;
+                                });
+
+                                _cartViewLog(
+                                  'Shipping address option '
+                                      'selected: $index',
+                                );
+                              },
+                              child: Container(
+                                padding: EdgeInsets.all(14.w),
+                                decoration: BoxDecoration(
+                                  color: Colorstheam.white,
+                                  border: Border.all(
+                                    color: isSelected
+                                        ? Colorstheam.nobelblack
+                                        : Colorstheam.clusterwhite,
+                                    width:
+                                    isSelected ? 1.4 : 1,
+                                  ),
+                                ),
+                                child: Row(
+                                  crossAxisAlignment:
+                                  CrossAxisAlignment.start,
+                                  children: [
+                                    Icon(
+                                      isSelected
+                                          ? Icons
+                                          .radio_button_checked
+                                          : Icons
+                                          .radio_button_unchecked,
+                                      size: 20.sp,
+                                      color:
+                                      Colorstheam.nobelblack,
+                                    ),
+
+                                    SizedBox(width: 12.w),
+
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                        CrossAxisAlignment
+                                            .start,
+                                        children: [
+                                          Text(
+                                            address['name']
+                                                ?.toString() ??
+                                                '',
+                                            style: TextStyle(
+                                              fontSize: 15.sp,
+                                              fontFamily:
+                                              "Urbanist",
+                                              fontWeight:
+                                              FontWeight.w700,
+                                              color: Colorstheam
+                                                  .nobelblack,
+                                            ),
+                                          ),
+
+                                          if (address['isDefault'] ==
+                                              true) ...[
+                                            SizedBox(height: 5.h),
+                                            Text(
+                                              "DEFAULT ADDRESS",
+                                              style: TextStyle(
+                                                fontSize: 9.sp,
+                                                letterSpacing: 0.6,
+                                                fontFamily:
+                                                "DMSans",
+                                                fontWeight:
+                                                FontWeight.w700,
+                                                color: Colorstheam
+                                                    .dimgrey,
+                                              ),
+                                            ),
+                                          ],
+
+                                          SizedBox(height: 7.h),
+
+                                          Text(
+                                            _formatShippingAddress(
+                                              address,
+                                            ),
+                                            style: TextStyle(
+                                              fontSize: 12.sp,
+                                              height: 1.5,
+                                              fontFamily:
+                                              "DMSans",
+                                              color: Colorstheam
+                                                  .dimgrey,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                      SizedBox(height: 16.h),
+
+                      SizedBox(
+                        width: double.infinity,
+                        height: 44.h,
+                        child: AnimatedButton(
+                          onTap: () {
+                            HapticFeedback.lightImpact();
+
+                            _cartViewLog(
+                              'ADD NEW ADDRESS tapped from shipping address sheet.',
+                            );
+
+                            // Close the sheet before navigating.
+                            Navigator.of(sheetContext).pop(
+                              addNewAddressAction,
+                            );
+                          },
+                          child: Container(
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: Colorstheam.white,
+                              border: Border.all(
+                                color: Colorstheam.nobelblack,
+                                width: 1,
+                              ),
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(
+                                  Icons.add,
+                                  size: 18.sp,
+                                  color: Colorstheam.nobelblack,
+                                ),
+
+                                SizedBox(width: 7.w),
+
+                                Text(
+                                  "ADD NEW ADDRESS",
+                                  style: TextStyle(
+                                    fontSize: 12.sp,
+                                    letterSpacing: 0.7,
+                                    fontFamily: "DMSans",
+                                    fontWeight: FontWeight.w700,
+                                    color: Colorstheam.nobelblack,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                      SizedBox(height: 20.h),
+
+                      SizedBox(
+                        width: double.infinity,
+                        height: 46.h,
+                        child: AnimatedButton(
+                          onTap: () {
+
+                            if (temporarySelectedId.isEmpty) {
+                              return;
+                            }
+
+                            HapticFeedback.lightImpact();
+
+                            Navigator.of(sheetContext).pop(
+                              temporarySelectedId,
+                            );
+                          },
+                          child: Container(
+                            color: Colorstheam.nobelblack,
+                            alignment: Alignment.center,
+                            child: Text(
+                              "Confirm Shipping Address",
+                              style: TextStyle(
+                                fontSize: 14.sp,
+                                fontFamily: "Urbanist",
+                                fontWeight: FontWeight.w700,
+                                color: Colorstheam.white,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
+
+    if (selectedId == null) {
+      _cartViewLog(
+        'Shipping address selection cancelled.',
+      );
+      return;
+    }
+
+    if (!context.mounted || controller.isClosed) {
+      return;
+    }
+
+    if (selectedId == addNewAddressAction) {
+      _cartViewLog(
+        'Shipping address sheet closed for Add New Address.',
+      );
+
+      _openAddNewAddress();
+
+      return;
+    }
+
+// Existing address selection flow remains unchanged.
+    controller.selectShippingAddress(selectedId);
+
+    _cartViewLog(
+      'Shipping address selection completed.',
+    );
+  }
   Widget _buildCartItemCard(Map item, int index, BuildContext context) {
     final price = double.tryParse(item["price"]?.toString() ?? "0") ?? 0.0;
     final currencyCode = item["currencyCode"]?.toString() ?? "USD";
-    final imageUrl = (item["image"] ?? item["featuredImage"]?["url"] ?? "")
-        .toString()
-        .trim();
-    final isValidImage =
-        imageUrl.startsWith("https://") || imageUrl.startsWith("http://");
+    final imageUrl = (item["image"] ?? item["featuredImage"]?["url"] ?? "").toString().trim();
+    final isValidImage = imageUrl.startsWith("https://") || imageUrl.startsWith("http://");
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       child: Row(
@@ -751,7 +1323,9 @@ class Viewcart extends GetView<Viewcartcontroller> {
                 child: GestureDetector(
                   onTap: () async {
                     HapticFeedback.lightImpact();
+                    _cartViewLog('REMOVE tapped: ${item["name"] ?? item["title"]}, index: $index',);
                     await controller.removeItem(index);
+                    _cartViewLog('Remove action completed for index: $index');
                   },
                   child: Container(
                     padding: EdgeInsets.all(5.w),
@@ -771,10 +1345,7 @@ class Viewcart extends GetView<Viewcartcontroller> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Text(
-                  item["name"]?.toString() ??
-                      item["title"]?.toString() ??
-                      "Product Name",
+                Text(item["name"]?.toString() ?? item["title"]?.toString() ?? "Product Name",
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -797,17 +1368,11 @@ class Viewcart extends GetView<Viewcartcontroller> {
                 ),
                 SizedBox(height: 14.h),
                 Obx(() {
-                  final currentItem =
-                      controller.cartController.cartItems[index];
-                  final quantity =
-                      int.tryParse(
-                        currentItem["quantity"]?.toString() ?? "1",
-                      ) ??
-                      1;
+                  final currentItem = controller.cartController.cartItems[index];
+                  final quantity = int.tryParse(currentItem["quantity"]?.toString() ?? "1",) ?? 1;
                   final lineId = currentItem["lineId"]?.toString() ?? '';
                   final isUpdating = controller.cartController.isUpdating.value;
-                  final isThisItemAnimating =
-                      controller.animatingLineId.value == lineId;
+                  final isThisItemAnimating = controller.animatingLineId.value == lineId;
                   return AnimatedScale(
                     scale: isThisItemAnimating ? 0.94 : 1.0,
                     duration: const Duration(milliseconds: 150),
@@ -828,7 +1393,10 @@ class Viewcart extends GetView<Viewcartcontroller> {
                             child: _buildQuantityAction(
                               icon: "asset/svg/minimize.svg",
                               enabled: !isUpdating,
-                              onTap: () => controller.decrementQuantity(index),
+                              onTap: () {
+                                _cartViewLog('DECREASE tapped: ${item["name"]}, index: $index');
+                                controller.decrementQuantity(index);
+                              },
                             ),
                           ),
                           Container(
@@ -863,7 +1431,10 @@ class Viewcart extends GetView<Viewcartcontroller> {
                             child: _buildQuantityAction(
                               icon: "asset/svg/plus.svg",
                               enabled: !isUpdating,
-                              onTap: () => controller.incrementQuantity(index),
+                              onTap: () {
+                                _cartViewLog('INCREASE tapped: ${item["name"]}, index: $index');
+                                controller.incrementQuantity(index);
+                              },
                             ),
                           ),
                         ],
@@ -878,12 +1449,7 @@ class Viewcart extends GetView<Viewcartcontroller> {
       ),
     );
   }
-
-  Widget _buildQuantityAction({
-    required String icon,
-    required bool enabled,
-    required VoidCallback onTap,
-  }) {
+  Widget _buildQuantityAction({required String icon, required bool enabled, required VoidCallback onTap,}) {
     return Material(
       color: Colorstheam.white,
       child: InkWell(
@@ -894,7 +1460,6 @@ class Viewcart extends GetView<Viewcartcontroller> {
       ),
     );
   }
-
   Widget _buildImagePlaceholder() {
     return Container(
       width: 120.w,
@@ -904,7 +1469,6 @@ class Viewcart extends GetView<Viewcartcontroller> {
       child: Icon(Icons.image_outlined, color: Colorstheam.grey),
     );
   }
-
   Widget _buildHorizontalProductList(BuildContext context) {
     final screensize = MediaQuery.of(context).size;
     final cartController = controller.cartController;
@@ -930,8 +1494,7 @@ class Viewcart extends GetView<Viewcartcontroller> {
             final item = products[index];
             final name = (item['name'] ?? item['title'] ?? '').toString();
             final image = (item['image'] ?? '').toString();
-            final price =
-                double.tryParse((item['price'] ?? '0').toString()) ?? 0.0;
+            final price = double.tryParse((item['price'] ?? '0').toString()) ?? 0.0;
             return SizedBox(
               width: 170.w,
               child: Column(
@@ -1047,7 +1610,6 @@ class Viewcart extends GetView<Viewcartcontroller> {
       );
     });
   }
-
   Widget _buildHorizontalProductList1(BuildContext context) {
     final cartController = controller.cartController;
     return Obx(() {
@@ -1063,23 +1625,10 @@ class Viewcart extends GetView<Viewcartcontroller> {
           separatorBuilder: (_, _) => SizedBox(width: 12.w),
           itemBuilder: (context, index) {
             final product = products[index];
-            final name =
-                product['name']?.toString() ??
-                product['title']?.toString() ??
-                'Product';
-            final imageUrl = product['image']?.toString().isNotEmpty == true
-                ? product['image'].toString()
-                : product['featuredImage']?['url']?.toString() ?? '';
-            final price =
-                product['price']?.toString() ??
-                product['priceRange']?['minVariantPrice']?['amount']
-                    ?.toString() ??
-                '0.00';
-            final currencyCode =
-                product['currencyCode']?.toString() ??
-                product['priceRange']?['minVariantPrice']?['currencyCode']
-                    ?.toString() ??
-                'USD';
+            final name = product['name']?.toString() ?? product['title']?.toString() ?? 'Product';
+            final imageUrl = product['image']?.toString().isNotEmpty == true ? product['image'].toString() : product['featuredImage']?['url']?.toString() ?? '';
+            final price = product['price']?.toString() ?? product['priceRange']?['minVariantPrice']?['amount']?.toString() ?? '0.00';
+            final currencyCode = product['currencyCode']?.toString() ?? product['priceRange']?['minVariantPrice']?['currencyCode']?.toString() ?? 'USD';
             return SizedBox(
               width: 176.w,
               child: Column(
@@ -1095,8 +1644,7 @@ class Viewcart extends GetView<Viewcartcontroller> {
                             ? Image.network(
                                 imageUrl,
                                 fit: BoxFit.cover,
-                                errorBuilder: (_, _, _) =>
-                                    const Center(child: Icon(Icons.image)),
+                                errorBuilder: (_, _, _) => const Center(child: Icon(Icons.image)),
                               )
                             : const Center(child: Icon(Icons.image)),
                       ),
@@ -1171,7 +1719,6 @@ class Viewcart extends GetView<Viewcartcontroller> {
       );
     });
   }
-
   Widget _buildPriceDetailsSection(BuildContext context) {
     final cartController = controller.cartController;
     const double freeShippingThreshold = 500.00;
@@ -1179,14 +1726,8 @@ class Viewcart extends GetView<Viewcartcontroller> {
       final double subtotal = cartController.subtotal;
       final double total = cartController.total;
       final int quantity = cartController.totalQuantity;
-      final double remaining = (freeShippingThreshold - subtotal).clamp(
-        0.0,
-        freeShippingThreshold,
-      );
-      final double progress = (subtotal / freeShippingThreshold).clamp(
-        0.0,
-        1.0,
-      );
+      final double remaining = (freeShippingThreshold - subtotal).clamp(0.0, freeShippingThreshold,);
+      final double progress = (subtotal / freeShippingThreshold).clamp(0.0, 1.0,);
       final bool freeShippingUnlocked = subtotal >= freeShippingThreshold;
       double shippingCharges = 0.0;
       bool hasShippingOption = false;
@@ -1195,9 +1736,7 @@ class Viewcart extends GetView<Viewcartcontroller> {
         if (selectedOption != null) {
           final estimatedCost = selectedOption['estimatedCost'] as Map?;
           if (estimatedCost != null) {
-            shippingCharges +=
-                double.tryParse(estimatedCost['amount']?.toString() ?? '0') ??
-                0.0;
+            shippingCharges += double.tryParse(estimatedCost['amount']?.toString() ?? '0') ?? 0.0;
             hasShippingOption = true;
           }
         }
@@ -1224,9 +1763,7 @@ class Viewcart extends GetView<Viewcartcontroller> {
                       SizedBox(width: 9.w),
                       Expanded(
                         child: Text(
-                          freeShippingUnlocked
-                              ? "You've unlocked free shipping!"
-                              : "Spend \$${remaining.toStringAsFixed(2)} more to reach free shipping!",
+                          freeShippingUnlocked ? "You've unlocked free shipping!" : "Spend \$${remaining.toStringAsFixed(2)} more to reach free shipping!",
                           style: TextStyle(
                             fontSize: 13.sp,
                             fontFamily: "DMSans",
@@ -1341,8 +1878,6 @@ class Viewcart extends GetView<Viewcartcontroller> {
               ],
             ),
             SizedBox(height: 7.h),
-            _buildCheckoutPlusSection(),
-            SizedBox(height: 12.h),
             Text(
               "Taxes and final shipping charges may be confirmed at checkout.",
               style: TextStyle(
@@ -1356,177 +1891,6 @@ class Viewcart extends GetView<Viewcartcontroller> {
       );
     });
   }
-
-  Widget _buildCheckoutPlusSection() {
-    final cartController = controller.cartController;
-    return Obx(() {
-      final isAdded = cartController.isCheckoutPlusAdded;
-      final isUpdating = cartController.isUpdating.value;
-      Map? checkoutItem;
-      for (final item in cartController.cartItems) {
-        if (item['variantId'] == Cartcontroller.checkoutPlusVariantId) {
-          checkoutItem = item;
-          break;
-        }
-      }
-      final price =
-          double.tryParse(checkoutItem?['price']?.toString() ?? '') ?? 2.98;
-      final currencyCode = checkoutItem?['currencyCode']?.toString() ?? 'USD';
-      return Container(
-        width: double.infinity,
-        margin: EdgeInsets.only(top: 18.h),
-        padding: EdgeInsets.all(16.w),
-        decoration: BoxDecoration(
-          color: Colorstheam.white,
-          border: Border.all(color: Colorstheam.clusterwhite, width: 1),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: <Widget>[
-                Text(
-                  "Checkout+",
-                  style: TextStyle(
-                    fontSize: 17.sp,
-                    fontFamily: "Urbanist",
-                    fontWeight: FontWeight.w700,
-                    color: Colorstheam.nobelblack,
-                  ),
-                ),
-                Text(
-                  "$currencyCode ${price.toStringAsFixed(2)}",
-                  style: TextStyle(
-                    fontSize: 15.sp,
-                    fontFamily: "DMSans",
-                    fontWeight: FontWeight.w700,
-                    color: Colorstheam.nobelblack,
-                  ),
-                ),
-              ],
-            ),
-            SizedBox(height: 7.h),
-            Text(
-              "Unlock free returns",
-              style: TextStyle(
-                fontSize: 13.sp,
-                fontFamily: "DMSans",
-                fontWeight: FontWeight.w500,
-                color: Colorstheam.dimgrey,
-              ),
-            ),
-            SizedBox(height: 14.h),
-            Row(
-              children: <Widget>[
-                Expanded(
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () {
-                      Get.dialog(
-                        AlertDialog(
-                          backgroundColor: Colorstheam.white,
-                          shape: const RoundedRectangleBorder(
-                            borderRadius: BorderRadius.zero,
-                          ),
-                          title: Text(
-                            "Checkout+",
-                            style: TextStyle(
-                              fontSize: 19.sp,
-                              fontFamily: "Urbanist",
-                              fontWeight: FontWeight.w700,
-                              color: Colorstheam.nobelblack,
-                            ),
-                          ),
-                          content: Text(
-                            "Unlock free returns with Checkout+. "
-                            "Add Checkout+ to your order to enjoy "
-                            "this benefit.",
-                            style: TextStyle(
-                              height: 1.5,
-                              fontSize: 13.sp,
-                              fontFamily: "DMSans",
-                              color: Colorstheam.dimgrey,
-                            ),
-                          ),
-                          actions: [
-                            TextButton(
-                              onPressed: () => Get.back(),
-                              child: Text(
-                                "CLOSE",
-                                style: TextStyle(
-                                  fontFamily: "DMSans",
-                                  fontWeight: FontWeight.w700,
-                                  color: Colorstheam.nobelblack,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      );
-                    },
-                    child: Text(
-                      "Learn more about Checkout+",
-                      style: TextStyle(
-                        fontSize: 12.sp,
-                        fontFamily: "DMSans",
-                        fontWeight: FontWeight.w600,
-                        color: Colorstheam.nobelblack,
-                        decoration: TextDecoration.underline,
-                      ),
-                    ),
-                  ),
-                ),
-                SizedBox(width: 12.w),
-                GestureDetector(
-                  onTap: isUpdating
-                      ? null
-                      : () async {
-                          HapticFeedback.lightImpact();
-                          if (isAdded) {
-                            await cartController.removeCheckoutPlus();
-                          } else {
-                            await cartController.addCheckoutPlus();
-                          }
-                        },
-                  child: Container(
-                    width: 94.w,
-                    height: 38.h,
-                    alignment: Alignment.center,
-                    color: isUpdating
-                        ? Colorstheam.grey
-                        : Colorstheam.nobelblack,
-                    child: isUpdating
-                        ? SizedBox(
-                            width: 16.w,
-                            height: 16.w,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              valueColor: AlwaysStoppedAnimation<Color>(
-                                Colorstheam.white,
-                              ),
-                            ),
-                          )
-                        : Text(
-                            isAdded ? "REMOVE" : "ADD",
-                            style: TextStyle(
-                              fontSize: 12.sp,
-                              letterSpacing: 0.7,
-                              fontFamily: "DMSans",
-                              color: Colorstheam.white,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-      );
-    });
-  }
-
   Widget _buildBottomCheckoutBar() {
     final cartController = controller.cartController;
     return Obx(() {
@@ -1577,30 +1941,55 @@ class Viewcart extends GetView<Viewcartcontroller> {
                 return AnimatedButton(
                   onTap: () async {
                     HapticFeedback.lightImpact();
-                    if (isLoading) return;
-                    if (cartController.cartItems.isEmpty) return;
+
+                    _cartViewLog('PROCEED TO PAY tapped');
+
+                    if (isLoading) {
+                      _cartViewLog('Checkout blocked: already loading');
+                      return;
+                    }
+
+                    if (cartController.cartItems.isEmpty) {
+                      _cartViewLog('Checkout blocked: cart is empty');
+                      return;
+                    }
+
                     controller.isCheckoutLoading.value = true;
+
                     try {
-                      final checkoutUrl = cartController.checkoutUrl.value
-                          .trim();
+                      final checkoutUrl = cartController.checkoutUrl.value.trim();
+
+                      _cartViewLog('Checkout URL available: ${checkoutUrl.isNotEmpty}');
+
                       if (checkoutUrl.isEmpty) {
+                        _cartViewLog('Checkout FAILED: checkout URL is empty');
                         return;
                       }
+
                       final uri = Uri.tryParse(checkoutUrl);
+
                       if (uri == null ||
                           !uri.hasScheme ||
                           !uri.hasAuthority ||
                           uri.scheme != "https") {
+                        _cartViewLog('Checkout FAILED: invalid or non-HTTPS URL');
                         return;
                       }
+
+                      _cartViewLog('Checkout URL validation successful');
+                      _cartViewLog('Opening CheckoutWebView');
+
                       Get.to(
-                        () => CheckoutWebView(checkoutUrl: checkoutUrl),
+                            () => CheckoutWebView(checkoutUrl: checkoutUrl),
                         transition: Transition.rightToLeft,
                         duration: const Duration(milliseconds: 300),
                       );
-                    } catch (e) {
+                    } catch (e, stackTrace) {
+                      _cartViewLog('Checkout ERROR: $e');
+                      debugPrintStack(stackTrace: stackTrace);
                     } finally {
                       controller.isCheckoutLoading.value = false;
+                      _cartViewLog('Checkout loading completed');
                     }
                   },
                   child: Container(
@@ -1672,7 +2061,6 @@ class Viewcart extends GetView<Viewcartcontroller> {
       );
     });
   }
-
   Widget _backButton() {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -1699,7 +2087,6 @@ class Viewcart extends GetView<Viewcartcontroller> {
       ),
     );
   }
-
   Widget _headerIcon({required String icon, VoidCallback? onTap}) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,

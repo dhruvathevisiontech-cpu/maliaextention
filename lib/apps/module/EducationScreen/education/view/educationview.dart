@@ -6,9 +6,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:maliaextention/animation/animated_button.dart';
+import 'package:maliaextention/apps/model/webinarmodel.dart';
 import 'package:maliaextention/apps/module/EducationScreen/education/controller/educationcontroller.dart';
 import 'package:maliaextention/apps/module/bottomnavigation/controller/bottomnavigationcontroller.dart';
 import 'package:maliaextention/apps/module/cartcontroller.dart';
+import 'package:maliaextention/apps/module/shopify_collection_service.dart';
 import 'package:maliaextention/color/colorstheam.dart';
 import 'package:marquee/marquee.dart';
 
@@ -181,7 +183,24 @@ class Educationview extends GetView<Educationcontroller> {
                 _primaryButton(
                   title: "Unlock The Method",
                   screensize: screensize,
-                  onTap: () {},
+                  onTap: () async{
+                    final page = await ShopifyCollectionService.getWebinarsPage();
+
+                    if (page != null) {
+                      final webinars = Webinar.fromShopifyHtml(
+                        page['body']?.toString() ?? '',
+                      );
+
+                      debugPrint('TOTAL WEBINARS: ${webinars.length}');
+
+                      for (final webinar in webinars) {
+                        debugPrint('TITLE: ${webinar.title}');
+                        debugPrint('DATE: ${webinar.date}');
+                        debugPrint('IMAGE: ${webinar.imageUrl}');
+                        debugPrint('REGISTER: ${webinar.registrationUrl}');
+                      }
+                    }
+                  },
                 ),
                 _sectionTitle("Hair Extension Training", screensize),
                 SizedBox(height: 8.h),
@@ -829,8 +848,8 @@ class Educationview extends GetView<Educationcontroller> {
       onTap: () {
         HapticFeedback.lightImpact();
         final bottomNav = Get.find<Bottomnavigationcontroller>();
-        bottomNav.selectedIndex.value = 1;
-        bottomNav.currentPage.value = PageType.collection;
+        bottomNav.selectedIndex.value = 0;
+        bottomNav.currentPage.value = PageType.home;
       },
       child: Container(
         width: 32.w,

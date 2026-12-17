@@ -132,7 +132,8 @@ class Mycoursedetailsview extends GetView<Mycoursesdetailscontroller> {
 
   Widget _buildCourseContent(KajabiCourseDetails course) {
     return RefreshIndicator(
-      color: _gold,
+      color: Colorstheam.clusterwhite,
+      backgroundColor: Colorstheam.nobelblack,
       onRefresh: controller.refreshCourseDetails,
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),

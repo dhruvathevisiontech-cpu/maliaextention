@@ -16,7 +16,7 @@ class Apptext {
   //ForgotPassword
   static const forgotpasswordtitle = "Forgot Password?";
   static const forgotpasswordsubtitle = "Enter your email address and we’ll send you a link to reset your password.";
-  static const send = "Send Code";
+  static const send = "Send Reset Link";
   //Continue As Profield
   static const prostylistreg = "Pro Stylist Registration";
   static const prosubtitle = "Complete the form below to apply for a professional account.";

@@ -9,7 +9,6 @@ import 'package:http/http.dart' as http;
 import 'package:maliaextention/typo/appsnackbar.dart';
 import 'package:maliaextention/apps/routes/app_pages.dart';
 import 'package:maliaextention/apps/module/Authentication/auth_session_helper.dart';
-
 class Logincontroller extends GetxController {
   final formKey = GlobalKey<FormState>();
   final emailError = ''.obs;

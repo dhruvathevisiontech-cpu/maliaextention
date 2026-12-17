@@ -248,8 +248,8 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
             );
           }
           return RefreshIndicator(
-            color: Colorstheam.nobelblack,
-            backgroundColor: Colorstheam.white,
+            color: Colorstheam.clusterwhite,
+            backgroundColor: Colorstheam.nobelblack,
             onRefresh: controller.fetchProductDetails,
             child: SingleChildScrollView(
               padding: EdgeInsets.only(
@@ -281,7 +281,7 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
                                 _buildEditorialDivider(),
                                 SizedBox(height: 25.h),
                                 _buildVariantOptions(screenSize),
-                                SizedBox(height: 20.h),
+                                _buildQuantityAndAddToCart(screenSize),
                                 _buildBuyNow(screenSize),
                               ] else ...[
                                 SizedBox(height: 20.h),
@@ -345,7 +345,156 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
       color: Colorstheam.clusterwhite,
     );
   }
+  Widget _buildQuantityAndAddToCart(Size screenSize) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // QUANTITY LABEL
+        Text(
+          'QUANTITY',
+          style: TextStyle(
+            fontFamily: 'DMSans',
+            fontSize: 11.sp,
+            letterSpacing: 1,
+            fontWeight: FontWeight.w700,
+            color: Colorstheam.dimgrey,
+          ),
+        ),
 
+        SizedBox(height: 12.h),
+
+        // QUANTITY SELECTOR
+        Obx(() {
+          return Row(
+            children: [
+              GestureDetector(
+                onTap: () {
+                  HapticFeedback.lightImpact();
+                  controller.decreaseQty();
+                },
+                child: Container(
+                  width: 42.w,
+                  height: 42.w,
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                      color: Colorstheam.nobelblack,
+                    ),
+                  ),
+                  child: Icon(
+                    Icons.remove,
+                    size: 18.sp,
+                    color: controller.quantity.value > 1
+                        ? Colorstheam.nobelblack
+                        : Colorstheam.grey,
+                  ),
+                ),
+              ),
+
+              Container(
+                width: 58.w,
+                height: 42.w,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  border: Border(
+                    top: BorderSide(color: Colorstheam.nobelblack),
+                    bottom: BorderSide(color: Colorstheam.nobelblack),
+                  ),
+                ),
+                child: Text(
+                  controller.quantity.value.toString(),
+                  style: TextStyle(
+                    fontFamily: 'DMSans',
+                    fontSize: 15.sp,
+                    fontWeight: FontWeight.w700,
+                    color: Colorstheam.nobelblack,
+                  ),
+                ),
+              ),
+
+              GestureDetector(
+                onTap: () {
+                  HapticFeedback.lightImpact();
+                  controller.increaseQty();
+                },
+                child: Container(
+                  width: 42.w,
+                  height: 42.w,
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                      color: Colorstheam.nobelblack,
+                    ),
+                  ),
+                  child: Icon(
+                    Icons.add,
+                    size: 18.sp,
+                    color: Colorstheam.nobelblack,
+                  ),
+                ),
+              ),
+            ],
+          );
+        }),
+
+        SizedBox(height: 20.h),
+
+        // ADD TO CART BUTTON
+        Obx(() {
+          final available = controller.isAvailable;
+
+          return AnimatedButton(
+            onTap: () {
+              if (!available) {
+                AppSnackbar.error(
+                  'This product is currently unavailable.',
+                );
+                return;
+              }
+
+              HapticFeedback.lightImpact();
+
+              debugPrint('========== PRODUCT ADD TO CART ==========');
+              debugPrint('Product: ${controller.productName}');
+              debugPrint('Product ID: ${controller.currentProductId}');
+              debugPrint('Variant: ${controller.selectedVariant.value?['id']}');
+              debugPrint('Quantity: ${controller.quantity.value}');
+              debugPrint('Price: ${controller.price}');
+              debugPrint('Currency: ${controller.currencyCode}');
+              debugPrint('Selected options: ${controller.selectedOptions}');
+              debugPrint('==========================================');
+
+              controller.addCurrentProductToCart();
+            },
+            child: Container(
+              width: double.infinity,
+              height: 50.h,
+              decoration: BoxDecoration(
+                color: available
+                    ? Colorstheam.nobelblack
+                    : Colorstheam.grey,
+                border: Border.all(
+                  color: available
+                      ? Colorstheam.nobelblack
+                      : Colorstheam.grey,
+                ),
+              ),
+              child: Center(
+                child: Text(
+                  available ? 'ADD TO CART' : 'OUT OF STOCK',
+                  style: TextStyle(
+                    fontFamily: 'DMSans',
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 1,
+                    color: Colorstheam.white,
+                  ),
+                ),
+              ),
+            ),
+          );
+        }),
+      ],
+    );
+  }
   PreferredSizeWidget _buildAppBar(BuildContext context, Size screenSize) {
     return AppBar(
       automaticallyImplyLeading: false,
@@ -837,67 +986,100 @@ class Productdetailsview extends GetView<Productdetailscontroller> {
     });
   }
 
+
   Widget _buildShadeOptions(String name, List values, String selectedValue) {
     return Obx(() {
-      final currentVariant = controller.selectedVariant.value;
-      final currentOptions = currentVariant?['selectedOptions'] as List? ?? [];
-      final currentOption = currentOptions.cast<Map>().firstWhere(
-        (option) =>
-            option['name'].toString().toLowerCase() == name.toLowerCase(),
-        orElse: () => <String, dynamic>{},
-      );
-      final currentValue = currentOption['value']?.toString() ?? selectedValue;
+      final currentValue = controller.selectedOptionValue(name);
+
       return Wrap(
-        spacing: 10.w,
-        runSpacing: 12.h,
+        spacing: 12.w,
+        runSpacing: 16.h,
         children: values.map((rawValue) {
           final value = rawValue.toString();
           final selected = value == currentValue;
+
+          // Get the actual shade image from Shopify.
           final imageUrl = controller.getShadeImage(value);
+
           return GestureDetector(
-            onTap: () => _selectOptionValue(name, value),
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 180),
-              width: 49.w,
-              height: 49.w,
-              padding: EdgeInsets.all(selected ? 2.w : 0),
-              decoration: BoxDecoration(
-                border: Border.all(
-                  color: selected
-                      ? Colorstheam.nobelblack
-                      : Colorstheam.clusterwhite,
-                  width: selected ? 1.5 : 1,
-                ),
-              ),
-              child: imageUrl == null
-                  ? Center(
-                      child: Text(
-                        value,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontFamily: 'DMSans',
-                          fontSize: 9.sp,
-                          color: Colorstheam.nobelblack,
-                        ),
-                      ),
-                    )
-                  : Image.network(
-                      imageUrl,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, _, _) => Center(
-                        child: Text(
-                          value,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 9.sp),
-                        ),
+            behavior: HitTestBehavior.opaque,
+            onTap: () {
+              HapticFeedback.lightImpact();
+              _selectOptionValue(name, value);
+            },
+            child: SizedBox(
+              width: 76.w,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 180),
+                    width: 66.w,
+                    height: 66.w,
+                    padding: EdgeInsets.all(2.w),
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                        color: selected
+                            ? Colorstheam.nobelblack
+                            : Colorstheam.clusterwhite,
+                        width: selected ? 1.8 : 1,
                       ),
                     ),
+                    child: imageUrl != null
+                        ? Image.network(
+                      imageUrl,
+                      width: double.infinity,
+                      height: double.infinity,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) {
+                        return Container(
+                          color: Colorstheam.clusterwhite,
+                          alignment: Alignment.center,
+                          child: Icon(
+                            Icons.image_not_supported_outlined,
+                            size: 20.sp,
+                            color: Colorstheam.grey,
+                          ),
+                        );
+                      },
+                    )
+                        : Container(
+                      color: Colorstheam.clusterwhite,
+                      alignment: Alignment.center,
+                      child: Icon(
+                        Icons.palette_outlined,
+                        size: 20.sp,
+                        color: Colorstheam.grey,
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 7.h),
+                  Text(
+                    value,
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontFamily: 'DMSans',
+                      fontSize: 10.sp,
+                      fontWeight: selected
+                          ? FontWeight.w700
+                          : FontWeight.w500,
+                      color: selected
+                          ? Colorstheam.nobelblack
+                          : Colorstheam.dimgrey,
+                      height: 1.3,
+                    ),
+                  ),
+                ],
+              ),
             ),
           );
         }).toList(),
       );
     });
   }
+
 
   Widget _buildStandardOptions(String name, List values, String selectedValue) {
     return Wrap(

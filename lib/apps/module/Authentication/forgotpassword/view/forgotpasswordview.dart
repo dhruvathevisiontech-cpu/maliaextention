@@ -270,27 +270,12 @@ class Forgotpasswordview extends GetView<Forgotpasswordcontroller> {
                                   SizedBox(height: isTablet ? 32 : 24.h),
                                   Obx(() {
                                     return AnimatedButton(
-                                      onTap: () {
-                                        if (controller.isLoading.value) {
-                                          return;
+                                      onTap: controller.isLoading.value
+                                          ? null
+                                          : () {
+                                        if (controller.formKey.currentState?.validate() ?? false) {
+                                          controller.sendResetLink();
                                         }
-                                        HapticFeedback.lightImpact();
-                                        if (!(controller.formKey.currentState
-                                                ?.validate() ??
-                                            false)) {
-                                          return;
-                                        }
-                                        if (!controller.isEmailValid.value) {
-                                          return;
-                                        }
-                                        final email = controller
-                                            .inputController
-                                            .text
-                                            .trim();
-                                        Get.toNamed(
-                                          Routes.FORGOTPASSWORDCODE,
-                                          arguments: {'email': email},
-                                        );
                                       },
                                       child: Container(
                                         height: buttonHeight,

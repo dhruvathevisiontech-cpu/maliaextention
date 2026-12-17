@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:maliaextention/apps/module/ProfileScreen/editaddress/controller/editaddresscontroller.dart';
+import 'package:maliaextention/apps/module/ProfileScreen/saveaddress/controller/saveaddresscontroller.dart';
 import 'package:maliaextention/apps/module/cartcontroller.dart';
 import 'package:maliaextention/typo/apptext.dart';
 import 'package:maliaextention/color/colorstheam.dart';
@@ -134,7 +135,16 @@ class Addresslistview extends GetView<Addresslistcontroller> {
         // ADDRESS LIST
         body: Obx(() {
           if (controller.isLoading.value) {
-            return const Center(child: CircularProgressIndicator());
+            return Center(
+              child: SizedBox(
+                width: 24.w,
+                height: 24.w,
+                child: CircularProgressIndicator(
+                  color: Colorstheam.nobelblack,
+                  strokeWidth: 1.5,
+                ),
+              ),
+            );
           }
 
           if (controller.errorMessage.value.isNotEmpty) {
@@ -199,34 +209,69 @@ class Addresslistview extends GetView<Addresslistcontroller> {
                   },
                   itemBuilder: (context, index) {
                     final Map<String, dynamic> address =
-                        controller.addresses[index];
+                    controller.addresses[index];
+
+                    final String addressId =
+                    (address['id'] ?? '').toString();
+
                     return Obx(() {
                       final bool selected =
                           controller.selectedAddress.value == index;
+
+                      final bool isDeleting =
+                          controller.isDeletingAddress.value &&
+                              controller.deletingAddressId.value == addressId;
+
+                      final bool isOperationInProgress =
+                          controller.isDeletingAddress.value ||
+                              controller.isUpdatingDefault.value ||
+                              controller.isLoading.value;
+
                       return _addressCard(
                         address: address,
-                        isSelected: controller.selectedAddress.value == index,
+                        isSelected: selected,
+                        isDeleting: isDeleting,
+                        isOperationInProgress: isOperationInProgress,
+
                         onSelect: () {
+                          if (isOperationInProgress) return;
+
                           controller.selectAddress(index);
                         },
+
                         onEdit: () {
+                          if (isOperationInProgress) {
+                            debugPrint(
+                              '[ADDRESS QA] Edit blocked: Address operation in progress.',
+                            );
+                            return;
+                          }
+
                           final Editaddresscontroller editController =
-                              Get.isRegistered<Editaddresscontroller>()
+                          Get.isRegistered<Editaddresscontroller>()
                               ? Get.find<Editaddresscontroller>()
                               : Get.put(Editaddresscontroller());
 
-                          // Fill the selected address in the edit form.
                           editController.setAddressForEdit(address);
 
-                          // Navigate to your separate Edit Address screen.
                           final bottomNav =
-                              Get.find<Bottomnavigationcontroller>();
+                          Get.find<Bottomnavigationcontroller>();
 
                           bottomNav.selectedIndex.value = 4;
                           bottomNav.currentPage.value = PageType.editaddress;
                         },
+
                         onDelete: () {
-                          _showDeleteDialog(context, index);
+                          if (isOperationInProgress) {
+                            debugPrint(
+                              '[DELETE QA] Remove blocked: Address operation in progress.',
+                            );
+                            return;
+                          }
+
+                          debugPrint('[DELETE QA] Remove button tapped.');
+
+                          _showDeleteDialog(context, addressId);
                         },
                       );
                     });
@@ -247,10 +292,22 @@ class Addresslistview extends GetView<Addresslistcontroller> {
               onTap: () {
                 HapticFeedback.lightImpact();
 
+                debugPrint('[ADDRESS QA] Add New Address tapped.');
+
+                // Reset the existing controller if already registered.
+                if (Get.isRegistered<Saveaddresscontroller>()) {
+                  Get.find<Saveaddresscontroller>().resetForm();
+
+                  debugPrint('[ADDRESS QA] Existing address form cleared.');
+                } else {
+                  debugPrint('[ADDRESS QA] Fresh address controller will be initialized.');
+                }
                 final bottomNav = Get.find<Bottomnavigationcontroller>();
 
                 bottomNav.selectedIndex.value = 4;
                 bottomNav.currentPage.value = PageType.saveaddress;
+
+                debugPrint('[ADDRESS QA] Navigating to Save Address screen.');
               },
               child: Container(
                 width: double.infinity,
@@ -297,6 +354,8 @@ class Addresslistview extends GetView<Addresslistcontroller> {
   Widget _addressCard({
     required Map<String, dynamic> address,
     required bool isSelected,
+    required bool isDeleting,
+    required bool isOperationInProgress,
     required VoidCallback onSelect,
     required VoidCallback onEdit,
     required VoidCallback onDelete,
@@ -456,12 +515,16 @@ class Addresslistview extends GetView<Addresslistcontroller> {
                       value: address["isDefault"] == true,
                       activeTrackColor: Colorstheam.nobelblack,
                       inactiveTrackColor: Colorstheam.lightgrey,
-                      onChanged: (value) {
+
+                      onChanged: isOperationInProgress ||
+                          address["isDefault"] == true
+                          ? null
+                          : (value) {
                         if (value) {
                           HapticFeedback.lightImpact();
 
                           final index = controller.addresses.indexWhere(
-                            (item) => item["id"] == address["id"],
+                                (item) => item["id"] == address["id"],
                           );
 
                           if (index != -1) {
@@ -484,17 +547,25 @@ class Addresslistview extends GetView<Addresslistcontroller> {
             Row(
               children: <Widget>[
                 Expanded(
-                  child: _addressAction(title: "Edit Address", onTap: onEdit),
+                  child: _addressAction(
+                    title: "Edit Address",
+                    onTap: onEdit,
+                    isDisabled: isOperationInProgress,
+                  ),
                 ),
+
                 Container(
                   width: 1,
                   height: 20.h,
                   color: Colorstheam.clusterwhite,
                 ),
+
                 Expanded(
                   child: _addressAction(
                     title: "Remove",
                     isDelete: true,
+                    isLoading: isDeleting,
+                    isDisabled: isOperationInProgress,
                     onTap: onDelete,
                   ),
                 ),
@@ -563,6 +634,8 @@ class Addresslistview extends GetView<Addresslistcontroller> {
     required String title,
     required VoidCallback onTap,
     bool isDelete = false,
+    bool isLoading = false,
+    bool isDisabled = false,
   }) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -635,15 +708,48 @@ class Addresslistview extends GetView<Addresslistcontroller> {
   }
 
   // DELETE CONFIRMATION BOTTOM SHEET
-  void _showDeleteDialog(BuildContext context, int index) {
-    showModalBottomSheet(
+
+  Future<void> _showDeleteDialog(
+      BuildContext context,
+      String addressId,
+      ) async {
+    if (controller.isDeletingAddress.value ||
+        controller.isUpdatingDefault.value ||
+        controller.isLoading.value) {
+      debugPrint(
+        '[DELETE QA] Confirmation blocked: Address operation in progress.',
+      );
+      return;
+    }
+
+    if (addressId.isEmpty) {
+      debugPrint('[DELETE QA] Confirmation blocked: Missing address ID.');
+      return;
+    }
+
+    debugPrint('[DELETE QA] ========== CONFIRMATION START ==========');
+    debugPrint('[DELETE QA] Address ID available: true');
+    debugPrint('[DELETE QA] Opening remove confirmation bottom sheet.');
+
+    bool decisionMade = false;
+
+    final bool? confirmed = await showModalBottomSheet<bool>(
       context: context,
       backgroundColor: Colors.transparent,
       isScrollControlled: true,
-      builder: (context) {
+
+      builder: (sheetContext) {
         return Container(
-          padding: EdgeInsets.fromLTRB(20.w, 20.h, 20.w, 25.h),
-          decoration: BoxDecoration(color: Colorstheam.white),
+          padding: EdgeInsets.fromLTRB(
+            20.w,
+            20.h,
+            20.w,
+            25.h,
+          ),
+          decoration: BoxDecoration(
+            color: Colorstheam.white,
+          ),
+
           child: SafeArea(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -651,9 +757,13 @@ class Addresslistview extends GetView<Addresslistcontroller> {
                 Container(
                   width: 38.w,
                   height: 4.h,
-                  decoration: BoxDecoration(color: Colorstheam.clusterwhite),
+                  decoration: BoxDecoration(
+                    color: Colorstheam.clusterwhite,
+                  ),
                 ),
+
                 SizedBox(height: 22.h),
+
                 Text(
                   "Remove Address?",
                   style: TextStyle(
@@ -663,7 +773,9 @@ class Addresslistview extends GetView<Addresslistcontroller> {
                     color: Colorstheam.nobelblack,
                   ),
                 ),
+
                 SizedBox(height: 8.h),
+
                 Text(
                   "Are you sure you want to remove this address?",
                   textAlign: TextAlign.center,
@@ -674,19 +786,35 @@ class Addresslistview extends GetView<Addresslistcontroller> {
                     height: 1.4,
                   ),
                 ),
+
                 SizedBox(height: 24.h),
+
                 Row(
                   children: <Widget>[
                     Expanded(
                       child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+
                         onTap: () {
+                          if (decisionMade) return;
+
+                          decisionMade = true;
+
                           HapticFeedback.lightImpact();
-                          Get.back();
+
+                          debugPrint(
+                            '[DELETE QA] Cancel button tapped.',
+                          );
+
+                          Navigator.of(sheetContext).pop(false);
                         },
+
                         child: Container(
                           height: 50.h,
                           decoration: BoxDecoration(
-                            border: Border.all(color: Colorstheam.clusterwhite),
+                            border: Border.all(
+                              color: Colorstheam.clusterwhite,
+                            ),
                           ),
                           child: Center(
                             child: Text(
@@ -702,14 +830,27 @@ class Addresslistview extends GetView<Addresslistcontroller> {
                         ),
                       ),
                     ),
+
                     SizedBox(width: 12.w),
+
                     Expanded(
                       child: GestureDetector(
-                        onTap: () async {
+                        behavior: HitTestBehavior.opaque,
+
+                        onTap: () {
+                          if (decisionMade) return;
+
+                          decisionMade = true;
+
                           HapticFeedback.lightImpact();
-                          Get.back();
-                          await controller.deleteAddress(index);
+
+                          debugPrint(
+                            '[DELETE QA] Confirm Remove button tapped.',
+                          );
+
+                          Navigator.of(sheetContext).pop(true);
                         },
+
                         child: Container(
                           height: 50.h,
                           decoration: BoxDecoration(
@@ -737,7 +878,56 @@ class Addresslistview extends GetView<Addresslistcontroller> {
         );
       },
     );
+
+    // Cancelled or dismissed without confirmation.
+    if (confirmed != true) {
+      debugPrint('[DELETE QA] Address removal cancelled.');
+      debugPrint('[DELETE QA] No deletion request executed.');
+      debugPrint('[DELETE QA] Address count: ${controller.addresses.length}');
+      debugPrint('[DELETE QA] ========== CONFIRMATION END ==========');
+      return;
+    }
+
+    if (!context.mounted) {
+      debugPrint('[DELETE QA] Confirmation ignored: Screen unavailable.');
+      return;
+    }
+
+    if (controller.isDeletingAddress.value ||
+        controller.isUpdatingDefault.value ||
+        controller.isLoading.value) {
+      debugPrint('[DELETE QA] Delete blocked: Address operation in progress.');
+      return;
+    }
+
+    // Resolve the current index using the original Shopify address ID.
+    final int currentIndex = controller.addresses.indexWhere(
+          (address) => address['id']?.toString() == addressId,
+    );
+
+    if (currentIndex == -1) {
+      debugPrint('[DELETE QA] Delete blocked: Address no longer available.');
+
+      Get.snackbar(
+        'Error',
+        'This address is no longer available.',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colorstheam.nobelblack,
+        colorText: Colorstheam.white,
+        margin: const EdgeInsets.all(12),
+      );
+
+      return;
+    }
+
+    debugPrint('[DELETE QA] Address removal confirmed.');
+    debugPrint('[DELETE QA] Address resolved using Shopify ID.');
+    debugPrint('[DELETE QA] Current address index: $currentIndex');
+    debugPrint('[DELETE QA] ========== CONFIRMATION END ==========');
+
+    await controller.deleteAddress(currentIndex);
   }
+
 
   // BACK BUTTON
   Widget _backButton() {

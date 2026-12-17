@@ -146,14 +146,20 @@ class Profileview extends GetView<Profilecontroller> {
                       asset: 'asset/svg/salonlocator.svg',
                       onTap: () => _navigate(bottomController, PageType.salonlocator),
                     ),
-                    SizedBox(height: 30.h),
                   ],
-                  _sectionLabel('PRO STYLIST'),
-                  SizedBox(height: 10.h),
-                  _buildProStylistSection(),
-                  SizedBox(height: 30.h),
                   _sectionLabel('EDUCATION'),
                   SizedBox(height: 10.h),
+                  _menuItem(
+                    title: 'Live Webinars',
+                    subtitle: 'Join upcoming live education sessions',
+                    asset: 'asset/svg/cource.svg',
+                    onTap: () => _navigate(
+                      bottomController,
+                      PageType.livewebinar,
+                    ),
+                  ),
+
+                  _divider(),
                   if (isLoggedIn) ...[
                     _menuItem(
                       title: 'Host a Class',

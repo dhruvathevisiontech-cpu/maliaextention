@@ -1,96 +1,147 @@
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:webview_flutter/webview_flutter.dart';
 import 'package:maliaextention/typo/apptext.dart';
 
 class Hostclasscontroller extends GetxController {
-  final formKey = GlobalKey<FormState>();
-  final nameController = TextEditingController();
-  final emailcontroller = TextEditingController();
-  final phonenumbercontroller = TextEditingController();
-  final salonamecontroller = TextEditingController();
-  final salonaddresscontroller = TextEditingController();
-  final instagramController = TextEditingController();
-  final hostcomfortablecontroller = TextEditingController();
-  final monthhostcontroller = TextEditingController();
-  final salonandcomunitycontroller = TextEditingController();
-  final salonRoleError = ''.obs;
-  final stylistCountError = ''.obs;
-  final stylistExtensionError = ''.obs;
-  final extensionMethodError = ''.obs;
-  final educationError = ''.obs;
-  final previouslyError = ''.obs;
-  final selectedSalonRoles = <String>[].obs;
-  final salonRoles = [
-    "Salon Owner",
-    "Salon Manager",
-    "Independent Stylist",
-    "Commission Stylist",
-    "Educator",
-  ];
-  final selecthowmanystylist = <String>[].obs;
-  final howmanystylistwork = ["1-5", "6-10", "11-20", "21+"];
-  final selecthowmanystylist1 = <String>[].obs;
-  final howmanystylistwork1 = ["One", "A Few", "All"];
-  final selectextentionmethod = <String>[].obs;
-  final extentionmenthod = [
-    "Sew-Ins",
-    "Tape/Tape Wefts",
-    "K-Tips/I-Tips",
-    "None",
-    "Other:",
-  ];
-  final selecteducation = <String>[].obs;
-  final education = ["Yes", "Possibly", "No (Have an off-site option)"];
-  final selectpreviously = <String>[].obs;
-  final previously = ["Yes", "No"];
+  // WebView configuration
+  static const String hostClassUrl =
+      'https://maliaextensions.com/pages/host-class-app';
+
+  late final WebViewController webViewController;
+
+  final RxBool isLoading = true.obs;
+  final RxBool hasError = false.obs;
+  final RxInt loadingProgress = 0.obs;
   @override
-  void dispose() {
-    nameController.dispose();
-    emailcontroller.dispose();
-    phonenumbercontroller.dispose();
-    salonamecontroller.dispose();
-    salonaddresscontroller.dispose();
-    instagramController.dispose();
-    hostcomfortablecontroller.dispose();
-    monthhostcontroller.dispose();
-    salonandcomunitycontroller.dispose();
-    super.dispose();
+  void onInit() {
+    super.onInit();
+
+    debugPrint('[HOST CLASS] Controller initialized.');
+    initializeWebView();
   }
 
-  void submitForm() {
-    final isFormValid = formKey.currentState?.validate() ?? false;
-    salonRoleError.value = '';
-    stylistCountError.value = '';
-    stylistExtensionError.value = '';
-    extensionMethodError.value = '';
-    educationError.value = '';
-    previouslyError.value = '';
-    if (selectedSalonRoles.isEmpty) {
-      salonRoleError.value = Apptext.yourrolerror;
-    }
-    if (selecthowmanystylist.isEmpty) {
-      stylistCountError.value = Apptext.hwmanysylisterror;
-    }
-    if (selecthowmanystylist1.isEmpty) {
-      stylistExtensionError.value = Apptext.stylistcurrentlyerror;
-    }
-    if (selectextentionmethod.isEmpty) {
-      extensionMethodError.value = Apptext.currentlyusederror;
-    }
-    if (selecteducation.isEmpty) {
-      educationError.value = Apptext.saloneducationerror;
-    }
-    if (selectpreviously.isEmpty) {
-      previouslyError.value = Apptext.previouslytrainederror;
-    }
-    if (!isFormValid ||
-        selectedSalonRoles.isEmpty ||
-        selecthowmanystylist.isEmpty ||
-        selecthowmanystylist1.isEmpty ||
-        selectextentionmethod.isEmpty ||
-        selecteducation.isEmpty ||
-        selectpreviously.isEmpty) {
-      return;
+  void initializeWebView() {
+    debugPrint('[HOST CLASS WEBVIEW] Initializing WebView.');
+    debugPrint('[HOST CLASS WEBVIEW] URL: $hostClassUrl');
+
+    webViewController = WebViewController()
+      ..setBackgroundColor(Colors.white)
+      ..setJavaScriptMode(JavaScriptMode.unrestricted)
+      ..setNavigationDelegate(
+        NavigationDelegate(
+          onPageStarted: (String url) {
+            debugPrint('[HOST CLASS WEBVIEW] Page started: $url');
+
+            isLoading.value = true;
+            hasError.value = false;
+          },
+
+          onProgress: (int progress) {
+            loadingProgress.value = progress;
+            debugPrint('[HOST CLASS WEBVIEW] Progress: $progress%');
+          },
+
+          onPageFinished: (String url) async {
+            debugPrint('[HOST CLASS WEBVIEW] Page finished: $url');
+
+            isLoading.value = false;
+            hasError.value = false;
+            loadingProgress.value = 100;
+
+            await inspectLoadedPage();
+          },
+
+          onHttpError: (HttpResponseError error) {
+            debugPrint(
+              '[HOST CLASS WEBVIEW] HTTP ERROR: '
+                  '${error.response?.statusCode} | '
+                  '${error.request?.uri}',
+            );
+          },
+
+          onWebResourceError: (WebResourceError error) {
+            debugPrint(
+              '[HOST CLASS WEBVIEW] RESOURCE ERROR: '
+                  'code=${error.errorCode} | '
+                  'description=${error.description} | '
+                  'mainFrame=${error.isForMainFrame}',
+            );
+
+            if (error.isForMainFrame == true) {
+              isLoading.value = false;
+              hasError.value = true;
+            }
+          },
+        ),
+      );
+
+    loadHostClassPage();
+  }
+
+  Future<void> loadHostClassPage() async {
+    try {
+      debugPrint('[HOST CLASS WEBVIEW] Starting page load.');
+
+      isLoading.value = true;
+      hasError.value = false;
+      loadingProgress.value = 0;
+
+      await webViewController.loadRequest(
+        Uri.parse(hostClassUrl),
+      );
+    } catch (e, stackTrace) {
+      debugPrint('[HOST CLASS WEBVIEW] Loading failed: $e');
+      debugPrint('[HOST CLASS WEBVIEW] StackTrace: $stackTrace');
+
+      isLoading.value = false;
+      hasError.value = true;
     }
   }
+
+  Future<void> reloadPage() async {
+    try {
+      debugPrint('[HOST CLASS WEBVIEW] Reload requested.');
+
+      isLoading.value = true;
+      hasError.value = false;
+      loadingProgress.value = 0;
+
+      await webViewController.reload();
+    } catch (e, stackTrace) {
+      debugPrint('[HOST CLASS WEBVIEW] Reload failed: $e');
+      debugPrint('[HOST CLASS WEBVIEW] StackTrace: $stackTrace');
+
+      isLoading.value = false;
+      hasError.value = true;
+    }
+  }
+
+  Future<void> inspectLoadedPage() async {
+    try {
+      final result = await webViewController.runJavaScriptReturningResult('''
+      JSON.stringify({
+        title: document.title,
+        bodyHeight: document.body.scrollHeight,
+        documentHeight: document.documentElement.scrollHeight,
+        bodyWidth: document.body.scrollWidth,
+        bodyBackground: getComputedStyle(document.body).backgroundColor,
+        bodyVisibility: getComputedStyle(document.body).visibility,
+        bodyDisplay: getComputedStyle(document.body).display,
+        bodyOpacity: getComputedStyle(document.body).opacity,
+        formCount: document.querySelectorAll('form').length,
+        iframeCount: document.querySelectorAll('iframe').length,
+        visibleInputs: [...document.querySelectorAll('input, select, textarea')]
+          .filter(el => el.getBoundingClientRect().width > 0)
+          .length
+      });
+    ''');
+
+      debugPrint('[HOST CLASS RENDER DIAGNOSTIC] $result');
+    } catch (e) {
+      debugPrint('[HOST CLASS RENDER DIAGNOSTIC] Failed: $e');
+    }
+  }
+
 }

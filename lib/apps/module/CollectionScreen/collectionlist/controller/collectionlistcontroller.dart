@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -619,116 +620,107 @@ class Collectionlistcontroller extends GetxController {
     }
     _showWishlistPicker(product);
   }
-
   void _showWishlistPicker(Map<String, String> product) {
     final productId = product['id'] ?? '';
     Get.bottomSheet(
       Container(
-        padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+        padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 28.h),
         decoration: BoxDecoration(color: Colorstheam.white),
         child: SafeArea(
+          top: false,
           child: Obx(() {
-            final wishlists = wishlistController.wishlists.toList();
+            final lists = wishlistController.wishlists.toList();
             return Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Save to wishlist',
-                  style: TextStyle(
-                    fontFamily: 'DMSans',
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
-                    color: Colorstheam.nobelblack,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  'Choose a collection for this product.',
-                  style: TextStyle(
-                    fontFamily: 'DMSans',
-                    fontSize: 13,
+              children: <Widget>[
+                Center(
+                  child: Container(
+                    width: 40.w,
+                    height: 4.h,
                     color: Colorstheam.grey,
                   ),
                 ),
-                const SizedBox(height: 18),
-                if (wishlists.isEmpty)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 20),
-                    child: Text(
-                      'No wishlist collections yet. Create one first.',
-                      style: TextStyle(
-                        fontFamily: 'DMSans',
-                        fontSize: 14,
-                        color: Colorstheam.grey,
-                      ),
-                    ),
-                  )
-                else
-                  Flexible(
-                    child: ListView.separated(
-                      shrinkWrap: true,
-                      itemCount: wishlists.length,
-                      separatorBuilder: (_, __) => const SizedBox(height: 4),
-                      itemBuilder: (context, index) {
-                        final wishlist = wishlists[index];
-                        final id = wishlist['id']?.toString() ?? '';
-                        final name = wishlist['name']?.toString() ?? 'Wishlist';
-                        final rawProducts = wishlist['products'];
-                        final count = rawProducts is List
-                            ? rawProducts.length
-                            : 0;
-                        final alreadyAdded = wishlistController
-                            .isProductInWishlist(id, productId);
-                        return Material(
-                          color: Colorstheam.white,
-                          child: ListTile(
-                            contentPadding: const EdgeInsets.symmetric(
-                              horizontal: 4,
-                            ),
-                            title: Text(
-                              name,
-                              style: TextStyle(
-                                fontFamily: 'DMSans',
-                                fontSize: 15,
-                                fontWeight: FontWeight.w600,
-                                color: Colorstheam.nobelblack,
-                              ),
-                            ),
-                            subtitle: Text(
-                              '$count ${count == 1 ? 'item' : 'items'}',
-                              style: TextStyle(
-                                fontFamily: 'DMSans',
-                                fontSize: 12,
-                                color: Colorstheam.grey,
-                              ),
-                            ),
-                            trailing: Icon(
-                              alreadyAdded
-                                  ? Icons.check_circle
-                                  : Icons.add_circle_outline,
-                              color: Colorstheam.nobelblack,
-                            ),
-                            onTap: () {
-                              if (alreadyAdded) {
-                                Get.back();
-                                AppSnackbar.error(
-                                  'This product is already in "$name".',
-                                );
-                                return;
-                              }
-                              wishlistController.addProductToWishlist(
-                                id,
-                                Map<String, dynamic>.from(product),
-                              );
-                              Get.back();
-                              AppSnackbar.success('Added to "$name".');
-                            },
-                          ),
-                        );
-                      },
-                    ),
+                SizedBox(height: 22.h),
+                Text(
+                  'Save to wishlist',
+                  style: TextStyle(
+                    fontSize: 23.sp,
+                    fontFamily: 'Urbanist',
+                    fontWeight: FontWeight.bold,
+                    color: Colorstheam.nobelblack,
                   ),
+                ),
+                SizedBox(height: 6.h),
+                Text(
+                  'Choose a collection for this product.',
+                  style: TextStyle(
+                    fontSize: 13.sp,
+                    fontFamily: 'DMSans',
+                    color: Colorstheam.grey,
+                  ),
+                ),
+                SizedBox(height: 18.h),
+                Flexible(
+                  child: ListView.separated(
+                    shrinkWrap: true,
+                    itemCount: lists.length,
+                    separatorBuilder: (_, _) =>
+                        Divider(color: Colorstheam.clusterwhite),
+                    itemBuilder: (context, index) {
+                      final wishlist = lists[index];
+                      final id = wishlist['id']?.toString() ?? '';
+                      final name = wishlist['name']?.toString() ?? 'Wishlist';
+                      final rawProducts = wishlist['products'];
+                      final count = rawProducts is List
+                          ? rawProducts.length
+                          : 0;
+                      final alreadyAdded = wishlistController
+                          .isProductInWishlist(id, productId);
+                      return ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(
+                          name,
+                          style: TextStyle(
+                            fontSize: 15.sp,
+                            fontFamily: 'DMSans',
+                            fontWeight: FontWeight.w600,
+                            color: Colorstheam.nobelblack,
+                          ),
+                        ),
+                        subtitle: Text(
+                          '$count ${count == 1 ? 'item' : 'items'}',
+                          style: TextStyle(
+                            fontSize: 12.sp,
+                            fontFamily: 'DMSans',
+                            color: Colorstheam.grey,
+                          ),
+                        ),
+                        trailing: Icon(
+                          alreadyAdded
+                              ? Icons.check_circle
+                              : Icons.add_circle_outline,
+                          color: Colorstheam.nobelblack,
+                        ),
+                        onTap: () {
+                          if (alreadyAdded) {
+                            Get.back();
+                            AppSnackbar.error(
+                              'This product is already in "$name".',
+                            );
+                            return;
+                          }
+                          wishlistController.addProductToWishlist(
+                            id,
+                            Map<String, dynamic>.from(product),
+                          );
+                          Get.back();
+                          AppSnackbar.success('Added to "$name".');
+                        },
+                      );
+                    },
+                  ),
+                ),
               ],
             );
           }),

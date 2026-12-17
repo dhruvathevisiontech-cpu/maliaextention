@@ -475,6 +475,7 @@ exports.getKajabiCourses = onCall(
   }
 );
 
+
 exports.getKajabiCourseDetails = onCall(
   kajabiOptions,
   async (request) => {
@@ -500,7 +501,6 @@ exports.getKajabiCourseDetails = onCall(
       console.log(
         "========== KAJABI COURSE DETAILS START =========="
       );
-
       console.log("COURSE ID:", courseId);
 
       const result = await kajabiGet(
@@ -519,15 +519,28 @@ exports.getKajabiCourseDetails = onCall(
         );
       }
 
+      // Start with resources returned by the course endpoint.
       const included = Array.isArray(result.included)
-        ? result.included
+        ? [...result.included]
         : [];
 
-      // Create lookup for all included resources.
+      // Create lookup for included resources.
       const resourceMap = new Map();
 
+      const addResource = (item) => {
+        if (!item?.id || !item?.type) return;
+
+        const key = `${item.type}:${item.id}`;
+
+        if (!resourceMap.has(key)) {
+          resourceMap.set(key, item);
+          included.push(item);
+        }
+      };
+
+      // Build initial resource lookup.
       for (const item of included) {
-        if (item.id && item.type) {
+        if (item?.id && item?.type) {
           resourceMap.set(
             `${item.type}:${item.id}`,
             item
@@ -535,12 +548,176 @@ exports.getKajabiCourseDetails = onCall(
         }
       }
 
-      // Find all lessons.
+      // Find all lesson resources.
       const lessons = included.filter(
-        (item) => item.type === "lessons"
+        (item) =>
+          item.type === "lessons" ||
+          item.type === "lesson"
+      );
+      // TEMPORARY DIAGNOSTIC:
+      // Find one lesson without a media relationship dynamically.
+      const lessonWithoutMedia = lessons.find((lesson) => {
+        const title = (
+          lesson.attributes?.title || ""
+        ).toLowerCase();
+
+        const isDocument =
+          title.includes("workbook") ||
+          title.includes("checklist");
+
+        const hasMedia =
+          Boolean(lesson.relationships?.media?.data);
+
+        return !isDocument && !hasMedia;
+      });
+
+      if (lessonWithoutMedia) {
+        console.log(
+          "[KAJABI DIAGNOSTIC] Inspecting lesson:",
+          lessonWithoutMedia.attributes?.title
+        );
+
+        try {
+          const lessonDetail = await fetchSingle(
+            "lessons",
+            lessonWithoutMedia.id
+          );
+
+          console.log(
+            "========== INDIVIDUAL LESSON API RESPONSE =========="
+          );
+
+          console.log(
+            JSON.stringify(lessonDetail, null, 2)
+          );
+
+          console.log(
+            "========== INDIVIDUAL LESSON API RESPONSE END =========="
+          );
+        } catch (error) {
+          console.error(
+            "[KAJABI DIAGNOSTIC] Lesson fetch failed:",
+            error.response?.data || error.message
+          );
+        }
+      } else {
+        console.log(
+          "[KAJABI DIAGNOSTIC] No eligible lesson found."
+        );
+      }
+
+      console.log(
+        "TOTAL LESSONS FOUND:",
+        lessons.length
       );
 
-      // Resolve relationships for each lesson.
+      // Collect media resources separately when Kajabi
+      // does not include them in the original response.
+      const mediaFetchPromises = [];
+
+      const requestedMediaIds = new Set();
+
+      for (const lesson of lessons) {
+        const mediaRelationship =
+          lesson.relationships?.media?.data;
+
+        if (!mediaRelationship) continue;
+
+        const relatedMedia = Array.isArray(mediaRelationship)
+          ? mediaRelationship
+          : [mediaRelationship];
+
+        for (const media of relatedMedia) {
+          const mediaId = String(media?.id || "");
+          const mediaType = String(
+            media?.type || "media"
+          );
+
+          if (!mediaId) continue;
+
+          const mediaKey = `${mediaType}:${mediaId}`;
+
+          // Already available in the original response.
+          if (resourceMap.has(mediaKey)) continue;
+
+          // Avoid duplicate requests.
+          if (requestedMediaIds.has(mediaKey)) continue;
+
+          requestedMediaIds.add(mediaKey);
+
+          mediaFetchPromises.push(
+            (async () => {
+              try {
+                console.log(
+                  "[KAJABI MEDIA] Fetching missing media:",
+                  mediaId
+                );
+
+                const mediaResponse = await fetchSingle(
+                  mediaType,
+                  mediaId
+                );
+
+                // Support both direct resources and
+                // JSON:API wrapped responses.
+                const payload =
+                  mediaResponse?.data ?? mediaResponse;
+
+                const mediaResource =
+                  payload?.data ?? payload;
+
+                if (
+                  mediaResource &&
+                  mediaResource.id &&
+                  mediaResource.type
+                ) {
+                  addResource(mediaResource);
+
+                  console.log(
+                    "[KAJABI MEDIA] Successfully resolved:",
+                    mediaResource.type,
+                    mediaResource.id
+                  );
+                } else {
+                  console.log(
+                    "[KAJABI MEDIA] Invalid response:",
+                    mediaId,
+                    JSON.stringify(mediaResponse)
+                  );
+                }
+              } catch (error) {
+                console.error(
+                  "[KAJABI MEDIA] Failed to fetch:",
+                  mediaId,
+                  error.response?.data || error.message
+                );
+              }
+            })()
+          );
+        }
+      }
+
+      // Wait for all individual media requests.
+      await Promise.all(mediaFetchPromises);
+
+      console.log(
+        "[KAJABI MEDIA] TOTAL INCLUDED RESOURCES:",
+        included.length
+      );
+
+      // Rebuild lookup after fetching missing media.
+      resourceMap.clear();
+
+      for (const item of included) {
+        if (item?.id && item?.type) {
+          resourceMap.set(
+            `${item.type}:${item.id}`,
+            item
+          );
+        }
+      }
+
+      // Resolve all lesson relationships.
       const resolvedLessons = lessons.map((lesson) => {
         const relationships =
           lesson.relationships || {};
@@ -563,13 +740,16 @@ exports.getKajabiCourseDetails = onCall(
 
           resolvedRelationships[name] =
             relatedItems.map((related) => {
+              const relatedType =
+                related.type || "media";
+
               const resource = resourceMap.get(
-                `${related.type}:${related.id}`
+                `${relatedType}:${related.id}`
               );
 
               return resource || {
                 id: related.id,
-                type: related.type,
+                type: relatedType,
                 notIncluded: true,
               };
             });
@@ -579,7 +759,9 @@ exports.getKajabiCourseDetails = onCall(
           resolvedRelationships.media?.[0];
 
         const durationInMinutes =
-          mediaResource?.attributes?.duration_in_minutes ?? null;
+          mediaResource?.attributes?.duration_in_minutes ??
+          lesson.attributes?.duration_in_minutes ??
+          null;
 
         return {
           id: lesson.id,
@@ -590,21 +772,8 @@ exports.getKajabiCourseDetails = onCall(
           durationInMinutes,
         };
       });
-      // TEMPORARY DIAGNOSTIC: inspect one individual Kajabi media resource
-      const mediaDetailCheck = await fetchSingle(
-        "media",
-        "2181711283"
-      );
 
-      console.log(
-        "========== INDIVIDUAL KAJABI MEDIA ENDPOINT =========="
-      );
-
-      console.log(
-        JSON.stringify(mediaDetailCheck, null, 2)
-      );
-
-      // Identify every resource type returned by Kajabi.
+      // Identify all resource types.
       const resourceTypes = [
         ...new Set(
           included.map((item) => item.type)
@@ -621,29 +790,23 @@ exports.getKajabiCourseDetails = onCall(
         JSON.stringify(course.attributes || {})
       );
 
+      // Log lesson-to-media mapping.
       console.log(
-        "========== KAJABI LESSONS =========="
+        "========== KAJABI LESSON MEDIA MAPPING =========="
       );
 
       for (const lesson of resolvedLessons) {
-        console.log(
-          "LESSON:",
-          JSON.stringify(lesson)
-        );
-      }
+        const media = lesson.resolvedRelationships?.media?.[0];
 
-      console.log(
-        "========== KAJABI INCLUDED RESOURCES =========="
-      );
-
-      for (const item of included) {
         console.log(
-          "RESOURCE:",
           JSON.stringify({
-            id: item.id,
-            type: item.type,
-            attributes: item.attributes,
-            relationships: item.relationships,
+            lessonId: lesson.id,
+            title: lesson.attributes?.title,
+            mediaId: media?.id || "NO MEDIA",
+            mediaType: media?.type || "UNKNOWN",
+            mediaIncluded: media?.notIncluded !== true,
+            duration:
+              lesson.durationInMinutes ?? "UNKNOWN",
           })
         );
       }
@@ -691,3 +854,4 @@ exports.getKajabiCourseDetails = onCall(
     }
   }
 );
+

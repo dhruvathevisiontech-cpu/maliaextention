@@ -31,8 +31,8 @@ class Mycourseview extends GetView<Mycoursecontroller> {
           return _emptyView();
         }
         return RefreshIndicator(
-          color: Colorstheam.nobelblack,
-          backgroundColor: Colorstheam.white,
+          color: Colorstheam.clusterwhite,
+          backgroundColor: Colorstheam.nobelblack,
           onRefresh: controller.refreshCourses,
           child: LayoutBuilder(
             builder: (context, constraints) {
@@ -156,7 +156,6 @@ class Mycourseview extends GetView<Mycoursecontroller> {
       ),
     );
   }
-
   Widget _backButton() {
     return Material(
       color: Colorstheam.nobelblack,
@@ -166,8 +165,8 @@ class Mycourseview extends GetView<Mycoursecontroller> {
         onTap: () {
           HapticFeedback.lightImpact();
           final bottomNav = Get.find<Bottomnavigationcontroller>();
-          bottomNav.selectedIndex.value = 0;
-          bottomNav.currentPage.value = PageType.home;
+          bottomNav.selectedIndex.value = 4;
+          bottomNav.currentPage.value = PageType.profile;
         },
         child: SizedBox(
           width: 37.w,

@@ -5,10 +5,12 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:maliaextention/animation/animated_button.dart';
 import 'package:maliaextention/apps/module/EducationScreen/onlinetraining/controller/onlinetrainingcontroller.dart';
+import 'package:maliaextention/apps/module/EducationScreen/onlinetrainingviewclass/controller/onlinetrainingviewclasscontroller.dart';
 import 'package:maliaextention/apps/module/bottomnavigation/controller/bottomnavigationcontroller.dart';
 import 'package:maliaextention/apps/module/cartcontroller.dart';
 import 'package:maliaextention/apps/routes/app_pages.dart';
 import 'package:maliaextention/color/colorstheam.dart';
+import 'package:maliaextention/apps/model/onlineeducationmodel.dart';
 
 class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
   const Onlinetrainingview({super.key});
@@ -158,6 +160,7 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                 child: Divider(height: 1, color: Colorstheam.arabiangrey),
               ),
               SizedBox(height: screensize.height * 0.01),
+
               Padding(
                 padding: EdgeInsets.only(
                   left: screensize.width * 0.04,
@@ -175,865 +178,254 @@ class Onlinetrainingview extends GetView<Onlinetrainingcontroller> {
                         color: Colorstheam.nobelblack,
                       ),
                     ),
-                    Text(
-                      "Total 5 Courses",
-                      style: TextStyle(
-                        fontSize: 14.sp,
-                        fontFamily: "DMSans",
-                        fontWeight: FontWeight.bold,
-                        color: Colorstheam.nobelblack.withValues(alpha: 0.6),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(height: screensize.height * 0.01),
-              Container(
-                margin: EdgeInsets.symmetric(
-                  horizontal: screensize.width * 0.04,
-                ),
-                padding: EdgeInsets.only(bottom: 20.h),
-                color: Colorstheam.clusterwhite,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Image.asset(
-                      "asset/image/image02.webp",
-                      width: double.infinity,
-                      height: 190.h,
-                      fit: BoxFit.cover,
-                    ),
-                    SizedBox(height: screensize.height * 0.01),
-                    Align(
-                      alignment: Alignment.center,
-                      child: Text(
-                        "Online Education for Butterfly Method",
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 18.sp,
-                          fontFamily: "Urbanist",
-                          fontWeight: FontWeight.bold,
-                          color: Colorstheam.nobelblack,
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: screensize.height * 0.01),
-                    Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: screensize.width * 0.04,
-                      ),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: <Widget>[
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            children: <Widget>[
-                              Row(
-                                mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: <Widget>[
-                                  SvgPicture.asset(
-                                    "asset/svg/rating.svg",
-                                    width: 18.w,
-                                    height: 18.h,
-                                  ),
-                                  SizedBox(width: 6.w),
-                                  Text(
-                                    "4.9",
-                                    style: TextStyle(
-                                      fontSize: 14.sp,
-                                      fontFamily: "DMSans",
-                                      fontWeight: FontWeight.w600,
-                                      color: Colorstheam.nobelblack,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              SizedBox(height: 4.h),
-                              Container(
-                                padding: EdgeInsets.only(bottom: 2.h),
-                                decoration: const BoxDecoration(
-                                  border: Border(
-                                    bottom: BorderSide(
-                                      color: Colors.black,
-                                      width: 1,
-                                    ),
-                                  ),
-                                ),
-                                child: Text(
-                                  "Login to see price",
-                                  style: TextStyle(
-                                    fontSize: 14.sp,
-                                    fontFamily: "DMSans",
-                                    fontWeight: FontWeight.w600,
-                                    color: Colorstheam.nobelblack,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          SizedBox(width: 16.w),
-                          Expanded(
-                            child: GestureDetector(
-                              onTap: () {
-                                HapticFeedback.lightImpact();
-                                final bottomNav =
-                                    Get.find<Bottomnavigationcontroller>();
-                                bottomNav.selectedIndex.value = 3;
-                                bottomNav.currentPage.value =
-                                    PageType.onlinetrainingviewclass;
-                              },
-                              child: Container(
-                                height: 35.h,
-                                alignment: Alignment.center,
-                                decoration: const BoxDecoration(
-                                  color: Color(0xFF242426),
-                                ),
-                                child: Text(
-                                  "View Details",
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontSize: 16.sp,
-                                    fontFamily: "DMSans",
-                                    fontWeight: FontWeight.bold,
-                                    color: Colorstheam.clusterwhite,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(height: screensize.height * 0.01),
-              Container(
-                margin: EdgeInsets.symmetric(
-                  horizontal: screensize.width * 0.04,
-                ),
-                padding: EdgeInsets.only(bottom: 20.h),
-                color: Colorstheam.clusterwhite,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Image.asset(
-                      "asset/image/image02.webp",
-                      width: double.infinity,
-                      height: 190.h,
-                      fit: BoxFit.cover,
-                    ),
-                    SizedBox(height: screensize.height * 0.01),
-                    Padding(
-                      padding: EdgeInsets.only(
-                        left: screensize.width * 0.04,
-                        right: screensize.width * 0.04,
-                      ),
-                      child: Align(
-                        alignment: Alignment.topLeft,
-                        child: Text(
-                          "Online Education for Freestyle IT Method Tape Wefts",
-                          textAlign: TextAlign.left,
-                          style: TextStyle(
-                            fontSize: 18.sp,
-                            fontFamily: "Urbanist",
-                            fontWeight: FontWeight.bold,
-                            color: Colorstheam.nobelblack,
-                          ),
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: screensize.height * 0.01),
-                    Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: screensize.width * 0.04,
-                      ),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: <Widget>[
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            children: <Widget>[
-                              Row(
-                                mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: <Widget>[
-                                  SvgPicture.asset(
-                                    "asset/svg/rating.svg",
-                                    width: 18.w,
-                                    height: 18.h,
-                                  ),
-                                  SizedBox(width: 6.w),
-                                  Text(
-                                    "4.9",
-                                    style: TextStyle(
-                                      fontSize: 14.sp,
-                                      fontFamily: "DMSans",
-                                      fontWeight: FontWeight.w600,
-                                      color: Colorstheam.nobelblack,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              SizedBox(height: 4.h),
-                              Container(
-                                padding: EdgeInsets.only(bottom: 2.h),
-                                decoration: const BoxDecoration(
-                                  border: Border(
-                                    bottom: BorderSide(
-                                      color: Colors.black,
-                                      width: 1,
-                                    ),
-                                  ),
-                                ),
-                                child: Text(
-                                  "Login to see price",
-                                  style: TextStyle(
-                                    fontSize: 14.sp,
-                                    fontFamily: "DMSans",
-                                    fontWeight: FontWeight.w600,
-                                    color: Colorstheam.nobelblack,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          SizedBox(width: 16.w),
-                          Expanded(
-                            child: GestureDetector(
-                              onTap: () {
-                                HapticFeedback.lightImpact();
-                                final bottomNav =
-                                    Get.find<Bottomnavigationcontroller>();
-                                bottomNav.selectedIndex.value = 3;
-                                bottomNav.currentPage.value =
-                                    PageType.onlinetrainingviewclass;
-                              },
-                              child: Container(
-                                height: 35.h,
-                                alignment: Alignment.center,
-                                decoration: const BoxDecoration(
-                                  color: Color(0xFF242426),
-                                ),
-                                child: Text(
-                                  "View Details",
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontSize: 16.sp,
-                                    fontFamily: "DMSans",
-                                    fontWeight: FontWeight.bold,
-                                    color: Colorstheam.clusterwhite,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(height: screensize.height * 0.01),
-              Container(
-                margin: EdgeInsets.symmetric(
-                  horizontal: screensize.width * 0.04,
-                ),
-                padding: EdgeInsets.only(bottom: 20.h),
-                color: Colorstheam.clusterwhite,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Image.asset(
-                      "asset/image/ig4.png",
-                      width: double.infinity,
-                      height: 190.h,
-                      fit: BoxFit.cover,
-                    ),
-                    SizedBox(height: screensize.height * 0.01),
-                    Padding(
-                      padding: EdgeInsets.only(
-                        left: screensize.width * 0.04,
-                        right: screensize.width * 0.04,
-                      ),
-                      child: Align(
-                        alignment: Alignment.topLeft,
-                        child: Text(
-                          "Complete Starter Bundle (Online Education, Essentials Kit & Color Ring)",
-                          textAlign: TextAlign.left,
-                          style: TextStyle(
-                            fontSize: 18.sp,
-                            fontFamily: "Urbanist",
-                            fontWeight: FontWeight.bold,
-                            color: Colorstheam.nobelblack,
-                          ),
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: screensize.height * 0.01),
-                    Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: screensize.width * 0.04,
-                      ),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: <Widget>[
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            children: <Widget>[
-                              Row(
-                                mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: <Widget>[
-                                  SvgPicture.asset(
-                                    "asset/svg/rating.svg",
-                                    width: 18.w,
-                                    height: 18.h,
-                                  ),
-                                  SizedBox(width: 6.w),
-                                  Text(
-                                    "4.9",
-                                    style: TextStyle(
-                                      fontSize: 14.sp,
-                                      fontFamily: "DMSans",
-                                      fontWeight: FontWeight.w600,
-                                      color: Colorstheam.nobelblack,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              SizedBox(height: 4.h),
-                              Container(
-                                padding: EdgeInsets.only(bottom: 2.h),
-                                decoration: const BoxDecoration(
-                                  border: Border(
-                                    bottom: BorderSide(
-                                      color: Colors.black,
-                                      width: 1,
-                                    ),
-                                  ),
-                                ),
-                                child: Text(
-                                  "Login to see price",
-                                  style: TextStyle(
-                                    fontSize: 14.sp,
-                                    fontFamily: "DMSans",
-                                    fontWeight: FontWeight.w600,
-                                    color: Colorstheam.nobelblack,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          SizedBox(width: 16.w),
-                          Expanded(
-                            child: GestureDetector(
-                              onTap: () {
-                                HapticFeedback.lightImpact();
-                                final bottomNav =
-                                    Get.find<Bottomnavigationcontroller>();
-                                bottomNav.selectedIndex.value = 3;
-                                bottomNav.currentPage.value =
-                                    PageType.onlinetrainingviewclass;
-                              },
-                              child: Container(
-                                height: 35.h,
-                                alignment: Alignment.center,
-                                decoration: const BoxDecoration(
-                                  color: Color(0xFF242426),
-                                ),
-                                child: Text(
-                                  "View Details",
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontSize: 16.sp,
-                                    fontFamily: "DMSans",
-                                    fontWeight: FontWeight.bold,
-                                    color: Colorstheam.clusterwhite,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(height: screensize.height * 0.02),
-              Container(
-                padding: EdgeInsets.only(bottom: 2.h),
-                decoration: const BoxDecoration(
-                  border: Border(
-                    bottom: BorderSide(color: Colors.black, width: 1),
-                  ),
-                ),
-                child: Text(
-                  "View All Courses",
-                  style: TextStyle(
-                    fontSize: 14.sp,
-                    fontFamily: "DMSans",
-                    fontWeight: FontWeight.w600,
-                    color: Colorstheam.nobelblack,
-                  ),
-                ),
-              ),
-              SizedBox(height: screensize.height * 0.02),
-              Padding(
-                padding: EdgeInsets.only(
-                  left: screensize.width * 0.04,
-                  right: screensize.width * 0.04,
-                ),
-                child: Divider(height: 1.h, color: Colorstheam.arabiangrey),
-              ),
-              SizedBox(height: screensize.height * 0.02),
-              Padding(
-                padding: EdgeInsets.only(left: screensize.width * 0.04),
-                child: Align(
-                  alignment: Alignment.topLeft,
-                  child: Text(
-                    "Why Train With Malia Extensions?",
-                    style: TextStyle(
-                      fontSize: 22.sp,
-                      fontFamily: "Urbanist",
-                      fontWeight: FontWeight.bold,
-                      color: Colorstheam.nobelblack,
-                    ),
-                  ),
-                ),
-              ),
-              Padding(
-                padding: EdgeInsets.only(
-                  left: screensize.width * 0.04,
-                  right: screensize.width * 0.04,
-                ),
-                child: Align(
-                  alignment: Alignment.topLeft,
-                  child: Text(
-                    "Join thousands of stylists who switched to faster installs, better pricing, and a support team that actually gets it.",
-                    style: TextStyle(
-                      fontSize: 14.sp,
-                      fontFamily: "DMSans",
-                      fontWeight: FontWeight.w500,
-                      color: Colorstheam.nobelblack,
-                    ),
-                  ),
-                ),
-              ),
-              Padding(
-                padding: EdgeInsets.only(
-                  top: screensize.height * 0.02,
-                  left: screensize.width * 0.04,
-                  right: screensize.width * 0.04,
-                ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Container(
-                      width: 44.w,
-                      height: 44.h,
-                      decoration: const BoxDecoration(
-                        color: Colorstheam.burntearth,
-                        shape: BoxShape.circle,
-                      ),
-                      alignment: Alignment.center,
-                      child: SvgPicture.asset(
-                        "asset/svg/expert.svg",
-                        width: 26.4.w,
-                        height: 26.4.h,
-                        fit: BoxFit.contain,
-                      ),
-                    ),
-                    SizedBox(width: 16.w),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(
-                            "Expert Instruction",
-                            style: TextStyle(
-                              height: 1.2,
-                              fontSize: 14.sp,
-                              fontFamily: "DMSans",
-                              fontWeight: FontWeight.w600,
-                              color: Colorstheam.nobelblack,
-                            ),
-                          ),
-                          SizedBox(height: 4.h),
-                          Text(
-                            "Learn from industry professionals with years of experience in extension application and education",
-                            style: TextStyle(
-                              height: 1.4,
-                              fontSize: 14.sp,
-                              fontFamily: "DMSans",
-                              fontWeight: FontWeight.w300,
-                              color: Colorstheam.nobelblack,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Padding(
-                padding: EdgeInsets.only(
-                  top: screensize.height * 0.02,
-                  left: screensize.width * 0.04,
-                  right: screensize.width * 0.04,
-                ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Container(
-                      width: 44.w,
-                      height: 44.h,
-                      decoration: const BoxDecoration(
-                        color: Colorstheam.burntearth,
-                        shape: BoxShape.circle,
-                      ),
-                      alignment: Alignment.center,
-                      child: SvgPicture.asset(
-                        "asset/svg/weft.svg",
-                        width: 26.4.w,
-                        height: 26.4.h,
-                        fit: BoxFit.contain,
-                      ),
-                    ),
-                    SizedBox(width: 16.w),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(
-                            "Premium Products",
-                            style: TextStyle(
-                              height: 1.2,
-                              fontSize: 14.sp,
-                              fontFamily: "DMSans",
-                              fontWeight: FontWeight.w600,
-                              color: Colorstheam.nobelblack,
-                            ),
-                          ),
-                          SizedBox(height: 4.h),
-                          Text(
-                            "Train with our high-quality 100% human hair extensions and professional installation tools",
-                            style: TextStyle(
-                              height: 1.4,
-                              fontSize: 14.sp,
-                              fontFamily: "DMSans",
-                              fontWeight: FontWeight.w300,
-                              color: Colorstheam.nobelblack,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Padding(
-                padding: EdgeInsets.only(
-                  top: screensize.height * 0.02,
-                  left: screensize.width * 0.04,
-                  right: screensize.width * 0.04,
-                ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Container(
-                      width: 44.w,
-                      height: 44.h,
-                      decoration: const BoxDecoration(
-                        color: Colorstheam.burntearth,
-                        shape: BoxShape.circle,
-                      ),
-                      alignment: Alignment.center,
-                      child: SvgPicture.asset(
-                        "asset/svg/support.svg",
-                        width: 26.4.w,
-                        height: 26.4.h,
-                        fit: BoxFit.contain,
-                      ),
-                    ),
-                    SizedBox(width: 16.w),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(
-                            "Ongoing Support",
-                            style: TextStyle(
-                              height: 1.2,
-                              fontSize: 14.sp,
-                              fontFamily: "DMSans",
-                              fontWeight: FontWeight.w600,
-                              color: Colorstheam.nobelblack,
-                            ),
-                          ),
-                          SizedBox(height: 4.h),
-                          Text(
-                            "Join our community of professionals with continued education and support after your class",
-                            style: TextStyle(
-                              height: 1.4,
-                              fontSize: 14.sp,
-                              fontFamily: "DMSans",
-                              fontWeight: FontWeight.w300,
-                              color: Colorstheam.nobelblack,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Padding(
-                padding: EdgeInsets.only(
-                  left: screensize.width * 0.04,
-                  right: screensize.width * 0.04,
-                  top: screensize.height * 0.02,
-                ),
-                child: AnimatedButton(
-                  onTap: () {},
-                  child: Container(
-                    width: 362.w,
-                    height: 35.h,
-                    margin: EdgeInsets.zero,
-                    padding: EdgeInsets.zero,
-                    decoration: BoxDecoration(
-                      color: Colorstheam.nobelblack,
-                      border: Border.all(
-                        color: Colorstheam.nobelblack,
-                        width: 1,
-                      ),
-                    ),
-                    child: Center(
-                      child: Text(
-                        "Contact Us",
+                    Obx(
+                          () => Text(
+                        "Total ${controller.courses.length} Courses",
                         style: TextStyle(
                           fontSize: 14.sp,
                           fontFamily: "DMSans",
-                          fontWeight: FontWeight.w600,
-                          color: Colorstheam.clusterwhite,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              Padding(
-                padding: EdgeInsets.only(
-                  left: screensize.width * 0.04,
-                  right: screensize.width * 0.04,
-                  top: screensize.height * 0.02,
-                ),
-                child: Divider(height: 1, color: Colorstheam.arabiangrey),
-              ),
-              Align(
-                alignment: Alignment.topLeft,
-                child: Padding(
-                  padding: EdgeInsets.only(
-                    left: screensize.width * 0.04,
-                    top: screensize.height * 0.01,
-                    right: screensize.width * 0.04,
-                  ),
-                  child: Text(
-                    "Become A Malia Stylist",
-                    style: TextStyle(
-                      fontSize: 22.sp,
-                      fontFamily: "Urbanist",
-                      fontWeight: FontWeight.bold,
-                      color: Colorstheam.nobelblack,
-                    ),
-                  ),
-                ),
-              ),
-              SizedBox(height: screensize.height * 0.01),
-              Container(
-                margin: EdgeInsets.symmetric(
-                  horizontal: screensize.width * 0.04,
-                ),
-                padding: EdgeInsets.only(bottom: 20.h),
-                color: Colorstheam.clusterwhite,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Image.asset(
-                      "asset/image/image01.webp",
-                      width: double.infinity,
-                      height: 190.h,
-                      fit: BoxFit.cover,
-                    ),
-                    SizedBox(height: screensize.height * 0.01),
-                    Align(
-                      alignment: Alignment.topLeft,
-                      child: Padding(
-                        padding: EdgeInsets.only(left: screensize.width * 0.04),
-                        child: Text(
-                          "In-Person Education",
-                          textAlign: TextAlign.left,
-                          style: TextStyle(
-                            fontSize: 22.sp,
-                            fontFamily: "Urbanist",
-                            fontWeight: FontWeight.bold,
-                            color: Colorstheam.nobelblack,
-                          ),
-                        ),
-                      ),
-                    ),
-                    Align(
-                      alignment: Alignment.topLeft,
-                      child: Padding(
-                        padding: EdgeInsets.only(left: screensize.width * 0.04),
-                        child: Text(
-                          "Whether you’re on the salon floor or just starting out, our education adapts to you.",
-                          style: TextStyle(
-                            fontSize: 14.sp,
-                            fontFamily: "DMSans",
-                            fontWeight: FontWeight.w500,
-                            color: Colorstheam.nobelblack,
-                          ),
-                        ),
-                      ),
-                    ),
-                    Padding(
-                      padding: EdgeInsets.only(
-                        left: screensize.width * 0.04,
-                        right: screensize.width * 0.04,
-                        top: screensize.height * 0.02,
-                      ),
-                      child: AnimatedButton(
-                        onTap: () {},
-                        child: Container(
-                          width: 362.w,
-                          height: 40.h,
-                          margin: EdgeInsets.zero,
-                          padding: EdgeInsets.zero,
-                          decoration: BoxDecoration(
-                            color: Colorstheam.nobelblack,
-                            border: Border.all(
-                              color: Colorstheam.nobelblack,
-                              width: 1,
-                            ),
-                          ),
-                          child: Center(
-                            child: Text(
-                              "Reserve your seat",
-                              style: TextStyle(
-                                fontSize: 14.sp,
-                                fontFamily: "DMSans",
-                                fontWeight: FontWeight.w600,
-                                color: Colorstheam.clusterwhite,
-                              ),
-                            ),
-                          ),
+                          fontWeight: FontWeight.bold,
+                          color: Colorstheam.nobelblack.withValues(alpha: 0.6),
                         ),
                       ),
                     ),
                   ],
                 ),
               ),
+
               SizedBox(height: screensize.height * 0.01),
-              Container(
-                margin: EdgeInsets.symmetric(
-                  horizontal: screensize.width * 0.04,
-                ),
-                padding: EdgeInsets.only(bottom: 20.h),
-                color: Colorstheam.clusterwhite,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Image.asset(
-                      "asset/image/image02.webp",
-                      width: double.infinity,
-                      height: 190.h,
-                      fit: BoxFit.cover,
-                    ),
-                    SizedBox(height: screensize.height * 0.01),
-                    Align(
-                      alignment: Alignment.topLeft,
-                      child: Padding(
-                        padding: EdgeInsets.only(left: screensize.width * 0.04),
-                        child: Text(
-                          "Create Pro Account",
-                          textAlign: TextAlign.left,
-                          style: TextStyle(
-                            fontSize: 22.sp,
-                            fontFamily: "Urbanist",
-                            fontWeight: FontWeight.bold,
-                            color: Colorstheam.nobelblack,
-                          ),
-                        ),
+
+              Obx(() {
+                if (controller.isLoading.value &&
+                    controller.courses.isEmpty) {
+                  return Padding(
+                    padding: EdgeInsets.symmetric(vertical: 50.h),
+                    child: const Center(
+                      child: CircularProgressIndicator(
+                        color: Colorstheam.nobelblack,
                       ),
                     ),
-                    Align(
-                      alignment: Alignment.topLeft,
-                      child: Padding(
-                        padding: EdgeInsets.only(left: screensize.width * 0.04),
-                        child: Text(
-                          "Any licensed cosmetologist can purchase Malia Extensions. Simply register to gain access to our method and high quality hair.",
+                  );
+                }
+
+                if (controller.errorMessage.value.isNotEmpty &&
+                    controller.courses.isEmpty) {
+                  return Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: screensize.width * 0.04,
+                      vertical: 30.h,
+                    ),
+                    child: Column(
+                      children: [
+                        Text(
+                          controller.errorMessage.value,
+                          textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 14.sp,
                             fontFamily: "DMSans",
-                            fontWeight: FontWeight.w500,
                             color: Colorstheam.nobelblack,
                           ),
                         ),
-                      ),
-                    ),
-                    Padding(
-                      padding: EdgeInsets.only(
-                        left: screensize.width * 0.04,
-                        right: screensize.width * 0.04,
-                        top: screensize.height * 0.02,
-                      ),
-                      child: AnimatedButton(
-                        onTap: () {
-                          HapticFeedback.lightImpact();
-                          Get.offAllNamed(Routes.PROSTYLISTREGISTRATION);
-                        },
-                        child: Container(
-                          width: 362.w,
-                          height: 40.h,
-                          margin: EdgeInsets.zero,
-                          padding: EdgeInsets.zero,
-                          decoration: BoxDecoration(
-                            color: Colorstheam.nobelblack,
-                            border: Border.all(
-                              color: Colorstheam.nobelblack,
-                              width: 1,
+                        SizedBox(height: 12.h),
+                        GestureDetector(
+                          onTap: controller.fetchOnlineEducationCourses,
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 24.w,
+                              vertical: 10.h,
                             ),
-                          ),
-                          child: Center(
+                            color: Colorstheam.nobelblack,
                             child: Text(
-                              "Pro Stylist Registration",
+                              "Retry",
                               style: TextStyle(
                                 fontSize: 14.sp,
                                 fontFamily: "DMSans",
                                 fontWeight: FontWeight.w600,
-                                color: Colorstheam.clusterwhite,
+                                color: Colorstheam.white,
                               ),
                             ),
                           ),
                         ),
+                      ],
+                    ),
+                  );
+                }
+
+                if (controller.courses.isEmpty) {
+                  return Padding(
+                    padding: EdgeInsets.symmetric(vertical: 30.h),
+                    child: Text(
+                      "No courses available at the moment.",
+                      style: TextStyle(
+                        fontSize: 14.sp,
+                        fontFamily: "DMSans",
+                        color: Colorstheam.nobelblack,
                       ),
                     ),
-                  ],
-                ),
-              ),
-              SizedBox(height: screensize.height * 0.03),
+                  );
+                }
+
+                return Column(
+                  children: controller.courses.asMap().entries.map((entry) {
+                    return Column(
+                      children: [
+                        _courseCard(
+                          entry.value,
+                          screensize,
+                        ),
+                        SizedBox(height: screensize.height * 0.01),
+                      ],
+                    );
+                  }).toList(),
+                );
+              }),
+
             ],
           ),
         ),
       ),
     );
   }
+
+
+  Widget _courseCard(
+      OnlineEducationCourse course,
+      Size screensize,
+      ) {
+    return Container(
+      margin: EdgeInsets.symmetric(
+        horizontal: screensize.width * 0.04,
+      ),
+      padding: EdgeInsets.only(bottom: 20.h),
+      color: Colorstheam.clusterwhite,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Product image
+          if (course.imageUrl != null &&
+              course.imageUrl!.isNotEmpty)
+            Image.network(
+              course.imageUrl!,
+              width: double.infinity,
+              height: 190.h,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) {
+                return Image.asset(
+                  'asset/image/image02.webp',
+                  width: double.infinity,
+                  height: 190.h,
+                  fit: BoxFit.cover,
+                );
+              },
+            ),
+
+          SizedBox(height: 15.h),
+
+          // Product title
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 15.w),
+            child: Text(
+              course.title,
+              textAlign: TextAlign.left,
+              style: TextStyle(
+                fontFamily: 'Urbanist',
+                fontSize: 20.sp,
+                fontWeight: FontWeight.bold,
+                color: Colorstheam.nobelblack,
+              ),
+            ),
+          ),
+
+          SizedBox(height: 10.h),
+
+          // Shopify product description
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 15.w),
+            child: Text(
+              course.description,
+              style: TextStyle(
+                fontFamily: 'DMSans',
+                fontSize: 14.sp,
+                height: 1.5,
+                color: Colorstheam.nobelblack,
+              ),
+            ),
+          ),
+
+          SizedBox(height: 16.h),
+
+          // Login to see price
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 15.w),
+            child: InkWell(
+              onTap: () {
+                Get.toNamed('/login');
+              },
+              child: Text(
+                'Login to see price',
+                style: TextStyle(
+                  fontFamily: 'DMSans',
+                  fontSize: 14.sp,
+                  decoration: TextDecoration.underline,
+                  color: Colorstheam.nobelblack,
+                ),
+              ),
+            ),
+          ),
+
+          SizedBox(height: 15.h),
+
+          // View Details button
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 15.w),
+            child: SizedBox(
+              width: double.infinity,
+              height: 40.h,
+              child: ElevatedButton(
+
+                onPressed: () {
+                  HapticFeedback.lightImpact();
+
+                  final detailController =
+                  Get.isRegistered<Onlinetrainingviewclasscontroller>()
+                      ? Get.find<Onlinetrainingviewclasscontroller>()
+                      : Get.put(Onlinetrainingviewclasscontroller());
+
+                  // Pass the tapped course to the detail controller.
+                  detailController.setCourse(course);
+
+                  final bottomNav =
+                  Get.find<Bottomnavigationcontroller>();
+
+                  bottomNav.selectedIndex.value = 3;
+                  bottomNav.currentPage.value =
+                      PageType.onlinetrainingviewclass;
+                },
+
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF242426),
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(4.r),
+                  ),
+                ),
+                child: Text(
+                  'View Details',
+                  style: TextStyle(
+                    fontFamily: 'DMSans',
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
 
   Widget _backButton() {
     return GestureDetector(

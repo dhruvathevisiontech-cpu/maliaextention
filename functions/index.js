@@ -29,6 +29,33 @@ exports.checkKajabiCourseAccess = kajabiFunctions.checkKajabiCourseAccess;
 let cachedShopifyToken = null;
 let shopifyTokenExpiry = 0;
 let tokenRequestInProgress = null;
+let cachedGmailTransporter = null;
+
+function getGmailTransporter() {
+  if (cachedGmailTransporter) {
+    return cachedGmailTransporter;
+  }
+
+  const senderEmail = GMAIL_EMAIL.value();
+  const senderPassword = GMAIL_PASSWORD.value();
+
+  if (!senderEmail || !senderPassword) {
+    throw new Error("Gmail credentials are missing.");
+  }
+
+  cachedGmailTransporter = nodemailer.createTransport({
+    service: "gmail",
+    pool: true,
+    maxConnections: 2,
+    maxMessages: 100,
+    auth: {
+      user: senderEmail,
+      pass: senderPassword,
+    },
+  });
+
+  return cachedGmailTransporter;
+}
 function normalizeEmail(email) {
   return String(email || "").trim().toLowerCase();
 }
@@ -572,12 +599,16 @@ exports.deleteProfilePhoto = onCall(
     }
   },
 );
-
 async function getAuthenticatedShopifyCustomer(uid) {
   const db = admin.firestore();
   const linkRef = db.collection("shopifyCustomerLinks").doc(uid);
   const firebaseUser = await admin.auth().getUser(uid);
   const email = normalizeEmail(firebaseUser.email);
+  console.log("[SHOPIFY CUSTOMER LOOKUP] Started", {
+      uid,
+      email,
+      emailVerified: firebaseUser.emailVerified,
+  });
   if (!isValidEmail(email)) {
     throw new HttpsError(
       "failed-precondition",
@@ -585,8 +616,14 @@ async function getAuthenticatedShopifyCustomer(uid) {
     );
   }
   const linkSnapshot = await linkRef.get();
+  console.log("[SHOPIFY CUSTOMER LOOKUP] Link document", {
+      exists: linkSnapshot.exists,
+      customerId: linkSnapshot.data()?.customerId || null,
+  });
+
   if (linkSnapshot.exists) {
     const cachedCustomerId = linkSnapshot.data()?.customerId;
+
     if (cachedCustomerId) {
       const cachedData = await callShopifyGraphQL(
         `
@@ -599,13 +636,31 @@ async function getAuthenticatedShopifyCustomer(uid) {
         `,
         { id: cachedCustomerId },
       );
+
       const cachedCustomer = cachedData?.customer;
-      if (cachedCustomer?.id) {
+
+      console.log("[SHOPIFY CUSTOMER LOOKUP] Cached customer result", {
+        uid,
+        cachedCustomerFound: !!cachedCustomer?.id,
+        cachedCustomerId: cachedCustomer?.id || null,
+        cachedEmailMatches:
+          !!cachedCustomer?.email &&
+          normalizeEmail(cachedCustomer.email) === email,
+      });
+      if (
+        cachedCustomer?.id &&
+        normalizeEmail(cachedCustomer.email) === email
+      ) {
         return { id: cachedCustomer.id };
       }
     }
   }
   const customer = await findShopifyCustomerByEmail(email);
+  console.log("[SHOPIFY CUSTOMER LOOKUP] Email search result", {
+    uid,
+    customerFound: !!customer?.id,
+    customerId: customer?.id || null,
+  });
   if (!customer) {
     throw new HttpsError(
       "not-found",
@@ -633,6 +688,9 @@ exports.syncGoogleCustomerToShopify = onCall(
       if (!request.auth) {
         throw new HttpsError("unauthenticated", "Please sign in first.");
       }
+      console.log("[GOOGLE SHOPIFY SYNC] Request received", {
+        uid: request.auth.uid,
+      });
       const uid = request.auth.uid;
       const firebaseUser = await admin.auth().getUser(uid);
       if (!firebaseUser.email || !firebaseUser.emailVerified) {
@@ -677,6 +735,9 @@ exports.getCustomerProfile = onCall(
           "Please sign in to view your profile.",
         );
       }
+      console.log("[GET CUSTOMER PROFILE] Request received", {
+        uid: request.auth.uid,
+      });
       const customer = await getAuthenticatedShopifyCustomer(request.auth.uid);
       const data = await callShopifyGraphQL(
         `
@@ -782,18 +843,16 @@ exports.createSocialShopifyCustomer = onCall(
       const loginType = ["google", "apple"].includes(request.data?.loginType)        ? request.data.loginType        : "social";
       const db = admin.firestore();
       const linkRef = db.collection("shopifyCustomerLinks").doc(uid);
-      const existingLink = await linkRef.get();
-      if (existingLink.exists) {
-        const existingCustomerId = existingLink.data()?.customerId;
-        if (existingCustomerId) {
-          return {
-            success: true,
-            customerId: existingCustomerId,
-            alreadyLinked: true,
-          };
-        }
+      const existingCustomer = await findShopifyCustomerByEmail(email);
+
+      if (existingCustomer?.id) {
+        throw new HttpsError(
+          "already-exists",
+          "An account already exists with this email address. Please log in.",
+        );
       }
-      let customer = await findShopifyCustomerByEmail(email);
+
+      let customer = null;
       if (!customer) {
         const customerInput = {
           email,
@@ -850,14 +909,20 @@ exports.createSocialShopifyCustomer = onCall(
         );
         const result = data?.customerCreate;
         if (result?.userErrors?.length) {
-          customer = await findShopifyCustomerByEmail(email);
-          if (!customer) {
+          const existingCustomer = await findShopifyCustomerByEmail(email);
+
+          if (existingCustomer?.id) {
             throw new HttpsError(
-              "failed-precondition",
-              result.userErrors.map((item) => item.message).join(", ") ||
-                "Unable to create your Shopify customer.",
+              "already-exists",
+              "An account already exists with this email address. Please log in.",
             );
           }
+
+          throw new HttpsError(
+            "failed-precondition",
+            result.userErrors.map((item) => item.message).join(", ") ||
+              "Unable to create your Shopify customer.",
+          );
         } else {
           customer = result?.customer;
         }
@@ -893,6 +958,27 @@ exports.createSocialShopifyCustomer = onCall(
     }
   },
 );
+async function getOrCreateFirebaseUser(email) {
+  let user;
+  try {
+    user = await admin.auth().getUserByEmail(email);
+    if (!user.emailVerified) {
+      user = await admin.auth().updateUser(user.uid, {
+        emailVerified: true,
+      });
+    }
+  } catch (error) {
+    if (error.code !== "auth/user-not-found") {
+      throw error;
+    }
+    user = await admin.auth().createUser({
+      email,
+      emailVerified: true,
+    });
+  }
+  return user;
+}
+
 exports.updateCustomerProfile = onCall(
   {
     region: "us-central1",
@@ -901,121 +987,193 @@ exports.updateCustomerProfile = onCall(
   },
   async (request) => {
     try {
-      const startedAt = Date.now();
+      console.log("[PROFILE UPDATE] Request started.");
+
+      // 1. Authentication
       if (!request.auth) {
         throw new HttpsError(
           "unauthenticated",
           "Please sign in to update your profile.",
         );
       }
+
       const firstName = String(request.data?.firstName || "").trim();
       const lastName = String(request.data?.lastName || "").trim();
       const phone = String(request.data?.phone || "").trim();
       const dateOfBirth = String(request.data?.dateOfBirth || "").trim();
-      if (firstName.length < 2 || lastName.length < 2) {
+
+      console.log("[PROFILE UPDATE] Validating profile fields.");
+
+      // 2. First name is required
+      if (firstName.length < 2) {
         throw new HttpsError(
           "invalid-argument",
-          "Please enter a valid first and last name.",
+          "Please enter a valid first name.",
         );
       }
-      if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
+
+      // 3. Last name is required
+      if (lastName.length < 2) {
+        throw new HttpsError(
+          "invalid-argument",
+          "Please enter a valid last name.",
+        );
+      }
+
+      // 4. Phone is optional.
+      // Validate only if the user entered a phone number.
+      if (phone &&
+          !/^\+[1-9]\d{7,14}$/.test(phone)) {
         throw new HttpsError(
           "invalid-argument",
           "Please enter a valid international phone number.",
         );
       }
+
+      // 5. Date of birth is optional.
+      // If provided, it must be a valid past date.
       if (dateOfBirth) {
         const validDateFormat = /^\d{4}-\d{2}-\d{2}$/.test(dateOfBirth);
+
         const parsedDate = validDateFormat
           ? new Date(`${dateOfBirth}T00:00:00.000Z`)
           : null;
-        if (!parsedDate || Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== dateOfBirth ||parsedDate.getTime() > Date.now()) {
+
+        if (
+          !parsedDate ||
+          Number.isNaN(parsedDate.getTime()) ||
+          parsedDate.toISOString().slice(0, 10) !== dateOfBirth ||
+          parsedDate.getTime() > Date.now()
+        ) {
           throw new HttpsError(
             "invalid-argument",
             "Please provide a valid date of birth.",
           );
         }
       }
-      const lookupStartedAt = Date.now();
-      const customer = await getAuthenticatedShopifyCustomer(request.auth.uid);
-      const shopifyStartedAt = Date.now();
+
+      console.log("[PROFILE UPDATE] Validation successful.");
+
+      // 6. Get authenticated Shopify customer
+      const customer = await getAuthenticatedShopifyCustomer(
+        request.auth.uid,
+      );
+
+      // 7. Build Shopify update input.
+      // Email is intentionally not included.
+      const customerInput = {
+        id: customer.id,
+        firstName,
+        lastName,
+      };
+
+      // Only update phone when a non-empty value is provided.
+      // Otherwise preserve the existing Shopify phone number.
+      if (phone) {
+        customerInput.phone = phone;
+      }
+
+      console.log("[PROFILE UPDATE] Updating Shopify customer.");
+
       const data = await callShopifyGraphQL(
         `
-              mutation UpdateMaliaCustomerProfile($input: CustomerInput!) {
-                customerUpdate(input: $input) {
-                  customer {
-                    id
-                    firstName
-                    lastName
-                    defaultEmailAddress {
-                      emailAddress
-                    }
-                    defaultPhoneNumber {
-                      phoneNumber
-                    }
-                  }
-                  userErrors {
-                    field
-                    message
-                  }
+          mutation UpdateMaliaCustomerProfile($input: CustomerInput!) {
+            customerUpdate(input: $input) {
+              customer {
+                id
+                firstName
+                lastName
+                defaultEmailAddress {
+                  emailAddress
+                }
+                defaultPhoneNumber {
+                  phoneNumber
                 }
               }
-            `,
+              userErrors {
+                field
+                message
+              }
+            }
+          }
+        `,
         {
-          input: {
-            id: customer.id,
-            firstName,
-            lastName,
-            phone,
-          },
+          input: customerInput,
         },
       );
+
       const result = data?.customerUpdate;
+
       if (result?.userErrors?.length) {
         const messages = result.userErrors
           .map((item) => item.message)
           .join(", ");
+
         throw new HttpsError(
           "failed-precondition",
           messages || "Shopify could not update your profile.",
         );
       }
+
       if (!result?.customer) {
         throw new Error("Shopify did not return the updated customer.");
       }
-      const profileRef = admin.firestore().collection("users").doc(request.auth.uid).collection("profile").doc("details");
+
+      console.log("[PROFILE UPDATE] Shopify customer updated.");
+
+      // 8. Save optional date of birth in Firestore.
+      const profileRef = admin
+        .firestore()
+        .collection("users")
+        .doc(request.auth.uid)
+        .collection("profile")
+        .doc("details");
+
       const profileUpdate = {
         updatedAt: admin.firestore.FieldValue.serverTimestamp(),
       };
+
       if (dateOfBirth) {
         profileUpdate.dateOfBirth = dateOfBirth;
       } else {
-        profileUpdate.dateOfBirth = admin.firestore.FieldValue.delete();
+        // Empty DOB clears the previously saved DOB.
+        profileUpdate.dateOfBirth =
+          admin.firestore.FieldValue.delete();
       }
-      const firestoreStartedAt = Date.now();
+
       await profileRef.set(profileUpdate, { merge: true });
+
+      console.log("[PROFILE UPDATE] Firestore profile updated.");
+
+      // 9. Return updated customer information.
       return {
         success: true,
         customer: {
           id: result.customer.id,
           firstName: result.customer.firstName || "",
           lastName: result.customer.lastName || "",
-          email: result.customer.defaultEmailAddress?.emailAddress || "",
-          phone: result.customer.defaultPhoneNumber?.phoneNumber || "",
+          email:
+            result.customer.defaultEmailAddress?.emailAddress || "",
+          phone:
+            result.customer.defaultPhoneNumber?.phoneNumber || "",
         },
         dateOfBirth,
       };
     } catch (error) {
+      console.error("[PROFILE UPDATE] Error:", error);
+
       if (error instanceof HttpsError) {
         throw error;
       }
+
       throw new HttpsError(
         "internal",
-        "Unable to load your profile. Please try again.",
+        "Unable to update your profile. Please try again.",
       );
     }
   },
 );
+
 exports.checkShopifyCustomerByEmail = onCall(
   {
     region: "us-central1",
@@ -1048,23 +1206,57 @@ exports.checkShopifyCustomerByEmail = onCall(
   },
 );
 async function getOrCreateFirebaseUser(email) {
+  const normalizedEmail = normalizeEmail(email);
+
+  if (!isValidEmail(normalizedEmail)) {
+    throw new HttpsError(
+      "invalid-argument",
+      "Please provide a valid email address."
+    );
+  }
+
   let user;
+
   try {
-    user = await admin.auth().getUserByEmail(email);
+    user = await admin.auth().getUserByEmail(normalizedEmail);
+
+    // Reject disabled Firebase accounts.
+    if (user.disabled) {
+      throw new HttpsError(
+        "permission-denied",
+        "This account is disabled. Please contact support."
+      );
+    }
+
+    // OTP verification establishes ownership of this email.
     if (!user.emailVerified) {
       user = await admin.auth().updateUser(user.uid, {
         emailVerified: true,
       });
     }
   } catch (error) {
+    if (error instanceof HttpsError) {
+      throw error;
+    }
+
     if (error.code !== "auth/user-not-found") {
       throw error;
     }
+
     user = await admin.auth().createUser({
-      email,
+      email: normalizedEmail,
       emailVerified: true,
+      disabled: false,
     });
   }
+
+  if (user.disabled) {
+    throw new HttpsError(
+      "permission-denied",
+      "This account is disabled. Please contact support."
+    );
+  }
+
   return user;
 }
 async function getOrCreateFirebaseUserForSignup(email) {
@@ -1482,6 +1674,7 @@ function hashesMatch(a, b) {
   }
   return crypto.timingSafeEqual(Buffer.from(a, "hex"), Buffer.from(b, "hex"));
 }
+
 exports.sendOtpEmail = onCall(
   {
     region: "us-central1",
@@ -1496,134 +1689,352 @@ exports.sendOtpEmail = onCall(
   },
   async (request) => {
     const db = admin.firestore();
+
+    let rateRef = null;
+    let requestId = null;
+    let reservationCreated = false;
+
+    const totalStart = Date.now();
+
     try {
+      // Performance measurement helper
+      const markTime = (label, start) => {
+        const duration = Date.now() - start;
+        console.log("[OTP TIMING]", label, duration, "ms");
+      };
+
+      let stepStart = Date.now();
+
+      // 1. Validate email
       const email = normalizeEmail(request.data?.email);
+
       if (!isValidEmail(email)) {
         throw new HttpsError(
           "invalid-argument",
-          "Please provide a valid email address.",
+          "Please provide a valid email address."
         );
       }
-      const customer = await findShopifyCustomerByEmail(email);
-      const approvedApplication =
-        await findApprovedProStylistApplication(email);
+
+
+
+// 2. Run Shopify and Pro Stylist lookups concurrently
+const eligibilityStart = Date.now();
+const shopifyLookupStart = Date.now();
+const proStylistLookupStart = Date.now();
+
+const [customer, approvedApplication] = await Promise.all([
+  (async () => {
+    try {
+      return await findShopifyCustomerByEmail(email);
+    } finally {
+      markTime("shopify_customer_lookup", shopifyLookupStart);
+    }
+  })(),
+
+  (async () => {
+    try {
+      return await findApprovedProStylistApplication(email);
+    } finally {
+      markTime("pro_stylist_lookup", proStylistLookupStart);
+    }
+  })(),
+]);
+
+markTime("eligibility_lookups_total", eligibilityStart);
+
+
       if (!customer && !approvedApplication) {
         throw new HttpsError(
           "not-found",
-          "No eligible Malia Extensions account was found with this email address.",
+          "No eligible Malia Extensions account was found with this email address."
         );
       }
+
+      // 3. Prepare rate-limit reservation
       const emailId = getEmailDocumentId(email);
-      const rateRef = db.collection("otpRateLimits").doc(emailId);
+
+      rateRef = db.collection("otpRateLimits").doc(emailId);
+
+      requestId = crypto.randomUUID();
+
       const now = Date.now();
+
       const windowMs = 15 * 60 * 1000;
       const cooldownMs = 60 * 1000;
+      const reservationMs = 5 * 60 * 1000;
       const maxSends = 3;
+
+      stepStart = Date.now();
+
+      // 4. Rate-limit transaction
       const rateResult = await db.runTransaction(async (tx) => {
         const snapshot = await tx.get(rateRef);
+
         const previous = snapshot.exists ? snapshot.data() : {};
-        const windowStartedAt = Number(previous.windowStartedAt || 0);
+
+        const windowStartedAt = Number(
+          previous.windowStartedAt || 0
+        );
+
         const lastSentAt = Number(previous.lastSentAt || 0);
+
+        const reservationUntil = Number(
+          previous.reservationUntil || 0
+        );
+
+        if (
+          previous.reservationId &&
+          reservationUntil > now
+        ) {
+          return {
+            error: "pending",
+            remaining: Math.ceil(
+              (reservationUntil - now) / 1000
+            ),
+          };
+        }
+
         const sameWindow = now - windowStartedAt < windowMs;
-        const sendCount = sameWindow ? Number(previous.sendCount || 0) : 0;
+
+        const sendCount = sameWindow
+          ? Number(previous.sendCount || 0)
+          : 0;
+
         if (lastSentAt && now - lastSentAt < cooldownMs) {
           return {
             error: "cooldown",
-            remaining: Math.ceil((cooldownMs - (now - lastSentAt)) / 1000),
+            remaining: Math.ceil(
+              (cooldownMs - (now - lastSentAt)) / 1000
+            ),
           };
         }
+
         if (sendCount >= maxSends) {
           return { error: "limit" };
         }
+
         tx.set(rateRef, {
-          windowStartedAt: sameWindow ? windowStartedAt : now,
+          windowStartedAt: sameWindow
+            ? windowStartedAt
+            : now,
+
           sendCount: sendCount + 1,
-          lastSentAt: now,
-          updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+          lastSentAt,
+
+          reservationId: requestId,
+          reservationUntil: now + reservationMs,
+          previousLastSentAt: lastSentAt,
+
+          updatedAt:
+            admin.firestore.FieldValue.serverTimestamp(),
         });
+
         return { success: true };
       });
-      if (rateResult.error === "cooldown") {
-        throw new HttpsError(
-          "resource-exhausted",
-          `Please wait ${rateResult.remaining} seconds before requesting another code.`,
-        );
+
+      markTime("rate_limit_transaction", stepStart);
+
+      if (!rateResult.success) {
+        if (rateResult.error === "pending") {
+          throw new HttpsError(
+            "resource-exhausted",
+            "Your previous verification email is still being processed. Please try again shortly."
+          );
+        }
+
+        if (rateResult.error === "cooldown") {
+          throw new HttpsError(
+            "resource-exhausted",
+            `Please wait ${rateResult.remaining} seconds before requesting another code.`
+          );
+        }
+
+        if (rateResult.error === "limit") {
+          throw new HttpsError(
+            "resource-exhausted",
+            "Too many OTP requests. Please try again after 15 minutes."
+          );
+        }
       }
-      if (rateResult.error === "limit") {
-        throw new HttpsError(
-          "resource-exhausted",
-          "Too many OTP requests. Please try again after 15 minutes.",
-        );
-      }
+
+      reservationCreated = true;
+
+      // 5. Generate OTP
       const otp = crypto.randomInt(100000, 1000000).toString();
+
       const otpHash = createOtpHash(email, otp);
+
       const expiry = Date.now() + 5 * 60 * 1000;
-      const otpRef = db.collection("otps").doc(emailId);
-      await otpRef.set({
-        otpHash,
-        expiry,
-        attempts: 0,
-        status: "pending",
-        shopifyCustomer: customer || null,
-        approvedProStylistApplicationId: approvedApplication?.id || null,
-        createdAt: admin.firestore.FieldValue.serverTimestamp(),
-      });
+
       const senderEmail = GMAIL_EMAIL.value();
-      const senderPassword = GMAIL_PASSWORD.value();
-      if (!senderEmail || !senderPassword) {
-        throw new Error("Gmail credentials are missing.");
-      }
-      const transporter = nodemailer.createTransport({
-        service: "gmail",
-        auth: {
-          user: senderEmail,
-          pass: senderPassword,
-        },
-      });
+
+      const transporter = getGmailTransporter();
+
+      // Measure actual Gmail send duration separately
+      stepStart = Date.now();
+
       await transporter.sendMail({
         from: `"Malia Extensions" <${senderEmail}>`,
         to: email,
         subject: "Your Malia Extensions Verification Code",
         html: `
-              <div style="font-family:Arial,sans-serif;background:#f4f6f8;padding:20px;">
-                <div style="max-width:500px;margin:auto;background:#ffffff;
-                  padding:25px;border-radius:10px;text-align:center;">
-                  <h2 style="color:#222;">Malia Extensions</h2>
-                  <p style="font-size:14px;color:#555;">
-                    Use this verification code to sign in to your account.
-                  </p>
-                  <div style="font-size:28px;font-weight:bold;letter-spacing:5px;
-                    background:#f0f0f0;padding:12px;border-radius:8px;
-                    margin:20px 0;display:inline-block;">
-                    ${otp}
-                  </div>
-                  <p style="font-size:12px;color:#888;">
-                    This code expires in 5 minutes. Do not share it with anyone.
-                  </p>
-                  <hr style="margin:20px 0;" />
-                  <p style="font-size:11px;color:#aaa;">
-                    © ${new Date().getFullYear()} Malia Extensions
-                  </p>
-                </div>
+          <div style="font-family:Arial,sans-serif;background:#f4f6f8;padding:20px;">
+            <div style="max-width:500px;margin:auto;background:#ffffff;
+              padding:25px;border-radius:10px;text-align:center;">
+
+              <h2 style="color:#222;">Malia Extensions</h2>
+
+              <p style="font-size:14px;color:#555;">
+                Use this verification code to sign in to your account.
+              </p>
+
+              <div style="font-size:28px;font-weight:bold;letter-spacing:5px;
+                background:#f0f0f0;padding:12px;border-radius:8px;
+                margin:20px 0;display:inline-block;">
+                ${otp}
               </div>
-            `,
+
+              <p style="font-size:12px;color:#888;">
+                This code expires in 5 minutes. Do not share it with anyone.
+              </p>
+
+              <hr style="margin:20px 0;" />
+
+              <p style="font-size:11px;color:#aaa;">
+                © ${new Date().getFullYear()} Malia Extensions
+              </p>
+
+            </div>
+          </div>
+        `,
       });
+
+      markTime("gmail_send", stepStart);
+
+      // 7. Save OTP and finalize rate-limit reservation
+      const otpRef = db.collection("otps").doc(emailId);
+
+      stepStart = Date.now();
+
+      await db.runTransaction(async (tx) => {
+        const rateSnapshot = await tx.get(rateRef);
+
+        if (
+          !rateSnapshot.exists ||
+          rateSnapshot.data().reservationId !== requestId
+        ) {
+          throw new HttpsError(
+            "failed-precondition",
+            "Your verification request expired. Please request a new code."
+          );
+        }
+
+        tx.set(otpRef, {
+          otpHash,
+          expiry,
+          attempts: 0,
+          status: "pending",
+          requestId,
+
+          shopifyCustomer: customer || null,
+
+          approvedProStylistApplicationId:
+            approvedApplication?.id || null,
+
+          createdAt:
+            admin.firestore.FieldValue.serverTimestamp(),
+        });
+
+        tx.update(rateRef, {
+          lastSentAt: Date.now(),
+
+          reservationId:
+            admin.firestore.FieldValue.delete(),
+
+          reservationUntil:
+            admin.firestore.FieldValue.delete(),
+
+          previousLastSentAt:
+            admin.firestore.FieldValue.delete(),
+
+          updatedAt:
+            admin.firestore.FieldValue.serverTimestamp(),
+        });
+      });
+
+      markTime("otp_firestore_finalize", stepStart);
+
+      reservationCreated = false;
+
+      markTime("total_execution", totalStart);
+
       return {
         success: true,
         message: "OTP sent successfully.",
         customer: customer || null,
         isProStylist: approvedApplication != null,
       };
+
     } catch (error) {
+      if (reservationCreated && rateRef && requestId) {
+        try {
+          await db.runTransaction(async (tx) => {
+            const snapshot = await tx.get(rateRef);
+
+            if (
+              !snapshot.exists ||
+              snapshot.data().reservationId !== requestId
+            ) {
+              return;
+            }
+
+            const data = snapshot.data();
+
+            tx.update(rateRef, {
+              sendCount: Math.max(
+                0,
+                Number(data.sendCount || 0) - 1
+              ),
+
+              lastSentAt: Number(
+                data.previousLastSentAt || 0
+              ),
+
+              reservationId:
+                admin.firestore.FieldValue.delete(),
+
+              reservationUntil:
+                admin.firestore.FieldValue.delete(),
+
+              previousLastSentAt:
+                admin.firestore.FieldValue.delete(),
+
+              updatedAt:
+                admin.firestore.FieldValue.serverTimestamp(),
+            });
+          });
+        } catch (cleanupError) {
+          console.error(
+            "[sendOtpEmail] Failed to release rate-limit reservation:",
+            cleanupError
+          );
+        }
+      }
+
+      markTime("failed_total_execution", totalStart);
+
       if (error instanceof HttpsError) {
         throw error;
       }
+
+      console.error("[sendOtpEmail] Failed:", error);
+
       throw new HttpsError(
         "unavailable",
-        "Unable to send verification email. Please try again.",
+        "Unable to send verification email. Please try again."
       );
     }
-  },
+  }
 );
 exports.getCustomerAddresses = onCall(
   {
@@ -1633,65 +2044,140 @@ exports.getCustomerAddresses = onCall(
   },
   async (request) => {
     try {
+      console.log(
+        "[ADDRESS QA] ========== CREATE CUSTOMER ADDRESS =========="
+      );
+
+      console.log(
+        "[ADDRESS QA] Firebase authenticated:",
+        Boolean(request.auth)
+      );
+
       if (!request.auth) {
         throw new HttpsError(
           "unauthenticated",
-          "Please sign in to view your addresses.",
+          "Please sign in to view your addresses."
         );
       }
-      const customer = await getAuthenticatedShopifyCustomer(request.auth.uid);
+
+      const customer = await getAuthenticatedShopifyCustomer(
+        request.auth.uid
+      );
+
+      console.log(
+        "[ADDRESS QA] Shopify customer resolved:",
+        Boolean(customer?.id)
+      );
+
+      console.log(
+        "[ADDRESS QA] Fetching saved addresses from Shopify."
+      );
+
       const data = await callShopifyGraphQL(
         `
-              query GetCustomerAddresses($id: ID!) {
-                customer(id: $id) {
-                  defaultAddress {
+          query GetCustomerAddresses($id: ID!) {
+            customer(id: $id) {
+              defaultAddress {
+                id
+              }
+              addressesV2(first: 250) {
+                edges {
+                  node {
                     id
-                  }
-                  addressesV2(first: 250) {
-                    edges {
-                      node {
-                        id
-                        firstName
-                        lastName
-                        company
-                        address1
-                        address2
-                        city
-                        province
-                        provinceCode
-                        country
-                        countryCodeV2
-                        zip
-                        phone
-                      }
-                    }
+                    firstName
+                    lastName
+                    company
+                    address1
+                    address2
+                    city
+                    province
+                    provinceCode
+                    country
+                    countryCodeV2
+                    zip
+                    phone
                   }
                 }
               }
-            `,
-        { id: customer.id },
+            }
+          }
+        `,
+        {
+          id: customer.id,
+        }
       );
+
+      console.log(
+        "[ADDRESS QA] Shopify response received."
+      );
+
       const shopifyCustomer = data?.customer;
+
       if (!shopifyCustomer) {
-        throw new HttpsError("not-found", "Shopify customer was not found.");
+        throw new HttpsError(
+          "not-found",
+          "Shopify customer was not found."
+        );
       }
+
       const addresses =
         shopifyCustomer.addressesV2?.edges?.map((edge) => ({
           ...edge.node,
-          isDefault: edge.node.id === shopifyCustomer.defaultAddress?.id,
+          isDefault:
+            edge.node.id === shopifyCustomer.defaultAddress?.id,
         })) || [];
+
+      console.log(
+        "[ADDRESS QA] Addresses fetched successfully:",
+        addresses.length
+      );
+
+      console.log(
+        "[ADDRESS QA] Default address available:",
+        Boolean(shopifyCustomer.defaultAddress?.id)
+      );
+
+      console.log(
+        "[ADDRESS QA] ========== GET ADDRESSES SUCCESS =========="
+      );
+
       return {
         success: true,
         addresses,
-        defaultAddressId: shopifyCustomer.defaultAddress?.id || null,
+        defaultAddressId:
+          shopifyCustomer.defaultAddress?.id || null,
       };
+
     } catch (error) {
+      console.error(
+        "[ADDRESS QA] ========== GET ADDRESSES ERROR =========="
+      );
+
+      console.error("[ADDRESS QA] Error type:", error?.name);
+      console.error("[ADDRESS QA] Error code:", error?.code);
+
+      if (error instanceof ReferenceError) {
+        console.error(
+          "[ADDRESS QA] Error message:",
+          error.message
+        );
+
+        console.error(
+          "[ADDRESS QA] Stack trace:",
+          error.stack
+        );
+      }
+
       if (error instanceof HttpsError) {
         throw error;
       }
-      throw new HttpsError("internal", "Unable to load your saved addresses.");
+
+      throw new HttpsError(
+        "internal",
+        "Unable to load your saved addresses."
+      );
     }
-  },
+  }
 );
 exports.createCustomerAddress = onCall(
   {
@@ -1701,6 +2187,14 @@ exports.createCustomerAddress = onCall(
   },
   async (request) => {
     try {
+      console.log(
+        "[ADDRESS QA] ========== GET CUSTOMER ADDRESSES =========="
+      );
+
+      console.log(
+        "[ADDRESS QA] Firebase authenticated:",
+        Boolean(request.auth)
+      );
       if (!request.auth) {
         throw new HttpsError(
           "unauthenticated",
@@ -1733,7 +2227,8 @@ exports.createCustomerAddress = onCall(
         address1,
         address2: String(input.address2 || "").trim(),
         city,
-        provinceCode: String(input.provinceCode || input.province || "").trim(),
+        province: String(input.province || "").trim(),
+        provinceCode: String(input.provinceCode || "").trim(),
         countryCode,
         zip,
         phone: String(input.phone || "").trim(),
@@ -1743,9 +2238,33 @@ exports.createCustomerAddress = onCall(
           delete address[key];
         }
       });
+      console.log("[ADDRESS QA] Address payload prepared:", {
+        countryCode: address.countryCode,
+        hasFirstName: Boolean(address.firstName),
+        hasLastName: Boolean(address.lastName),
+        hasAddress: Boolean(address.address1),
+        hasApartment: Boolean(address.address2),
+        hasCity: Boolean(address.city),
+        hasProvince: Boolean(address.province),
+        hasProvinceCode: Boolean(address.provinceCode),
+        hasPostalCode: Boolean(address.zip),
+        hasPhone: Boolean(address.phone),
+      });
       const customer = await getAuthenticatedShopifyCustomer(request.auth.uid);
-      const setAsDefault =
-        request.data?.setAsDefault === true || input.setAsDefault === true;
+      const setAsDefault = request.data?.setAsDefault === true || input.setAsDefault === true;
+      console.log(
+        "[ADDRESS QA] Shopify customer resolved:",
+        Boolean(customer?.id)
+      );
+
+      console.log(
+        "[ADDRESS QA] Set as default:",
+        setAsDefault
+      );
+
+      console.log(
+        "[ADDRESS QA] Sending address creation request to Shopify."
+      );
       const data = await callShopifyGraphQL(
         `
               mutation CreateCustomerAddress(
@@ -1787,6 +2306,10 @@ exports.createCustomerAddress = onCall(
         },
       );
       const result = data?.customerAddressCreate;
+      console.log("[ADDRESS QA] Shopify response received:", {
+        hasAddress: Boolean(result?.address?.id),
+        userErrorCount: result?.userErrors?.length || 0,
+      });
       if (result?.userErrors?.length) {
         throw new HttpsError(
           "failed-precondition",
@@ -1796,6 +2319,18 @@ exports.createCustomerAddress = onCall(
       if (!result?.address?.id) {
         throw new Error("Shopify did not return the created address.");
       }
+      console.log(
+        "[ADDRESS QA] Shopify address created successfully."
+      );
+
+      console.log(
+        "[ADDRESS QA] Default address requested:",
+        setAsDefault
+      );
+
+      console.log(
+        "[ADDRESS QA] ========== CREATE ADDRESS SUCCESS =========="
+      );
       return {
         success: true,
         address: {
@@ -1804,15 +2339,431 @@ exports.createCustomerAddress = onCall(
         },
       };
     } catch (error) {
+        console.error(
+          "[ADDRESS QA] ========== CREATE ADDRESS ERROR =========="
+        );
+
+        console.error("[ADDRESS QA] Error type:", error?.name);
+        console.error("[ADDRESS QA] Error code:", error?.code);
+
+        if (error instanceof ReferenceError) {
+          console.error("[ADDRESS QA] Error message:", error.message);
+          console.error("[ADDRESS QA] Stack trace:", error.stack);
+        }
+
+        if (error instanceof HttpsError) {
+          throw error;
+        }
+
+        throw new HttpsError(
+          "internal",
+          "Unable to save your address. Please try again."
+        );
+      }
+  },
+);
+exports.updateCustomerAddress = onCall(
+  {
+    region: "us-central1",
+    secrets: [SHOPIFY_CLIENT_ID, SHOPIFY_CLIENT_SECRET],
+    enforceAppCheck: false,
+  },
+  async (request) => {
+    const startTime = Date.now();
+
+    console.log(
+      "[EDIT ADDRESS API] ========== UPDATE ADDRESS START =========="
+    );
+
+    try {
+      // =====================================================
+      // 1. AUTHENTICATE CUSTOMER
+      // =====================================================
+
+      if (
+        !request.auth ||
+        request.auth.token.firebase?.sign_in_provider === "anonymous"
+      ) {
+        console.warn(
+          "[EDIT ADDRESS API] Authentication failed."
+        );
+
+        throw new HttpsError(
+          "unauthenticated",
+          "Please sign in to update your address."
+        );
+      }
+
+      console.log(
+        "[EDIT ADDRESS API] Firebase authentication successful."
+      );
+
+      // =====================================================
+      // 2. VALIDATE REQUEST
+      // =====================================================
+
+      const addressId = String(
+        request.data?.addressId || ""
+      ).trim();
+
+      const input = request.data?.address;
+
+      if (!addressId) {
+        throw new HttpsError(
+          "invalid-argument",
+          "Address ID is required."
+        );
+      }
+
+      if (
+        !addressId.startsWith(
+          "gid://shopify/MailingAddress/"
+        )
+      ) {
+        throw new HttpsError(
+          "invalid-argument",
+          "Invalid Shopify address ID."
+        );
+      }
+
+      if (
+        !input ||
+        typeof input !== "object" ||
+        Array.isArray(input)
+      ) {
+        throw new HttpsError(
+          "invalid-argument",
+          "Address details are required."
+        );
+      }
+
+      console.log(
+        "[EDIT ADDRESS API] Existing address ID available: true"
+      );
+
+      // =====================================================
+      // 3. PREPARE ADDRESS PAYLOAD
+      // =====================================================
+
+      const address = {
+        firstName: String(input.firstName || "").trim(),
+        lastName: String(input.lastName || "").trim(),
+        company: String(input.company || "").trim(),
+        address1: String(input.address1 || "").trim(),
+        address2: String(input.address2 || "").trim(),
+        city: String(input.city || "").trim(),
+        province: String(input.province || "").trim(),
+        countryCode: String(input.countryCode || "")
+          .trim()
+          .toUpperCase(),
+        zip: String(input.zip || "").trim(),
+        phone: String(input.phone || "").trim(),
+      };
+
+      const requiredFields = [
+        "firstName",
+        "lastName",
+        "address1",
+        "city",
+        "province",
+        "countryCode",
+        "zip",
+        "phone",
+      ];
+
+      for (const field of requiredFields) {
+        if (!address[field]) {
+          console.warn(
+            `[EDIT ADDRESS API] Required field missing: ${field}`
+          );
+
+          throw new HttpsError(
+            "invalid-argument",
+            `Address field ${field} is required.`
+          );
+        }
+      }
+
+      if (!/^[A-Z]{2}$/.test(address.countryCode)) {
+        throw new HttpsError(
+          "invalid-argument",
+          "Invalid country code."
+        );
+      }
+
+      if (!/^\+[1-9]\d{6,14}$/.test(address.phone)) {
+        throw new HttpsError(
+          "invalid-argument",
+          "Invalid international phone number."
+        );
+      }
+
+      console.log(
+        "[EDIT ADDRESS API] Address payload validation passed."
+      );
+
+      console.log(
+        "[EDIT ADDRESS API] Country:",
+        address.countryCode
+      );
+
+      // =====================================================
+      // 4. RESOLVE AUTHENTICATED SHOPIFY CUSTOMER
+      // =====================================================
+
+      console.log(
+        "[EDIT ADDRESS API] Resolving Shopify customer."
+      );
+
+      const customer =
+        await getAuthenticatedShopifyCustomer(
+          request.auth.uid
+        );
+
+      const customerId =
+        typeof customer === "string"
+          ? customer
+          : customer?.id || customer?.customerId;
+
+      if (!customerId) {
+        throw new HttpsError(
+          "not-found",
+          "Shopify customer not found."
+        );
+      }
+
+      const customerGid = String(customerId).startsWith(
+        "gid://shopify/Customer/"
+      )
+        ? String(customerId)
+        : `gid://shopify/Customer/${customerId}`;
+
+      console.log(
+        "[EDIT ADDRESS API] Shopify customer resolved."
+      );
+
+      // =====================================================
+      // 5. VERIFY ADDRESS OWNERSHIP
+      // =====================================================
+
+      const ownershipQuery = `
+        query VerifyCustomerAddress($customerId: ID!) {
+          customer(id: $customerId) {
+            id
+
+            defaultAddress {
+              id
+            }
+
+            addressesV2(first: 250) {
+              edges {
+                node {
+                  id
+                }
+              }
+            }
+          }
+        }
+      `;
+
+      console.log(
+        "[EDIT ADDRESS API] Verifying address ownership."
+      );
+
+      const ownershipResponse =
+        await callShopifyGraphQL(
+          ownershipQuery,
+          {
+            customerId: customerGid,
+          }
+        );
+
+      const shopifyCustomer =
+        ownershipResponse?.data?.customer ??
+        ownershipResponse?.customer;
+
+      if (!shopifyCustomer) {
+        throw new HttpsError(
+          "not-found",
+          "Customer not found in Shopify."
+        );
+      }
+
+      const existingAddresses =
+        shopifyCustomer.addressesV2?.edges || [];
+
+      const existingAddress =
+        existingAddresses.find(
+          (edge) => edge.node?.id === addressId
+        );
+
+      if (!existingAddress) {
+        console.warn(
+          "[EDIT ADDRESS API] Address ownership validation failed."
+        );
+
+        throw new HttpsError(
+          "permission-denied",
+          "You cannot update this address."
+        );
+      }
+
+      const wasDefault =
+        shopifyCustomer.defaultAddress?.id === addressId;
+
+      console.log(
+        "[EDIT ADDRESS API] Address ownership verified."
+      );
+
+      console.log(
+        "[EDIT ADDRESS API] Existing default status:",
+        wasDefault
+      );
+
+      // =====================================================
+      // 6. UPDATE SHOPIFY ADDRESS
+      // =====================================================
+
+      const mutation = `
+        mutation UpdateCustomerAddress(
+          $customerId: ID!
+          $addressId: ID!
+          $address: MailingAddressInput!
+        ) {
+          customerAddressUpdate(
+            customerId: $customerId
+            addressId: $addressId
+            address: $address
+          ) {
+            address {
+              id
+              firstName
+              lastName
+              company
+              address1
+              address2
+              city
+              province
+              provinceCode
+              country
+              countryCodeV2
+              zip
+              phone
+            }
+
+            userErrors {
+              field
+              message
+            }
+          }
+        }
+      `;
+
+      console.log(
+        "[EDIT ADDRESS API] Sending Shopify update mutation."
+      );
+
+      const updateResponse =
+        await callShopifyGraphQL(
+          mutation,
+          {
+            customerId: customerGid,
+            addressId: addressId,
+            address: address,
+          }
+        );
+
+      const result =
+        updateResponse?.data?.customerAddressUpdate ??
+        updateResponse?.customerAddressUpdate;
+
+      if (!result) {
+        throw new HttpsError(
+          "internal",
+          "Invalid response from Shopify."
+        );
+      }
+
+      // =====================================================
+      // 7. HANDLE SHOPIFY VALIDATION ERRORS
+      // =====================================================
+
+      if (result.userErrors?.length > 0) {
+        console.warn(
+          "[EDIT ADDRESS API] Shopify validation errors.",
+          result.userErrors.map((error) => ({
+            field: error.field,
+          }))
+        );
+
+        throw new HttpsError(
+          "invalid-argument",
+          result.userErrors[0].message
+        );
+      }
+
+      if (!result.address?.id) {
+        throw new HttpsError(
+          "internal",
+          "Updated address was not returned by Shopify."
+        );
+      }
+
+      if (result.address.id !== addressId) {
+        throw new HttpsError(
+          "internal",
+          "Updated address ID does not match."
+        );
+      }
+
+      // =====================================================
+      // 8. RETURN UPDATED ADDRESS
+      // =====================================================
+
+      console.log(
+        "[EDIT ADDRESS API] Shopify address updated successfully."
+      );
+
+      console.log(
+        "[EDIT ADDRESS API] Updated address ID verified."
+      );
+
+      console.log(
+        "[EDIT ADDRESS API] Total execution time:",
+        `${Date.now() - startTime}ms`
+      );
+
+      console.log(
+        "[EDIT ADDRESS API] ========== UPDATE ADDRESS SUCCESS =========="
+      );
+
+      return {
+        success: true,
+        message: "Address updated successfully.",
+        address: {
+          ...result.address,
+          isDefault: wasDefault,
+        },
+      };
+    } catch (error) {
+      console.error(
+        "[EDIT ADDRESS API] Update address failed.",
+        {
+          name: error.name,
+          code: error.code || "unknown",
+        }
+      );
+
       if (error instanceof HttpsError) {
         throw error;
       }
+
       throw new HttpsError(
         "internal",
-        "Unable to save your address. Please try again.",
+        "Unable to update address. Please try again."
       );
     }
-  },
+  }
 );
 async function uploadLicenseToShopify({ uid, buffer, filename, mimeType }) {
   const allowedMimeTypes = ["application/pdf", "image/jpeg", "image/png"];
@@ -2381,8 +3332,12 @@ exports.verifyOtpEmail = onCall(
         );
       }
       const firebaseUser = await getOrCreateFirebaseUser(email);
+      const customToken = await admin
+        .auth()
+        .createCustomToken(firebaseUser.uid);
       await db.runTransaction(async (tx) => {
         const snapshot = await tx.get(otpRef);
+
         if (
           !snapshot.exists ||
           snapshot.data().verificationId !== verificationId ||
@@ -2393,11 +3348,9 @@ exports.verifyOtpEmail = onCall(
             "OTP verification expired. Please request a new OTP.",
           );
         }
+
         tx.delete(otpRef);
       });
-      const customToken = await admin
-        .auth()
-        .createCustomToken(firebaseUser.uid);
       return {
         success: true,
         customToken,
@@ -2407,12 +3360,36 @@ exports.verifyOtpEmail = onCall(
         isProStylist: approvedApplication != null,
       };
     } catch (error) {
+      if (otpRef && verificationId) {
+        try {
+          await db.runTransaction(async (tx) => {
+            const snapshot = await tx.get(otpRef);
+            if (
+              snapshot.exists &&
+              snapshot.data().verificationId === verificationId &&
+              snapshot.data().status === "verifying"
+            ) {
+              tx.update(otpRef, {
+                status: "pending",
+                verificationId: admin.firestore.FieldValue.delete(),
+                lockUntil: admin.firestore.FieldValue.delete(),
+              });
+            }
+          });
+        } catch (cleanupError) {
+          console.error(
+            "[verifyOtpEmail] Failed to release OTP verification lock:",
+            cleanupError
+          );
+        }
+      }
       if (error instanceof HttpsError) {
         throw error;
       }
+      console.error("[verifyOtpEmail] Verification failed:", error);
       throw new HttpsError(
         "internal",
-        "Unable to verify OTP. Please try again.",
+        "Unable to verify OTP. Please try again."
       );
     }
   },

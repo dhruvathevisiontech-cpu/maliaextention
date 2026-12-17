@@ -16,17 +16,15 @@ import 'package:maliaextention/apps/module/ProfileScreen/saveaddress/controller/
 
 class Saveaddressview extends GetView<Saveaddresscontroller> {
   const Saveaddressview({super.key});
-
   void _showCountryPicker() {
     showCountryPicker(
       context: Get.context!,
       showPhoneCode: false,
       onSelect: (Country country) {
-        controller.selectCountry(country.countryCode, country.name);
+        controller.selectCountry(country);
       },
     );
   }
-
   @override
   Widget build(BuildContext context) {
     final Size screensize = MediaQuery.of(context).size;
@@ -200,7 +198,10 @@ class Saveaddressview extends GetView<Saveaddresscontroller> {
                             ),
                             SvgPicture.asset(
                               "asset/svg/arrowdown.svg",
-                              color: Colorstheam.nobelblack,
+                              colorFilter: ColorFilter.mode(
+                                Colorstheam.nobelblack,
+                                BlendMode.srcIn,
+                              ),
                               width: 20.w,
                             ),
                           ],
@@ -539,19 +540,25 @@ class Saveaddressview extends GetView<Saveaddresscontroller> {
                     ),
                   ),
                 ),
-
                 Obx(() {
                   if (controller.isSearching.value) {
                     return Padding(
                       padding: EdgeInsets.symmetric(vertical: 12.h),
-                      child: const Center(child: CircularProgressIndicator()),
+                      child: Center(
+                        child: SizedBox(
+                          height: 18.w,
+                          width: 18.w,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 1.5,
+                            color: Colorstheam.nobelblack,
+                          ),
+                        ),
+                      ),
                     );
                   }
-
                   if (controller.addressSuggestions.isEmpty) {
                     return const SizedBox.shrink();
                   }
-
                   return Container(
                     margin: EdgeInsets.only(
                       left: screensize.width * 0.04,
@@ -734,6 +741,8 @@ class Saveaddressview extends GetView<Saveaddresscontroller> {
                     cursorErrorColor: Colorstheam.red,
                     cursorColor: Colorstheam.nobelblack,
                     controller: controller.cityController,
+                    readOnly: true,
+                    showCursor: false,
                     textInputAction: TextInputAction.next,
                     textCapitalization: TextCapitalization.words,
                     validator: (value) {
@@ -809,6 +818,8 @@ class Saveaddressview extends GetView<Saveaddresscontroller> {
                   ),
                   child: TextFormField(
                     controller: controller.stateController,
+                    readOnly: true,
+                    showCursor: false,
                     textCapitalization: TextCapitalization.words,
                     textInputAction: TextInputAction.next,
                     cursorColor: Colorstheam.nobelblack,
@@ -856,6 +867,7 @@ class Saveaddressview extends GetView<Saveaddresscontroller> {
                     ),
                   ),
                 ),
+
                 SizedBox(height: screensize.height * 0.015),
                 Padding(
                   padding: EdgeInsets.symmetric(
@@ -863,6 +875,8 @@ class Saveaddressview extends GetView<Saveaddresscontroller> {
                   ),
                   child: TextFormField(
                     controller: controller.zipController,
+                    readOnly: true,
+                    showCursor: false,
                     keyboardType: TextInputType.text,
                     textInputAction: TextInputAction.next,
                     cursorColor: Colorstheam.nobelblack,
@@ -944,19 +958,11 @@ class Saveaddressview extends GetView<Saveaddresscontroller> {
                           child: TextFormField(
                             controller: controller.phoneController,
                             keyboardType: TextInputType.phone,
+                            textInputAction: TextInputAction.done,
                             cursorColor: Colorstheam.nobelblack,
                             cursorErrorColor: Colorstheam.red,
                             selectionControls: Textselect(),
-                            validator: (value) {
-                              if (value == null || value.trim().isEmpty) {
-                                return "Please enter your phone number";
-                              }
-                              final phone = value.trim();
-                              if (phone.length < 7) {
-                                return "Please enter a valid phone number";
-                              }
-                              return null;
-                            },
+                            validator: controller.validatePhone,
                             decoration: InputDecoration(
                               hintText: "Phone Number",
                               hintStyle: TextStyle(
@@ -1002,42 +1008,126 @@ class Saveaddressview extends GetView<Saveaddresscontroller> {
                   ),
                 ),
                 SizedBox(height: screensize.height * 0.01),
-                AnimatedButton(
-                  onTap: () async {
-                    final success = await controller.saveAddress();
-                    if (success) {
-                      if (Get.isRegistered<Addresslistcontroller>()) {
-                        await Get.find<Addresslistcontroller>().loadAddresses();
+                Obx(() {
+                  final isSaving = controller.isSaving.value;
+
+                  return AnimatedButton(
+                    onTap: () async {
+                      if (controller.isSaving.value) return;
+
+                      HapticFeedback.lightImpact();
+                      FocusScope.of(context).unfocus();
+
+                      final bottomNav =
+                      Get.find<Bottomnavigationcontroller>();
+
+                      final source = bottomNav.saveAddressSource.value;
+
+                      debugPrint(
+                        '[ADDRESS QA] ========== SAVE BUTTON TAPPED ==========',
+                      );
+
+                      debugPrint(
+                        '[ADDRESS QA] Navigation source: ${source.name}',
+                      );
+
+                      final success = await controller.saveAddress();
+
+                      if (!success) {
+                        debugPrint('[ADDRESS QA] Save address failed.');
+                        return;
                       }
-                      final bottomNav = Get.find<Bottomnavigationcontroller>();
-                      bottomNav.selectedIndex.value = 4;
-                      bottomNav.currentPage.value = PageType.addresslist;
-                    }
-                  },
-                  child: Padding(
-                    padding: EdgeInsets.only(
-                      left: screensize.width * 0.04,
-                      right: screensize.width * 0.04,
-                      bottom: screensize.height * 0.02,
-                    ),
-                    child: Container(
-                      height: 40.h,
-                      color: Colorstheam.nobelblack,
-                      child: Align(
+
+                      if (!context.mounted || controller.isClosed) return;
+
+                      // Capture the Shopify address ID before resetting the form.
+                      final savedAddressId =
+                          controller.lastSavedAddressId.value;
+
+                      debugPrint('[ADDRESS QA] Address saved successfully.');
+
+                      debugPrint(
+                        '[ADDRESS QA] Newly saved address ID available: '
+                            '${savedAddressId.isNotEmpty}',
+                      );
+
+                      controller.resetForm();
+
+                      // Refresh existing Profile address list if registered.
+                      if (Get.isRegistered<Addresslistcontroller>()) {
+                        debugPrint('[ADDRESS QA] Refreshing address list.');
+
+                        await Get.find<Addresslistcontroller>()
+                            .loadAddresses();
+                      }
+
+                      if (!context.mounted || controller.isClosed) return;
+
+                      if (bottomNav.currentPage.value != PageType.saveaddress ||
+                          bottomNav.selectedIndex.value != 4 ||
+                          bottomNav.saveAddressSource.value != source) {
+                        debugPrint(
+                          '[ADDRESS QA] Return navigation skipped: Screen changed.',
+                        );
+                        return;
+                      }
+
+                      // Return to the correct screen.
+                      bottomNav.returnFromSaveAddress(
+                        savedAddressId: savedAddressId,
+                      );
+
+                      debugPrint(
+                        '[ADDRESS QA] Save address return navigation completed.',
+                      );
+                    },
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                        left: screensize.width * 0.04,
+                        right: screensize.width * 0.04,
+                        bottom: screensize.height * 0.02,
+                      ),
+                      child: Container(
+                        height: 40.h,
+                        color: Colorstheam.nobelblack,
                         alignment: Alignment.center,
-                        child: Text(
-                          "Save",
+                        child: isSaving
+                            ? Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            SizedBox(
+                              width: 16.w,
+                              height: 16.w,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 1.5,
+                                color: Colorstheam.white,
+                              ),
+                            ),
+                            SizedBox(width: 10.w),
+                            Text(
+                              'Saving...',
+                              style: TextStyle(
+                                fontSize: 16.sp,
+                                fontFamily: 'DMSans',
+                                fontWeight: FontWeight.w600,
+                                color: Colorstheam.white,
+                              ),
+                            ),
+                          ],
+                        )
+                            : Text(
+                          'Save',
                           style: TextStyle(
                             fontSize: 16.sp,
-                            fontFamily: "DMSans",
+                            fontFamily: 'DMSans',
                             fontWeight: FontWeight.w600,
                             color: Colorstheam.clusterwhite,
                           ),
                         ),
                       ),
                     ),
-                  ),
-                ),
+                  );
+                }),
               ],
             ),
           ),
@@ -1045,16 +1135,40 @@ class Saveaddressview extends GetView<Saveaddresscontroller> {
       ),
     );
   }
-
   Widget _backButton() {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () {
+        if (controller.isSaving.value) {
+          debugPrint(
+            '[ADDRESS QA] Back navigation blocked: '
+                'Address save in progress.',
+          );
+          return;
+        }
+
         HapticFeedback.lightImpact();
-        final Bottomnavigationcontroller bottomNav =
-            Get.find<Bottomnavigationcontroller>();
-        bottomNav.selectedIndex.value = 4;
-        bottomNav.currentPage.value = PageType.addresslist;
+
+        final bottomNav =
+        Get.find<Bottomnavigationcontroller>();
+
+        debugPrint(
+          '[ADDRESS QA] ========== BACK BUTTON TAPPED ==========',
+        );
+
+        debugPrint(
+          '[ADDRESS QA] Navigation source: '
+              '${bottomNav.saveAddressSource.value.name}',
+        );
+
+        controller.resetForm();
+
+        // No address ID because the customer cancelled.
+        bottomNav.returnFromSaveAddress();
+
+        debugPrint(
+          '[ADDRESS QA] Back navigation completed.',
+        );
       },
       child: Container(
         width: 32.w,

@@ -18,6 +18,7 @@ class Homecontroller extends GetxController {
   final RxList<String> lengthOptions = <String>[].obs;
 
   final RxBool isHomeLoading = false.obs;
+  final RxBool isFeaturedProductsLoading = false.obs;
   final RxString homeErrorMessage = ''.obs;
 
   final RxString selectedLength = '14'.obs;
@@ -473,19 +474,21 @@ class Homecontroller extends GetxController {
   // --------------------------------------------------
 
   Future<void> fetchFeaturedProducts() async {
-    final collection = homeContent['featured_collection'];
+    isFeaturedProductsLoading.value = true;
 
-    if (collection is! Map ||
-        collection['handle'] == null ||
-        collection['handle'].toString().isEmpty) {
-      featuredProducts.clear();
+    try {
+      final collection = homeContent['featured_collection'];
 
-      debugPrint('[HOME] No featured collection configured.');
+      if (collection is! Map ||
+          collection['handle'] == null ||
+          collection['handle'].toString().isEmpty) {
+        featuredProducts.clear();
 
-      return;
-    }
+        debugPrint('[HOME] No featured collection configured.');
+        return;
+      }
 
-    const productsQuery = r'''
+      const productsQuery = r'''
       query GetFeaturedProducts($handle: String!) {
         collection(handle: $handle) {
           id
@@ -515,7 +518,6 @@ class Homecontroller extends GetxController {
       }
     ''';
 
-    try {
       debugPrint('[HOME] Fetching products from ${collection['handle']}');
 
       final result = await ShopifyCollectionService.query(
@@ -529,7 +531,6 @@ class Homecontroller extends GetxController {
         featuredProducts.clear();
 
         debugPrint('[HOME] Featured collection was not returned by Shopify.');
-
         return;
       }
 
@@ -559,6 +560,8 @@ class Homecontroller extends GetxController {
     } catch (error, stackTrace) {
       debugPrint('[HOME PRODUCTS ERROR] $error');
       debugPrint('[HOME PRODUCTS STACK TRACE] $stackTrace');
+    } finally {
+      isFeaturedProductsLoading.value = false;
     }
   }
 

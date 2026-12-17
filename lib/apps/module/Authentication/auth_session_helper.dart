@@ -1,13 +1,64 @@
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_storage/get_storage.dart';
 
 class AuthSessionHelper {
   static final GetStorage _storage = GetStorage();
-  static const FlutterSecureStorage _secureStorage = FlutterSecureStorage();
+
+  static const FlutterSecureStorage _secureStorage =
+  FlutterSecureStorage();
+
   static const String _accessTokenKey = 'malia_access_token';
   static const String _idTokenKey = 'malia_id_token';
   static const String _refreshTokenKey = 'malia_refresh_token';
   static const String _tokenExpiryKey = 'malia_token_expiry';
+
+  static const String _sessionKey = 'session';
+
+  static void _log(String message) {
+    if (kDebugMode) {
+      debugPrint('[AUTH SESSION] $message');
+    }
+  }
+
+  static String _normalizeEmail(String email) {
+    return email.trim().toLowerCase();
+  }
+
+  static Future<void> _writeOptionalSecureValue({
+    required String key,
+    String? value,
+  }) async {
+    if (value == null || value.trim().isEmpty) {
+      await _secureStorage.delete(key: key);
+    } else {
+      await _secureStorage.write(
+        key: key,
+        value: value,
+      );
+    }
+  }
+
+  static Future<void> _writeSessionMetadata(
+      Map<String, dynamic> session,
+      ) async {
+    // The session object is the authoritative local metadata record.
+    await _storage.write(_sessionKey, session);
+
+    // Compatibility keys retained for existing app code.
+    await _storage.write('isLoggedIn', true);
+    await _storage.write('userEmail', session['email']);
+    await _storage.write('customerId', session['customerId']);
+    await _storage.write('firebaseUid', session['firebaseUid']);
+    await _storage.write('loginType', session['loginType']);
+    await _storage.write('isProStylist', session['isProStylist']);
+    await _storage.write(
+      'proStylistStatus',
+      session['proStylistStatus'],
+    );
+  }
+
   static Future<void> saveFirebaseSession({
     required String email,
     required String firebaseUid,
@@ -18,40 +69,65 @@ class AuthSessionHelper {
     bool isProStylist = false,
     String proStylistStatus = 'unknown',
   }) async {
+    debugPrint('[AUTH SESSION] =================================');
+    debugPrint('[AUTH SESSION] saveFirebaseSession called');
+    debugPrint('[AUTH SESSION] Login type: $loginType');
+    debugPrint('[AUTH SESSION] Firebase UID: $firebaseUid');
+    debugPrint('[AUTH SESSION] Customer ID received: $customerId');
+    debugPrint('[AUTH SESSION] =================================');
+    final normalizedEmail = _normalizeEmail(email);
+
     if (firebaseUid.trim().isEmpty) {
-      throw Exception('Firebase UID is missing.');
+      throw ArgumentError('Firebase UID is missing.');
     }
+
     if (firebaseIdToken.trim().isEmpty) {
-      throw Exception('Firebase ID token is missing.');
+      throw ArgumentError('Firebase ID token is missing.');
     }
-    if (email.trim().isEmpty) {
-      throw Exception('Customer email is missing.');
+
+    if (normalizedEmail.isEmpty) {
+      throw ArgumentError('Customer email is missing.');
     }
-    final normalizedEmail = email.trim().toLowerCase();
-    await _secureStorage.write(key: _idTokenKey, value: firebaseIdToken);
-    await _secureStorage.delete(key: _accessTokenKey);
-    await _secureStorage.delete(key: _refreshTokenKey);
-    await _secureStorage.delete(key: _tokenExpiryKey);
-    final session = <String, dynamic>{
-      'email': normalizedEmail,
-      'customerId': customerId,
-      'firebaseUid': firebaseUid,
-      'loginType': loginType,
-      'phone': phone,
-      'isProStylist': isProStylist,
-      'proStylistStatus': proStylistStatus,
-      'isLoggedIn': true,
-      'createdAt': DateTime.now().toIso8601String(),
-    };
-    await _storage.write('session', session);
-    await _storage.write('isLoggedIn', true);
-    await _storage.write('userEmail', normalizedEmail);
-    await _storage.write('customerId', customerId);
-    await _storage.write('firebaseUid', firebaseUid);
-    await _storage.write('loginType', loginType);
-    await _storage.write('isProStylist', isProStylist);
-    await _storage.write('proStylistStatus', proStylistStatus);
+    _log('Saving Firebase session.');
+    _log('Login type: $loginType');
+    _log('Pro Stylist account: $isProStylist');
+
+    try {
+      await _secureStorage.write(
+        key: _idTokenKey,
+        value: firebaseIdToken,
+      );
+
+      // Firebase Auth manages its own token refresh.
+      // Do not retain legacy access/refresh credentials.
+      await _secureStorage.delete(key: _accessTokenKey);
+      await _secureStorage.delete(key: _refreshTokenKey);
+      await _secureStorage.delete(key: _tokenExpiryKey);
+
+      final session = <String, dynamic>{
+        'email': normalizedEmail,
+        'customerId': customerId,
+        'firebaseUid': firebaseUid,
+        'loginType': loginType,
+        'phone': phone,
+        'isProStylist': isProStylist,
+        'proStylistStatus': proStylistStatus,
+        'isLoggedIn': true,
+        'createdAt': DateTime.now().toIso8601String(),
+      };
+
+      await _writeSessionMetadata(session);
+
+      _log('Firebase session saved successfully.');
+    } catch (error, stackTrace) {
+      _log('Failed to save Firebase session: $error');
+      debugPrintStack(stackTrace: stackTrace);
+
+      await clearSession();
+      rethrow;
+    }
   }
+
   static Future<void> saveSession({
     required String email,
     required String customerId,
@@ -62,40 +138,68 @@ class AuthSessionHelper {
     String? refreshToken,
     DateTime? accessTokenExpiresAt,
   }) async {
-    if (token.isEmpty) {
-      throw Exception('Session token is empty.');
+    final normalizedEmail = _normalizeEmail(email);
+
+    if (token.trim().isEmpty) {
+      throw ArgumentError('Session token is empty.');
     }
-    await _secureStorage.write(key: _accessTokenKey, value: token);
-    if (idToken != null && idToken.isNotEmpty) {
-      await _secureStorage.write(key: _idTokenKey, value: idToken);
+
+    if (normalizedEmail.isEmpty) {
+      throw ArgumentError('Session email is empty.');
     }
-    if (refreshToken != null && refreshToken.isNotEmpty) {
-      await _secureStorage.write(key: _refreshTokenKey, value: refreshToken);
+
+    if (customerId.trim().isEmpty) {
+      throw ArgumentError('Customer ID is empty.');
     }
-    if (accessTokenExpiresAt != null) {
+
+    _log('Saving legacy/custom-token session.');
+    _log('Login type: $loginType');
+
+    try {
       await _secureStorage.write(
-        key: _tokenExpiryKey,
-        value: accessTokenExpiresAt.toIso8601String(),
+        key: _accessTokenKey,
+        value: token,
       );
+
+      await _writeOptionalSecureValue(
+        key: _idTokenKey,
+        value: idToken,
+      );
+
+      await _writeOptionalSecureValue(
+        key: _refreshTokenKey,
+        value: refreshToken,
+      );
+
+      await _writeOptionalSecureValue(
+        key: _tokenExpiryKey,
+        value: accessTokenExpiresAt?.toIso8601String(),
+      );
+
+      final session = <String, dynamic>{
+        'email': normalizedEmail,
+        'customerId': customerId,
+        'firebaseUid': null,
+        'loginType': loginType,
+        'phone': phone,
+        'isProStylist': false,
+        'proStylistStatus': 'unknown',
+        'isLoggedIn': true,
+        'createdAt': DateTime.now().toIso8601String(),
+      };
+
+      await _writeSessionMetadata(session);
+
+      _log('Custom-token session saved successfully.');
+    } catch (error, stackTrace) {
+      _log('Failed to save custom-token session: $error');
+      debugPrintStack(stackTrace: stackTrace);
+
+      await clearSession();
+      rethrow;
     }
-    final session = <String, dynamic>{
-      'email': email,
-      'customerId': customerId,
-      'loginType': loginType,
-      'phone': phone,
-      'isProStylist': false,
-      'proStylistStatus': 'unknown',
-      'isLoggedIn': true,
-      'createdAt': DateTime.now().toIso8601String(),
-    };
-    await _storage.write('session', session);
-    await _storage.write('isLoggedIn', true);
-    await _storage.write('userEmail', email);
-    await _storage.write('customerId', customerId);
-    await _storage.write('loginType', loginType);
-    await _storage.write('isProStylist', false);
-    await _storage.write('proStylistStatus', 'unknown');
   }
+
   static Future<void> saveGoogleSession({
     required String email,
     required String firebaseUid,
@@ -117,31 +221,33 @@ class AuthSessionHelper {
       proStylistStatus: proStylistStatus,
     );
   }
+
   static bool isLoggedIn() {
     return _storage.read('isLoggedIn') == true;
   }
+
   static Map<String, dynamic>? getSession() {
-    final session = _storage.read('session');
+    final session = _storage.read(_sessionKey);
+
     if (session is Map) {
       return Map<String, dynamic>.from(session);
     }
+
     return null;
   }
 
   static String? getCustomerId() {
-    final value = _storage.read('customerId');
-    return value?.toString();
+    return _storage.read('customerId')?.toString();
   }
 
   static String? getFirebaseUid() {
-    final value = _storage.read('firebaseUid');
-    return value?.toString();
+    return _storage.read('firebaseUid')?.toString();
   }
 
   static String? getUserEmail() {
-    final value = _storage.read('userEmail');
-    return value?.toString();
+    return _storage.read('userEmail')?.toString();
   }
+
   static bool isProStylist() {
     return _storage.read('isProStylist') == true;
   }
@@ -164,15 +270,23 @@ class AuthSessionHelper {
 
   static Future<DateTime?> getAccessTokenExpiry() async {
     final value = await _secureStorage.read(key: _tokenExpiryKey);
-    if (value == null) return null;
+
+    if (value == null || value.trim().isEmpty) {
+      return null;
+    }
+
     return DateTime.tryParse(value);
   }
 
   static Future<void> logout() async {
+    _log('Local logout requested.');
     await clearSession();
   }
+
   static Future<void> clearSession() async {
-    await _storage.remove('session');
+    _log('Clearing local session.');
+
+    await _storage.remove(_sessionKey);
     await _storage.remove('isLoggedIn');
     await _storage.remove('userEmail');
     await _storage.remove('customerId');
@@ -180,9 +294,12 @@ class AuthSessionHelper {
     await _storage.remove('loginType');
     await _storage.remove('isProStylist');
     await _storage.remove('proStylistStatus');
+
     await _secureStorage.delete(key: _accessTokenKey);
     await _secureStorage.delete(key: _idTokenKey);
     await _secureStorage.delete(key: _refreshTokenKey);
     await _secureStorage.delete(key: _tokenExpiryKey);
+
+    _log('Local session and stored credentials cleared.');
   }
 }

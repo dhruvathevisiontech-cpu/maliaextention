@@ -1,5 +1,7 @@
 import 'dart:convert';
+import 'dart:developer';
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/src/get_utils/get_utils.dart';
 import 'package:http/http.dart' as http;
 
 class ShopifyCollectionService {
@@ -34,6 +36,170 @@ class ShopifyCollectionService {
     return result['data'] as Map<String, dynamic>;
   }
 
+  static Future<Map<String, dynamic>?> getWebinarsPage() async {
+    const query = r'''
+    query GetWebinarsPage {
+      page(handle: "webinars") {
+        id
+        title
+        handle
+        body
+        updatedAt
+      }
+    }
+  ''';
+
+    final data = await queryTokenless(query);
+    final page = data['page'];
+
+    if (page is! Map<String, dynamic>) {
+      return null;
+    }
+
+    return page;
+  }
+
+  static Future<Map<String, dynamic>?> getWebinarDetailsPage(
+      String registrationUrl,
+      ) async {
+    final uri = Uri.parse('https://maliaextensions.com')
+        .resolve(registrationUrl);
+
+    final segments = uri.pathSegments;
+
+    if (segments.length < 2 ||
+        segments[0] != 'pages' ||
+        segments[1].isEmpty) {
+      throw Exception('Invalid webinar registration URL.');
+    }
+
+    final handle = segments[1];
+
+    const query = r'''
+    query GetWebinarDetailsPage($handle: String!) {
+      page(handle: $handle) {
+        id
+        title
+        handle
+        body
+        updatedAt
+      }
+    }
+  ''';
+
+    final data = await queryTokenless(
+      query,
+      variables: {
+        'handle': handle,
+      },
+    );
+
+    final page = data['page'];
+
+    if (page is! Map<String, dynamic>) {
+      return null;
+    }
+
+    return page;
+  }
+
+
+  static Future<List<Map<String, dynamic>>> getOnlineEducationCourses() async {
+    const String query = r'''
+    query GetOnlineEducationCourses($handle: String!) {
+      collection(handle: $handle) {
+        id
+        title
+        handle
+        products(first: 50) {
+          edges {
+            node {
+              id
+              title
+              handle
+              description
+              descriptionHtml
+              availableForSale
+              onlineStoreUrl
+
+              featuredImage {
+                url
+                altText
+              }
+
+              onlineTrainingCourse: metafield(
+                namespace: "custom"
+                key: "online_training_courses"
+              ) {
+                type
+                value
+                reference {
+                  ... on Metaobject {
+                    id
+                    handle
+                    type
+                    fields {
+                      key
+                      value
+                      reference {
+                        ... on MediaImage {
+                          image {
+                            url
+                            altText
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+
+              priceRange {
+                minVariantPrice {
+                  amount
+                  currencyCode
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ''';
+
+    final data = await ShopifyCollectionService.query(
+      query,
+      variables: {
+        'handle': 'online-education',
+      },
+    );
+
+    final collection = data['collection'];
+
+    if (collection is! Map<String, dynamic>) {
+      return [];
+    }
+
+    final products = collection['products'];
+
+    if (products is! Map<String, dynamic>) {
+      return [];
+    }
+
+    final edges = products['edges'];
+
+    if (edges is! List) {
+      return [];
+    }
+
+    return edges
+        .whereType<Map<String, dynamic>>()
+        .map((edge) => edge['node'])
+        .whereType<Map<String, dynamic>>()
+        .toList();
+  }
+
+
   static Future<Map<String, dynamic>> queryTokenless(
     String query, {
     Map<String, dynamic> variables = const {},
@@ -62,7 +228,8 @@ class ShopifyCollectionService {
     return data;
   }
 
-  static Future<void> testCustomerEmail(String email) async {
+
+  static Future<void> sendPasswordResetEmail(String email) async {
     const mutation = r'''
     mutation CustomerRecover($email: String!) {
       customerRecover(email: $email) {
@@ -75,23 +242,43 @@ class ShopifyCollectionService {
     }
   ''';
 
-    try {
-      final data = await ShopifyCollectionService.query(
-        mutation,
-        variables: {'email': email.trim().toLowerCase()},
-      );
-      final result = data['customerRecover'];
-      final errors = result?['customerUserErrors'] as List<dynamic>? ?? [];
-      if (errors.isEmpty) {
-        return;
-      }
+    final normalizedEmail = email.trim().toLowerCase();
+
+    if (normalizedEmail.isEmpty || !GetUtils.isEmail(normalizedEmail)) {
+      throw Exception('Please enter a valid email address.');
+    }
+
+    log('[FORGOT PASSWORD] Sending Shopify password reset request.');
+
+    final data = await ShopifyCollectionService.query(
+      mutation,
+      variables: {'email': normalizedEmail},
+    );
+
+    final result = data['customerRecover'];
+
+    if (result is! Map<String, dynamic>) {
+      throw Exception('Shopify did not return a valid response.');
+    }
+
+    final errors = result['customerUserErrors'] as List? ?? [];
+
+    if (errors.isNotEmpty) {
       for (final error in errors) {
-        final code = error['code']?.toString();
-        if (code == 'UNIDENTIFIED_CUSTOMER') {
-        } else {}
+        log(
+          '[FORGOT PASSWORD] Shopify error: '
+              '${error['code']} - ${error['message']}',
+        );
       }
-    } catch (e) {}
+
+      throw Exception(
+        errors.map((e) => e['message']).join(', '),
+      );
+    }
+
+    log('[FORGOT PASSWORD] Shopify accepted the request.');
   }
+
 
   static Future<List<String>> getGalleryImages() async {
     const String query = r'''

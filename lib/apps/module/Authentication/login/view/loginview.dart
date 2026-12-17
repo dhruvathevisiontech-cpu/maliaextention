@@ -466,44 +466,86 @@ class Loginview extends GetView<Logincontroller> {
                                           ],
                                         ),
                                         SizedBox(height: isTablet ? 20 : 16.h),
-                                        Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: <Widget>[
-                                            GestureDetector(
-                                              onTap: () async {
-                                                HapticFeedback.lightImpact();
-                                                Get.find<GoogleAuthController>()
-                                                    .signInWithGoogle();
-                                              },
-                                              child: SvgPicture.asset(
-                                                "asset/svg/google.svg",
-                                                height: isTablet ? 52 : 48.h,
-                                                width: isTablet ? 52 : 48.w,
-                                              ),
-                                            ),
+                                        Obx(() {
+                                          final bool googleLoading =
+                                              Get.find<GoogleAuthController>().isLoading.value;
 
-                                            if (Platform.isIOS) ...[
-                                              SizedBox(
-                                                width: isTablet ? 16 : 12.w,
-                                              ),
+                                          final bool appleLoading =
+                                              Get.find<GoogleAuthController>().isAppleLoading.value;
+
+                                          final bool socialLoading = googleLoading || appleLoading;
+
+                                          final authController = Get.find<GoogleAuthController>();
+
+                                          return Row(
+                                            mainAxisAlignment: MainAxisAlignment.center,
+                                            children: <Widget>[
+                                              // Google button
                                               GestureDetector(
-                                                onTap: () {
+                                                onTap: socialLoading
+                                                    ? null
+                                                    : () async {
                                                   HapticFeedback.lightImpact();
-                                                  Get.find<
-                                                        GoogleAuthController
-                                                      >()
-                                                      .signInWithApple();
+                                                  await authController.signInWithGoogle();
                                                 },
-                                                child: SvgPicture.asset(
-                                                  "asset/svg/apple.svg",
+                                                child: SizedBox(
                                                   height: isTablet ? 52 : 48.h,
                                                   width: isTablet ? 52 : 48.w,
+                                                  child: googleLoading
+                                                      ? const Center(
+                                                    child: SizedBox(
+                                                      height: 22,
+                                                      width: 22,
+                                                      child: CircularProgressIndicator(
+                                                        strokeWidth: 2,
+                                                        color: Colors.black,
+                                                      ),
+                                                    ),
+                                                  )
+                                                      : SvgPicture.asset(
+                                                    "asset/svg/google.svg",
+                                                    height: isTablet ? 52 : 48.h,
+                                                    width: isTablet ? 52 : 48.w,
+                                                  ),
                                                 ),
                                               ),
+
+                                              if (Platform.isIOS) ...[
+                                                SizedBox(width: isTablet ? 16 : 12.w),
+
+                                                // Apple button
+                                                GestureDetector(
+                                                  onTap: socialLoading
+                                                      ? null
+                                                      : () async {
+                                                    HapticFeedback.lightImpact();
+                                                    await authController.signInWithApple();
+                                                  },
+                                                  child: SizedBox(
+                                                    height: isTablet ? 52 : 48.h,
+                                                    width: isTablet ? 52 : 48.w,
+                                                    child: appleLoading
+                                                        ? const Center(
+                                                      child: SizedBox(
+                                                        height: 22,
+                                                        width: 22,
+                                                        child: CircularProgressIndicator(
+                                                          strokeWidth: 2,
+                                                          color: Colors.black,
+                                                        ),
+                                                      ),
+                                                    )
+                                                        : SvgPicture.asset(
+                                                      "asset/svg/apple.svg",
+                                                      height: isTablet ? 52 : 48.h,
+                                                      width: isTablet ? 52 : 48.w,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
                                             ],
-                                          ],
-                                        ),
+                                          );
+                                        })
                                       ],
                                     ),
                                   ),

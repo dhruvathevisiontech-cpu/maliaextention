@@ -256,9 +256,11 @@ class Profiledetailsview extends GetView<Profiledetailscontroller> {
           SizedBox(height: 25.h),
           Row(
             children: [
+
               Obx(() {
                 final localImage = controller.profileImage.value;
                 final imageUrl = controller.profileImageUrl.value;
+                final isLoading = controller.isUploadingPhoto.value;
 
                 ImageProvider? imageProvider;
 
@@ -282,21 +284,44 @@ class Profiledetailsview extends GetView<Profiledetailscontroller> {
                         ),
                         image: imageProvider != null
                             ? DecorationImage(
-                                image: imageProvider,
-                                fit: BoxFit.cover,
-                              )
+                          image: imageProvider,
+                          fit: BoxFit.cover,
+                        )
                             : null,
                       ),
-                      child: imageProvider == null
-                          ? Icon(
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          if (imageProvider == null)
+                            Icon(
                               Icons.person_outline,
                               color: Colorstheam.grey,
                               size: 42.sp,
-                            )
-                          : null,
+                            ),
+
+                          if (isLoading)
+                            Container(
+                              decoration: BoxDecoration(
+                                color: Colors.black.withOpacity(0.45),
+                              ),
+                              child: Center(
+                                child: SizedBox(
+                                  height: 24.w,
+                                  width: 24.w,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2.5,
+                                    valueColor: AlwaysStoppedAnimation<Color>(
+                                      Colorstheam.white,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
                     ),
                     GestureDetector(
-                      onTap: controller.showImagePickerOptions,
+                      onTap: isLoading ? null : controller.showImagePickerOptions,
                       child: Container(
                         height: 26.w,
                         width: 26.w,

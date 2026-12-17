@@ -54,7 +54,11 @@ abstract class Routes {
   static const DELETEACCOUNT = _Paths.DELETEACCOUNT;
   static const EDITADDRESS = _Paths.EDITADDRESS;
   static const MYCOURSE = _Paths.MYCOURSE;
+  static const MYCOURSEDETAILS = _Paths.MYCOURSEDETAILS;
   static const MYLESSON = _Paths.MYLESSON;
+  static const LIVEWEBINAR = _Paths.LIVEWEBINAR;
+  static const LIVEWEBINARDETAILS = _Paths.LIVEWEBINARDETAILS;
+  static const INPERSONDETAILS = _Paths.INPERSONDETAILS;
 }
 
 abstract class _Paths {
@@ -109,4 +113,7 @@ abstract class _Paths {
   static const MYCOURSE = '/mycourse';
   static const MYCOURSEDETAILS = '/mycoursedetails';
   static const MYLESSON = '/mylesson';
+  static const LIVEWEBINAR = '/livewebinar';
+  static const LIVEWEBINARDETAILS = '/livewebinardetails';
+  static const INPERSONDETAILS = '/inpersondetails';
 }

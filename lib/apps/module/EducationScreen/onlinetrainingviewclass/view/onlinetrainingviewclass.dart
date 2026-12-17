@@ -9,8 +9,7 @@ import 'package:maliaextention/apps/module/bottomnavigation/controller/bottomnav
 import 'package:maliaextention/apps/module/cartcontroller.dart';
 import 'package:maliaextention/color/colorstheam.dart';
 
-class Onlinetrainingviewclass
-    extends GetView<Onlinetrainingviewclasscontroller> {
+class Onlinetrainingviewclass extends GetView<Onlinetrainingviewclasscontroller> {
   final List<Map<String, String>> products = [
     {
       "image": "asset/image/image2.png",
@@ -152,9 +151,10 @@ class Onlinetrainingviewclass
                 child: Stack(
                   children: <Widget>[
                     Positioned.fill(
-                      child: Image.asset(
-                        "asset/image/image02.webp",
-                        fit: BoxFit.cover,
+                      child: _courseNetworkImage(
+                        imageUrl: controller.courseMainImage,
+                        height: 402.h,
+                        width: double.infinity,
                       ),
                     ),
                     Positioned(
@@ -214,7 +214,7 @@ class Onlinetrainingviewclass
                   children: <Widget>[
                     Expanded(
                       child: Text(
-                        "Online Education for The Butterfly Method",
+                        controller.courseTitle,
                         style: TextStyle(
                           fontSize: 22.sp,
                           fontFamily: "DMSans",
@@ -250,7 +250,7 @@ class Onlinetrainingviewclass
                 child: Align(
                   alignment: Alignment.center,
                   child: Text(
-                    "Advanced • 2 Hours • Online Course • Lifetime Access",
+                    controller.courseShortInfo,
                     style: TextStyle(
                       fontSize: 14.sp,
                       fontFamily: "DMSans",
@@ -361,9 +361,7 @@ class Onlinetrainingviewclass
                           ),
                         ),
                       ),
-
                       SizedBox(width: 12.w),
-
                       Expanded(
                         child: AnimatedButton(
                           onTap: () {
@@ -444,7 +442,9 @@ class Onlinetrainingviewclass
                           controller.isExpanded.value = value;
                         },
                         title: Text(
-                          "About This Course",
+                          controller.courseDescriptionTitle.isNotEmpty
+                              ? controller.courseDescriptionTitle
+                              : "About This Course",
                           style: TextStyle(
                             fontSize: 16.sp,
                             fontFamily: "DMSans",
@@ -462,56 +462,22 @@ class Onlinetrainingviewclass
                           ),
                         ),
                         children: <Widget>[
-                          Padding(
-                            padding: EdgeInsets.only(
-                              top: screensize.height * 0.01,
-                            ),
-                            child: Align(
-                              alignment: Alignment.centerLeft,
-                              child: Text(
-                                "Transform your craft and elevate your extension artistry with the Butterfly Method & Flutter Luxe Online Course - a complete start-to-finish education experience designed for stylists who want to work smarter, faster, and more luxuriously.",
-                                style: TextStyle(
-                                  height: 1.5,
-                                  fontSize: 14.sp,
-                                  fontFamily: "DMSans",
-                                  color: Colorstheam.dimgrey,
-                                  fontWeight: FontWeight.w500,
-                                ),
+                          ...controller.courseDescriptionParagraphs.map(
+                                (paragraph) => Padding(
+                              padding: EdgeInsets.only(
+                                top: screensize.height * 0.01,
                               ),
-                            ),
-                          ),
-                          Padding(
-                            padding: EdgeInsets.only(
-                              top: screensize.height * 0.01,
-                            ),
-                            child: Align(
-                              alignment: Alignment.centerLeft,
-                              child: Text(
-                                "This immersive course walks you through every step of mastering The Butterfly Method - our exclusive 15-minute-per-row install technique - and introduces Flutter Luxe, the elevated hidden-bead weft designed for versatility, comfort, and seamless styling.",
-                                style: TextStyle(
-                                  height: 1.5,
-                                  fontSize: 14.sp,
-                                  fontFamily: "DMSans",
-                                  color: Colorstheam.dimgrey,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
-                            ),
-                          ),
-                          Padding(
-                            padding: EdgeInsets.only(
-                              top: screensize.height * 0.01,
-                            ),
-                            child: Align(
-                              alignment: Alignment.centerLeft,
-                              child: Text(
-                                "Whether you’re brand-new to extensions or ready to refine your current method, this course breaks down every detail you need to know - from client consultation to maintenance and beyond.",
-                                style: TextStyle(
-                                  height: 1.5,
-                                  fontSize: 14.sp,
-                                  fontFamily: "DMSans",
-                                  color: Colorstheam.dimgrey,
-                                  fontWeight: FontWeight.w500,
+                              child: Align(
+                                alignment: Alignment.centerLeft,
+                                child: Text(
+                                  paragraph,
+                                  style: TextStyle(
+                                    height: 1.5,
+                                    fontSize: 14.sp,
+                                    fontFamily: "DMSans",
+                                    color: Colorstheam.dimgrey,
+                                    fontWeight: FontWeight.w500,
+                                  ),
                                 ),
                               ),
                             ),
@@ -523,10 +489,10 @@ class Onlinetrainingviewclass
                   ),
                 );
               }),
-              Image.asset(
-                "asset/image/frame.webp",
+              _courseNetworkImage(
+                imageUrl: controller.courseDetailsImage,
                 height: 402.h,
-                width: 402.w,
+                width: double.infinity,
               ),
               Container(
                 color: Colorstheam.clusterwhite,
@@ -1402,7 +1368,44 @@ class Onlinetrainingviewclass
       ),
     );
   }
+  Widget _courseNetworkImage({
+    required String imageUrl,
+    required double height,
+    required double width,
+    BoxFit fit = BoxFit.cover,
+  }) {
+    if (imageUrl.trim().isEmpty) {
+      return Container(
+        height: height,
+        width: width,
+        color: Colorstheam.clusterwhite,
+        child: Icon(
+          Icons.image_not_supported_outlined,
+          color: Colorstheam.grey,
+          size: 32,
+        ),
+      );
+    }
 
+    return Image.network(
+      imageUrl,
+      height: height,
+      width: width,
+      fit: fit,
+      errorBuilder: (context, error, stackTrace) {
+        return Container(
+          height: height,
+          width: width,
+          color: Colorstheam.clusterwhite,
+          child: Icon(
+            Icons.image_not_supported_outlined,
+            color: Colorstheam.grey,
+            size: 32,
+          ),
+        );
+      },
+    );
+  }
   Widget _headerIcon({required String icon, VoidCallback? onTap}) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,

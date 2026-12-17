@@ -386,20 +386,54 @@ class Productdetailscontroller extends GetxController {
   }
 
   List<String> get shades => shadeNames;
+
   String? getShadeImage(String shadeName) {
-    final shade = shadeOptionValues.firstWhereOrNull((item) {
-      return (item['name']?.toString() ?? '').trim().toLowerCase() ==
-          shadeName.trim().toLowerCase();
-    });
-    if (shade == null) return null;
-    final swatch = shade['swatch'];
-    if (swatch is! Map) return null;
-    final image = swatch['image'];
-    if (image is! Map) return null;
-    final previewImage = image['previewImage'];
-    if (previewImage is! Map) return null;
-    final url = previewImage['url']?.toString() ?? '';
-    return url.isEmpty ? null : url;
+    final requestedShade = shadeName.trim().toLowerCase();
+
+    for (final variant in variants) {
+      final selectedOptions = variant['selectedOptions'];
+
+      if (selectedOptions is! List) continue;
+
+      for (final option in selectedOptions) {
+        if (option is! Map) continue;
+
+        final optionName = (option['name'] ?? '')
+            .toString()
+            .trim()
+            .toLowerCase();
+
+        final optionValue = (option['value'] ?? '')
+            .toString()
+            .trim()
+            .toLowerCase();
+
+        if (optionName.contains('shade') &&
+            optionValue == requestedShade) {
+          final image = variant['image'];
+
+          if (image is Map) {
+            final imageUrl = image['url']?.toString();
+
+            if (imageUrl != null &&
+                imageUrl.trim().isNotEmpty) {
+              debugPrint(
+                '[SHADE IMAGE] SUCCESS | '
+                    'Shade: $shadeName | Image: $imageUrl',
+              );
+
+              return imageUrl;
+            }
+          }
+        }
+      }
+    }
+
+    debugPrint(
+      '[SHADE IMAGE] NOT FOUND | Shade: $shadeName',
+    );
+
+    return null;
   }
 
   String? shadeImageUrl(String optionName, String optionValue) {
@@ -675,13 +709,43 @@ class Productdetailscontroller extends GetxController {
         loadedImages.insert(0, featuredImage);
       }
       productImages.assignAll(loadedImages);
+
       final rawVariants = productData['variants']?['nodes'] as List? ?? [];
+
+      debugPrint('========== VARIANT IMAGE DEBUG ==========');
+      debugPrint('Total variants received: ${rawVariants.length}');
+
+      for (final rawVariant in rawVariants) {
+        if (rawVariant is! Map) continue;
+
+        final variant = Map<String, dynamic>.from(rawVariant);
+        final selectedOptions = variant['selectedOptions'] as List? ?? [];
+        final image = variant['image'];
+
+        final shade = selectedOptions.firstWhere(
+              (option) =>
+          option is Map &&
+              (option['name']?.toString().toLowerCase().contains('shade') ??
+                  false),
+          orElse: () => <String, dynamic>{},
+        );
+
+        debugPrint(
+          '[VARIANT IMAGE] '
+              'Title: ${variant['title']} | '
+              'Shade: ${shade is Map ? shade['value'] : null} | '
+              'Image: ${image is Map ? image['url'] : null}',
+        );
+      }
+      debugPrint('=========================================');
+
       variants.assignAll(
         rawVariants
             .whereType<Map>()
             .map((item) => Map<String, dynamic>.from(item))
             .toList(),
       );
+
       final firstAvailable = variants.firstWhereOrNull(
         (variant) => variant['availableForSale'] == true,
       );

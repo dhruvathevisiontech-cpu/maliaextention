@@ -1,6 +1,9 @@
 import 'dart:async';
+import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:maliaextention/apps/module/shopify_collection_service.dart';
+import 'package:maliaextention/typo/appsnackbar.dart';
 
 class Forgotpasswordcontroller extends GetxController {
   final formKey = GlobalKey<FormState>();
@@ -14,6 +17,37 @@ class Forgotpasswordcontroller extends GetxController {
     _debounce?.cancel();
     inputController.dispose();
     super.onClose();
+  }
+
+  Future<void> sendResetLink() async {
+    final email = inputController.text.trim();
+
+    if (!GetUtils.isEmail(email)) {
+      validateEmailLive(email);
+      emailError.value = 'Enter a valid email';
+      isEmailValid.value = false;
+      return;
+    }
+
+    if (isLoading.value) return;
+
+    isLoading.value = true;
+
+    try {
+      await ShopifyCollectionService.sendPasswordResetEmail(email);
+
+      AppSnackbar.error(
+        'Check your email',
+      );
+    } catch (e) {
+      log('[FORGOT PASSWORD] Error: $e');
+
+      AppSnackbar.error(
+        'Unable to send email',
+      );
+    } finally {
+      isLoading.value = false;
+    }
   }
 
   void onInputChanged(String value) {

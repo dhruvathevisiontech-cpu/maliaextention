@@ -1969,42 +1969,6 @@ class Prostyleregview extends GetView<Prostyleregcontroller> {
                           ),
                         ),
                         SizedBox(height: screensize.height * 0.02),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: <Widget>[
-                            GestureDetector(
-                              onTap: () {
-                                // if (loading || controller.isLoading.value) return;
-                                //
-                                // HapticFeedback.lightImpact();
-                                // controller.signUpWithGoogle();
-                              },
-                              child: SvgPicture.asset(
-                                "asset/svg/google.svg",
-                                height: 48.h,
-                                width: 48.w,
-                              ),
-                            ),
-
-                            if (Platform.isIOS) ...[
-                              SizedBox(width: 12.w),
-                              GestureDetector(
-                                onTap: () {
-                                  // if (loading || controller.isLoading.value) return;
-                                  //
-                                  // HapticFeedback.lightImpact();
-                                  // controller.signUpWithApple();
-                                },
-                                child: SvgPicture.asset(
-                                  "asset/svg/apple.svg",
-                                  height: 48.h,
-                                  width: 48.w,
-                                ),
-                              ),
-                            ],
-                          ],
-                        ),
-                        SizedBox(height: screensize.height * 0.02),
                         Padding(
                           padding: EdgeInsets.only(top: 0, left: 0),
                           child: Align(

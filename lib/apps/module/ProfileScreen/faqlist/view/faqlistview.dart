@@ -117,6 +117,8 @@ class Faqlistview extends GetView<Faqlistcontroller> {
 
             // FAQ CONTENT
             return RefreshIndicator(
+              color: Colorstheam.clusterwhite,
+              backgroundColor: Colorstheam.nobelblack,
               onRefresh: controller.refreshFaqs,
               child: ListView(
                 physics: const AlwaysScrollableScrollPhysics(),
